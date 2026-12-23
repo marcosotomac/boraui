@@ -1471,6 +1471,17 @@
       ]
     },
     {
+      "name": "portrait-kite",
+      "title": "Portrait Kite",
+      "kind": "motion",
+      "description": "A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.",
+      "useWhen": "You introduce one person: an author, a founder, a speaker.",
+      "avoidWhen": "You show a team. Use Agent Fan or plain photos.",
+      "files": [
+        "portrait-kite"
+      ]
+    },
+    {
       "name": "rewrite-text",
       "title": "Rewrite Text",
       "kind": "motion",

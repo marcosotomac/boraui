@@ -799,6 +799,11 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     ["It contains the h1 of the page."]),
 
   // Motion
+  doc("motion", "portrait-kite", "Portrait Kite", "A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.", "You introduce one person: an author, a founder, a speaker.", "You show a team. Use Agent Fan or plain photos.",
+    `<div style={{ height: 520 }}>
+  <PortraitKite src="/marco.jpg" alt="Marco" home={[0.55, 0.36]} hand={[0.2, 0.95]} />
+</div>`,
+    ["It fills its parent, so give the parent a height.", "Place whoever holds the string at the hand point.", "With reduced motion it hangs still in a natural pose. It stops while it is out of view."]),
   doc("motion", "rewrite-text", "Rewrite Text", "One version of a text becomes the next in front of you, word by word.", "An agent rewrites something people already read, so they can see what stayed.", "The text is new, or people must approve each change. Use Margin Review.",
     `<RewriteText>{draft}</RewriteText>`,
     ["Words that both versions share glide to their new place. New words keep a tint for a moment.", "It is made for a paragraph or two, not for long documents."]),

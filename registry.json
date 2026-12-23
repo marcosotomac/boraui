@@ -1992,6 +1992,22 @@
       ]
     },
     {
+      "name": "portrait-kite",
+      "type": "registry:component",
+      "title": "Portrait Kite",
+      "description": "A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/portrait-kite.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/portrait-kite.tsx"
+        }
+      ]
+    },
+    {
       "name": "rewrite-text",
       "type": "registry:component",
       "title": "Rewrite Text",

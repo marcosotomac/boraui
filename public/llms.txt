@@ -128,6 +128,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 
 ## Motion
 
+- [Portrait Kite](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.
 - [Rewrite Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rewrite-text.md): One version of a text becomes the next in front of you, word by word.
 - [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Marker Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke.

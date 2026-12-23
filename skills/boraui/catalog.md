@@ -124,6 +124,7 @@ Read the reference of an item before using it.
 
 ## Motion
 
+- [portrait-kite](references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust. **When:** You introduce one person: an author, a founder, a speaker.
 - [rewrite-text](references/rewrite-text.md): One version of a text becomes the next in front of you, word by word. **When:** An agent rewrites something people already read, so they can see what stayed.
 - [drift-list](references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave. **When:** A queue or a ranking changes while people look at it.
 - [marker-text](references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke. **When:** Point at the exact words an agent found or doubts.

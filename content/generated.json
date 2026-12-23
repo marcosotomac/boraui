@@ -3828,6 +3828,44 @@
         "note": "The way back: a link home, a search field."
       }
     ],
+    "portrait-kite": [
+      {
+        "name": "src",
+        "optional": false,
+        "type": "string",
+        "note": "A square photo works best, with the face in the middle."
+      },
+      {
+        "name": "alt",
+        "optional": false,
+        "type": "string",
+        "note": "Who is in the photo."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width of the kite in pixels."
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "[x: number, y: number]",
+        "note": "Where it likes to fly, from 0 to 1 of the box: [across, down]."
+      },
+      {
+        "name": "hand",
+        "optional": true,
+        "type": "[x: number, y: number]",
+        "note": "Where the string is held, from 0 to 1 of the box: [across, down]."
+      },
+      {
+        "name": "bows",
+        "optional": true,
+        "type": "number",
+        "note": "Bows on the tail."
+      }
+    ],
     "rewrite-text": [
       {
         "name": "children",
@@ -4425,6 +4463,7 @@
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
     "status-page": "import { StatusPage } from \"@/components/boraui/status-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
+    "portrait-kite": "import { PortraitKite } from \"@/components/boraui/portrait-kite\";",
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
