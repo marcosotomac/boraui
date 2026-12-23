@@ -23,6 +23,9 @@ export function LibraryNav() {
 
   useLayoutEffect(() => {
     follow();
+    // On a phone the row scrolls, and it starts at the section you are in
+    const [row, link] = [nav.current!, nav.current!.querySelector<HTMLAnchorElement>("a[aria-current]")];
+    if (link) row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
     const observer = new ResizeObserver(() => follow());
     for (const link of nav.current!.querySelectorAll("a")) observer.observe(link);
     observer.observe(nav.current!);
