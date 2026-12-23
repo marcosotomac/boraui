@@ -106,6 +106,24 @@
         "note": "Rendered content. Sanitize model output before turning it into HTML."
       },
       {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Who is speaking: an Agent Mark, a logo or a photo, about 30 pixels wide."
+      },
+      {
+        "name": "name",
+        "optional": true,
+        "type": "string",
+        "note": "The name beside the mark."
+      },
+      {
+        "name": "time",
+        "optional": true,
+        "type": "string",
+        "note": "When it was said, already formatted."
+      },
+      {
         "name": "streaming",
         "optional": true,
         "type": "boolean",
@@ -124,10 +142,22 @@
         "note": "Adds a Try again action."
       },
       {
+        "name": "versions",
+        "optional": true,
+        "type": "{ current: number; total: number; onChange: (version: number) => void }",
+        "note": "Earlier tries of the same answer, counted from 1."
+      },
+      {
         "name": "onRate",
         "optional": true,
-        "type": "(rating: \"up\" | \"down\" | null) => void",
-        "note": "Adds a thumbs up and down. Called with null when the vote is removed."
+        "type": "(rating: \"up\" | \"down\" | null, reason?: string) => void",
+        "note": "Adds a good and a bad face. Called with null when the vote is removed, and again with the reason if one is chosen."
+      },
+      {
+        "name": "reasons",
+        "optional": true,
+        "type": "string[]",
+        "note": "Short reasons to pick from after a bad vote."
       },
       {
         "name": "error",
@@ -162,6 +192,12 @@
         "note": "Change it when the person sends a message, for example to its id. The view returns to the end."
       },
       {
+        "name": "trail",
+        "optional": true,
+        "type": "boolean",
+        "note": "A thread down the side with a knot for every question. Press one to go back to it."
+      },
+      {
         "name": "empty",
         "optional": true,
         "type": "ReactNode",
@@ -174,6 +210,12 @@
         "optional": true,
         "type": "ReactNode",
         "note": "The reasoning summary your provider lets you show."
+      },
+      {
+        "name": "steps",
+        "optional": true,
+        "type": "{ title: string; detail?: string; logo?: ReactNode }[]",
+        "note": "The same thinking as a line of steps. While streaming, the last one is the one in progress."
       },
       {
         "name": "streaming",
@@ -230,8 +272,14 @@
       {
         "name": "options",
         "optional": false,
-        "type": "{ value: string; label: string; description?: string }[]",
-        "note": "Two to five options. Put the one you recommend first and say why in its description."
+        "type": "{ value: string; label: string; description?: string; logo?: ReactNode; preview?: ReactNode }[]",
+        "note": "Two to five options. Put the one you recommend first and say why in its description. A preview is a small picture of the choice."
+      },
+      {
+        "name": "asker",
+        "optional": true,
+        "type": "{ name: string; character?: AgentCharacter; hue?: AgentHue }",
+        "note": "Who is asking. It looks over the card at the answer you point to."
       },
       {
         "name": "multiple",
@@ -272,10 +320,28 @@
         "note": "File name or language, shown in the bar."
       },
       {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A small logo before the title."
+      },
+      {
+        "name": "highlight",
+        "optional": true,
+        "type": "number[]",
+        "note": "Lines to look at, counted from 1."
+      },
+      {
+        "name": "notes",
+        "optional": true,
+        "type": "{ line: number; text: string }[]",
+        "note": "What the agent has to say about a line, counted from 1."
+      },
+      {
         "name": "children",
         "optional": true,
         "type": "ReactNode",
-        "note": "Highlighted markup of the same code, for example from Shiki. Plain text without it."
+        "note": "Markup of the same code from your own highlighter, for example Shiki. It replaces the built-in colors, line numbers and notes."
       }
     ],
     "agent-fan": [

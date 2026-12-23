@@ -1,6 +1,6 @@
 # Sources
 
-Numbered citations inside an answer, and the list they point to.
+Citations that show the exact words behind a claim, and a pile of sources that opens.
 
 - **Use it when:** An answer relies on documents or web pages.
 - **Not when:** There is one link. Put it in the text.
@@ -24,10 +24,18 @@ import { Sources, Citation } from "@/components/boraui/sources";
 ## Types
 
 ```ts
-export type Source = { title: string; url: string; snippet?: string };
+export type Source = {
+  title: string;
+  url: string;
+  /** The words the answer leans on. */
+  snippet?: string;
+  /** The logo of the place, for example an App Logo. A page is drawn without it. */
+  logo?: ReactNode;
+};
 ```
 
 ## Good to know
 
-- Also exports Citation.
+- Also exports Citation. Rest on it, or focus it, to read the snippet.
+- Each source takes a logo. Without one it shows a small page.
 - Only http and https become links, since URLs may come from a model.

@@ -5,12 +5,12 @@ Read the reference of an item before using it.
 ## Chat
 
 - [composer](references/composer.md): Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way. **When:** People write to an assistant or to each other.
-- [message](references/message.md): One chat message, with copy, retry and rating once the answer is complete. **When:** Showing what a person or an assistant wrote.
-- [conversation](references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read. **When:** Messages arrive while people read.
-- [reasoning](references/reasoning.md): What the model is thinking about, folded away under its time. **When:** The model spends time reasoning before it answers.
-- [sources](references/sources.md): Numbered citations inside an answer, and the list they point to. **When:** An answer relies on documents or web pages.
-- [question-card](references/question-card.md): The agent asks something with ready answers, and room for your own words. **When:** The agent can't continue without a decision.
-- [code-block](references/code-block.md): Code with copy and wrap, ready for your highlighter. **When:** Showing code or terminal output people may copy.
+- [message](references/message.md): One chat message with a face: retry it, compare the versions and say what was wrong. **When:** Showing what a person or an assistant wrote.
+- [conversation](references/conversation.md): A transcript that follows new text, lets people read in peace, and ties a knot at every question. **When:** Messages arrive while people read.
+- [reasoning](references/reasoning.md): A tangle while it thinks. It pulls straight and ties a bow when the answer is clear. **When:** The model spends time reasoning before it answers.
+- [sources](references/sources.md): Citations that show the exact words behind a claim, and a pile of sources that opens. **When:** An answer relies on documents or web pages.
+- [question-card](references/question-card.md): The agent looks over the card at the answer you point to, and leaves room for your own words. **When:** The agent can't continue without a decision.
+- [code-block](references/code-block.md): Code with color, line numbers and notes from the agent on the exact line. **When:** Showing code or terminal output people may copy.
 
 ## Agents
 

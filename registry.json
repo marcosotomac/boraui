@@ -26,7 +26,7 @@
       "name": "message",
       "type": "registry:component",
       "title": "Message",
-      "description": "One chat message, with copy, retry and rating once the answer is complete.",
+      "description": "One chat message with a face: retry it, compare the versions and say what was wrong.",
       "categories": [
         "chat"
       ],
@@ -42,7 +42,7 @@
       "name": "conversation",
       "type": "registry:component",
       "title": "Conversation",
-      "description": "A transcript that follows new text, and stops following when someone scrolls up to read.",
+      "description": "A transcript that follows new text, lets people read in peace, and ties a knot at every question.",
       "categories": [
         "chat"
       ],
@@ -58,7 +58,7 @@
       "name": "reasoning",
       "type": "registry:component",
       "title": "Reasoning",
-      "description": "What the model is thinking about, folded away under its time.",
+      "description": "A tangle while it thinks. It pulls straight and ties a bow when the answer is clear.",
       "categories": [
         "chat"
       ],
@@ -77,7 +77,7 @@
       "name": "sources",
       "type": "registry:component",
       "title": "Sources",
-      "description": "Numbered citations inside an answer, and the list they point to.",
+      "description": "Citations that show the exact words behind a claim, and a pile of sources that opens.",
       "categories": [
         "chat"
       ],
@@ -93,11 +93,12 @@
       "name": "question-card",
       "type": "registry:component",
       "title": "Question Card",
-      "description": "The agent asks something with ready answers, and room for your own words.",
+      "description": "The agent looks over the card at the answer you point to, and leaves room for your own words.",
       "categories": [
         "chat"
       ],
       "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
         "marcosotomac/boraui/button",
         "marcosotomac/boraui/smooth-height"
       ],
@@ -113,7 +114,7 @@
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
-      "description": "Code with copy and wrap, ready for your highlighter.",
+      "description": "Code with color, line numbers and notes from the agent on the exact line.",
       "categories": [
         "chat"
       ],

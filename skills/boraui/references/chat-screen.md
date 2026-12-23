@@ -106,7 +106,14 @@ export type ToolCallStatus = "queued" | "running" | "success" | "error";
 export type ApprovalStatus = "pending" | "approved" | "denied" | "expired";
 
 // from "@/components/boraui/sources"
-export type Source = { title: string; url: string; snippet?: string };
+export type Source = {
+  title: string;
+  url: string;
+  /** The words the answer leans on. */
+  snippet?: string;
+  /** The logo of the place, for example an App Logo. A page is drawn without it. */
+  logo?: ReactNode;
+};
 
 // from "@/components/boraui/composer"
 export type ComposerChoice = {

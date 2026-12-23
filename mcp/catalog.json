@@ -18,7 +18,7 @@
       "name": "message",
       "title": "Message",
       "kind": "chat",
-      "description": "One chat message, with copy, retry and rating once the answer is complete.",
+      "description": "One chat message with a face: retry it, compare the versions and say what was wrong.",
       "useWhen": "Showing what a person or an assistant wrote.",
       "avoidWhen": "It is what the agent did. Use Tool Call.",
       "files": [
@@ -29,7 +29,7 @@
       "name": "conversation",
       "title": "Conversation",
       "kind": "chat",
-      "description": "A transcript that follows new text, and stops following when someone scrolls up to read.",
+      "description": "A transcript that follows new text, lets people read in peace, and ties a knot at every question.",
       "useWhen": "Messages arrive while people read.",
       "avoidWhen": "The list doesn't grow. Use a normal scroll area.",
       "files": [
@@ -40,7 +40,7 @@
       "name": "reasoning",
       "title": "Reasoning",
       "kind": "chat",
-      "description": "What the model is thinking about, folded away under its time.",
+      "description": "A tangle while it thinks. It pulls straight and ties a bow when the answer is clear.",
       "useWhen": "The model spends time reasoning before it answers.",
       "avoidWhen": "Showing tool activity. Use Tool Call.",
       "files": [
@@ -52,7 +52,7 @@
       "name": "sources",
       "title": "Sources",
       "kind": "chat",
-      "description": "Numbered citations inside an answer, and the list they point to.",
+      "description": "Citations that show the exact words behind a claim, and a pile of sources that opens.",
       "useWhen": "An answer relies on documents or web pages.",
       "avoidWhen": "There is one link. Put it in the text.",
       "files": [
@@ -63,11 +63,13 @@
       "name": "question-card",
       "title": "Question Card",
       "kind": "chat",
-      "description": "The agent asks something with ready answers, and room for your own words.",
+      "description": "The agent looks over the card at the answer you point to, and leaves room for your own words.",
       "useWhen": "The agent can't continue without a decision.",
       "avoidWhen": "It needs permission to act. Use Approval Card.",
       "files": [
         "question-card",
+        "agent-mark",
+        "status-icon",
         "button",
         "smooth-height"
       ]
@@ -76,7 +78,7 @@
       "name": "code-block",
       "title": "Code Block",
       "kind": "chat",
-      "description": "Code with copy and wrap, ready for your highlighter.",
+      "description": "Code with color, line numbers and notes from the agent on the exact line.",
       "useWhen": "Showing code or terminal output people may copy.",
       "avoidWhen": "Showing what changed. Use File Diff.",
       "files": [

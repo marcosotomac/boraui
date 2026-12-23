@@ -42,27 +42,44 @@ export const components: ComponentDoc[] = [
   apps={{ logos: connected, onClick: openApps }}
 />`,
     ["Only onSend is required. Each part shows up when you pass its data.", "Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn’t send.", "The draft clears at once. A failed send restores it if nobody typed in the meantime.", "onDictate never touches the microphone. Connect it to your own speech to text."]),
-  doc("chat", "message", "Message", "One chat message, with copy, retry and rating once the answer is complete.", "Showing what a person or an assistant wrote.", "It is what the agent did. Use Tool Call.",
-    `<Message from="assistant" streaming={streaming} copyText={text} onRetry={regenerate}>
+  doc("chat", "message", "Message", "One chat message with a face: retry it, compare the versions and say what was wrong.", "Showing what a person or an assistant wrote.", "It is what the agent did. Use Tool Call.",
+    `<Message
+  from="assistant"
+  mark={<AgentMark name="Support" size={30} label={null} />}
+  name="Support"
+  streaming={streaming}
+  copyText={text}
+  onRetry={regenerate}
+  versions={{ current, total, onChange: setCurrent }}
+  onRate={saveRating}
+  reasons={["Not true", "Too long", "Wrong tone"]}
+>
   <Markdown>{text}</Markdown>
 </Message>`,
-    ["Actions wait until the answer ends, so nothing moves under the pointer."]),
-  doc("chat", "conversation", "Conversation", "A transcript that follows new text, and stops following when someone scrolls up to read.", "Messages arrive while people read.", "The list doesn't grow. Use a normal scroll area.",
-    `<Conversation busy={streaming} jumpKey={lastUserMessage.id}>
+    ["Actions wait until the answer ends, so nothing moves under the pointer.", "A bad vote opens the reasons, and onRate is called again with the one they pick.", "Only from and children are required. Each part shows up when you pass its data."]),
+  doc("chat", "conversation", "Conversation", "A transcript that follows new text, lets people read in peace, and ties a knot at every question.", "Messages arrive while people read.", "The list doesn't grow. Use a normal scroll area.",
+    `<Conversation trail busy={streaming} jumpKey={lastUserMessage.id}>
   {messages.map((message) => <Message key={message.id} {...message} />)}
 </Conversation>`,
-    ["It needs a parent with a height and display flex.", "Latest appears when the end is out of view.", "Virtualize very long transcripts yourself."]),
-  doc("chat", "reasoning", "Reasoning", "What the model is thinking about, folded away under its time.", "The model spends time reasoning before it answers.", "Showing tool activity. Use Tool Call.",
-    `<Reasoning streaming={streaming} startedAt={startedAt} durationMs={duration}>
-  {summary}
-</Reasoning>`,
-    ["Show only the reasoning your provider allows."]),
-  doc("chat", "sources", "Sources", "Numbered citations inside an answer, and the list they point to.", "An answer relies on documents or web pages.", "There is one link. Put it in the text.",
+    ["It needs a parent with a height and display flex.", "Latest appears when the end is out of view.", "trail finds the questions by itself when you use Message. Each knot shows its question and goes back to it.", "Virtualize very long transcripts yourself."]),
+  doc("chat", "reasoning", "Reasoning", "A tangle while it thinks. It pulls straight and ties a bow when the answer is clear.", "The model spends time reasoning before it answers.", "Showing tool activity. Use Tool Call.",
+    `<Reasoning
+  streaming={streaming}
+  startedAt={startedAt}
+  durationMs={duration}
+  steps={[
+    { title: "Read both plans", detail: "Annual is $228, paid once." },
+    { title: "Did the sums", detail: "Annual saves $36 a year." },
+  ]}
+/>`,
+    ["Show only the reasoning your provider allows.", "Pass steps, a summary as children, or both."]),
+  doc("chat", "sources", "Sources", "Citations that show the exact words behind a claim, and a pile of sources that opens.", "An answer relies on documents or web pages.", "There is one link. Put it in the text.",
     `<p>Refunds take 5 days <Citation number={1} source={sources[0]} /></p>
 <Sources items={sources} />`,
-    ["Also exports Citation.", "Only http and https become links, since URLs may come from a model."]),
-  doc("chat", "question-card", "Question Card", "The agent asks something with ready answers, and room for your own words.", "The agent can't continue without a decision.", "It needs permission to act. Use Approval Card.",
+    ["Also exports Citation. Rest on it, or focus it, to read the snippet.", "Each source takes a logo. Without one it shows a small page.", "Only http and https become links, since URLs may come from a model."]),
+  doc("chat", "question-card", "Question Card", "The agent looks over the card at the answer you point to, and leaves room for your own words.", "The agent can't continue without a decision.", "It needs permission to act. Use Approval Card.",
     `<QuestionCard
+  asker={{ name: "Designer" }}
   question="Which plan should the page show first?"
   options={[
     { value: "annual", label: "Annual", description: "Most customers choose it." },
@@ -71,9 +88,15 @@ export const components: ComponentDoc[] = [
   allowOther
   onAnswer={({ values, other }) => reply(values, other)}
 />`,
-    ["The answer is kept if saving fails."]),
-  doc("chat", "code-block", "Code Block", "Code with copy and wrap, ready for your highlighter.", "Showing code or terminal output people may copy.", "Showing what changed. Use File Diff.",
-    `<CodeBlock title="checkout.ts" code={code} />`),
+    ["The answer is kept if saving fails.", "Inside the card, the number keys pick an answer.", "Give each option a preview to choose by picture, or a logo to choose by app."]),
+  doc("chat", "code-block", "Code Block", "Code with color, line numbers and notes from the agent on the exact line.", "Showing code or terminal output people may copy.", "Showing what changed. Use File Diff.",
+    `<CodeBlock
+  title="checkout.ts"
+  code={code}
+  highlight={[5]}
+  notes={[{ line: 5, text: "This ignored the count before." }]}
+/>`,
+    ["The built-in colors cover the languages people paste most. Pass children to use your own highlighter.", "Line numbers are drawn, so they never end up on the clipboard."]),
   // Agents
   doc("agents", "agent-fan", "Agent Fan", "Pick a specialist from a hand of character cards.", "Several agents can take the same request.", "You have a large team. Use Agent Tree.",
     `<AgentFan agents={team} value={agentId} onChange={setAgentId} />`,
