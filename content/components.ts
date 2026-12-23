@@ -178,6 +178,16 @@ export const components: ComponentDoc[] = [
   total={5}
 />`,
     ["With ask, show the exact command. When the card has focus, Y allows it and N refuses it.", "Pass startedAt as a time in milliseconds. The clock runs by itself."]),
+  doc("agents", "job-line", "Job Line", "The work waiting for your agents, pegged on a line. Whoever is free takes the next one down.", "Many jobs wait for a few workers.", "There is one job with steps. Use Agent Watch.",
+    `<JobLine
+  label="Emails to answer"
+  waiting={waiting}
+  workers={[{ id: "1", name: "Claude", brand: "claude", job: current }]}
+  done={137}
+  failed={3}
+  onRetry={retry}
+/>`,
+    ["Keep the id of a job when it goes from the line to a worker. That is how it glides from one to the other."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

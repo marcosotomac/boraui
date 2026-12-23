@@ -760,6 +760,68 @@
         "note": ""
       }
     ],
+    "job-line": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What these jobs are: \"Emails to answer\"."
+      },
+      {
+        "name": "waiting",
+        "optional": false,
+        "type": "Job[]",
+        "note": "Next in line first."
+      },
+      {
+        "name": "workers",
+        "optional": false,
+        "type": "JobWorker[]",
+        "note": ""
+      },
+      {
+        "name": "done",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "failed",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "paused",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onPause",
+        "optional": true,
+        "type": "(paused: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "depth",
+        "optional": true,
+        "type": "number[]",
+        "note": "How long the line was, from the oldest moment to now."
+      },
+      {
+        "name": "notice",
+        "optional": true,
+        "type": "string",
+        "note": "Something that slows it down: \"OpenAI asked us to wait 9 seconds\"."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -4037,6 +4099,7 @@
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-flock": "import { AgentFlock } from \"@/components/boraui/agent-flock\";",
     "agent-watch": "import { AgentWatch } from \"@/components/boraui/agent-watch\";",
+    "job-line": "import { JobLine } from \"@/components/boraui/job-line\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",

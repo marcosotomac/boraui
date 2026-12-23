@@ -247,6 +247,21 @@
       ]
     },
     {
+      "name": "job-line",
+      "title": "Job Line",
+      "kind": "agents",
+      "description": "The work waiting for your agents, pegged on a line. Whoever is free takes the next one down.",
+      "useWhen": "Many jobs wait for a few workers.",
+      "avoidWhen": "There is one job with steps. Use Agent Watch.",
+      "files": [
+        "job-line",
+        "agent-mark",
+        "status-icon",
+        "ai-logo",
+        "rolling-number"
+      ]
+    },
+    {
       "name": "agent-mark",
       "title": "Agent Mark",
       "kind": "agents",

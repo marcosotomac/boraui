@@ -369,6 +369,27 @@
       ]
     },
     {
+      "name": "job-line",
+      "type": "registry:component",
+      "title": "Job Line",
+      "description": "The work waiting for your agents, pegged on a line. Whoever is free takes the next one down.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/job-line.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/job-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",
