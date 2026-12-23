@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { contributions, creator } from "../content/creator";
+import { components } from "../content/components";
+import { contributions } from "../content/creator";
 import { AgentMark } from "../registry/boraui/agent-mark";
 import { AgentRouter, type RoutedLetter } from "../registry/boraui/agent-router";
 import { AgentWatch } from "../registry/boraui/agent-watch";
@@ -14,7 +15,11 @@ import { LogoBreeze } from "../registry/boraui/logo-breeze";
 import { TechLogo, techNames, techTitle } from "../registry/boraui/tech-logo";
 import { TextReveal } from "../registry/boraui/text-reveal";
 import { YearMeadow } from "../registry/boraui/year-meadow";
+import { Drawing } from "./creator-architecture";
+import { Copilot } from "./creator-copilot";
 import { CreatorScene } from "./creator-scene";
+import { Finder } from "./finder";
+import "./landing.css";
 import "./reel.css";
 
 const logo = (app: AppName, size = 18) => <AppLogo app={app} size={size} label={null} />;
@@ -103,7 +108,11 @@ const Beside = ({ title, tint, width, scale, children }: { title: string; tint: 
 const Below = ({ title, tint, width, scale, children }: { title: string; tint: string; width: number; scale: number; children: ReactNode }) => <div className="reel-shot reel-below" data-tint={tint}><Wind /><Title>{title}</Title><div className="reel-piece" style={{ width, "--scale": scale } as CSSProperties}>{children}</div></div>;
 
 const Open = () => <div className="reel-shot reel-open" data-tint="sky"><Wind /><Cast /><Title>Interfaces for AI agents</Title></div>;
-const End = () => <CreatorScene className="reel-end"><Mark /><Title>BoraUI</Title><p className="maker-lead">Free and open source React components for AI agents.</p><p className="reel-by">github.com/marcosotomac/boraui</p></CreatorScene>;
+const End = () => <CreatorScene className="reel-end"><Mark /><Title>BoraUI</Title><p className="maker-lead">Free and open source React components for AI agents.</p><p className="reel-by">boraui.pages.dev</p></CreatorScene>;
+
+const library = components.map((item) => ({ ...item, text: [item.name, item.slug, item.kind, item.description, item.useWhen].join(" ").toLowerCase() }));
+const Search = () => <section className="hello reel-search"><h1>Interfaces for AI agents</h1><Finder items={library} start={["approval-card", "tide-chart", "agent-room", "composer", "illustration-kites", "voice-session"]} /></section>;
+const Plan = ({ of }: { of: "itbcp" | "meditech" | "bsf" }) => <div className="arch reel-plan"><Drawing of={of} /></div>;
 
 const shots: Record<string, [seconds: number, node: ReactNode][]> = {
   launch: [
@@ -121,6 +130,11 @@ const shots: Record<string, [seconds: number, node: ReactNode][]> = {
   line: [[10, <Below key="line" title="Work that waits, on a line" tint="mint" width={560} scale={1.150}><Line /></Below>]],
   hatch: [[24, <div key="hatch" className="reel-shot reel-full"><Hatch /></div>]],
   year: [[13, <Below key="year" title="A year of commits, two ways" tint="sky" width={960} scale={1.150}><Year turn={5.200} /></Below>]],
+  search: [[14.500, <Search key="search" />]],
+  copilot: [[16.400, <div key="copilot" className="reel-shot reel-copilot"><h1>Ask ten million rows a question</h1><div className="story"><Copilot /></div></div>]],
+  itbcp: [[5, <Plan key="plan" of="itbcp" />]],
+  meditech: [[5, <Plan key="plan" of="meditech" />]],
+  bsf: [[5, <Plan key="plan" of="bsf" />]],
   logos: [[9, <Below key="logos" title="Go on, throw it" tint="peach" width={1280} scale={1.300}><Logos /></Below>]],
 };
 export type ShotName = keyof typeof shots;

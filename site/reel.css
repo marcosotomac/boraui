@@ -27,6 +27,16 @@
 .reel-cast > span { animation: reel-hop 1000ms calc(120ms + var(--i) * 110ms) cubic-bezier(0.3, 1.600, 0.5, 1) both; }
 .reel-full .bora-hatch { height: 100vh; }
 .reel-year { padding: 26px; border-radius: 44px 14px 44px 14px; background: #fff; box-shadow: 0 40px 80px -40px rgb(30 50 80 / 0.35); animation: reel-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reel-search.hello { position: absolute; inset: 0; min-height: 0; padding-bottom: 90px; background: #fbfbfb; }
+.reel-search.hello h1 { font-size: 92px; }
+.reel-search .finder { margin-top: 46px; }
+.reel-search .finder__panel { --row: 47px; }
+.reel-copilot { display: grid; align-content: center; justify-items: center; gap: 30px; padding: 0 44px; --sky: #d3dde8; --low: #eceff3; }
+.reel-copilot h1 { font-size: 52px; }
+.reel-copilot .story { display: block; width: 1180px; padding: 0; animation: none; }
+.reel-copilot .copilot { min-height: 584px; }
+.reel-plan.arch { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; border-radius: 0; }
+.reel-plan.arch > svg { width: 100%; min-width: 0; max-width: none; max-height: 100%; }
 .reel-logos { display: grid; gap: 14px; }
 .reel-end.scene { position: absolute; inset: 0; height: 100%; min-height: 0; border-radius: 0; }
 .reel-end h1 { font-size: 120px; }

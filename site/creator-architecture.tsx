@@ -273,19 +273,24 @@ const plans: Record<"itbcp" | "meditech" | "bsf", { title: string; size: Point; 
   },
 };
 
+/** The drawing alone. */
+export function Drawing({ of }: { of: keyof typeof plans }) {
+  const { size: [w, h], art: Art, label } = plans[of];
+  return <svg className={hand.className} viewBox={`0 0 ${w} ${h}`} style={vars({ "--ratio": w / h })} role="img" aria-label={label}><Art /></svg>;
+}
+
 /** A small label that opens how the project is built, drawn by hand. */
 export function Architecture({ of }: { of: keyof typeof plans }) {
   const [open, setOpen] = useState(false);
-  const { title, size: [w, h], art: Art, label } = plans[of];
   return (
     <>
       <button type="button" className="arch-open" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 3.500h8v6H2zM18 10.500h8v6h-8zM10 6.500h5q3 0 3 3v1" /></svg>
         See the architecture
       </button>
-      <Dialog className="arch-dialog" open={open} onClose={() => setOpen(false)} title={title}>
+      <Dialog className="arch-dialog" open={open} onClose={() => setOpen(false)} title={plans[of].title}>
         <div className="arch" tabIndex={0} role="group" aria-label="Drawing. It scrolls on small screens.">
-          {open && <svg className={hand.className} viewBox={`0 0 ${w} ${h}`} style={vars({ "--wide": `${w}px`, "--ratio": w / h })} role="img" aria-label={label}><Art /></svg>}
+          {open && <Drawing of={of} />}
         </div>
       </Dialog>
     </>

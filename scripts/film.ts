@@ -59,6 +59,19 @@ const shots: Record<string, { size: typeof wide; acts: Act[]; still?: number[] }
     ],
   },
   year: { size: wide, still: [3.700, 9.500], acts: [[1.900, ({ to }) => to([1180, 640], 0.01)], [2.100, ({ to }) => to([1080, 400], 0.8)], [3, ({ to }) => to([430, 420], 1.900)], [6.700, ({ to }) => to([360, 470], 0.8)], [7.900, ({ to }) => to([1090, 460], 3.600)]] },
+  search: {
+    size: wide,
+    still: [5.200, 12.500],
+    acts: [
+      [0.900, ({ to }) => to([1040, 640], 0.01)], [1, ({ page, to }) => to(page.getByRole("combobox"), 0.9)], [2, ({ click }) => click()],
+      [3.200, ({ type }) => type("chart", 0.7)], ...[5.600, 6.500, 7.400].map((at): Act => [at, ({ press }) => press("ArrowDown")]),
+      [8.700, ({ page, to }) => to(page.getByRole("button", { name: "Clear the search" }), 0.7)], [9.500, ({ click }) => click()], [9.900, ({ type }) => type("approve", 0.8)], [10.300, ({ to }) => to([1130, 660], 0.9)],
+    ],
+  },
+  copilot: { size: wide, still: [8, 16.200], acts: [] },
+  itbcp: { size: { width: 1600, height: 1080 }, still: [4.900], acts: [] },
+  meditech: { size: { width: 1550, height: 660 }, still: [4.900], acts: [] },
+  bsf: { size: { width: 1710, height: 620 }, still: [4.900], acts: [] },
   logos: { size: square, still: [4], acts: [[2, ({ to }) => to([600, 640], 0.01)], [2.300, ({ to }) => to([560, 380], 0.7)], [3.050, ({ down }) => down()], [3.100, ({ to }) => to([130, 385], 0.4)], [3.520, ({ up }) => up()], [4.800, ({ to }) => to([150, 510], 0.8)], [5.700, ({ down }) => down()], [5.750, ({ to }) => to([600, 505], 0.4)], [6.170, ({ up }) => up()]] },
 };
 
