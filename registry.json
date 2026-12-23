@@ -736,6 +736,22 @@
       ]
     },
     {
+      "name": "key-figures",
+      "type": "registry:component",
+      "title": "Key Figures",
+      "description": "The few numbers that answer the question, each with the breeze that brought it here.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/key-figures.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/key-figures.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:component",
       "title": "Bar Chart",

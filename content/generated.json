@@ -1420,6 +1420,20 @@
         "note": "Names a row for its checkbox. The first column by default."
       }
     ],
+    "key-figures": [
+      {
+        "name": "figures",
+        "optional": false,
+        "type": "KeyFigure[]",
+        "note": ""
+      },
+      {
+        "name": "than",
+        "optional": true,
+        "type": "string",
+        "note": "What the change compares with: \"than last year\"."
+      }
+    ],
     "bar-chart": [
       {
         "name": "label",
@@ -3642,6 +3656,7 @@
     "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
     "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
+    "key-figures": "import { KeyFigures } from \"@/components/boraui/key-figures\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",

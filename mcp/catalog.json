@@ -497,6 +497,17 @@
       ]
     },
     {
+      "name": "key-figures",
+      "title": "Key Figures",
+      "kind": "app",
+      "description": "The few numbers that answer the question, each with the breeze that brought it here.",
+      "useWhen": "Two to four numbers sum up an answer or a page.",
+      "avoidWhen": "People compare many rows. Use Data Table.",
+      "files": [
+        "key-figures"
+      ]
+    },
+    {
       "name": "bar-chart",
       "title": "Bar Chart",
       "kind": "app",

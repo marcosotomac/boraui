@@ -55,6 +55,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Dialog](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dialog.md): A focused question or a short form above the page.
 - [Toast](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/toast.md): A short confirmation, with room for Undo.
 - [Data Table](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/data-table.md): Rows you can sort and select, with loading, empty and error built in.
+- [Key Figures](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/key-figures.md): The few numbers that answer the question, each with the breeze that brought it here.
 - [Bar Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bar-chart.md): Amounts over time or by category, readable with the keyboard.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 - [Empty State](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/empty-state.md): What goes here, and how to start.
