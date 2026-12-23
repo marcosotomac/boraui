@@ -29,6 +29,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Hold Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.
 - [Soft Send](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/soft-send.md): An agent's action drifts away slowly enough for you to catch it.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
+- [Agent Presence](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-presence.md): Who is working right now, with whoever needs you first.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 
 ## App

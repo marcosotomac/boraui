@@ -344,6 +344,26 @@
       ]
     },
     {
+      "name": "agent-presence",
+      "type": "registry:component",
+      "title": "Agent Presence",
+      "description": "Who is working right now, with whoever needs you first.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-presence.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-presence.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",

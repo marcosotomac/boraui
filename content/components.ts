@@ -160,6 +160,15 @@ export const components: ComponentDoc[] = [
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
+  doc("agents", "agent-presence", "Agent Presence", "Who is working right now, with whoever needs you first.", "The header or sidebar of an app where agents work in the background.", "People need the detail of each agent. Use Agent Tree.",
+    `<AgentPresence
+  agents={[
+    { name: "Writer", status: "running", activity: "Drafting the copy" },
+    { name: "Publisher", status: "waiting", activity: "Wants to publish the page" },
+  ]}
+  onClick={openAgents}
+/>`,
+    ["Agent names must be unique in the list."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),

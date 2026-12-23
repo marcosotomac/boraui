@@ -668,6 +668,26 @@
         "note": "Defaults to the name. Pass null when the name is written beside it."
       }
     ],
+    "agent-presence": [
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "PresentAgent[]",
+        "note": ""
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": "Most marks shown. The rest become a number."
+      },
+      {
+        "name": "onClick",
+        "optional": true,
+        "type": "() => void",
+        "note": "Makes it a button, to open the list of agents for example."
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -785,6 +805,7 @@
     "hold-button": "import { HoldButton } from \"@/components/boraui/hold-button\";",
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
+    "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
