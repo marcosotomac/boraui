@@ -1185,6 +1185,17 @@
       ]
     },
     {
+      "name": "rewrite-text",
+      "title": "Rewrite Text",
+      "kind": "motion",
+      "description": "One version of a text becomes the next in front of you, word by word.",
+      "useWhen": "An agent rewrites something people already read, so they can see what stayed.",
+      "avoidWhen": "The text is new, or people must approve each change. Use Margin Review.",
+      "files": [
+        "rewrite-text"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

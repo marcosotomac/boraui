@@ -3046,6 +3046,20 @@
         "note": "The way back: a link home, a search field."
       }
     ],
+    "rewrite-text": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "string",
+        "note": "When it changes, the words that stay glide to their new place, the old ones blow away and the new ones land."
+      },
+      {
+        "name": "tint",
+        "optional": true,
+        "type": "boolean",
+        "note": "Tints the new words for a moment, so people notice them."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3440,6 +3454,7 @@
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
     "status-page": "import { StatusPage } from \"@/components/boraui/status-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
+    "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

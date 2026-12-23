@@ -105,6 +105,7 @@ Read the reference of an item before using it.
 
 ## Motion
 
+- [rewrite-text](references/rewrite-text.md): One version of a text becomes the next in front of you, word by word. **When:** An agent rewrites something people already read, so they can see what stayed.
 - [focus-fan](references/focus-fan.md): A hand of cards that lifts your choice to the front. **When:** A handful of visual options deserve a closer look.
 - [reasoning-bloom](references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent. **When:** A voice or chat session needs an expressive presence.
 - [context-fold](references/context-fold.md): Fold the history of a conversation into a single memory. **When:** Explain when older messages become a summary.

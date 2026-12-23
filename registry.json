@@ -1620,6 +1620,22 @@
       ]
     },
     {
+      "name": "rewrite-text",
+      "type": "registry:component",
+      "title": "Rewrite Text",
+      "description": "One version of a text becomes the next in front of you, word by word.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/rewrite-text.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/rewrite-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",
