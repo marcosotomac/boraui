@@ -238,9 +238,12 @@ export const components: ComponentDoc[] = [
   onEvent={(event) => showStateAt(event.id)}
 />`,
     ["On the timeline, arrow keys jump from event to event."]),
-  doc("agents", "app-logo", "App Logo", "The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.", "Naming the app where an agent reads or acts.", "It would suggest a partnership or an endorsement that doesn't exist.",
+  doc("agents", "app-logo", "App Logo", "The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more.", "Naming the app where an agent reads or acts.", "It would suggest a partnership or an endorsement that doesn't exist.",
     `<AppLogo app="gmail" size={24} />`,
     ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "The vector files come from svgl, under the MIT license."]),
+  doc("agents", "tech-logo", "Tech Logo", "The real logos of Python, React, Docker, LangGraph and twenty-six more.", "Saying what something is built with.", "It would suggest an endorsement that doesn't exist.",
+    `<TechLogo tech="python" size={24} />`,
+    ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "Black marks follow the text color. Put them on a light tile when all of them must look alike."]),
   doc("agents", "ai-logo", "AI Logo", "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.", "Saying which model or product does the work.", "It would suggest a partnership or an endorsement that doesn't exist.",
     `<AiLogo brand="claude" size={24} />`,
     ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "The vector files come from Lobe Icons, under the MIT license."]),

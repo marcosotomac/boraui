@@ -342,11 +342,22 @@
       "name": "app-logo",
       "title": "App Logo",
       "kind": "agents",
-      "description": "The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.",
+      "description": "The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more.",
       "useWhen": "Naming the app where an agent reads or acts.",
       "avoidWhen": "It would suggest a partnership or an endorsement that doesn't exist.",
       "files": [
         "app-logo"
+      ]
+    },
+    {
+      "name": "tech-logo",
+      "title": "Tech Logo",
+      "kind": "agents",
+      "description": "The real logos of Python, React, Docker, LangGraph and twenty-six more.",
+      "useWhen": "Saying what something is built with.",
+      "avoidWhen": "It would suggest an endorsement that doesn't exist.",
+      "files": [
+        "tech-logo"
       ]
     },
     {

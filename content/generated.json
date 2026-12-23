@@ -1034,6 +1034,26 @@
         "note": "Defaults to the app's name. Pass null when the name is written beside it."
       }
     ],
+    "tech-logo": [
+      {
+        "name": "tech",
+        "optional": false,
+        "type": "TechName",
+        "note": "The language, framework or service."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Defaults to its name. Pass null when the name is written beside it."
+      }
+    ],
     "ai-logo": [
       {
         "name": "brand",
@@ -4285,6 +4305,7 @@
     "autonomy-dial": "import { AutonomyDial } from \"@/components/boraui/autonomy-dial\";",
     "run-replay": "import { RunReplay } from \"@/components/boraui/run-replay\";",
     "app-logo": "import { AppLogo } from \"@/components/boraui/app-logo\";",
+    "tech-logo": "import { TechLogo } from \"@/components/boraui/tech-logo\";",
     "ai-logo": "import { AiLogo } from \"@/components/boraui/ai-logo\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "agent-icon": "import { AgentIcon } from \"@/components/boraui/agent-icon\";",

@@ -34,7 +34,8 @@ Read the reference of an item before using it.
 - [handoff-card](references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it. **When:** Work moves between agents, or from an agent to a person.
 - [autonomy-dial](references/autonomy-dial.md): How far an agent may go alone, with the consequences in view. **When:** Someone decides how much an agent can do without asking.
 - [run-replay](references/run-replay.md): A finished run you can play again, moment by moment. **When:** Understanding how an agent got to a result, or where it went wrong.
-- [app-logo](references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more. **When:** Naming the app where an agent reads or acts.
+- [app-logo](references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more. **When:** Naming the app where an agent reads or acts.
+- [tech-logo](references/tech-logo.md): The real logos of Python, React, Docker, LangGraph and twenty-six more. **When:** Saying what something is built with.
 - [ai-logo](references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more. **When:** Saying which model or product does the work.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 - [agent-icon](references/agent-icon.md): A set of original glyphs for orchestration, memory and inference. **When:** An agent action needs a recognizable mark.

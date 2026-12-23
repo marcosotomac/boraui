@@ -38,7 +38,8 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Handoff Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it.
 - [Autonomy Dial](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/autonomy-dial.md): How far an agent may go alone, with the consequences in view.
 - [Run Replay](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/run-replay.md): A finished run you can play again, moment by moment.
-- [App Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.
+- [App Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more.
+- [Tech Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tech-logo.md): The real logos of Python, React, Docker, LangGraph and twenty-six more.
 - [AI Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 - [Agent Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-icon.md): A set of original glyphs for orchestration, memory and inference.

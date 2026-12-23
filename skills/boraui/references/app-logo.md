@@ -1,6 +1,6 @@
 # App Logo
 
-The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.
+The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more.
 
 - **Use it when:** Naming the app where an agent reads or acts.
 - **Not when:** It would suggest a partnership or an endorsement that doesn't exist.
