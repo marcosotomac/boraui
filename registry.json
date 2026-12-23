@@ -1735,6 +1735,22 @@
       ]
     },
     {
+      "name": "fold-away",
+      "type": "registry:component",
+      "title": "Fold Away",
+      "description": "Folds a card like a letter until nothing is left, and opens the same creases to bring it back.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/fold-away.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/fold-away.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

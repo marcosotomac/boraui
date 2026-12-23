@@ -3210,6 +3210,26 @@
         "note": ""
       }
     ],
+    "fold-away": [
+      {
+        "name": "show",
+        "optional": false,
+        "type": "boolean",
+        "note": "False folds it up. True unfolds it again, even halfway."
+      },
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Put the space around it inside, as padding, so it folds away too."
+      },
+      {
+        "name": "onGone",
+        "optional": true,
+        "type": "() => void",
+        "note": "Called once it is folded. Remove it here, or keep it to allow an undo."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3611,6 +3631,7 @@
     "page-peel": "import { PagePeel } from \"@/components/boraui/page-peel\";",
     "kite-progress": "import { KiteProgress } from \"@/components/boraui/kite-progress\";",
     "wind-tabs": "import { WindTabs } from \"@/components/boraui/wind-tabs\";",
+    "fold-away": "import { FoldAway } from \"@/components/boraui/fold-away\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

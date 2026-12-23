@@ -1264,6 +1264,17 @@
       ]
     },
     {
+      "name": "fold-away",
+      "title": "Fold Away",
+      "kind": "motion",
+      "description": "Folds a card like a letter until nothing is left, and opens the same creases to bring it back.",
+      "useWhen": "Something is archived or dismissed and people may want it back.",
+      "avoidWhen": "Content opens and closes all the time. Use Smooth Height.",
+      "files": [
+        "fold-away"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

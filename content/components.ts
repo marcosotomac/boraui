@@ -691,6 +691,11 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   tabs={[{ id: "steps", label: "Steps", count: 4, panel: <Steps /> }, { id: "files", label: "Files", panel: <Files /> }]}
 />`,
     ["Arrow keys, Home and End move between tabs.", "Only the open panel is on the page. Keep its state outside if it must survive."]),
+  doc("motion", "fold-away", "Fold Away", "Folds a card like a letter until nothing is left, and opens the same creases to bring it back.", "Something is archived or dismissed and people may want it back.", "Content opens and closes all the time. Use Smooth Height.",
+    `<FoldAway show={!archived}>
+  <div style={{ paddingBottom: 12 }}><MessageCard /></div>
+</FoldAway>`,
+    ["An undo halfway unfolds from where it is.", "The real content stays mounted and keeps its state. Remove it in onGone if nobody can bring it back."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

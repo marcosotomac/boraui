@@ -112,6 +112,7 @@ Read the reference of an item before using it.
 - [page-peel](references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot. **When:** Compare a before and an after that share their layout, like a page, a photo or a design.
 - [kite-progress](references/kite-progress.md): Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink. **When:** Something long is running and people want to feel its pace.
 - [wind-tabs](references/wind-tabs.md): Tabs whose marker fills like a sail, with panels that come in from the side you are heading to. **When:** Two to five views share the same place.
+- [fold-away](references/fold-away.md): Folds a card like a letter until nothing is left, and opens the same creases to bring it back. **When:** Something is archived or dismissed and people may want it back.
 - [focus-fan](references/focus-fan.md): A hand of cards that lifts your choice to the front. **When:** A handful of visual options deserve a closer look.
 - [reasoning-bloom](references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent. **When:** A voice or chat session needs an expressive presence.
 - [context-fold](references/context-fold.md): Fold the history of a conversation into a single memory. **When:** Explain when older messages become a summary.

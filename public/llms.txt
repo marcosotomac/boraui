@@ -116,6 +116,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Page Peel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.
 - [Kite Progress](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/kite-progress.md): Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink.
 - [Wind Tabs](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/wind-tabs.md): Tabs whose marker fills like a sail, with panels that come in from the side you are heading to.
+- [Fold Away](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/fold-away.md): Folds a card like a letter until nothing is left, and opens the same creases to bring it back.
 - [Focus Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/focus-fan.md): A hand of cards that lifts your choice to the front.
 - [Reasoning Bloom](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent.
 - [Context Fold](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-fold.md): Fold the history of a conversation into a single memory.
