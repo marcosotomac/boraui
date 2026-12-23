@@ -1772,6 +1772,50 @@
         "note": "For example a link to create an account."
       }
     ],
+    "agent-crew": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "Crew or mission name."
+      },
+      {
+        "name": "members",
+        "optional": false,
+        "type": "CrewMember[]",
+        "note": "Agents currently assigned to the work."
+      },
+      {
+        "name": "selectedId",
+        "optional": true,
+        "type": "string",
+        "note": "Currently selected member id."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(member: CrewMember) => void",
+        "note": "Called when the person opens an agent to inspect it."
+      },
+      {
+        "name": "onInterrupt",
+        "optional": true,
+        "type": "(member: CrewMember) => void | Promise<void>",
+        "note": "Called when the person pauses or stops a running agent."
+      },
+      {
+        "name": "onResume",
+        "optional": true,
+        "type": "(member: CrewMember) => void | Promise<void>",
+        "note": "Called when the person retries or resumes a failed or skipped agent."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": "ISO currency code. Defaults to USD."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1936,6 +1980,7 @@
     "approval-inbox": "import { ApprovalInbox } from \"@/components/boraui/approval-inbox\";",
     "usage-overview": "import { UsageOverview } from \"@/components/boraui/usage-overview\";",
     "sign-in": "import { SignIn } from \"@/components/boraui/sign-in\";",
+    "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

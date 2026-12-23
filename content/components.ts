@@ -391,6 +391,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   }}
 />`,
     ["Password managers and pasting work.", "Never tell whether the email exists."]),
+  doc("blocks", "agent-crew", "Agent Crew", "Live roster of agents working together, with state filters, spend and stop or retry controls.", "An operator monitors several active agents and needs to interrupt or retry individuals.", "You want a spatial ambient view of the team. Use Agent Room.",
+    `<AgentCrew
+  title="Launch crew"
+  members={members}
+  onSelect={(member) => inspect(member.id)}
+  onInterrupt={(member) => stopAgent(member.id)}
+  onResume={(member) => retryAgent(member.id)}
+/>`,
+    ["Supports official AI brand logos next to each agent's model name.", "A failed stop or retry keeps the crew state intact and announces the error."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

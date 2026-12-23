@@ -68,6 +68,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Approval Inbox](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/approval-inbox.md): Everything waiting for a person, answered one after another.
 - [Usage Overview](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/usage-overview.md): What was spent, when, and by whom.
 - [Sign In](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in.md): Email and password, with errors that say how to go on.
+- [Agent Crew](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls.
 
 ## Screens
 

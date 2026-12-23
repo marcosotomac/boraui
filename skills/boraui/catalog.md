@@ -65,6 +65,7 @@ Read the reference of an item before using it.
 - [approval-inbox](references/approval-inbox.md): Everything waiting for a person, answered one after another. **When:** Several agents ask for permission.
 - [usage-overview](references/usage-overview.md): What was spent, when, and by whom. **When:** People control the cost of agents or models.
 - [sign-in](references/sign-in.md): Email and password, with errors that say how to go on. **When:** The app has its own accounts.
+- [agent-crew](references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls. **When:** An operator monitors several active agents and needs to interrupt or retry individuals.
 
 ## Screens
 

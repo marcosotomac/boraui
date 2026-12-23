@@ -962,6 +962,33 @@
       ]
     },
     {
+      "name": "agent-crew",
+      "type": "registry:block",
+      "title": "Agent Crew",
+      "description": "Live roster of agents working together, with state filters, spend and stop or retry controls.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/empty-state",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-crew.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-crew.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",
