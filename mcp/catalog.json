@@ -262,6 +262,21 @@
       ]
     },
     {
+      "name": "agent-router",
+      "title": "Agent Router",
+      "kind": "agents",
+      "description": "Requests come in, one agent reads them and each flies to the right desk. A person can correct it, and it learns.",
+      "useWhen": "One inbox feeds several agents.",
+      "avoidWhen": "Agents pass the same job to each other. Use Handoff Card.",
+      "files": [
+        "agent-router",
+        "agent-mark",
+        "status-icon",
+        "ai-logo",
+        "menu"
+      ]
+    },
+    {
       "name": "agent-mark",
       "title": "Agent Mark",
       "kind": "agents",

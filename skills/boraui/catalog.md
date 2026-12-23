@@ -28,6 +28,7 @@ Read the reference of an item before using it.
 - [agent-flock](references/agent-flock.md): A lead and its helpers, flying in formation. Open it and each one lands beside its task. **When:** One agent hands parts of a job to others, and the place is small.
 - [agent-watch](references/agent-watch.md): One agent kept in view while you do something else. Each finished step ties a bow on its tail. **When:** An agent works for minutes and may need a yes in the middle.
 - [job-line](references/job-line.md): The work waiting for your agents, pegged on a line. Whoever is free takes the next one down. **When:** Many jobs wait for a few workers.
+- [agent-router](references/agent-router.md): Requests come in, one agent reads them and each flies to the right desk. A person can correct it, and it learns. **When:** One inbox feeds several agents.
 - [agent-mark](references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood. **When:** Several agents appear and people should tell them apart at a glance.
 - [agent-presence](references/agent-presence.md): Who is working right now, with whoever needs you first. **When:** The header or sidebar of an app where agents work in the background.
 - [handoff-card](references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it. **When:** Work moves between agents, or from an agent to a person.

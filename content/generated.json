@@ -822,6 +822,32 @@
         "note": "Something that slows it down: \"OpenAI asked us to wait 9 seconds\"."
       }
     ],
+    "agent-router": [
+      {
+        "name": "router",
+        "optional": false,
+        "type": "string",
+        "note": "The name of the agent that sorts."
+      },
+      {
+        "name": "letters",
+        "optional": false,
+        "type": "RoutedLetter[]",
+        "note": "Newest last. Only the last three of each desk are drawn."
+      },
+      {
+        "name": "desks",
+        "optional": false,
+        "type": "RouterDesk[]",
+        "note": ""
+      },
+      {
+        "name": "onCorrect",
+        "optional": true,
+        "type": "(letterId: string, deskId: string) => void",
+        "note": "Moves a letter to the right desk. Use it to teach the router."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -4100,6 +4126,7 @@
     "agent-flock": "import { AgentFlock } from \"@/components/boraui/agent-flock\";",
     "agent-watch": "import { AgentWatch } from \"@/components/boraui/agent-watch\";",
     "job-line": "import { JobLine } from \"@/components/boraui/job-line\";",
+    "agent-router": "import { AgentRouter } from \"@/components/boraui/agent-router\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",

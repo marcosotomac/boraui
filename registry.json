@@ -390,6 +390,27 @@
       ]
     },
     {
+      "name": "agent-router",
+      "type": "registry:component",
+      "title": "Agent Router",
+      "description": "Requests come in, one agent reads them and each flies to the right desk. A person can correct it, and it learns.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-router.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-router.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

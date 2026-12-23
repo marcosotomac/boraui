@@ -188,6 +188,14 @@ export const components: ComponentDoc[] = [
   onRetry={retry}
 />`,
     ["Keep the id of a job when it goes from the line to a worker. That is how it glides from one to the other."]),
+  doc("agents", "agent-router", "Agent Router", "Requests come in, one agent reads them and each flies to the right desk. A person can correct it, and it learns.", "One inbox feeds several agents.", "Agents pass the same job to each other. Use Handoff Card.",
+    `<AgentRouter
+  router="Postman"
+  letters={letters}
+  desks={[{ id: "billing", name: "Billing", note: "Money and invoices" }, { id: "ana", name: "Ana", note: "When it isn’t sure", person: true }]}
+  onCorrect={(letter, desk) => teach(letter, desk)}
+/>`,
+    ["A letter without a desk is being read. Give it a desk and it flies there.", "Always include a person for what the agent isn’t sure about."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
