@@ -41,6 +41,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Checkpoint Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.
 - [Agent Consensus](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-consensus.md): Compares parallel proposals from multiple agents with converging lanes to pick or merge them.
 - [Token Flow](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/token-flow.md): Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost.
+- [Model Picker](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/model-picker.md): Compare and switch AI models with official brand marks, context windows, cost and capabilities.
 
 ## App
 

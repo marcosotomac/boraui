@@ -243,6 +243,13 @@ export const components: ComponentDoc[] = [
   streaming={streaming}
 />`,
     ["Derives total tokens and cache hit rate automatically.", "Flow packets pause cleanly when prefers-reduced-motion is set."]),
+  doc("agents", "model-picker", "Model Picker", "Compare and switch AI models with official brand marks, context windows, cost and capabilities.", "People choose between models with different strengths, limits or prices.", "There are two or three plain choices with no metadata. Use Menu.",
+    `<ModelPicker
+  models={models}
+  value={model}
+  onChange={setModel}
+/>`,
+    ["Uses native popover positioning so the list is never clipped by a card or sidebar.", "Search ignores accents and matches name, provider, speed and capabilities."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>

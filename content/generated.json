@@ -1034,6 +1034,44 @@
         "note": "Heading label. Defaults to \"Token flow\"."
       }
     ],
+    "model-picker": [
+      {
+        "name": "models",
+        "optional": false,
+        "type": "ModelOption[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": "Currently selected model id."
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the picker."
+      },
+      {
+        "name": "align",
+        "optional": true,
+        "type": "\"start\" | \"end\"",
+        "note": "Alignment of the popover relative to the trigger."
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -1163,6 +1201,7 @@
     "checkpoint-tree": "import { CheckpointTree } from \"@/components/boraui/checkpoint-tree\";",
     "agent-consensus": "import { AgentConsensus } from \"@/components/boraui/agent-consensus\";",
     "token-flow": "import { TokenFlow } from \"@/components/boraui/token-flow\";",
+    "model-picker": "import { ModelPicker } from \"@/components/boraui/model-picker\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

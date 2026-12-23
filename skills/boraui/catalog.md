@@ -38,6 +38,7 @@ Read the reference of an item before using it.
 - [checkpoint-tree](references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind. **When:** People should be able to inspect snapshots, fork an approach or roll an agent back.
 - [agent-consensus](references/agent-consensus.md): Compares parallel proposals from multiple agents with converging lanes to pick or merge them. **When:** Several agents propose competing answers or plans and a person chooses the winner.
 - [token-flow](references/token-flow.md): Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost. **When:** Showing how one turn or run spent tokens and whether prompt caching helped.
+- [model-picker](references/model-picker.md): Compare and switch AI models with official brand marks, context windows, cost and capabilities. **When:** People choose between models with different strengths, limits or prices.
 
 ## App
 

@@ -568,6 +568,27 @@
       ]
     },
     {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "Compare and switch AI models with official brand marks, context windows, cost and capabilities.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/model-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
