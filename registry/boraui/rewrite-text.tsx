@@ -72,7 +72,7 @@ export function RewriteText({ children, tint = true, className }: RewriteTextPro
 
   useEffect(() => {
     if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => { places.current = measure(); });
+    const observer = new ResizeObserver(() => { if (root.current) places.current = measure(); });
     observer.observe(root.current!);
     return () => observer.disconnect();
   }, []);
