@@ -1202,6 +1202,38 @@
         "note": "Hides the small arrow of the button."
       }
     ],
+    "command-menu": [
+      {
+        "name": "open",
+        "optional": false,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onOpenChange",
+        "optional": false,
+        "type": "(open: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "commands",
+        "optional": false,
+        "type": "Command[]",
+        "note": ""
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "hotkey",
+        "optional": true,
+        "type": "boolean",
+        "note": "Opens and closes with Command K or Control K."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1311,6 +1343,7 @@
     "switch": "import { Switch } from \"@/components/boraui/switch\";",
     "segmented-control": "import { SegmentedControl } from \"@/components/boraui/segmented-control\";",
     "menu": "import { Menu } from \"@/components/boraui/menu\";",
+    "command-menu": "import { CommandMenu } from \"@/components/boraui/command-menu\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

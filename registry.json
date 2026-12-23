@@ -669,6 +669,22 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:component",
+      "title": "Command Menu",
+      "description": "Search every action from the keyboard.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/command-menu.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/command-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

@@ -279,6 +279,13 @@ export const components: ComponentDoc[] = [
   ]}
 />`,
     ["Arrow keys, Home, End and typing a name all work.", "Uses the native popover, so nothing can cover or clip it."]),
+  doc("app", "command-menu", "Command Menu", "Search every action from the keyboard.", "The app has many places or actions and frequent users.", "There are a few actions. Show them.",
+    `<CommandMenu
+  open={open}
+  onOpenChange={setOpen}
+  commands={[{ id: "new", label: "New chat", group: "Chats", shortcut: "N", onSelect: createChat }]}
+/>`,
+    ["Opens with Command K or Control K. Offer a visible button too.", "Search ignores accents and word order."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 

@@ -47,6 +47,7 @@ Read the reference of an item before using it.
 - [switch](references/switch.md): A setting that is on or off. **When:** The change applies on its own.
 - [segmented-control](references/segmented-control.md): Two to five options with a pill that slides between them. **When:** Switching a view or a period.
 - [menu](references/menu.md): Actions or a single choice, opened from a button. **When:** There are several actions on one thing, or a choice like the model.
+- [command-menu](references/command-menu.md): Search every action from the keyboard. **When:** The app has many places or actions and frequent users.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 
 ## Blocks
