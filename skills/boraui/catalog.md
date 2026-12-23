@@ -85,6 +85,7 @@ Read the reference of an item before using it.
 - [home-screen](references/home-screen.md): The first page of the day: what happened, what needs you, and room to ask for more. **When:** It is the landing page of an app where agents work for someone.
 - [create-agent-screen](references/create-agent-screen.md): Bringing an agent to life: it watches you while you decide who it is. **When:** Someone creates or personalizes an agent.
 - [memory-screen](references/memory-screen.md): Inspect the passage an agent retrieved and control which documents it can use next. **When:** An agent answers questions from a private collection.
+- [chat-screen](references/chat-screen.md): A full chat app: history on the side, conversation in the middle, a drawer on phones. **When:** The assistant is the product, or a page of it.
 
 ## Pages
 

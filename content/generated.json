@@ -2394,6 +2394,44 @@
         "note": ""
       }
     ],
+    "chat-screen": [
+      {
+        "name": "threads",
+        "optional": false,
+        "type": "{ id: string; title: string; group?: string; busy?: boolean }[]",
+        "note": "Newest first. Threads with the same group are shown together."
+      },
+      {
+        "name": "threadId",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onThreadChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onNewThread",
+        "optional": false,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "brand",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Product name or logo, top left."
+      },
+      {
+        "name": "account",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Bottom of the sidebar: account or settings."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2613,6 +2651,7 @@
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
+    "chat-screen": "import { ChatScreen } from \"@/components/boraui/chat-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

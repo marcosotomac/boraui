@@ -530,6 +530,20 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onImport={indexDocuments}
 />`,
     ["Each source carries id, name, enabled and an optional lastMatch with question and passage.", "Enforce permissions on the server. Only include excerpts this viewer may read.", "Key the screen by agent id when switching agents."]),
+
+  doc("screens", "chat-screen", "Chat Screen", "A full chat app: history on the side, conversation in the middle, a drawer on phones.", "The assistant is the product, or a page of it.", "The chat is part of another page. Use Agent Chat.",
+    `<div style={{ height: "100dvh" }}>
+  <ChatScreen
+    brand="Acme"
+    threads={threads}
+    threadId={id}
+    onThreadChange={open}
+    onNewThread={create}
+    messages={messages}
+    onSend={send}
+  />
+</div>`,
+    ["Accepts every prop of Agent Chat."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

@@ -1332,6 +1332,26 @@
       ]
     },
     {
+      "name": "chat-screen",
+      "type": "registry:block",
+      "title": "Chat Screen",
+      "description": "A full chat app: history on the side, conversation in the middle, a drawer on phones.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-chat",
+        "marcosotomac/boraui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/chat-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/chat-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",
