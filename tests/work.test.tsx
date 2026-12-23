@@ -76,10 +76,9 @@ test("files are found by who touched them, and uploads arrive", async () => {
   expect(onUpload.mock.calls[0][0][0].name).toBe("a.txt");
 });
 
-test("the edge of the workbench moves within its limits", async () => {
+test("the edge of the workbench moves within its limits",  () => {
   const { container } = render(<WorkbenchScreen shell={shell} chat={{ messages: [], onSend() {} }} stage={<p>Stage</p>} stageLabel="Page" />);
   const edge = container.querySelector<HTMLElement>("[role=separator]")!;
-  edge.focus();
-  await userEvent.keyboard("{ArrowLeft>8/}");
+  for (let i = 0; i < 8; i++) fireEvent.keyDown(edge, { key: "ArrowLeft" });
   expect(edge.getAttribute("aria-valuenow")).toBe("300");
 });
