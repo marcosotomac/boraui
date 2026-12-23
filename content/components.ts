@@ -616,6 +616,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   signIn={{ onSubmit: signIn, forgotPasswordUrl: "/reset" }}
 />`,
     ["It contains the h1 of the page. The form is the Sign In block, with the same errors and keyboard behavior.", "The characters never receive what people type. They only know which field has focus and how long the email is."]),
+  doc("pages", "story-page", "Story Page", "A customer’s story, with one piece of their work carried along by the agents who did it.", "A real customer has results you can measure.", "You have a quote and nothing else. Put it on the launch page.",
+    `<StoryPage
+  customer="Miga, a bakery in Lisbon"
+  title="The bread is hot and the orders are already in"
+  intro="Forty cafés send their orders every night."
+  facts={[{ value: "2 h", label: "of sleep back every night" }]}
+  journey={{ title: "One order, from a phone to the oven", steps }}
+  chapters={chapters}
+/>`,
+    ["It contains the h1 of the page.", "Only publish names, words and numbers the customer has approved."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),

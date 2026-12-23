@@ -1133,6 +1133,19 @@
       ]
     },
     {
+      "name": "story-page",
+      "title": "Story Page",
+      "kind": "pages",
+      "description": "A customer’s story, with one piece of their work carried along by the agents who did it.",
+      "useWhen": "A real customer has results you can measure.",
+      "avoidWhen": "You have a quote and nothing else. Put it on the launch page.",
+      "files": [
+        "story-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",

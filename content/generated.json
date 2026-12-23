@@ -2840,6 +2840,74 @@
         "note": "Everything the Sign In block takes."
       }
     ],
+    "story-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A Site Header."
+      },
+      {
+        "name": "customer",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Name or logo of the customer."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "intro",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "art",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A picture beside the title: a photo or an illustration."
+      },
+      {
+        "name": "facts",
+        "optional": false,
+        "type": "{ value: string; label: string }[]",
+        "note": "Two to four results, measured."
+      },
+      {
+        "name": "journey",
+        "optional": true,
+        "type": "{ title: string; steps: StoryStep[] }",
+        "note": "One piece of work followed from start to end, three to five steps."
+      },
+      {
+        "name": "chapters",
+        "optional": false,
+        "type": "{ title: string; body: ReactNode }[]",
+        "note": ""
+      },
+      {
+        "name": "quote",
+        "optional": true,
+        "type": "{ text: string; name: string; role: string; photo?: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What to read or do next."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3250,6 +3318,7 @@
     "pricing-page": "import { PricingPage } from \"@/components/boraui/pricing-page\";",
     "changelog-page": "import { ChangelogPage } from \"@/components/boraui/changelog-page\";",
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
+    "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

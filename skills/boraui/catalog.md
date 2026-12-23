@@ -98,6 +98,7 @@ Read the reference of an item before using it.
 - [pricing-page](references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it. **When:** What people pay depends on how much they use.
 - [changelog-page](references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off. **When:** People come back to see what is new.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
+- [story-page](references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it. **When:** A real customer has results you can measure.
 - [not-found-page](references/not-found-page.md): A missing page, with somebody already looking for it. **When:** An address leads nowhere.
 
 ## Motion

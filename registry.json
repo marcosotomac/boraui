@@ -1544,6 +1544,25 @@
       ]
     },
     {
+      "name": "story-page",
+      "type": "registry:block",
+      "title": "Story Page",
+      "description": "A customer’s story, with one piece of their work carried along by the agents who did it.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/story-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/story-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",
