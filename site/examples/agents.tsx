@@ -8,6 +8,7 @@ import { ApprovalCard } from "../../registry/boraui/approval-card";
 import { AgentRoom, type RoomAgent } from "../../registry/boraui/agent-room";
 import { AiLogo, aiBrandName, aiBrands } from "../../registry/boraui/ai-logo";
 import { AppLogo, appNames, appTitle } from "../../registry/boraui/app-logo";
+import { TechLogo, techNames, techTitle } from "../../registry/boraui/tech-logo";
 import { AutonomyDial, type AutonomyLevel } from "../../registry/boraui/autonomy-dial";
 import { Button } from "../../registry/boraui/button";
 import { ContextMeter } from "../../registry/boraui/context-meter";
@@ -170,6 +171,7 @@ function Again({ children }: { children: (key: number) => ReactNode }) {
 }
 
 export const agentExamples: Examples = {
+  "tech-logo": [["All of them", <div className="marks">{techNames.map((tech) => <span key={tech}><TechLogo tech={tech} size={36} label={null} />{techTitle(tech)}</span>)}</div>]],
   "app-logo": [["All of them", <div className="marks">{appNames.map((app) => <span key={app}><AppLogo app={app} size={36} label={null} />{appTitle(app)}</span>)}</div>]],
   "ai-logo": [["All of them", <div className="marks">{aiBrands.map((brand) => <span key={brand}><AiLogo brand={brand} size={36} label={null} />{aiBrandName(brand)}</span>)}</div>]],
   "agent-room": [

@@ -3,19 +3,24 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AgentFlock, type FlockMember } from "../../registry/boraui/agent-flock";
 import { AgentIcon } from "../../registry/boraui/agent-icon";
+import { AgentMark } from "../../registry/boraui/agent-mark";
 import { AgentRouter, type RoutedLetter } from "../../registry/boraui/agent-router";
 import { AgentWatch, type WatchedStep } from "../../registry/boraui/agent-watch";
 import { AiLogo, aiBrandName, type AiBrand } from "../../registry/boraui/ai-logo";
 import { AppLogo, appTitle, type AppName } from "../../registry/boraui/app-logo";
 import { Button } from "../../registry/boraui/button";
+import { CommitCalendar } from "../../registry/boraui/commit-calendar";
 import { CrewSidebar, type SidebarAgent } from "../../registry/boraui/crew-sidebar";
 import { HatchScreen } from "../../registry/boraui/hatch-screen";
 import { JobLine, type Job, type JobWorker } from "../../registry/boraui/job-line";
 import { LogoBreeze } from "../../registry/boraui/logo-breeze";
+import { PortraitKite } from "../../registry/boraui/portrait-kite";
 import { SetupScreen } from "../../registry/boraui/setup-screen";
 import { Switch } from "../../registry/boraui/switch";
 import { TextField } from "../../registry/boraui/text-field";
 import { toast } from "../../registry/boraui/toast";
+import { YearMeadow } from "../../registry/boraui/year-meadow";
+import { contributions, creator } from "../../content/creator";
 import { Desktop } from "../desktop";
 import { AcmeLogo } from "./acme";
 import { wait, type Examples } from "./shared";
@@ -217,7 +222,17 @@ function Setup() {
   );
 }
 
+const Kite = () => (
+  <div style={{ position: "relative", width: "100%", height: 520 }}>
+    <PortraitKite src={creator.photo} alt={creator.name} home={[0.56, 0.36]} hand={[0.22, 0.93]} />
+    <span style={{ position: "absolute", left: "22%", top: "93%", translate: "-50% -22%" }}><AgentMark name="Bora" character="crest" hue="teal" size={58} label={null} follow /></span>
+  </div>
+);
+
 export const crew: Examples = {
+  "portrait-kite": [["Grab it, or press it", <Kite key="kite" />]],
+  "commit-calendar": [["Find the busiest week", <CommitCalendar key="calendar" label="Contributions on GitHub" days={contributions} />]],
+  "year-meadow": [["Walk through a year", <YearMeadow key="meadow" label="Contributions on GitHub" days={contributions} />]],
   "agent-flock": [["Open the group", <Flock key="closed" />], ["Already open", <Flock key="open" open />]],
   "agent-watch": [["It will ask for a yes", <Watch />]],
   "job-line": [["Pause it, or try the failed ones again", <Line />]],
