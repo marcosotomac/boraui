@@ -184,6 +184,32 @@
         "note": ""
       }
     ],
+    "button": [
+      {
+        "name": "variant",
+        "optional": true,
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+        "note": "One primary per view. Use danger only for actions that destroy something."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "note": ""
+      },
+      {
+        "name": "loading",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows moving gusts, ignores clicks and keeps both width and focus."
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Icon before the label. An icon-only button also needs an aria-label."
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -205,6 +231,7 @@
     "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
+    "button": "import { Button } from \"@/components/boraui/button\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";"
   }
 }

@@ -87,6 +87,22 @@
       ]
     },
     {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "A button that keeps its width and keyboard focus while it loads.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/button.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/button.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",

@@ -16,7 +16,7 @@ Read the reference of an item before using it.
 
 ## App
 
-
+- [button](references/button.md): A button that keeps its width and keyboard focus while it loads. **When:** Someone triggers an action.
 
 ## Blocks
 

@@ -57,6 +57,12 @@ export const components: ComponentDoc[] = [
     `<p>Refunds take 5 days <Citation number={1} source={sources[0]} /></p>
 <Sources items={sources} />`,
     ["Also exports Citation.", "Only http and https become links, since URLs may come from a model."]),
+  // App
+  doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
+    `<Button loading={saving} onClick={save}>
+  Save changes
+</Button>`,
+    ["While loading it uses aria-disabled, not disabled, so keyboard focus stays.", "Loading also blocks form submission from that button.", "Accepts every native button prop. type defaults to \"button\"."]),
 
   // Motion
 
