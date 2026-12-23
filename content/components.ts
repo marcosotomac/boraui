@@ -549,6 +549,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   stage={<FlowCanvas label="The team" steps={steps} links={links} />}
 />`,
     ["On a phone both sides become tabs. Set waiting to call people back to the chat.", "Arrow keys move the edge between the two sides."]),
+  doc("screens", "flow-screen", "Flow Screen", "Build a flow with your hands: take a piece, let it go on the canvas and tie it to the next.", "People build and test automations themselves.", "They describe it and the agent builds it. Use Workbench Screen.",
+    `<FlowScreen
+  shell={shell}
+  pieces={[{ label: "Agents", items: [{ id: "writer", label: "Writer", hint: "Drafts anything with words", agent: "Writer" }] }]}
+  onAdd={(piece, place) => add(piece, place)}
+  flow={{ label: "Refunds", steps, links, onMove: move, onLink: link, selected, onSelect: select }}
+  settings={selected && <StepSettings id={selected} />}
+/>`,
+    ["Pieces can be dragged, or added with a click after the selected step."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"

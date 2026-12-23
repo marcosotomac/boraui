@@ -990,6 +990,21 @@
       ]
     },
     {
+      "name": "flow-screen",
+      "title": "Flow Screen",
+      "kind": "screens",
+      "description": "Build a flow with your hands: take a piece, let it go on the canvas and tie it to the next.",
+      "useWhen": "People build and test automations themselves.",
+      "avoidWhen": "They describe it and the agent builds it. Use Workbench Screen.",
+      "files": [
+        "flow-screen",
+        "agent-mark",
+        "status-icon",
+        "app-shell",
+        "flow-canvas"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",

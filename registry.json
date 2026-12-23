@@ -1373,6 +1373,27 @@
       ]
     },
     {
+      "name": "flow-screen",
+      "type": "registry:block",
+      "title": "Flow Screen",
+      "description": "Build a flow with your hands: take a piece, let it go on the canvas and tie it to the next.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/flow-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/flow-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "home-screen",
       "type": "registry:block",
       "title": "Home Screen",
