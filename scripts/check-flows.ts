@@ -559,6 +559,34 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("menuitem", { name: "It’s for Ana" }).click();
     await page.getByRole("listitem", { name: "Ana" }).getByText("The new password fails").waitFor();
   },
+  async "creator: grab the kite, walk the year and copy the address"(page) {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`${base}/creator`);
+    const kite = button(page, /on a kite/);
+    await page.waitForTimeout(700);
+    const before = (await kite.boundingBox())!;
+    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(before.x - 160, before.y + 40, { steps: 12 });
+    await page.waitForTimeout(400);
+    const held = (await kite.boundingBox())!;
+    assert.ok(held.x < before.x - 120, "the kite follows the hand");
+    await page.mouse.up();
+    const year = page.getByRole("slider", { name: /Contributions/ });
+    await year.focus();
+    await page.keyboard.press("ArrowLeft");
+    assert.match((await year.getAttribute("aria-valuetext"))!, /day, .*contributions?$/, "reads one day");
+    await page.getByRole("radio", { name: "Meadow" }).check({ force: true });
+    const meadow = page.getByRole("slider", { name: /Contributions/ });
+    await meadow.focus();
+    const best = await meadow.getAttribute("aria-valuetext");
+    assert.match(best!, /\d+ contributions/);
+    await page.keyboard.press("Home");
+    assert.notEqual(await meadow.getAttribute("aria-valuetext"), best);
+    await button(page, "Copy the address").click();
+    await page.getByText("Address copied").waitFor();
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /@/);
+  },
 };
 
 let failed = 0;
