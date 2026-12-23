@@ -884,6 +884,44 @@
         "note": ""
       }
     ],
+    "checkpoint-tree": [
+      {
+        "name": "checkpoints",
+        "optional": false,
+        "type": "Checkpoint[]",
+        "note": "Checkpoints in order from earliest to latest."
+      },
+      {
+        "name": "currentId",
+        "optional": true,
+        "type": "string",
+        "note": "Currently active checkpoint id."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the checkpoint history."
+      },
+      {
+        "name": "onRewind",
+        "optional": true,
+        "type": "(checkpoint: Checkpoint) => void | Promise<void>",
+        "note": "Called when the person confirms rewinding to a checkpoint."
+      },
+      {
+        "name": "onFork",
+        "optional": true,
+        "type": "(checkpoint: Checkpoint) => void | Promise<void>",
+        "note": "Called when the person forks a new branch from a checkpoint."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(checkpoint: Checkpoint) => void",
+        "note": "Called when a checkpoint is focused or clicked for inspection."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -1010,6 +1048,7 @@
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "agent-icon": "import { AgentIcon } from \"@/components/boraui/agent-icon\";",
     "source-dropzone": "import { SourceDropzone } from \"@/components/boraui/source-dropzone\";",
+    "checkpoint-tree": "import { CheckpointTree } from \"@/components/boraui/checkpoint-tree\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

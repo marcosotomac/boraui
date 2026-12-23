@@ -38,6 +38,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 - [Agent Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-icon.md): A set of original glyphs for orchestration, memory and inference.
 - [Source Dropzone](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-dropzone.md): Choose local documents for an agent to read.
+- [Checkpoint Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.
 
 ## App
 

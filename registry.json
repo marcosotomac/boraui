@@ -502,6 +502,30 @@
       ]
     },
     {
+      "name": "checkpoint-tree",
+      "type": "registry:component",
+      "title": "Checkpoint Tree",
+      "description": "Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/checkpoint-tree.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/checkpoint-tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

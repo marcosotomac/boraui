@@ -35,6 +35,7 @@ Read the reference of an item before using it.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 - [agent-icon](references/agent-icon.md): A set of original glyphs for orchestration, memory and inference. **When:** An agent action needs a recognizable mark.
 - [source-dropzone](references/source-dropzone.md): Choose local documents for an agent to read. **When:** You need a file picker for retrieval sources.
+- [checkpoint-tree](references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind. **When:** People should be able to inspect snapshots, fork an approach or roll an agent back.
 
 ## App
 

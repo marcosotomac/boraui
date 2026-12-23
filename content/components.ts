@@ -214,6 +214,14 @@ export const components: ComponentDoc[] = [
   doc("agents", "source-dropzone", "Source Dropzone", "Choose local documents for an agent to read.", "You need a file picker for retrieval sources.", "You need to review the entire batch. Use Source Import.",
     `<SourceDropzone extensions={[".md", ".txt"]} onFiles={setFiles} />`,
     ["Drop files or use the keyboard to browse. Verify authorization, content and file limits on the server."]),
+  doc("agents", "checkpoint-tree", "Checkpoint Tree", "Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.", "People should be able to inspect snapshots, fork an approach or roll an agent back.", "You only need a read-only replay. Use Run Replay.",
+    `<CheckpointTree
+  checkpoints={checkpoints}
+  currentId={current}
+  onRewind={(cp) => rewindRun(cp.id)}
+  onFork={(cp) => forkRun(cp.id)}
+/>`,
+    ["Confirming a rewind highlights which later steps on that branch will be discarded before anything runs.", "Arrow keys, Home and End navigate snapshots."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>
