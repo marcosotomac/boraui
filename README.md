@@ -2,7 +2,7 @@
 
 # BoraUI
 
-Open-source React components for AI agents and the apps around them.
+Open-source React components for AI agents and the apps around them. [See them alive](https://boraui.pages.dev).
 
 - **One file each.** Styles included, nothing to install besides React 19. Works with or without Tailwind.
 - **Its own language.** Hand-drawn agent characters and icons, and work in progress that moves like wind.
