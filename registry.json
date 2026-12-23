@@ -1632,6 +1632,22 @@
           "target": "components/boraui/text-reveal.tsx"
         }
       ]
+    },
+    {
+      "name": "token-stream",
+      "type": "registry:component",
+      "title": "Token Stream",
+      "description": "Newly streamed text chunks settle softly into focus without disturbing earlier words.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/token-stream.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/token-stream.tsx"
+        }
+      ]
     }
   ]
 }

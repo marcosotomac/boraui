@@ -2821,6 +2821,20 @@
         "type": "number",
         "note": "Milliseconds between words. The whole text never takes more than a second."
       }
+    ],
+    "token-stream": [
+      {
+        "name": "text",
+        "optional": false,
+        "type": "string",
+        "note": "Text emitted so far. New characters fade in without disturbing earlier text."
+      },
+      {
+        "name": "streaming",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows a calm trailing wind bar while more tokens are arriving."
+      }
     ]
   },
   "imports": {
@@ -2908,6 +2922,7 @@
     "rolling-number": "import { RollingNumber } from \"@/components/boraui/rolling-number\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";",
-    "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";"
+    "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
+    "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";"
   }
 }

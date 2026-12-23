@@ -110,6 +110,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Text Swap](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-swap.md): One label melts into the next, and the width follows.
 - [Smooth Height](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/smooth-height.md): Content changes size and the space around it glides along.
 - [Text Reveal](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-reveal.md): Words come into focus one by one, once.
+- [Token Stream](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/token-stream.md): Newly streamed text chunks settle softly into focus without disturbing earlier words.
 
 ## Illustrations
 

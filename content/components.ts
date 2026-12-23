@@ -618,4 +618,7 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<SmoothHeight>{open ? <Details /> : <Summary />}</SmoothHeight>`),
   doc("motion", "text-reveal", "Text Reveal", "Words come into focus one by one, once.", "The headline of a page.", "Body text, or more than one headline per page.",
     `<h1><TextReveal>Show what your agent is doing</TextReveal></h1>`),
+  doc("motion", "token-stream", "Token Stream", "Newly streamed text chunks settle softly into focus without disturbing earlier words.", "Live assistant prose arrives chunk by chunk.", "The full text is already static. Use Text Reveal or plain text.",
+    `<TokenStream text={streamedText} streaming={status === "streaming"} />`,
+    ["Folds older chunks automatically so long responses keep a shallow DOM.", "Instant with no blur or pulsing cursor when prefers-reduced-motion is set."]),
 ];
