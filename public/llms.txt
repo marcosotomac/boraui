@@ -39,6 +39,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Agent Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-icon.md): A set of original glyphs for orchestration, memory and inference.
 - [Source Dropzone](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-dropzone.md): Choose local documents for an agent to read.
 - [Checkpoint Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.
+- [Agent Consensus](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-consensus.md): Compares parallel proposals from multiple agents with converging lanes to pick or merge them.
 
 ## App
 

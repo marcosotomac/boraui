@@ -36,6 +36,7 @@ Read the reference of an item before using it.
 - [agent-icon](references/agent-icon.md): A set of original glyphs for orchestration, memory and inference. **When:** An agent action needs a recognizable mark.
 - [source-dropzone](references/source-dropzone.md): Choose local documents for an agent to read. **When:** You need a file picker for retrieval sources.
 - [checkpoint-tree](references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind. **When:** People should be able to inspect snapshots, fork an approach or roll an agent back.
+- [agent-consensus](references/agent-consensus.md): Compares parallel proposals from multiple agents with converging lanes to pick or merge them. **When:** Several agents propose competing answers or plans and a person chooses the winner.
 
 ## App
 

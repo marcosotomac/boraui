@@ -222,6 +222,15 @@ export const components: ComponentDoc[] = [
   onFork={(cp) => forkRun(cp.id)}
 />`,
     ["Confirming a rewind highlights which later steps on that branch will be discarded before anything runs.", "Arrow keys, Home and End navigate snapshots."]),
+  doc("agents", "agent-consensus", "Agent Consensus", "Compares parallel proposals from multiple agents with converging lanes to pick or merge them.", "Several agents propose competing answers or plans and a person chooses the winner.", "One agent hands off sequentially to another. Use Handoff Card.",
+    `<AgentConsensus
+  question="How should we handle retries?"
+  agreement="majority"
+  proposals={proposals}
+  onChoose={(proposal) => applyProposal(proposal.id)}
+  onSynthesize={(all) => mergeProposals(all)}
+/>`,
+    ["A rejected choice keeps the proposals open and shows the error so you can try again.", "After a decision succeeds, focus moves to the status confirmation."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>

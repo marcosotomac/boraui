@@ -922,6 +922,56 @@
         "note": "Called when a checkpoint is focused or clicked for inspection."
       }
     ],
+    "agent-consensus": [
+      {
+        "name": "question",
+        "optional": false,
+        "type": "string",
+        "note": "What the agents were asked to judge or solve."
+      },
+      {
+        "name": "agreement",
+        "optional": false,
+        "type": "ConsensusState",
+        "note": "Whether the agents reached agreement or diverged."
+      },
+      {
+        "name": "summary",
+        "optional": true,
+        "type": "string",
+        "note": "Short plain-language summary of where they agree or split."
+      },
+      {
+        "name": "proposals",
+        "optional": false,
+        "type": "ConsensusProposal[]",
+        "note": "Each agent's proposal."
+      },
+      {
+        "name": "chosenId",
+        "optional": true,
+        "type": "string",
+        "note": "Currently picked proposal id when controlled."
+      },
+      {
+        "name": "chooseLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Label for the confirm action."
+      },
+      {
+        "name": "onChoose",
+        "optional": true,
+        "type": "(proposal: ConsensusProposal) => void | Promise<void>",
+        "note": "Called when the person picks one proposal. Rejecting keeps the choice open."
+      },
+      {
+        "name": "onSynthesize",
+        "optional": true,
+        "type": "(proposals: ConsensusProposal[]) => void | Promise<void>",
+        "note": "Optional action to merge points across proposals instead of picking one."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -1049,6 +1099,7 @@
     "agent-icon": "import { AgentIcon } from \"@/components/boraui/agent-icon\";",
     "source-dropzone": "import { SourceDropzone } from \"@/components/boraui/source-dropzone\";",
     "checkpoint-tree": "import { CheckpointTree } from \"@/components/boraui/checkpoint-tree\";",
+    "agent-consensus": "import { AgentConsensus } from \"@/components/boraui/agent-consensus\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

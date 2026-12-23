@@ -526,6 +526,29 @@
       ]
     },
     {
+      "name": "agent-consensus",
+      "type": "registry:component",
+      "title": "Agent Consensus",
+      "description": "Compares parallel proposals from multiple agents with converging lanes to pick or merge them.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-consensus.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-consensus.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
