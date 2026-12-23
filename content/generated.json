@@ -99,10 +99,43 @@
         "type": "string",
         "note": "What went wrong. The text received so far stays visible."
       }
+    ],
+    "conversation": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the transcript."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "An answer is arriving: screen readers wait for the end instead of reading every token."
+      },
+      {
+        "name": "jumpKey",
+        "optional": true,
+        "type": "string | number",
+        "note": "Change it when the person sends a message, for example to its id. The view returns to the end."
+      },
+      {
+        "name": "empty",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Shown instead of the transcript when there are no children."
+      }
     ]
   },
   "imports": {
     "composer": "import { Composer } from \"@/components/boraui/composer\";",
-    "message": "import { Message } from \"@/components/boraui/message\";"
+    "message": "import { Message } from \"@/components/boraui/message\";",
+    "conversation": "import { Conversation } from \"@/components/boraui/conversation\";"
   }
 }

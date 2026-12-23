@@ -34,6 +34,22 @@
           "target": "components/boraui/message.tsx"
         }
       ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:component",
+      "title": "Conversation",
+      "description": "A transcript that follows new text, and stops following when someone scrolls up to read.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/conversation.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/conversation.tsx"
+        }
+      ]
     }
   ]
 }

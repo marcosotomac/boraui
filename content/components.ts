@@ -43,4 +43,9 @@ export const components: ComponentDoc[] = [
   <Markdown>{text}</Markdown>
 </Message>`,
     ["Actions wait until the answer ends, so nothing moves under the pointer."]),
+  doc("chat", "conversation", "Conversation", "A transcript that follows new text, and stops following when someone scrolls up to read.", "Messages arrive while people read.", "The list doesn't grow. Use a normal scroll area.",
+    `<Conversation busy={streaming} jumpKey={lastUserMessage.id}>
+  {messages.map((message) => <Message key={message.id} {...message} />)}
+</Conversation>`,
+    ["It needs a parent with a height and display flex.", "Latest appears when the end is out of view.", "Virtualize very long transcripts yourself."]),
 ];
