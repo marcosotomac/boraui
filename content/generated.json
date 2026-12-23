@@ -222,6 +222,26 @@
         "note": "Adds a Skip button."
       }
     ],
+    "code-block": [
+      {
+        "name": "code",
+        "optional": false,
+        "type": "string",
+        "note": "The raw code. This is what Copy puts on the clipboard."
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "File name or language, shown in the bar."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Highlighted markup of the same code, for example from Shiki. Plain text without it."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -278,6 +298,7 @@
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
+    "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"

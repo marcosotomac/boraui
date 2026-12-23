@@ -107,6 +107,22 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Code with copy and wrap, ready for your highlighter.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/code-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

@@ -10,6 +10,7 @@ Read the reference of an item before using it.
 - [reasoning](references/reasoning.md): What the model is thinking about, folded away under its time. **When:** The model spends time reasoning before it answers.
 - [sources](references/sources.md): Numbered citations inside an answer, and the list they point to. **When:** An answer relies on documents or web pages.
 - [question-card](references/question-card.md): The agent asks something with ready answers, and room for your own words. **When:** The agent can't continue without a decision.
+- [code-block](references/code-block.md): Code with copy and wrap, ready for your highlighter. **When:** Showing code or terminal output people may copy.
 
 ## Agents
 

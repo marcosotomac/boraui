@@ -68,6 +68,8 @@ export const components: ComponentDoc[] = [
   onAnswer={({ values, other }) => reply(values, other)}
 />`,
     ["The answer is kept if saving fails."]),
+  doc("chat", "code-block", "Code Block", "Code with copy and wrap, ready for your highlighter.", "Showing code or terminal output people may copy.", "Showing what changed. Use File Diff.",
+    `<CodeBlock title="checkout.ts" code={code} />`),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>
