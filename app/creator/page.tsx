@@ -46,13 +46,13 @@ export default function CreatorPage() {
 
       <section className="maker-section" id="work" aria-labelledby="work-title">
         <header><h2 id="work-title">Selected work</h2></header>
-        <Story place="titanius" title="Ask ten million rows a question" tools={["python", "langgraph", "fastapi", "sqlserver", "airflow", "kubernetes"]} demo="copilot" full wide>
+        <Story place="titanius" title="Ask ten million rows a question" tools={["python", "langgraph", "fastapi", "sqlserver", "airflow", "kubernetes"]} demo="copilot" full wide plan="itbcp">
           I lead the AI architecture of the ITBCP copilot. It turns a plain question into SQL, checks it and answers from 10.26 million records, for 6 companies and 13 stations.
         </Story>
-        <Story place="meditech" title="25 to 40 leads a day stopped getting lost" tools={["python", "langchain", "odoo"]} demo="channels" full>
+        <Story place="meditech" title="25 to 40 leads a day stopped getting lost" tools={["python", "langchain", "odoo"]} demo="channels" full plan="meditech">
           An orchestrator reads each message and hands it to the sales agent of that channel. The answer takes two or three seconds, and then a person takes over.
         </Story>
-        <Story place="utec" title="Google Drive and SAP answer as one" tools={["langgraph", "fastapi", "postgresql", "redis", "google-drive", "sap", "docker"]} demo="documents" full>
+        <Story place="utec" title="Google Drive and SAP answer as one" tools={["langgraph", "fastapi", "postgresql", "redis", "google-drive", "sap", "docker"]} demo="documents" full plan="bsf">
           I led BSF Copilot, from the architecture to the delivery, for a logistics company. Two separate sources, and one place to ask.
         </Story>
         <Story place="utec" title="From an hour of setup to 3 minutes" tools={["unity", "csharp", "mcp"]} demo="threads">

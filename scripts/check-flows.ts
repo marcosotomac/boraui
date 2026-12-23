@@ -566,6 +566,9 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByText("Of course. Is Thursday at 4 good?").waitFor();
     await button(page, "42 pallets").click();
     assert.equal(await page.getByRole("region", { name: "SAP" }).getAttribute("data-on"), "true", "the answer points at SAP");
+    await button(page, "See the architecture").first().click();
+    await page.getByRole("img", { name: /Architecture of the ITBCP copilot/ }).waitFor();
+    await page.keyboard.press("Escape");
     const year = page.getByRole("slider", { name: /Contributions/ });
     await year.focus();
     await page.keyboard.press("ArrowLeft");

@@ -6,9 +6,20 @@ import { active, contributions, path, projects, total } from "../content/creator
 import { CommitCalendar } from "../registry/boraui/commit-calendar";
 import { PortraitKite } from "../registry/boraui/portrait-kite";
 import { YearMeadow } from "../registry/boraui/year-meadow";
+import { Architecture } from "../site/creator-architecture";
 import { Demos } from "../site/creator-demos";
 
+vi.mock("next/font/google", () => ({ Shantell_Sans: () => ({ className: "hand" }) }));
 afterEach(cleanup);
+
+test("a project opens the drawing of how it is built", async () => {
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) { this.open = true; };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) { this.open = false; };
+  render(<Architecture of="itbcp" />);
+  expect(screen.queryByRole("img", { name: /Langfuse/ })).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "See the architecture" }));
+  expect(screen.getByRole("img", { name: /LangGraph.*Airflow.*Langfuse/ })).toBeTruthy();
+});
 
 test("the meadow starts on the best day and walks with the keyboard", async () => {
   render(<YearMeadow label="Runs" unit={["run", "runs"]} days={[{ date: "2026-03-01", count: 0 }, { date: "2026-03-02", count: 9 }, { date: "2026-03-03", count: 1 }]} />);

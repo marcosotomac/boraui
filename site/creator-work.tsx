@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { AgentMark } from "../registry/boraui/agent-mark";
 import { AppLogo, type AppName } from "../registry/boraui/app-logo";
 import { CommitCalendar } from "../registry/boraui/commit-calendar";
@@ -9,6 +9,7 @@ import { SegmentedControl } from "../registry/boraui/segmented-control";
 import { TechLogo, techNames, techTitle, type TechName } from "../registry/boraui/tech-logo";
 import { toast } from "../registry/boraui/toast";
 import { YearMeadow } from "../registry/boraui/year-meadow";
+import { Architecture } from "./creator-architecture";
 import { Playing, PlayIcon, usePlaying } from "./creator-beat";
 import { Copilot } from "./creator-copilot";
 import { Channels, Documents } from "./creator-stories";
@@ -42,7 +43,7 @@ export const Stack = () => <LogoBreeze label="What I work with" named={false} it
 
 const demos = { copilot: Copilot, channels: Channels, documents: Documents, threads: Threads };
 
-export function Story({ place, title, children, tools, demo, full, wide }: { place: keyof typeof places; title: string; children: ReactNode; tools: readonly (TechName | AppName)[]; demo: keyof typeof demos; full?: boolean; wide?: boolean }) {
+export function Story({ place, title, children, tools, demo, full, wide, plan }: { place: keyof typeof places; title: string; children: ReactNode; tools: readonly (TechName | AppName)[]; demo: keyof typeof demos; full?: boolean; wide?: boolean; plan?: ComponentProps<typeof Architecture>["of"] }) {
   const Demo = demos[demo];
   const [playing, toggle] = usePlaying();
   return (
@@ -52,6 +53,7 @@ export function Story({ place, title, children, tools, demo, full, wide }: { pla
         <h3>{title}</h3>
         <p>{children}</p>
         <Tools names={tools} />
+        {plan && <Architecture of={plan} />}
       </div>
       <figure data-full={full}>
         <Playing value={playing}><Demo /></Playing>
