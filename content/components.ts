@@ -633,4 +633,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationBeacon initialLight />`),
   doc("illustrations", "illustration-garden", "Connection Garden", "Each app grows on its own stem. Select a flower to send a signal to the others.", "Introduce a handful of connections.", "Managing real permissions needs a settings screen.",
     `<IllustrationGarden apps={["gmail", "slack", "notion"]} onSelect={showDetails} />`),
+  doc("illustrations", "illustration-kites", "Kites", "An agent flying the apps it holds as kites, at the end of the day.", "Introducing integrations, or an empty list of apps.", "People need to connect or disconnect one. Use Connector Ring.",
+    `<IllustrationKites apps={["gmail", "slack", "notion"]} />`),
 ];

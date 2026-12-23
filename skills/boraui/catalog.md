@@ -115,3 +115,4 @@ Read the reference of an item before using it.
 - [illustration-courier](references/illustration-courier.md): A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn. **When:** A message has left the outbox.
 - [illustration-beacon](references/illustration-beacon.md): A little jellyfish follows your pointer. Tap to turn its lantern on or off. **When:** Give an idle agent a quiet companion.
 - [illustration-garden](references/illustration-garden.md): Each app grows on its own stem. Select a flower to send a signal to the others. **When:** Introduce a handful of connections.
+- [illustration-kites](references/illustration-kites.md): An agent flying the apps it holds as kites, at the end of the day. **When:** Introducing integrations, or an empty list of apps.

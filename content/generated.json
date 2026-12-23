@@ -2903,6 +2903,20 @@
         "type": "(app: AppName) => void",
         "note": "Invoked when a blossom is selected, without opening a connection."
       }
+    ],
+    "illustration-kites": [
+      {
+        "name": "apps",
+        "optional": true,
+        "type": "AppName[]",
+        "note": "Three to five apps, each one on a kite."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Describes the picture. Pass null when the text beside it already does."
+      }
     ]
   },
   "imports": {
@@ -2995,6 +3009,7 @@
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
     "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";",
     "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";",
-    "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";"
+    "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";",
+    "illustration-kites": "import { IllustrationKites } from \"@/components/boraui/illustration-kites\";"
   }
 }

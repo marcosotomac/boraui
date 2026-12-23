@@ -1715,6 +1715,26 @@
           "target": "components/boraui/illustration-garden.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-kites",
+      "type": "registry:component",
+      "title": "Kites",
+      "description": "An agent flying the apps it holds as kites, at the end of the day.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-kites.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-kites.tsx"
+        }
+      ]
     }
   ]
 }
