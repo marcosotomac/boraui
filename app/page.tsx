@@ -17,7 +17,7 @@ const card = (slug: string) => {
   return { slug, name, kind, description };
 };
 const library = components.map((item) => ({ ...card(item.slug), text: [item.name, item.slug, item.kind, sections[sectionOf(item.kind)].title, item.description, item.useWhen].join(" ").toLowerCase() }));
-const around = ["illustration-kites", "tide-chart", "approval-card", "agent-room", "commit-calendar", "voice-session"];
+const start = ["approval-card", "tide-chart", "agent-room", "composer", "illustration-kites", "voice-session"];
 
 /** The piece that stands at each door. */
 const doors: [Section, string?][] = [["screens", "mission-screen"], ["components", "decision-deck"], ["illustrations", "illustration-garden"], ["motion", "token-flow"], ["icons"], ["blocks", "agent-crew"], ["pages", "sign-in-page"]];
@@ -26,10 +26,10 @@ const count = (part: Section) => part === "icons" ? agentIconNames.length : comp
 export default function Home() {
   return (
     <>
-      <Finder items={library} start={around}>
+      <section className="hello">
         <h1><TextReveal>Interfaces for AI agents</TextReveal></h1>
-        <p className="lead">Open-source React pieces to follow a run, hand off work and decide what happens next.</p>
-      </Finder>
+        <Finder items={library} start={start} />
+      </section>
 
       <section className="wrap doors" aria-labelledby="doors-title">
         <h2 id="doors-title">{components.length} pieces, and every one is free</h2>
