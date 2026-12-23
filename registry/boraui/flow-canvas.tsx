@@ -83,11 +83,12 @@ export function FlowCanvas({ label, steps: given, links, direction = "right", se
     const wide = Math.max(...steps.map((step) => step.x + W)) - left;
     const tall = Math.max(...steps.map((step) => step.y + H + (step.ask ? 104 : 0))) - top;
     const small = el.clientWidth < 560;
-    const zoom = clamp(Math.min((el.clientWidth - (small ? 28 : 56)) / wide, (el.clientHeight - 116) / tall), small ? 0.5 : ZOOM[0], 1.1);
+    const bar = el.clientWidth <= 340 ? 118 : 58; // the tools and the actions, on two rows when they do not fit in one
+    const zoom = clamp(Math.min((el.clientWidth - (small ? 28 : 56)) / wide, (el.clientHeight - 58 - bar) / tall), small ? 0.5 : ZOOM[0], 1.1);
     // When it can't all be read at once, it opens on the step that matters now
     const star = steps.find((step) => step.status === "waiting" || step.status === "error") ?? steps.find((step) => step.status === "running") ?? steps[0];
     const center = (size: number, from: number, length: number, at: number, own: number) => (length * zoom <= size ? (size - length * zoom) / 2 - from * zoom : clamp(size / 2 - (at + own / 2) * zoom, size - 14 - (from + length) * zoom, 14 - from * zoom));
-    setView({ zoom, x: center(el.clientWidth, left, wide, star.x, W), y: center(el.clientHeight - 58, top, tall, star.y, H + (star.ask ? 104 : 0)) });
+    setView({ zoom, x: center(el.clientWidth, left, wide, star.x, W), y: center(el.clientHeight - bar, top, tall, star.y, H + (star.ask ? 104 : 0)) });
   }, [given, turned]);
 
   // Keeps everything in view until a person moves the canvas
