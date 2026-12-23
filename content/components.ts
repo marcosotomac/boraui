@@ -666,6 +666,12 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {contract}
 </MarkerText>`,
     ["Strokes follow the words over several lines, one after another.", "Screen readers hear the note after the marked words."]),
+  doc("motion", "source-tether", "Source Tether", "Every claim holds a string to its source. Touch one end and the other answers.", "People need to check where each part of an answer came from.", "The answer has one source. Use Sources.",
+    `<SourceTether
+  answer={["The budget is still ", { text: "$18,400", source: "sheet" }, "."]}
+  sources={[{ id: "sheet", title: "Launch budget", detail: "Row 4", href: "/files/budget" }]}
+/>`,
+    ["Hover, focus or press a claim. Pressing keeps the string, and Escape lets it go.", "Touching a source pulls every claim that depends on it."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

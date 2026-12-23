@@ -1668,6 +1668,22 @@
       ]
     },
     {
+      "name": "source-tether",
+      "type": "registry:component",
+      "title": "Source Tether",
+      "description": "Every claim holds a string to its source. Touch one end and the other answers.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/source-tether.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/source-tether.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

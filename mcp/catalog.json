@@ -1218,6 +1218,17 @@
       ]
     },
     {
+      "name": "source-tether",
+      "title": "Source Tether",
+      "kind": "motion",
+      "description": "Every claim holds a string to its source. Touch one end and the other answers.",
+      "useWhen": "People need to check where each part of an answer came from.",
+      "avoidWhen": "The answer has one source. Use Sources.",
+      "files": [
+        "source-tether"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

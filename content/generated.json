@@ -3100,6 +3100,26 @@
         "note": "Turn it off to leave the text clean, and on again to draw."
       }
     ],
+    "source-tether": [
+      {
+        "name": "answer",
+        "optional": false,
+        "type": "(string | { text: string; source: string })[]",
+        "note": "The answer. A claim is a piece of it with the id of the source behind it."
+      },
+      {
+        "name": "sources",
+        "optional": false,
+        "type": "TetherSource[]",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Name of the list of sources."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3497,6 +3517,7 @@
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
+    "source-tether": "import { SourceTether } from \"@/components/boraui/source-tether\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",
