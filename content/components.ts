@@ -635,4 +635,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationGarden apps={["gmail", "slack", "notion"]} onSelect={showDetails} />`),
   doc("illustrations", "illustration-kites", "Kites", "An agent flying the apps it holds as kites, at the end of the day.", "Introducing integrations, or an empty list of apps.", "People need to connect or disconnect one. Use Connector Ring.",
     `<IllustrationKites apps={["gmail", "slack", "notion"]} />`),
+  doc("illustrations", "illustration-windmill", "Windmill", "A mill whose sails are the models you can choose.", "Saying that a product works with many models.", "People have to choose one. Use Model Picker.",
+    `<IllustrationWindmill brands={["claude", "openai", "gemini", "deepseek", "kimi"]} />`),
 ];

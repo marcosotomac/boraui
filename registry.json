@@ -1735,6 +1735,26 @@
           "target": "components/boraui/illustration-kites.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-windmill",
+      "type": "registry:component",
+      "title": "Windmill",
+      "description": "A mill whose sails are the models you can choose.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-windmill.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-windmill.tsx"
+        }
+      ]
     }
   ]
 }
