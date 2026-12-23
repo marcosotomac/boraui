@@ -621,4 +621,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("motion", "token-stream", "Token Stream", "Newly streamed text chunks settle softly into focus without disturbing earlier words.", "Live assistant prose arrives chunk by chunk.", "The full text is already static. Use Text Reveal or plain text.",
     `<TokenStream text={streamedText} streaming={status === "streaming"} />`,
     ["Folds older chunks automatically so long responses keep a shallow DOM.", "Instant with no blur or pulsing cursor when prefers-reduced-motion is set."]),
+  doc("motion", "stagger-list", "Stagger List", "Calm staggered entrance for steps, search results or cards with a capped total cascade.", "A short list enters view and benefits from gentle pacing.", "The list updates rapidly or has hundreds of rows.",
+    `<StaggerList gap={8}>
+  {items.map((item) => <div key={item.id}>{item.label}</div>)}
+</StaggerList>`,
+    ["Total cascade delay is capped at 420 ms so longer lists never drag."]),
 ];

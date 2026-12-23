@@ -1648,6 +1648,22 @@
           "target": "components/boraui/token-stream.tsx"
         }
       ]
+    },
+    {
+      "name": "stagger-list",
+      "type": "registry:component",
+      "title": "Stagger List",
+      "description": "Calm staggered entrance for steps, search results or cards with a capped total cascade.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/stagger-list.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/stagger-list.tsx"
+        }
+      ]
     }
   ]
 }

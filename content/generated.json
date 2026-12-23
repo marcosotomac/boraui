@@ -2835,6 +2835,26 @@
         "type": "boolean",
         "note": "Shows a calm trailing wind bar while more tokens are arriving."
       }
+    ],
+    "stagger-list": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Direct children enter one after another once in view."
+      },
+      {
+        "name": "stagger",
+        "optional": true,
+        "type": "number",
+        "note": "Milliseconds between items. Total cascade is capped so long lists stay brisk."
+      },
+      {
+        "name": "gap",
+        "optional": true,
+        "type": "number",
+        "note": "Space between items in pixels. Defaults to 8."
+      }
     ]
   },
   "imports": {
@@ -2923,6 +2943,7 @@
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";",
     "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
-    "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";"
+    "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
+    "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";"
   }
 }

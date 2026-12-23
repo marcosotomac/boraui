@@ -108,6 +108,7 @@ Read the reference of an item before using it.
 - [smooth-height](references/smooth-height.md): Content changes size and the space around it glides along. **When:** A card gains or loses content.
 - [text-reveal](references/text-reveal.md): Words come into focus one by one, once. **When:** The headline of a page.
 - [token-stream](references/token-stream.md): Newly streamed text chunks settle softly into focus without disturbing earlier words. **When:** Live assistant prose arrives chunk by chunk.
+- [stagger-list](references/stagger-list.md): Calm staggered entrance for steps, search results or cards with a capped total cascade. **When:** A short list enters view and benefits from gentle pacing.
 
 ## Illustrations
 
