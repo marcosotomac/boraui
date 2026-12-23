@@ -616,4 +616,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<TextSwap>{saved ? "Saved" : "Save"}</TextSwap>`),
   doc("motion", "smooth-height", "Smooth Height", "Content changes size and the space around it glides along.", "A card gains or loses content.", "It wraps a long page or a list that grows all the time.",
     `<SmoothHeight>{open ? <Details /> : <Summary />}</SmoothHeight>`),
+  doc("motion", "text-reveal", "Text Reveal", "Words come into focus one by one, once.", "The headline of a page.", "Body text, or more than one headline per page.",
+    `<h1><TextReveal>Show what your agent is doing</TextReveal></h1>`),
 ];

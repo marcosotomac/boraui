@@ -1616,6 +1616,22 @@
           "target": "components/boraui/smooth-height.tsx"
         }
       ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text Reveal",
+      "description": "Words come into focus one by one, once.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/text-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/text-reveal.tsx"
+        }
+      ]
     }
   ]
 }

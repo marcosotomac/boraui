@@ -2807,6 +2807,20 @@
         "type": "ReactNode",
         "note": "When this content changes size, the space around it glides to the new height."
       }
+    ],
+    "text-reveal": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "string",
+        "note": "Words appear one after another, once, when the text scrolls into view."
+      },
+      {
+        "name": "stagger",
+        "optional": true,
+        "type": "number",
+        "note": "Milliseconds between words. The whole text never takes more than a second."
+      }
     ]
   },
   "imports": {
@@ -2893,6 +2907,7 @@
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "rolling-number": "import { RollingNumber } from \"@/components/boraui/rolling-number\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
-    "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
+    "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";",
+    "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";"
   }
 }

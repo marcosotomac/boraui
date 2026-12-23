@@ -106,6 +106,7 @@ Read the reference of an item before using it.
 - [rolling-number](references/rolling-number.md): Digits roll to their new value. **When:** A number changes while people look at it.
 - [text-swap](references/text-swap.md): One label melts into the next, and the width follows. **When:** A short label changes in place, like Save to Saved.
 - [smooth-height](references/smooth-height.md): Content changes size and the space around it glides along. **When:** A card gains or loses content.
+- [text-reveal](references/text-reveal.md): Words come into focus one by one, once. **When:** The headline of a page.
 
 ## Illustrations
 
