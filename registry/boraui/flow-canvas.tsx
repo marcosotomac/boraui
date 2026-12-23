@@ -83,7 +83,7 @@ export function FlowCanvas({ label, steps: given, links, direction = "right", se
     const wide = Math.max(...steps.map((step) => step.x + W)) - left;
     const tall = Math.max(...steps.map((step) => step.y + H + (step.ask ? 104 : 0))) - top;
     const small = el.clientWidth < 560;
-    const zoom = clamp(Math.min((el.clientWidth - (small ? 28 : 56)) / wide, (el.clientHeight - 116) / tall), small ? 0.6 : ZOOM[0], 1.1);
+    const zoom = clamp(Math.min((el.clientWidth - (small ? 28 : 56)) / wide, (el.clientHeight - 116) / tall), small ? 0.5 : ZOOM[0], 1.1);
     // When it can't all be read at once, it opens on the step that matters now
     const star = steps.find((step) => step.status === "waiting" || step.status === "error") ?? steps.find((step) => step.status === "running") ?? steps[0];
     const center = (size: number, from: number, length: number, at: number, own: number) => (length * zoom <= size ? (size - length * zoom) / 2 - from * zoom : clamp(size / 2 - (at + own / 2) * zoom, size - 14 - (from + length) * zoom, 14 - from * zoom));
@@ -362,7 +362,7 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.5);
   --_shadow-float: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
-.bora-flow { position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 380px; overflow: hidden; border-radius: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23808088' stroke-opacity='.28' stroke-width='1.400' stroke-linecap='round'%3E%3Cpath d='M8 13c2-1.200 3.500 1.200 5.500 0M36 41c2-1.200 3.500 1.200 5.500 0'/%3E%3C/svg%3E") var(--x) var(--y) / calc(56px * var(--zoom)) calc(56px * var(--zoom)); color: var(--_ink); font-size: 14px; line-height: 19px; text-align: start; cursor: grab; touch-action: none; user-select: none; }
+.bora-flow { container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 380px; overflow: hidden; border-radius: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23808088' stroke-opacity='.28' stroke-width='1.400' stroke-linecap='round'%3E%3Cpath d='M8 13c2-1.200 3.500 1.200 5.500 0M36 41c2-1.200 3.500 1.200 5.500 0'/%3E%3C/svg%3E") var(--x) var(--y) / calc(56px * var(--zoom)) calc(56px * var(--zoom)); color: var(--_ink); font-size: 14px; line-height: 19px; text-align: start; cursor: grab; touch-action: none; user-select: none; }
 .bora-flow[data-held="canvas"] { cursor: grabbing; }
 .bora-flow__air { position: absolute; top: 0; left: 0; width: 0; height: 0; transform: translate(var(--x), var(--y)) scale(var(--zoom)); transform-origin: 0 0; }
 .bora-flow__air > svg { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; }
@@ -412,6 +412,7 @@ const css = `
 .bora-flow__tools > span { min-width: 40px; color: var(--_muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
 .bora-flow[data-narrow] .bora-flow__tools > span { display: none; }
 .bora-flow__actions { right: 14px; gap: 8px; }
+@container (max-width: 340px) { .bora-flow__tools + .bora-flow__actions { bottom: 74px; } }
 .bora-flow__hint { position: absolute; top: 14px; left: 50%; margin: 0; padding: 6px 14px; border-radius: 16px 6px 16px 6px; background: var(--_primary); color: var(--_on-primary); font-size: 13px; white-space: nowrap; transform: translateX(-50%); }
 .bora-flow__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @keyframes bora-flow-gust { to { stroke-dashoffset: -21; } }
