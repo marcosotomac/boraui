@@ -2724,6 +2724,26 @@
         "note": "Pass null to hide it alongside a live transcript."
       }
     ],
+    "context-fold": [
+      {
+        "name": "compact",
+        "optional": false,
+        "type": "boolean",
+        "note": "Set after the agent replaces older messages with a summary."
+      },
+      {
+        "name": "summary",
+        "optional": false,
+        "type": "string",
+        "note": "The short summary to reveal on the folded note."
+      },
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Describe the original context, for example \"18 earlier messages\"."
+      }
+    ],
     "signal-trace": [
       {
         "name": "active",
@@ -2868,6 +2888,7 @@
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
+    "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "rolling-number": "import { RollingNumber } from \"@/components/boraui/rolling-number\";",

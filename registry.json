@@ -1519,6 +1519,25 @@
       ]
     },
     {
+      "name": "context-fold",
+      "type": "registry:component",
+      "title": "Context Fold",
+      "description": "Fold the history of a conversation into a single memory.",
+      "categories": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/context-fold.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/context-fold.tsx"
+        }
+      ]
+    },
+    {
       "name": "signal-trace",
       "type": "registry:component",
       "title": "Signal Trace",

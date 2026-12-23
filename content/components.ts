@@ -600,6 +600,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("motion", "reasoning-bloom", "Reasoning Bloom", "A folded flower listens, thinks and speaks with the agent.", "A voice or chat session needs an expressive presence.", "The viewer needs an exact run history. Use Run Replay.",
     `<ReasoningBloom phase={session.phase} size={180} />`,
     ["Set --bora-bloom to keep your brand color in every pose. With reduced motion each state has its own silhouette."]),
+  doc("motion", "context-fold", "Context Fold", "Fold the history of a conversation into a single memory.", "Explain when older messages become a summary.", "People need to inspect individual messages. Use Conversation.",
+    `<ContextFold compact={hasSummary} label="Earlier messages" summary="Saved to memory" />`,
+    ["Compact only after the agent has saved a summary. The animation is reversible."]),
 
   doc("motion", "signal-trace", "Signal Trace", "Three streams of evidence converge on a single agent.", "Show retrieval or handoff activity without inventing progress.", "You know the exact number of steps. Use Task Plan.",
     `<SignalTrace active={retrieving} label={retrieving ? "Reading sources" : "Ready"} />`),

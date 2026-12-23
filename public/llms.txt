@@ -103,6 +103,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 - [Focus Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/focus-fan.md): A hand of cards that lifts your choice to the front.
 - [Reasoning Bloom](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent.
+- [Context Fold](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-fold.md): Fold the history of a conversation into a single memory.
 - [Signal Trace](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/signal-trace.md): Three streams of evidence converge on a single agent.
 - [Shimmer Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/shimmer-text.md): A soft light passes over the text while something happens.
 - [Rolling Number](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rolling-number.md): Digits roll to their new value.
