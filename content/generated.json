@@ -2602,6 +2602,62 @@
         "note": ""
       }
     ],
+    "launch-page": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "headline",
+        "optional": false,
+        "type": "(string | { character: AgentCharacter; hue: AgentHue })[]",
+        "note": "Words and agents in one sentence. The agents stand among the words."
+      },
+      {
+        "name": "description",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Main link or button, repeated at the end."
+      },
+      {
+        "name": "links",
+        "optional": true,
+        "type": "{ label: string; href: string }[]",
+        "note": ""
+      },
+      {
+        "name": "logos",
+        "optional": true,
+        "type": "{ label: string; items: ReactNode[] }",
+        "note": "Logos of the apps and models it works with, under the action."
+      },
+      {
+        "name": "stories",
+        "optional": false,
+        "type": "{ title: string; text: string; agent: { character: AgentCharacter; hue: AgentHue }; demo: ReactNode }[]",
+        "note": "What it does, each with a live piece of the product."
+      },
+      {
+        "name": "closing",
+        "optional": false,
+        "type": "string",
+        "note": "Last words before the action."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -2788,6 +2844,7 @@
     "runs-screen": "import { RunsScreen } from \"@/components/boraui/runs-screen\";",
     "approvals-screen": "import { ApprovalsScreen } from \"@/components/boraui/approvals-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
+    "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

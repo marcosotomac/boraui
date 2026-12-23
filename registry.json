@@ -1449,6 +1449,25 @@
       ]
     },
     {
+      "name": "launch-page",
+      "type": "registry:block",
+      "title": "Launch Page",
+      "description": "A product page where the agents stand between the words and follow the visitor with their eyes.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/launch-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/launch-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

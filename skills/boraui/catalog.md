@@ -93,6 +93,7 @@ Read the reference of an item before using it.
 ## Pages
 
 - [assistant-page](references/assistant-page.md): Choose a specialist, switch models and start with a prompt or a connected app. **When:** Your product starts with an open question.
+- [launch-page](references/launch-page.md): A product page where the agents stand between the words and follow the visitor with their eyes. **When:** Presenting an AI product to new people.
 
 ## Motion
 

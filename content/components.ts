@@ -579,6 +579,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   composer={{ onSend: send }}
   suggestions={shortcuts}
 />`),
+  doc("pages", "launch-page", "Launch Page", "A product page where the agents stand between the words and follow the visitor with their eyes.", "Presenting an AI product to new people.", "They already use it. Use Home Screen.",
+    `<LaunchPage
+  brand="Acme"
+  headline={["Meet the", { character: "crest", hue: "teal" }, "team that never sleeps"]}
+  description="Agents for support, billing and research."
+  action={<a href="/start">Start free</a>}
+  stories={stories}
+  closing="Give them something to do"
+/>`,
+    ["It contains the h1 of the page.", "Put working pieces of the product in each demo, not pictures of it."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
