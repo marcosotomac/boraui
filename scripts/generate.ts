@@ -21,7 +21,7 @@ function readProps(slug: string): Prop[] {
   let note = "";
   for (const line of match[2].split("\n")) {
     const comment = /^ {2}\/\*\* (.*) \*\/$/.exec(line);
-    const prop = /^ {2}([a-zA-Z]+)(\?)?: (.*);$/.exec(line);
+    const prop = /^ {2}([a-zA-Z0-9]+)(\?)?: (.*);$/.exec(line);
     if (comment) note = comment[1];
     else if (prop) {
       props.push({ name: prop[1], optional: Boolean(prop[2]), type: prop[3], note });
