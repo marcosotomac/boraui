@@ -359,6 +359,12 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("app", "key-figures", "Key Figures", "The few numbers that answer the question, each with the breeze that brought it here.", "Two to four numbers sum up an answer or a page.", "People compare many rows. Use Data Table.",
     `<KeyFigures than="than last year" figures={[{ label: "Revenue", value: "$1.16M", change: 22.4, trail: weekly }]} />`,
     ["The words more and less say the direction, so color is never alone.", "Set lowerIsBetter when going down is good news."]),
+  doc("app", "commit-calendar", "Commit Calendar", "The calendar every developer knows, a year of days in one bar. A breeze fills it in, and the days near the pointer rise to meet it.", "Show when somebody works: commits, runs, posts.", "You have less than two months. Use Bar Chart.",
+    `<CommitCalendar
+  label="Contributions on GitHub"
+  days={days.map((day) => ({ date: day.date, count: day.count }))}
+/>`,
+    ["Left and right move a week, up and down move a day, and each day is read aloud.", "Colors follow quartiles of the busy days, so one huge day doesn\u2019t fade the others.", "Pass every day, also those with zero."]),
   doc("app", "tide-chart", "Tide Chart", "A line against its past. Drag over the part you don’t understand and ask about it.", "Something changes over time, and people wonder why.", "You compare separate things. Use Bar Chart.",
     `<TideChart
   label="Weekly revenue"

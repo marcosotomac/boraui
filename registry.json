@@ -851,6 +851,22 @@
       ]
     },
     {
+      "name": "commit-calendar",
+      "type": "registry:component",
+      "title": "Commit Calendar",
+      "description": "The calendar every developer knows, a year of days in one bar. A breeze fills it in, and the days near the pointer rise to meet it.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/commit-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/commit-calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "tide-chart",
       "type": "registry:component",
       "title": "Tide Chart",

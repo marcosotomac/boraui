@@ -1648,6 +1648,26 @@
         "note": "What the change compares with: \"than last year\"."
       }
     ],
+    "commit-calendar": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is counted: \"Contributions on GitHub\"."
+      },
+      {
+        "name": "days",
+        "optional": false,
+        "type": "CalendarDay[]",
+        "note": "Every day in a row, oldest first. A year fits well."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "[one: string, many: string]",
+        "note": "How one and several are called."
+      }
+    ],
     "tide-chart": [
       {
         "name": "label",
@@ -4324,6 +4344,7 @@
     "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "key-figures": "import { KeyFigures } from \"@/components/boraui/key-figures\";",
+    "commit-calendar": "import { CommitCalendar } from \"@/components/boraui/commit-calendar\";",
     "tide-chart": "import { TideChart } from \"@/components/boraui/tide-chart\";",
     "folder-nest": "import { FolderNest } from \"@/components/boraui/folder-nest\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
