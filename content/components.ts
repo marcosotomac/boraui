@@ -567,6 +567,17 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   share={<Button size="sm">Send it</Button>}
 />`,
     ["Charts are message parts: { type: \"view\", id, title, node }. Only views with a title can be kept."]),
+  doc("screens", "files-screen", "Files Screen", "Everything people and agents have made, told by day and by who touched it last.", "Agents write files next to people.", "Files are only context for one answer. Use Source Import.",
+    `<FilesScreen
+  shell={shell}
+  folders={folders}
+  files={files}
+  onOpenFolder={openFolder}
+  onOpenFile={openFile}
+  onNewFolder={newFolder}
+  onUpload={upload}
+/>`,
+    ["Files can be dropped anywhere on the page.", "Pass a preview to show the real first page. Without it each kind of file draws its own."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"

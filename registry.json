@@ -1414,6 +1414,30 @@
       ]
     },
     {
+      "name": "files-screen",
+      "type": "registry:block",
+      "title": "Files Screen",
+      "description": "Everything people and agents have made, told by day and by who touched it last.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/folder-nest",
+        "marcosotomac/boraui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/files-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/files-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "home-screen",
       "type": "registry:block",
       "title": "Home Screen",

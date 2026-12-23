@@ -1031,6 +1031,24 @@
       ]
     },
     {
+      "name": "files-screen",
+      "title": "Files Screen",
+      "kind": "screens",
+      "description": "Everything people and agents have made, told by day and by who touched it last.",
+      "useWhen": "Agents write files next to people.",
+      "avoidWhen": "Files are only context for one answer. Use Source Import.",
+      "files": [
+        "files-screen",
+        "agent-mark",
+        "status-icon",
+        "app-logo",
+        "app-shell",
+        "button",
+        "folder-nest",
+        "segmented-control"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",
