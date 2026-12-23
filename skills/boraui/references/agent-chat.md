@@ -31,9 +31,10 @@ import { AgentChat } from "@/components/boraui/agent-chat";
 - `onDecide?: (approvalId: string, approved: boolean) => void | Promise<void>` Answers an approval. Update the status of its part afterwards.
 - `onRetry?: (messageId: string) => void`
 - `renderText?: (text: string) => ReactNode` Turns text into React. Use your Markdown renderer here. Plain paragraphs by default.
-- `models?: { id: string; name: string; description?: string }[]`
+- `models?: ComposerChoice[]`
 - `model?: string`
 - `onModelChange?: (id: string) => void`
+- `composer?: Partial<Omit<ComposerProps, "onSend" | "busy" | "onStop" | "models">>` More for the composer: dictation, autonomy, folders, apps or actions.
 - `accept?: string` File types to accept. Leave it out to hide attachments.
 - `empty?: ReactNode` Shown before the first message.
 
@@ -79,6 +80,62 @@ export type ApprovalStatus = "pending" | "approved" | "denied" | "expired";
 
 // from "@/components/boraui/sources"
 export type Source = { title: string; url: string; snippet?: string };
+
+// from "@/components/boraui/composer"
+export type ComposerChoice = {
+  id: string;
+  name: string;
+  description?: string;
+  /** A logo or an icon, 16 to 18 pixels wide. */
+  logo?: ReactNode;
+};
+
+// from "@/components/boraui/composer"
+export type ComposerProps = {
+  /** Return a promise that settles once the message is accepted. If it rejects, an untouched draft comes back. */
+  onSend: (message: { text: string; files: File[] }) => void | Promise<void>;
+  /** An answer is being written: Send becomes Stop. Typing the next message still works. */
+  busy?: boolean;
+  onStop?: () => void;
+  placeholder?: string;
+  /** Accessible name of the text field. */
+  label?: string;
+  /** Turns on attachments by button, paste and drop. Same syntax as an input: "image/*,.pdf". */
+  accept?: string;
+  maxFiles?: number;
+  /** More entries for the plus button, after files. */
+  actions?: MenuItem[];
+  /** How far the agent may go alone, from asking always to full freedom. Drawn as one, two or three gusts. */
+  autonomy?: { options: ComposerChoice[]; value: string; onChange: (id: string) => void };
+  /** Who answers. Give each model its real logo. */
+  models?: { options: ComposerChoice[]; value: string; onChange: (id: string) => void };
+  /** Starts your speech to text and returns how to stop it. Call `heard` with each result: partial words show in gray until one is final. */
+  onDictate?: (heard: (text: string, final: boolean) => void) => () => void;
+  /** Where the agent works, under the message. */
+  folders?: { options: ComposerChoice[]; value?: string; onChange: (id: string | undefined) => void; label?: string };
+  /** Logos of the connected apps, under the message. */
+  apps?: { logos: ReactNode[]; label?: string; onClick: () => void };
+  /** Your own controls on the left of the bar. */
+  tools?: ReactNode;
+  autoFocus?: boolean;
+  className?: string;
+};
+
+// from "@/components/boraui/menu"
+export type MenuItem =
+  | "separator"
+  | {
+      label: string;
+      description?: string;
+      icon?: ReactNode;
+      /** Shown on the right. The menu doesn't listen for it. */
+      shortcut?: string;
+      /** Set it on every item of a single choice, such as a model picker. */
+      checked?: boolean;
+      danger?: boolean;
+      disabled?: boolean;
+      onSelect: () => void;
+    };
 ```
 
 ## Good to know

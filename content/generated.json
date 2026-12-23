@@ -1660,7 +1660,7 @@
       {
         "name": "models",
         "optional": true,
-        "type": "{ id: string; name: string; description?: string }[]",
+        "type": "ComposerChoice[]",
         "note": ""
       },
       {
@@ -1674,6 +1674,12 @@
         "optional": true,
         "type": "(id: string) => void",
         "note": ""
+      },
+      {
+        "name": "composer",
+        "optional": true,
+        "type": "Partial<Omit<ComposerProps, \"onSend\" | \"busy\" | \"onStop\" | \"models\">>",
+        "note": "More for the composer: dictation, autonomy, folders, apps or actions."
       },
       {
         "name": "accept",

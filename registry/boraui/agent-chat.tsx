@@ -2,9 +2,8 @@
 
 import type { ReactNode } from "react";
 import { ApprovalCard, type ApprovalStatus } from "./approval-card";
-import { Composer } from "./composer";
+import { Composer, type ComposerChoice, type ComposerProps } from "./composer";
 import { Conversation } from "./conversation";
-import { Menu } from "./menu";
 import { Message } from "./message";
 import { Reasoning } from "./reasoning";
 import { Sources, type Source } from "./sources";
@@ -31,9 +30,11 @@ export type AgentChatProps = {
   onRetry?: (messageId: string) => void;
   /** Turns text into React. Use your Markdown renderer here. Plain paragraphs by default. */
   renderText?: (text: string) => ReactNode;
-  models?: { id: string; name: string; description?: string }[];
+  models?: ComposerChoice[];
   model?: string;
   onModelChange?: (id: string) => void;
+  /** More for the composer: dictation, autonomy, folders, apps or actions. */
+  composer?: Partial<Omit<ComposerProps, "onSend" | "busy" | "onStop" | "models">>;
   /** File types to accept. Leave it out to hide attachments. */
   accept?: string;
   /** Shown before the first message. */
@@ -41,7 +42,7 @@ export type AgentChatProps = {
   className?: string;
 };
 
-export function AgentChat({ messages, busy = false, onSend, onStop, onDecide, onRetry, renderText = paragraphs, models, model, onModelChange, accept, empty, className }: AgentChatProps) {
+export function AgentChat({ messages, busy = false, onSend, onStop, onDecide, onRetry, renderText = paragraphs, models, model, onModelChange, composer, accept, empty, className }: AgentChatProps) {
   const last = messages.at(-1);
   const lastSent = messages.findLast((message) => message.from === "user")?.id;
   return (
@@ -78,17 +79,12 @@ export function AgentChat({ messages, busy = false, onSend, onStop, onDecide, on
         </Conversation>
         <div className="bora-chat__composer">
           <Composer
+            {...composer}
             onSend={onSend}
             busy={busy}
             onStop={onStop}
-            accept={accept}
-            tools={models && models.length > 0 && (
-              <Menu
-                trigger={models.find((item) => item.id === model)?.name ?? "Choose a model"}
-                label={`Model: ${models.find((item) => item.id === model)?.name ?? "none"}`}
-                items={models.map((item) => ({ label: item.name, description: item.description, checked: item.id === model, onSelect: () => onModelChange?.(item.id) }))}
-              />
-            )}
+            accept={accept ?? composer?.accept}
+            models={models?.length ? { options: models, value: model ?? "", onChange: (id) => onModelChange?.(id) } : undefined}
           />
         </div>
       </div>
