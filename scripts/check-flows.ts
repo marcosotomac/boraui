@@ -458,6 +458,69 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await claim.click();
     assert.equal(await claim.getAttribute("aria-pressed"), "false");
   },
+  async "flow-canvas: move, connect and run"(page) {
+    await page.goto(`${base}/blocks/flow-canvas`);
+    const canvas = page.getByRole("group", { name: "Refund a damaged order" });
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const step = canvas.getByRole("button", { name: /^Ask Get a yes/ });
+    const before = (await step.boundingBox())!;
+    await page.mouse.move(before.x + 60, before.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(before.x + 30, before.y + 70, { steps: 8 });
+    await page.mouse.up();
+    assert.ok((await step.boundingBox())!.y > before.y + 30, "follows the pointer");
+    assert.equal(await step.getAttribute("aria-pressed"), "false", "a drag isn't a click");
+    await canvas.getByRole("button", { name: "Connect Get a yes" }).dragTo(canvas.getByRole("button", { name: /^Do Refund the order/ }));
+    await canvas.getByRole("button", { name: /Get a yes.*Then Refund the order/ }).waitFor();
+    await canvas.getByRole("button", { name: "Run it" }).click();
+    await page.locator(".bora-flow__parcel").first().waitFor();
+    await canvas.getByRole("button", { name: "Run it again" }).waitFor({ timeout: 9000 });
+  },
+  async "flow-screen: a piece lands where it is dropped, or after the last"(page) {
+    await page.goto(`${base}/screens/flow-screen`);
+    const steps = page.locator("[data-step]");
+    const count = await steps.count();
+    await button(page, /^Add Writer/).dragTo(page.getByRole("group", { name: "Refund a damaged order" }), { targetPosition: { x: 150, y: 60 } });
+    await page.waitForFunction((n) => document.querySelectorAll("[data-step]").length === n, count + 1);
+    await page.getByRole("textbox", { name: "Name" }).fill("Thank them");
+    await page.getByRole("button", { name: /Thank them/ }).first().waitFor();
+    await button(page, /^Add Reviewer/).click();
+    await page.getByRole("button", { name: /Thank them.*Then Reviewer/ }).first().waitFor();
+    await button(page, "Remove this step").click();
+    assert.equal(await steps.count(), count + 1);
+  },
+  async "workbench: answer the agent that is stuck"(page) {
+    await page.goto(`${base}/screens/workbench-screen`);
+    const bench = page.locator(".states .stage").first();
+    await bench.getByRole("button", { name: "Use Salesforce" }).first().click();
+    await bench.getByText("Found them. Researcher is reading 48 deals.").waitFor();
+    await bench.getByText("The report is ready", { exact: false }).waitFor({ timeout: 10000 });
+  },
+  async "analyst: ask with the pointer and keep the answer"(page) {
+    await page.goto(`${base}/screens/analyst-screen`);
+    const chart = page.getByRole("group", { name: /^Weekly revenue/ }).first();
+    await chart.scrollIntoViewIfNeeded();
+    const box = (await chart.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.55, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2, { steps: 6 });
+    await page.mouse.up();
+    await button(page, /^Ask about W\d+ to W\d+/).click();
+    await page.getByText("School starts again in those weeks", { exact: false }).waitFor();
+    await button(page, "Keep Week by week in the report").click();
+    await button(page, "Take Week by week out").waitFor();
+  },
+  async "files: by agents, then as a list"(page) {
+    await page.goto(`${base}/screens/files-screen`);
+    await page.getByRole("radio", { name: "Agents" }).check({ force: true });
+    assert.equal(await page.getByText("lamp-04-window.jpg").count(), 0);
+    await button(page, "Show as a list").click();
+    await button(page, "Show pages").waitFor();
+    await page.locator("input[type=file]").first().setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("x") });
+    await page.getByRole("radio", { name: "Everyone" }).check({ force: true });
+    await page.getByText("notes.txt").waitFor();
+  },
 };
 
 let failed = 0;
