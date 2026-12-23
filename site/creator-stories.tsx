@@ -74,7 +74,7 @@ export function Documents() {
       <div className="tale-papers__places">
         {([["google-drive", "Google Drive", [0, 2]], ["sap", "SAP", [1]]] as const).map(([app, title, inside]) => (
           <section key={app} aria-label={title} data-on={(inside as readonly number[]).includes(at) || undefined}>
-            <h4><AppLogo app={app} size={app === "sap" ? 38 : 26} label={null} />{app !== "sap" && title}</h4>
+            <h4><AppLogo app={app} size={app === "sap" ? 38 : 26} label={app === "sap" ? title : null} />{app !== "sap" && title}</h4>
             <ul>{inside.map((i) => <li key={i} data-on={i === at || undefined}><svg ref={(item) => { spots.current[i + 3] = item as unknown as HTMLElement; }} viewBox="0 0 130 150" aria-hidden="true">{things[i][0]}</svg><b>{things[i][1]}</b><small>{things[i][2]}</small></li>)}</ul>
           </section>
         ))}
