@@ -70,6 +70,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Sign In](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in.md): Email and password, with errors that say how to go on.
 - [Agent Crew](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls.
 - [Change Summary](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/change-summary.md): Multi-file agent patch review with expandable diffs, per-file revert and batch accept.
+- [Connector Ring](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/connector-ring.md): The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.
 - [App Shell](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.
 
 ## Screens

@@ -1076,6 +1076,27 @@
       ]
     },
     {
+      "name": "connector-ring",
+      "type": "registry:block",
+      "title": "Connector Ring",
+      "description": "The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/connector-ring.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/connector-ring.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

@@ -418,6 +418,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     ["Change shell.current when changing threads. Each proposed reply needs a stable id."]),
   doc("screens", "voice-screen", "Voice Screen", "A voice workspace with a live turn, interruptions and a written record.", "A person needs to see past turns while talking.", "Use Voice Session for a compact call.",
     `<VoiceScreen shell={workspace} session={session} turns={turns} />`),
+  doc("blocks", "connector-ring", "Connector Ring", "The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.", "People choose which apps an agent may use.", "There are dozens of apps to search. Use a list.",
+    `<ConnectorRing
+  agent="Support"
+  connectors={[{ id: "gmail", app: "gmail", connected: false, can: "Reads threads and drafts replies" }]}
+  onConnect={(connector) => signIn(connector.id)}
+  onDisconnect={(connector) => revoke(connector.id)}
+/>`,
+    ["Update connected yourself when the sign-in ends. A rejected promise offers another try.", "Say in can what it really may do, in words people understand."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}

@@ -1932,6 +1932,32 @@
         "note": "Finalized turns in chronological order."
       }
     ],
+    "connector-ring": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": "The agent in the middle."
+      },
+      {
+        "name": "connectors",
+        "optional": false,
+        "type": "Connector[]",
+        "note": "Four to ten fit comfortably."
+      },
+      {
+        "name": "onConnect",
+        "optional": false,
+        "type": "(connector: Connector) => void | Promise<void>",
+        "note": "Start the real sign-in here and update connected when it ends."
+      },
+      {
+        "name": "onDisconnect",
+        "optional": false,
+        "type": "(connector: Connector) => void | Promise<void>",
+        "note": ""
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2213,6 +2239,7 @@
     "assistant-home": "import { AssistantHome } from \"@/components/boraui/assistant-home\";",
     "agent-chat-screen": "import { AgentChatScreen } from \"@/components/boraui/agent-chat-screen\";",
     "voice-screen": "import { VoiceScreen } from \"@/components/boraui/voice-screen\";",
+    "connector-ring": "import { ConnectorRing } from \"@/components/boraui/connector-ring\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
