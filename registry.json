@@ -123,6 +123,22 @@
       ]
     },
     {
+      "name": "status-icon",
+      "type": "registry:component",
+      "title": "Status Icon",
+      "description": "One icon per state, the same everywhere.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/status-icon.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/status-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

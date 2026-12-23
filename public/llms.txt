@@ -17,7 +17,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 ## Agents
 
-
+- [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 
 ## App
 

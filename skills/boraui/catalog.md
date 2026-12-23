@@ -14,7 +14,7 @@ Read the reference of an item before using it.
 
 ## Agents
 
-
+- [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 
 ## App
 

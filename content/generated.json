@@ -242,6 +242,20 @@
         "note": "Highlighted markup of the same code, for example from Shiki. Plain text without it."
       }
     ],
+    "status-icon": [
+      {
+        "name": "status",
+        "optional": false,
+        "type": "Status",
+        "note": "waiting means a person has to act."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Read by screen readers. Pass null when the text beside it already says it."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -299,6 +313,7 @@
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
     "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
+    "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"

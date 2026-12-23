@@ -70,6 +70,10 @@ export const components: ComponentDoc[] = [
     ["The answer is kept if saving fails."]),
   doc("chat", "code-block", "Code Block", "Code with copy and wrap, ready for your highlighter.", "Showing code or terminal output people may copy.", "Showing what changed. Use File Diff.",
     `<CodeBlock title="checkout.ts" code={code} />`),
+  // Agents
+  doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
+    `<StatusIcon status="running" />`,
+    ["Pass label={null} when the text beside it already says the state."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>
