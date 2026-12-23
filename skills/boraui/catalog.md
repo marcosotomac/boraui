@@ -25,6 +25,7 @@ Read the reference of an item before using it.
 - [agent-room](references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward. **When:** People should feel that several agents are working together for them.
 - [hold-button](references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go. **When:** One deliberate action can't be undone, such as deleting or publishing.
 - [soft-send](references/soft-send.md): An agent's action drifts away slowly enough for you to catch it. **When:** An agent may act without asking, but a person should be able to stop it.
+- [agent-flock](references/agent-flock.md): A lead and its helpers, flying in formation. Open it and each one lands beside its task. **When:** One agent hands parts of a job to others, and the place is small.
 - [agent-mark](references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood. **When:** Several agents appear and people should tell them apart at a glance.
 - [agent-presence](references/agent-presence.md): Who is working right now, with whoever needs you first. **When:** The header or sidebar of an app where agents work in the background.
 - [handoff-card](references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it. **When:** Work moves between agents, or from an agent to a person.

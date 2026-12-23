@@ -219,6 +219,20 @@
       ]
     },
     {
+      "name": "agent-flock",
+      "title": "Agent Flock",
+      "kind": "agents",
+      "description": "A lead and its helpers, flying in formation. Open it and each one lands beside its task.",
+      "useWhen": "One agent hands parts of a job to others, and the place is small.",
+      "avoidWhen": "People need to see how the parts depend on each other. Use Flow Canvas.",
+      "files": [
+        "agent-flock",
+        "agent-mark",
+        "status-icon",
+        "ai-logo"
+      ]
+    },
+    {
       "name": "agent-mark",
       "title": "Agent Mark",
       "kind": "agents",

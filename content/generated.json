@@ -654,6 +654,38 @@
         "note": "Time to catch it, in seconds."
       }
     ],
+    "agent-flock": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What they are doing together."
+      },
+      {
+        "name": "lead",
+        "optional": false,
+        "type": "{ name: string; brand?: AiBrand }",
+        "note": ""
+      },
+      {
+        "name": "members",
+        "optional": false,
+        "type": "FlockMember[]",
+        "note": "Two to eight."
+      },
+      {
+        "name": "last",
+        "optional": true,
+        "type": "{ from: string; to: string; text: string }",
+        "note": "The last thing one said to another."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -3929,6 +3961,7 @@
     "agent-room": "import { AgentRoom } from \"@/components/boraui/agent-room\";",
     "hold-button": "import { HoldButton } from \"@/components/boraui/hold-button\";",
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
+    "agent-flock": "import { AgentFlock } from \"@/components/boraui/agent-flock\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",

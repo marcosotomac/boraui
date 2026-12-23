@@ -161,6 +161,13 @@ export const components: ComponentDoc[] = [
   onKeep={() => keepDraft(draft.id)}
 />`,
     ["onSend runs only when the time is up. If the page closes earlier, nothing is sent, so schedule it on the server when it must happen."]),
+  doc("agents", "agent-flock", "Agent Flock", "A lead and its helpers, flying in formation. Open it and each one lands beside its task.", "One agent hands parts of a job to others, and the place is small.", "People need to see how the parts depend on each other. Use Flow Canvas.",
+    `<AgentFlock
+  title="New prices"
+  lead={{ name: "Claude", brand: "claude" }}
+  members={[{ id: "a", name: "Gemini", brand: "gemini", task: "Draw the comparison", status: "running" }]}
+  last={{ from: "Claude", to: "Gemini", text: "Put Team in the middle" }}
+/>`),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

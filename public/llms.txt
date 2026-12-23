@@ -29,6 +29,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Agent Room](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward.
 - [Hold Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.
 - [Soft Send](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/soft-send.md): An agent's action drifts away slowly enough for you to catch it.
+- [Agent Flock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-flock.md): A lead and its helpers, flying in formation. Open it and each one lands beside its task.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
 - [Agent Presence](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-presence.md): Who is working right now, with whoever needs you first.
 - [Handoff Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it.
