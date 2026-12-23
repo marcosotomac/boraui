@@ -3184,6 +3184,32 @@
         "note": ""
       }
     ],
+    "wind-tabs": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the tabs are about, for screen readers."
+      },
+      {
+        "name": "tabs",
+        "optional": false,
+        "type": "WindTab[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3584,6 +3610,7 @@
     "source-tether": "import { SourceTether } from \"@/components/boraui/source-tether\";",
     "page-peel": "import { PagePeel } from \"@/components/boraui/page-peel\";",
     "kite-progress": "import { KiteProgress } from \"@/components/boraui/kite-progress\";",
+    "wind-tabs": "import { WindTabs } from \"@/components/boraui/wind-tabs\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

@@ -1719,6 +1719,22 @@
       ]
     },
     {
+      "name": "wind-tabs",
+      "type": "registry:component",
+      "title": "Wind Tabs",
+      "description": "Tabs whose marker fills like a sail, with panels that come in from the side you are heading to.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/wind-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/wind-tabs.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

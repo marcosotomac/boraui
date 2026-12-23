@@ -1253,6 +1253,17 @@
       ]
     },
     {
+      "name": "wind-tabs",
+      "title": "Wind Tabs",
+      "kind": "motion",
+      "description": "Tabs whose marker fills like a sail, with panels that come in from the side you are heading to.",
+      "useWhen": "Two to five views share the same place.",
+      "avoidWhen": "The choice changes a value, not a view. Use Segmented Control.",
+      "files": [
+        "wind-tabs"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

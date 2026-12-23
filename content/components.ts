@@ -683,6 +683,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("motion", "kite-progress", "Kite Progress", "Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink.", "Something long is running and people want to feel its pace.", "You don’t know how much is left. Use Shimmer Text.",
     `<KiteProgress label="Bringing in 2,400 contacts" value={percent} detail="1,132 so far" />`,
     ["It rests when paused, falls on an error and flies high when done.", "Use one at a time. A list of kites is hard to read."]),
+  doc("motion", "wind-tabs", "Wind Tabs", "Tabs whose marker fills like a sail, with panels that come in from the side you are heading to.", "Two to five views share the same place.", "The choice changes a value, not a view. Use Segmented Control.",
+    `<WindTabs
+  label="Run details"
+  value={tab}
+  onChange={setTab}
+  tabs={[{ id: "steps", label: "Steps", count: 4, panel: <Steps /> }, { id: "files", label: "Files", panel: <Files /> }]}
+/>`,
+    ["Arrow keys, Home and End move between tabs.", "Only the open panel is on the page. Keep its state outside if it must survive."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),
