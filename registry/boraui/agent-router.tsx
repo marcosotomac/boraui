@@ -39,11 +39,13 @@ export type AgentRouterProps = {
   className?: string;
 };
 
+type Place = { x: number; y: number; w: number; desk?: string; top: number };
+
 /** Requests come in, one agent reads them and each flies to the right desk. A person can correct it, and it learns. */
 export function AgentRouter({ router, letters, desks, onCorrect, className }: AgentRouterProps) {
   const root = useRef<HTMLDivElement>(null);
   const width = useRef(0);
-  const places = useRef(new Map<string, { x: number; y: number; w: number }>());
+  const places = useRef(new Map<string, Place>());
   const reading = letters.findLast((letter) => !letter.desk);
   const sent = letters.filter((letter) => letter.desk);
   const last = sent.at(-1);
@@ -59,14 +61,17 @@ export function AgentRouter({ router, letters, desks, onCorrect, className }: Ag
     // Another width moves everything at once, and that is not a flight
     if (width.current !== el.offsetWidth) places.current.clear();
     width.current = el.offsetWidth;
-    const next = new Map<string, { x: number; y: number; w: number }>();
+    const next = new Map<string, Place>();
     for (const item of el.querySelectorAll<HTMLElement>("[data-letter]")) {
       const rect = item.getBoundingClientRect();
-      const now = { x: (rect.left - box.left) / scale, y: (rect.top - box.top) / scale, w: rect.width / scale };
+      const desk = item.closest<HTMLElement>("[data-desk]");
+      const now = { x: (rect.left - box.left) / scale, y: (rect.top - box.top) / scale, w: rect.width / scale, desk: desk?.dataset.desk, top: desk ? (desk.getBoundingClientRect().top - box.top) / scale : 0 };
       const from = places.current.get(item.dataset.letter!);
+      // A desk that was pushed down carries its letters with it
+      const pushed = from && from.desk === now.desk ? now.top - from.top : 0;
       next.set(item.dataset.letter!, now);
       if (still || !item.animate) continue;
-      const move = from && { x: from.x + from.w / 2 - now.x - now.w / 2, y: from.y - now.y };
+      const move = from && { x: from.x + from.w / 2 - now.x - now.w / 2, y: from.y + pushed - now.y };
       if (move && Math.hypot(move.x, move.y) > 60) item.animate([{ translate: `${move.x}px ${move.y}px`, rotate: "0deg", scale: 1 }, { translate: `${move.x * 0.55}px ${move.y * 0.72 - 26}px`, rotate: `${move.x > 0 ? 14 : -14}deg`, scale: 0.72, offset: 0.45 }, { translate: "0 0", rotate: "0deg", scale: 1 }], { duration: 900, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
       else if (move && Math.hypot(move.x, move.y) > 1) item.animate([{ translate: `${move.x}px ${move.y}px` }, { translate: "0 0" }], { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
       else if (!from && places.current.size) item.animate([{ opacity: 0, translate: "0 -26px", rotate: "-6deg" }, { opacity: 1, translate: "0 0", rotate: "0deg" }], { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
@@ -90,7 +95,7 @@ export function AgentRouter({ router, letters, desks, onCorrect, className }: Ag
           {desks.map((desk) => {
             const mine = sent.filter((letter) => letter.desk === desk.id);
             return (
-              <li key={desk.id} data-person={desk.person || undefined} data-lit={(!reading && last?.desk === desk.id) || undefined} aria-label={desk.name}>
+              <li key={desk.id} data-desk={desk.id} data-person={desk.person || undefined} data-lit={(!reading && last?.desk === desk.id) || undefined} aria-label={desk.name}>
                 <div className="bora-router__desk">
                   {desk.person ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c2.900-.2 4.600 1.700 4.500 4.500-.1 2.700-1.900 4.600-4.500 4.600S7.600 10.500 7.500 7.800C7.400 5 9.200 3.400 12 3.200ZM4 20.500c.4-4 3.500-5.700 8-5.700s7.600 1.700 8 5.700" /></svg> : <AgentMark name={desk.name} size={34} status={mine.length ? "running" : undefined} label={null} />}
                   <div><b>{desk.name}{desk.brand && <AiLogo brand={desk.brand} size={13} />}</b><small>{desk.note}</small></div>
