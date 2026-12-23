@@ -631,4 +631,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationCourier initialSky="night" />`),
   doc("illustrations", "illustration-beacon", "Deep Signal", "A little jellyfish follows your pointer. Tap to turn its lantern on or off.", "Give an idle agent a quiet companion.", "Use a status indicator for connection health.",
     `<IllustrationBeacon initialLight />`),
+  doc("illustrations", "illustration-garden", "Connection Garden", "Each app grows on its own stem. Select a flower to send a signal to the others.", "Introduce a handful of connections.", "Managing real permissions needs a settings screen.",
+    `<IllustrationGarden apps={["gmail", "slack", "notion"]} onSelect={showDetails} />`),
 ];

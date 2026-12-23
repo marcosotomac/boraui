@@ -2889,6 +2889,20 @@
         "type": "string",
         "note": ""
       }
+    ],
+    "illustration-garden": [
+      {
+        "name": "apps",
+        "optional": true,
+        "type": "[AppName, AppName, AppName]",
+        "note": "Left branch, tall branch and right branch."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(app: AppName) => void",
+        "note": "Invoked when a blossom is selected, without opening a connection."
+      }
     ]
   },
   "imports": {
@@ -2980,6 +2994,7 @@
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
     "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";",
-    "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";"
+    "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";",
+    "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";"
   }
 }

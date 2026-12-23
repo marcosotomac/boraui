@@ -1696,6 +1696,25 @@
           "target": "components/boraui/illustration-beacon.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-garden",
+      "type": "registry:component",
+      "title": "Connection Garden",
+      "description": "Each app grows on its own stem. Select a flower to send a signal to the others.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-garden.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-garden.tsx"
+        }
+      ]
     }
   ]
 }
