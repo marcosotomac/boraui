@@ -78,6 +78,7 @@ Read the reference of an item before using it.
 - [reasoning-bloom](references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent. **When:** A voice or chat session needs an expressive presence.
 - [signal-trace](references/signal-trace.md): Three streams of evidence converge on a single agent. **When:** Show retrieval or handoff activity without inventing progress.
 - [shimmer-text](references/shimmer-text.md): A soft light passes over the text while something happens. **When:** Work is in progress and you can say what it is.
+- [rolling-number](references/rolling-number.md): Digits roll to their new value. **When:** A number changes while people look at it.
 - [text-swap](references/text-swap.md): One label melts into the next, and the width follows. **When:** A short label changes in place, like Save to Saved.
 - [smooth-height](references/smooth-height.md): Content changes size and the space around it glides along. **When:** A card gains or loses content.
 

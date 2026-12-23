@@ -1782,6 +1782,26 @@
         "note": "Turn it off when the work ends. The text stays."
       }
     ],
+    "rolling-number": [
+      {
+        "name": "value",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "Intl.NumberFormatOptions",
+        "note": "Intl.NumberFormat options: currency, compact, decimals."
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "string",
+        "note": "Set it explicitly so the server and the browser agree."
+      }
+    ],
     "text-swap": [
       {
         "name": "children",
@@ -1854,6 +1874,7 @@
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
+    "rolling-number": "import { RollingNumber } from \"@/components/boraui/rolling-number\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
   }

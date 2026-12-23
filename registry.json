@@ -984,6 +984,22 @@
       ]
     },
     {
+      "name": "rolling-number",
+      "type": "registry:component",
+      "title": "Rolling Number",
+      "description": "Digits roll to their new value.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/rolling-number.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/rolling-number.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-swap",
       "type": "registry:component",
       "title": "Text Swap",
