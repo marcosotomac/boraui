@@ -223,6 +223,14 @@
         "type": "boolean",
         "note": "Turn it off when the work ends. The text stays."
       }
+    ],
+    "smooth-height": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "When this content changes size, the space around it glides to the new height."
+      }
     ]
   },
   "imports": {
@@ -232,6 +240,7 @@
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
-    "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";"
+    "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
+    "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
   }
 }

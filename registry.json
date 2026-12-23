@@ -117,6 +117,22 @@
           "target": "components/boraui/shimmer-text.tsx"
         }
       ]
+    },
+    {
+      "name": "smooth-height",
+      "type": "registry:component",
+      "title": "Smooth Height",
+      "description": "Content changes size and the space around it glides along.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/smooth-height.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/smooth-height.tsx"
+        }
+      ]
     }
   ]
 }

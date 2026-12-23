@@ -36,6 +36,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 ## Motion
 
 - [Shimmer Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/shimmer-text.md): A soft light passes over the text while something happens.
+- [Smooth Height](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/smooth-height.md): Content changes size and the space around it glides along.
 
 ## Illustrations
 
