@@ -519,6 +519,19 @@
       ]
     },
     {
+      "name": "folder-nest",
+      "title": "Folder Nest",
+      "kind": "app",
+      "description": "A folder that shows what it keeps. Come closer and the papers look out to see who it is.",
+      "useWhen": "People choose between a few folders.",
+      "avoidWhen": "There are more than about twenty. Use Data Table.",
+      "files": [
+        "folder-nest",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "bar-chart",
       "title": "Bar Chart",
       "kind": "app",

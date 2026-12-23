@@ -330,6 +330,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onAsk={({ from, to }) => ask(weeks[from].label, weeks[to].label)}
 />`,
     ["Arrow keys read each point, and Shift with the arrows chooses a stretch.", "Points with a range are drawn as a forecast with its likely limits.", "Screen readers get a table with every value."]),
+  doc("app", "folder-nest", "Folder Nest", "A folder that shows what it keeps. Come closer and the papers look out to see who it is.", "People choose between a few folders.", "There are more than about twenty. Use Data Table.",
+    `<FolderNest name="Winter launch" detail="12 files, shared" peek={[<AppLogo key="figma" app="figma" label={null} />]} onOpen={open} />`),
   doc("app", "bar-chart", "Bar Chart", "Amounts over time or by category, readable with the keyboard.", "Comparing one measure across periods or groups.", "There is one number. Show the number.",
     `<BarChart label="Runs per day" data={[{ label: "Mon", value: 42 }, { label: "Tue", value: 61 }]} />`,
     ["The axis starts at zero. Negative values are not supported.", "A table with the same data is there for screen readers."]),

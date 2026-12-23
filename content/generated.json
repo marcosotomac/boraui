@@ -1478,6 +1478,44 @@
         "note": "Plot height in pixels."
       }
     ],
+    "folder-nest": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "detail",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "How much it holds and who sees it: \"5 files, shared\"."
+      },
+      {
+        "name": "onOpen",
+        "optional": false,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "peek",
+        "optional": true,
+        "type": "ReactNode[]",
+        "note": "Up to three things that look out of it: app logos, small images, previews."
+      },
+      {
+        "name": "hue",
+        "optional": true,
+        "type": "FolderHue",
+        "note": ""
+      },
+      {
+        "name": "agent",
+        "optional": true,
+        "type": "string",
+        "note": "The agent working inside right now."
+      }
+    ],
     "bar-chart": [
       {
         "name": "label",
@@ -3702,6 +3740,7 @@
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "key-figures": "import { KeyFigures } from \"@/components/boraui/key-figures\";",
     "tide-chart": "import { TideChart } from \"@/components/boraui/tide-chart\";",
+    "folder-nest": "import { FolderNest } from \"@/components/boraui/folder-nest\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",

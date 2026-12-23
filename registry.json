@@ -768,6 +768,25 @@
       ]
     },
     {
+      "name": "folder-nest",
+      "type": "registry:component",
+      "title": "Folder Nest",
+      "description": "A folder that shows what it keeps. Come closer and the papers look out to see who it is.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/folder-nest.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/folder-nest.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:component",
       "title": "Bar Chart",
