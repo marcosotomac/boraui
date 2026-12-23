@@ -259,6 +259,9 @@ export const components: ComponentDoc[] = [
   doc("app", "text-field", "Text Field", "A labeled input whose error unfolds without a jump.", "Asking for a short text or number.", "The answer is one of a few options. Use Segmented Control or Menu.",
     `<TextField label="Email" type="email" name="email" error={errors.email} />`,
     ["Accepts every native input prop except prefix."]),
+  doc("app", "switch", "Switch", "A setting that is on or off.", "The change applies on its own.", "It is one of several choices in a form. Use checkboxes.",
+    `<Switch label="Weekly summary" description="Every Monday by email." checked={on} onChange={(event) => setOn(event.target.checked)} />`,
+    ["Accepts every native checkbox prop."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 

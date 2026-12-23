@@ -47,6 +47,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 - [Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/button.md): A button that keeps its width and keyboard focus while it loads.
 - [Text Field](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-field.md): A labeled input whose error unfolds without a jump.
+- [Switch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/switch.md): A setting that is on or off.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks

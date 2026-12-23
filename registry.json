@@ -621,6 +621,22 @@
       ]
     },
     {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "A setting that is on or off.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/switch.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/switch.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

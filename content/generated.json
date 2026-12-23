@@ -1130,6 +1130,20 @@
         "note": "Inside the field, after the text: a unit, a small button."
       }
     ],
+    "switch": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Name the setting, not the state: \"Weekly summary\"."
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What changes when it is on."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1236,6 +1250,7 @@
     "model-picker": "import { ModelPicker } from \"@/components/boraui/model-picker\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "text-field": "import { TextField } from \"@/components/boraui/text-field\";",
+    "switch": "import { Switch } from \"@/components/boraui/switch\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

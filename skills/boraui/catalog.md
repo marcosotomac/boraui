@@ -44,6 +44,7 @@ Read the reference of an item before using it.
 
 - [button](references/button.md): A button that keeps its width and keyboard focus while it loads. **When:** Someone triggers an action.
 - [text-field](references/text-field.md): A labeled input whose error unfolds without a jump. **When:** Asking for a short text or number.
+- [switch](references/switch.md): A setting that is on or off. **When:** The change applies on its own.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 
 ## Blocks
