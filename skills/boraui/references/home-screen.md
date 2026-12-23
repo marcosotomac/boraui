@@ -31,6 +31,7 @@ import { HomeScreen } from "@/components/boraui/home-screen";
 - `onAnswer: DecisionDeckProps["onAnswer"]`
 - `onUndo?: DecisionDeckProps["onUndo"]`
 - `onAsk: ComposerProps["onSend"]` Starts something new.
+- `composer?: Partial<Omit<ComposerProps, "onSend">>` More for the composer: models, dictation, autonomy, folders or apps.
 - `onAgentsClick?: () => void`
 - `ideas?: { label: string; agent: string; logo?: ReactNode; onClick: () => void }[]` First ideas to click, such as "Prepare the weekly report".
 - `brand?: ReactNode` Brand or navigation, on the left of the top bar.

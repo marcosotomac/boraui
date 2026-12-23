@@ -2386,6 +2386,12 @@
         "note": "Starts something new."
       },
       {
+        "name": "composer",
+        "optional": true,
+        "type": "Partial<Omit<ComposerProps, \"onSend\">>",
+        "note": "More for the composer: models, dictation, autonomy, folders or apps."
+      },
+      {
         "name": "onAgentsClick",
         "optional": true,
         "type": "() => void",

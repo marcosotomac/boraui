@@ -18,6 +18,8 @@ export type HomeScreenProps = {
   onUndo?: DecisionDeckProps["onUndo"];
   /** Starts something new. */
   onAsk: ComposerProps["onSend"];
+  /** More for the composer: models, dictation, autonomy, folders or apps. */
+  composer?: Partial<Omit<ComposerProps, "onSend">>;
   onAgentsClick?: () => void;
   /** First ideas to click, such as "Prepare the weekly report". */
   ideas?: { label: string; agent: string; logo?: ReactNode; onClick: () => void }[];
@@ -27,7 +29,7 @@ export type HomeScreenProps = {
 };
 
 /** The first page of the day: what happened, what needs you, and room to ask for more. */
-export function HomeScreen({ greeting, agents, brief, decisions, onAnswer, onUndo, onAsk, onAgentsClick, ideas, brand, className }: HomeScreenProps) {
+export function HomeScreen({ greeting, agents, brief, decisions, onAnswer, onUndo, onAsk, composer, onAgentsClick, ideas, brand, className }: HomeScreenProps) {
   return (
     <>
       <style href="bora-home-screen" precedence="default">
@@ -37,7 +39,7 @@ export function HomeScreen({ greeting, agents, brief, decisions, onAnswer, onUnd
         <header><strong>{brand}</strong><AgentPresence agents={agents} max={3} onClick={onAgentsClick} /></header>
         <div className="bora-home__ask">
           <h2>{greeting}</h2>
-          <Composer onSend={onAsk} placeholder="What should we work on?" label="Ask your agents" />
+          <Composer placeholder="What should we work on?" label="Ask your agents" {...composer} onSend={onAsk} />
           {ideas && ideas.length > 0 && (
             <ul aria-label="Ideas">
               {ideas.map((idea) => <li key={idea.label}><button type="button" onClick={idea.onClick}>{idea.logo ?? <AgentMark name={idea.agent} size={22} label={null} />}{idea.label}</button></li>)}
