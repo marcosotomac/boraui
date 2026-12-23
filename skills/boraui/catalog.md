@@ -110,6 +110,7 @@ Read the reference of an item before using it.
 - [marker-text](references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke. **When:** Point at the exact words an agent found or doubts.
 - [source-tether](references/source-tether.md): Every claim holds a string to its source. Touch one end and the other answers. **When:** People need to check where each part of an answer came from.
 - [page-peel](references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot. **When:** Compare a before and an after that share their layout, like a page, a photo or a design.
+- [kite-progress](references/kite-progress.md): Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink. **When:** Something long is running and people want to feel its pace.
 - [focus-fan](references/focus-fan.md): A hand of cards that lifts your choice to the front. **When:** A handful of visual options deserve a closer look.
 - [reasoning-bloom](references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent. **When:** A voice or chat session needs an expressive presence.
 - [context-fold](references/context-fold.md): Fold the history of a conversation into a single memory. **When:** Explain when older messages become a summary.

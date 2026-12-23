@@ -680,6 +680,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   back={<img src="/after.png" alt="A launch plan in a table" />}
 />`,
     ["Drag anywhere on the sheet, or use the arrow keys.", "Both sheets are for looking at. Links and buttons inside them can’t be pressed."]),
+  doc("motion", "kite-progress", "Kite Progress", "Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink.", "Something long is running and people want to feel its pace.", "You don’t know how much is left. Use Shimmer Text.",
+    `<KiteProgress label="Bringing in 2,400 contacts" value={percent} detail="1,132 so far" />`,
+    ["It rests when paused, falls on an error and flies high when done.", "Use one at a time. A list of kites is hard to read."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

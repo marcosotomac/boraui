@@ -3152,6 +3152,38 @@
         "note": "How much of the sheet is peeled at first, from 0 to 100."
       }
     ],
+    "kite-progress": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is moving: \"Importing 2,400 contacts\"."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "number",
+        "note": "From 0 to 100."
+      },
+      {
+        "name": "status",
+        "optional": true,
+        "type": "\"running\" | \"paused\" | \"done\" | \"error\"",
+        "note": "The kite climbs while it runs, rests when paused, and falls on an error."
+      },
+      {
+        "name": "detail",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Under the string: what is left, or what went wrong."
+      },
+      {
+        "name": "hue",
+        "optional": true,
+        "type": "AgentHue",
+        "note": ""
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3551,6 +3583,7 @@
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
     "source-tether": "import { SourceTether } from \"@/components/boraui/source-tether\";",
     "page-peel": "import { PagePeel } from \"@/components/boraui/page-peel\";",
+    "kite-progress": "import { KiteProgress } from \"@/components/boraui/kite-progress\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

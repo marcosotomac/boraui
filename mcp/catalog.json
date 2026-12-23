@@ -1240,6 +1240,19 @@
       ]
     },
     {
+      "name": "kite-progress",
+      "title": "Kite Progress",
+      "kind": "motion",
+      "description": "Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink.",
+      "useWhen": "Something long is running and people want to feel its pace.",
+      "avoidWhen": "You don’t know how much is left. Use Shimmer Text.",
+      "files": [
+        "kite-progress",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",
