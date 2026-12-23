@@ -13,6 +13,7 @@ import "./catalog.css";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://boraui.pages.dev"),
   title: { default: "BoraUI", template: "%s | BoraUI" },
   description: "Open-source React components for AI agents and the apps around them.",
 };

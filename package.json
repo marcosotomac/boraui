@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "next dev",
     "build:site": "next build",
-    "start": "next start",
+    "deploy": "next build && wrangler pages deploy",
     "generate": "node scripts/generate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
