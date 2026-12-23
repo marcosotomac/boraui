@@ -174,6 +174,22 @@
       ]
     },
     {
+      "name": "focus-fan",
+      "type": "registry:component",
+      "title": "Focus Fan",
+      "description": "A hand of cards that lifts your choice to the front.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/focus-fan.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/focus-fan.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",

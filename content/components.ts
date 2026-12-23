@@ -85,6 +85,9 @@ export const components: ComponentDoc[] = [
     ["While loading it uses aria-disabled, not disabled, so keyboard focus stays.", "Loading also blocks form submission from that button.", "Accepts every native button prop. type defaults to \"button\"."]),
 
   // Motion
+  doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
+    `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
+    ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),
 
 
   doc("motion", "shimmer-text", "Shimmer Text", "A soft light passes over the text while something happens.", "Work is in progress and you can say what it is.", "Nothing is happening.",

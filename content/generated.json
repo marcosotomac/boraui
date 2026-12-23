@@ -332,6 +332,32 @@
         "note": "Icon before the label. An icon-only button also needs an aria-label."
       }
     ],
+    "focus-fan": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "{ id: string; label: string; face: ReactNode }[]",
+        "note": "A short set of non-interactive card faces, ideally three to five."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -366,6 +392,7 @@
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
+    "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
   }
