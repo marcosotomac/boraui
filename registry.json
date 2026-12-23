@@ -183,6 +183,25 @@
       ]
     },
     {
+      "name": "task-plan",
+      "type": "registry:component",
+      "title": "Task Plan",
+      "description": "The steps an agent intends to take, and how far it got.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/task-plan.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/task-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

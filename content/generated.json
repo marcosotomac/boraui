@@ -392,6 +392,20 @@
         "note": ""
       }
     ],
+    "task-plan": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "tasks",
+        "optional": false,
+        "type": "{ id: string; title: string; status: Status; note?: ReactNode }[]",
+        "note": "Keep each id stable while the plan changes."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -550,6 +564,7 @@
     "agent-fan": "import { AgentFan } from \"@/components/boraui/agent-fan\";",
     "tool-call": "import { ToolCall } from \"@/components/boraui/tool-call\";",
     "approval-card": "import { ApprovalCard } from \"@/components/boraui/approval-card\";",
+    "task-plan": "import { TaskPlan } from \"@/components/boraui/task-plan\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

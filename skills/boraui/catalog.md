@@ -17,6 +17,7 @@ Read the reference of an item before using it.
 - [agent-fan](references/agent-fan.md): Pick a specialist from a hand of character cards. **When:** Several agents can take the same request.
 - [tool-call](references/tool-call.md): One agent tool call in one line, with a live timer, input and output on demand, and retry. **When:** An agent runs a tool and people should be able to follow or inspect it.
 - [approval-card](references/approval-card.md): Asks a person before an agent acts, and recovers when the answer can't be saved. **When:** An agent is about to spend, send, publish, change or delete something.
+- [task-plan](references/task-plan.md): The steps an agent intends to take, and how far it got. **When:** The work has several steps worth following.
 - [agent-mark](references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood. **When:** Several agents appear and people should tell them apart at a glance.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 

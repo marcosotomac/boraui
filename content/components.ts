@@ -94,6 +94,14 @@ export const components: ComponentDoc[] = [
   onDeny={() => deny(run.id)}
 />`,
     ["A double click sends one answer. If the promise rejects, the card offers another try.", "After an answer, focus moves to the result, which is announced.", "The card is only the interface. Enforce the permission on the server."]),
+  doc("agents", "task-plan", "Task Plan", "The steps an agent intends to take, and how far it got.", "The work has several steps worth following.", "There is one step. Use Tool Call.",
+    `<TaskPlan
+  tasks={[
+    { id: "1", title: "Read the current page", status: "success" },
+    { id: "2", title: "Draft three headlines", status: "running" },
+    { id: "3", title: "Publish", status: "queued" },
+  ]}
+/>`),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
