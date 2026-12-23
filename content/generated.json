@@ -784,6 +784,26 @@
         "note": ""
       }
     ],
+    "app-logo": [
+      {
+        "name": "app",
+        "optional": false,
+        "type": "AppName",
+        "note": "The app or service."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Defaults to the app's name. Pass null when the name is written beside it."
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -905,6 +925,7 @@
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",
     "autonomy-dial": "import { AutonomyDial } from \"@/components/boraui/autonomy-dial\";",
     "run-replay": "import { RunReplay } from \"@/components/boraui/run-replay\";",
+    "app-logo": "import { AppLogo } from \"@/components/boraui/app-logo\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

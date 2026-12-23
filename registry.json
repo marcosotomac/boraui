@@ -419,6 +419,22 @@
       ]
     },
     {
+      "name": "app-logo",
+      "type": "registry:component",
+      "title": "App Logo",
+      "description": "The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/app-logo.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/app-logo.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",

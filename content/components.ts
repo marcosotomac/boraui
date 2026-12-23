@@ -199,6 +199,9 @@ export const components: ComponentDoc[] = [
   onEvent={(event) => showStateAt(event.id)}
 />`,
     ["On the timeline, arrow keys jump from event to event."]),
+  doc("agents", "app-logo", "App Logo", "The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.", "Naming the app where an agent reads or acts.", "It would suggest a partnership or an endorsement that doesn't exist.",
+    `<AppLogo app="gmail" size={24} />`,
+    ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "The vector files come from svgl, under the MIT license."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),
