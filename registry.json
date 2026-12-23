@@ -23,6 +23,89 @@
       ]
     },
     {
+      "name": "tool-input",
+      "type": "registry:component",
+      "title": "Tool Input",
+      "description": "A question with the tools it may use in plain sight. Each one opens its name when you turn it on.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/tool-input.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/tool-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pill-input",
+      "type": "registry:component",
+      "title": "Pill Input",
+      "description": "A small pill that opens when you write. What you send leaves with the wind.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pill-input.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pill-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:component",
+      "title": "Mention Input",
+      "description": "Write @ and call an app by its name. It drops into the tray and goes with the message.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mention-input.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mention-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:component",
+      "title": "Voice Input",
+      "description": "Type, or press the microphone and see your voice become words.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/voice-input.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/voice-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "depth-input",
+      "type": "registry:component",
+      "title": "Depth Input",
+      "description": "A question, and how deep the agent should go for the answer. The line sinks with it.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/depth-input.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/depth-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:component",
       "title": "Message",
@@ -35,6 +118,27 @@
           "path": "registry/boraui/message.tsx",
           "type": "registry:component",
           "target": "components/boraui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-answer",
+      "type": "registry:component",
+      "title": "Streaming Answer",
+      "description": "A whole answer from its first word: text, code and sources that arrive without jumps.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/code-block",
+        "marcosotomac/boraui/message",
+        "marcosotomac/boraui/sources"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/streaming-answer.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/streaming-answer.tsx"
         }
       ]
     },
@@ -306,6 +410,25 @@
           "path": "registry/boraui/hold-button.tsx",
           "type": "registry:component",
           "target": "components/boraui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-pocket",
+      "type": "registry:component",
+      "title": "Card Pocket",
+      "description": "The card of an agent, in its own pocket. The stitches fill as it spends.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/card-pocket.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/card-pocket.tsx"
         }
       ]
     },
@@ -752,6 +875,22 @@
           "path": "registry/boraui/segmented-control.tsx",
           "type": "registry:component",
           "target": "components/boraui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range Slider",
+      "description": "One value, six ways to feel it: a string, a wave, a tank, a bead, a ruler and stops.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/range-slider.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/range-slider.tsx"
         }
       ]
     },
@@ -1897,6 +2036,121 @@
       ]
     },
     {
+      "name": "blueprint-page",
+      "type": "registry:block",
+      "title": "Blueprint Page",
+      "description": "The first steps as a drawing of a plane. Each one adds a part, and the last one lets it fly.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/blueprint-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/blueprint-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-page",
+      "type": "registry:block",
+      "title": "Brand Page",
+      "description": "Brand rules you can touch: pull the logo, copy a color and write with the letters.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/brand-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/brand-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "customers-page",
+      "type": "registry:block",
+      "title": "Customers Page",
+      "description": "A wall of customers. Press one and it takes room to speak, while the others step aside.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/customers-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/customers-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "about-page",
+      "type": "registry:block",
+      "title": "About Page",
+      "description": "A company told with coins: the people roll in, turn around and take you through the years.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/about-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/about-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-letter-page",
+      "type": "registry:block",
+      "title": "Contact Letter Page",
+      "description": "Contact as a letter. It folds, gets its stamp and flies away while you watch.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/contact-letter-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/contact-letter-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-lines-page",
+      "type": "registry:block",
+      "title": "Contact Lines Page",
+      "description": "Contact as a switchboard. Take the plug to a line, and whoever is there picks up.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/contact-lines-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/contact-lines-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-hours-page",
+      "type": "registry:block",
+      "title": "Contact Hours Page",
+      "description": "Contact as a day. Move the sun and see who is awake to talk with you.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/contact-hours-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/contact-hours-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "sign-in-page",
       "type": "registry:block",
       "title": "Sign In Page",
@@ -2053,6 +2307,70 @@
           "path": "registry/boraui/marker-text.tsx",
           "type": "registry:component",
           "target": "components/boraui/marker-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preview-rail",
+      "type": "registry:component",
+      "title": "Preview Rail",
+      "description": "A row of small ticks. Move along it and each one shows you where it leads.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/preview-rail.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/preview-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture-blinds",
+      "type": "registry:component",
+      "title": "Picture Blinds",
+      "description": "Pictures as the slats of a blind. The one you touch opens and the others make room.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/picture-blinds.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/picture-blinds.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kite-gallery",
+      "type": "registry:component",
+      "title": "Kite Gallery",
+      "description": "A list of big names. The one you point at holds its picture by a string, like a kite.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/kite-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/kite-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pop-dock",
+      "type": "registry:component",
+      "title": "Pop Dock",
+      "description": "A dock that opens into what you asked for, and changes shape as you go from one to another.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pop-dock.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pop-dock.tsx"
         }
       ]
     },

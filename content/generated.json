@@ -92,6 +92,196 @@
         "note": ""
       }
     ],
+    "tool-input": [
+      {
+        "name": "tools",
+        "optional": false,
+        "type": "{ id: string; label: string; icon: ReactNode }[]",
+        "note": "What the agent may use for this question. Each one is a switch."
+      },
+      {
+        "name": "active",
+        "optional": false,
+        "type": "string[]",
+        "note": "The tools that are on."
+      },
+      {
+        "name": "onActiveChange",
+        "optional": false,
+        "type": "(active: string[]) => void",
+        "note": ""
+      },
+      {
+        "name": "models",
+        "optional": true,
+        "type": "{ options: { id: string; name: string; description?: string; logo?: ReactNode }[]; value: string; onChange: (id: string) => void }",
+        "note": "The model picker. Hidden without it."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(message: { text: string; tools: string[] }) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, the text comes back."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is on its way, so sending waits."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the field."
+      }
+    ],
+    "pill-input": [
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(text: string) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, the text comes back."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is on its way, so sending waits."
+      },
+      {
+        "name": "start",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Before the text, for example a button to attach or an Agent Mark."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the field."
+      }
+    ],
+    "mention-input": [
+      {
+        "name": "options",
+        "optional": false,
+        "type": "Mention[]",
+        "note": "The apps, files or agents that @ can call."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(message: { text: string; mentions: string[] }) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, everything comes back."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is on its way, so sending waits."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the field."
+      }
+    ],
+    "voice-input": [
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(text: string) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, the text comes back."
+      },
+      {
+        "name": "onListen",
+        "optional": false,
+        "type": "(heard: (text: string) => void, level: (volume: number) => void) => () => void",
+        "note": "Start listening with your own speech to text. Call heard with all the words so far and level with the volume from 0 to 1. Return a function that stops."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is on its way, so sending waits."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the field."
+      }
+    ],
+    "depth-input": [
+      {
+        "name": "depths",
+        "optional": false,
+        "type": "{ id: string; name: string; hint: string }[]",
+        "note": "From the quickest to the most careful. Three or four work best."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": "The depth in use."
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(message: { text: string; depth: string }) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, the text comes back."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is on its way, so sending waits."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the field."
+      }
+    ],
     "message": [
       {
         "name": "from",
@@ -164,6 +354,50 @@
         "optional": true,
         "type": "string",
         "note": "What went wrong. The text received so far stays visible."
+      }
+    ],
+    "streaming-answer": [
+      {
+        "name": "text",
+        "optional": false,
+        "type": "string",
+        "note": "The Markdown received so far: headings, lists, bold, code, links, and [1] for a source."
+      },
+      {
+        "name": "streaming",
+        "optional": true,
+        "type": "boolean",
+        "note": "More text is on its way."
+      },
+      {
+        "name": "sources",
+        "optional": true,
+        "type": "Source[]",
+        "note": "What the answer cites, in order. The list opens under it when the answer ends."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Who is speaking, for example an Agent Mark."
+      },
+      {
+        "name": "name",
+        "optional": true,
+        "type": "string",
+        "note": "The name beside the mark."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": "Adds a Try again action."
+      },
+      {
+        "name": "onRate",
+        "optional": true,
+        "type": "(rating: \"up\" | \"down\" | null, reason?: string) => void",
+        "note": "Adds a good and a bad face."
       }
     ],
     "conversation": [
@@ -674,6 +908,68 @@
         "optional": true,
         "type": "boolean",
         "note": ""
+      }
+    ],
+    "card-pocket": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "{ name: string; character?: AgentCharacter; hue?: AgentHue }",
+        "note": "Who the card belongs to."
+      },
+      {
+        "name": "last4",
+        "optional": false,
+        "type": "string",
+        "note": "The last digits, always in view."
+      },
+      {
+        "name": "details",
+        "optional": true,
+        "type": "{ label: string; value: string }[]",
+        "note": "Any other detail of the card, shown only while it is out: an expiry date, a rule, a team."
+      },
+      {
+        "name": "spent",
+        "optional": false,
+        "type": "number",
+        "note": "What it has spent, in the currency below."
+      },
+      {
+        "name": "limit",
+        "optional": false,
+        "type": "number",
+        "note": "What it may spend. The stitches of the pocket fill up as it gets closer."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": "ISO currency code."
+      },
+      {
+        "name": "period",
+        "optional": true,
+        "type": "string",
+        "note": "The period of the limit."
+      },
+      {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The logo of the bank or the network."
+      },
+      {
+        "name": "frozen",
+        "optional": true,
+        "type": "boolean",
+        "note": "Frozen cards stay in the pocket, without color."
+      },
+      {
+        "name": "onFreeze",
+        "optional": true,
+        "type": "(frozen: boolean) => void",
+        "note": "Adds a button to freeze the card and to bring it back."
       }
     ],
     "soft-send": [
@@ -1483,6 +1779,68 @@
         "name": "onChange",
         "optional": false,
         "type": "(value: Value) => void",
+        "note": ""
+      }
+    ],
+    "range-slider": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Shown above the slider, and its accessible name."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(value: number) => void",
+        "note": ""
+      },
+      {
+        "name": "min",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "variant",
+        "optional": true,
+        "type": "\"string\" | \"wave\" | \"tank\" | \"bead\" | \"ruler\" | \"stops\"",
+        "note": "string bends under your hand, wave moves like water, tank fills up, bead carries its value, ruler slides below a needle and stops snaps to names."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": "Turns the number into words, for the eye and for screen readers."
+      },
+      {
+        "name": "stops",
+        "optional": true,
+        "type": "string[]",
+        "note": "The names of the stops, one for each step. Only for the stops variant."
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
         "note": ""
       }
     ],
@@ -3662,6 +4020,356 @@
         "note": ""
       }
     ],
+    "blueprint-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "BlueprintStep[]",
+        "note": "Exactly six. Each one draws a part: body, wing, tail, wheels, cockpit and propeller."
+      },
+      {
+        "name": "done",
+        "optional": false,
+        "type": "string[]",
+        "note": "The steps already done."
+      },
+      {
+        "name": "onDoneChange",
+        "optional": false,
+        "type": "(done: string[]) => void",
+        "note": ""
+      },
+      {
+        "name": "pilot",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Who flies it. An Agent Mark looks good."
+      },
+      {
+        "name": "launchLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Words of the button when every part is there."
+      },
+      {
+        "name": "onLaunch",
+        "optional": true,
+        "type": "() => void",
+        "note": "Called when the plane leaves the ground."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "brand-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "logo",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The logo, drawn with currentColor. It fills the width it gets."
+      },
+      {
+        "name": "minWidth",
+        "optional": true,
+        "type": "number",
+        "note": "Width in pixels below which the logo is no longer clear."
+      },
+      {
+        "name": "colors",
+        "optional": false,
+        "type": "{ name: string; hex: string; note?: string }[]",
+        "note": "The colors, from the most used to the least. Pressing one copies it."
+      },
+      {
+        "name": "type",
+        "optional": false,
+        "type": "{ name: string; family?: string; sample: string }",
+        "note": "The voice of the letters. Visitors can write their own words in it."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "For example, buttons to download the files."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "customers-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "customers",
+        "optional": false,
+        "type": "CustomerStory[]",
+        "note": "Six to twelve. Use only words that they really said."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts open."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "about-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "people",
+        "optional": false,
+        "type": "{ id: string; name: string; role: string; face: ReactNode; back: string }[]",
+        "note": "Four to seven people. Each one is a coin with a face and a back."
+      },
+      {
+        "name": "years",
+        "optional": false,
+        "type": "{ year: string; title: string; text: string }[]",
+        "note": "The years that mattered. A coin rolls from one to the next."
+      },
+      {
+        "name": "numbers",
+        "optional": true,
+        "type": "{ value: string; label: string }[]",
+        "note": "A few numbers that are true."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "contact-letter-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "to",
+        "optional": false,
+        "type": "string",
+        "note": "Who the letter is for: \"Acme\"."
+      },
+      {
+        "name": "topics",
+        "optional": false,
+        "type": "{ id: string; label: string; icon: ReactNode }[]",
+        "note": "What people write about. Each one is a stamp."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(letter: ContactLetter) => void | Promise<void>",
+        "note": "Return a promise: if it rejects, the letter unfolds with every word in place."
+      },
+      {
+        "name": "reply",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What happens next, in one sentence."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "contact-lines-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "lines",
+        "optional": false,
+        "type": "ContactLine[]",
+        "note": "Four to eight ways to reach you."
+      },
+      {
+        "name": "defaultLine",
+        "optional": true,
+        "type": "string",
+        "note": "The line that starts connected."
+      },
+      {
+        "name": "onConnect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "contact-hours-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "people",
+        "optional": false,
+        "type": "ContactPerson[]",
+        "note": ""
+      },
+      {
+        "name": "visitor",
+        "optional": false,
+        "type": "{ city: string; utcOffset: number }",
+        "note": "Where the visitor is. Every hour is shown in this city."
+      },
+      {
+        "name": "day",
+        "optional": false,
+        "type": "string",
+        "note": "The day of the call, already written: \"Tuesday, January 12\"."
+      },
+      {
+        "name": "defaultHour",
+        "optional": true,
+        "type": "number",
+        "note": "The hour in view at first, in the city of the visitor."
+      },
+      {
+        "name": "onBook",
+        "optional": false,
+        "type": "(call: { person: string; hour: number }) => void | Promise<void>",
+        "note": "The hour is the one of the visitor, from 0 to 23.5. Return a promise to wait for it."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "sign-in-page": [
       {
         "name": "brand",
@@ -3984,6 +4692,110 @@
         "optional": true,
         "type": "boolean",
         "note": "Turn it off to leave the text clean, and on again to draw."
+      }
+    ],
+    "preview-rail": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "PreviewRailItem[]",
+        "note": "One tick for each place you can go."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": "Where the person is now."
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "orientation",
+        "optional": true,
+        "type": "\"vertical\" | \"horizontal\"",
+        "note": "A column at the side, or a row at the bottom."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name."
+      }
+    ],
+    "picture-blinds": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "PictureBlind[]",
+        "note": "Four to eight pictures. The titles stay in view, so keep them short."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts open."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when someone presses the picture that is already open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the group."
+      }
+    ],
+    "kite-gallery": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "KiteGalleryItem[]",
+        "note": "Works, places or people. Short titles look best."
+      },
+      {
+        "name": "defaultActive",
+        "optional": true,
+        "type": "string",
+        "note": "The one in the air at first."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when someone presses a title."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the list."
+      }
+    ],
+    "pop-dock": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "PopDockItem[]",
+        "note": "Three to six places, each with something small to do or to read."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts open. Closed without it."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name."
       }
     ],
     "source-tether": [
@@ -4428,7 +5240,13 @@
   },
   "imports": {
     "composer": "import { Composer } from \"@/components/boraui/composer\";",
+    "tool-input": "import { ToolInput } from \"@/components/boraui/tool-input\";",
+    "pill-input": "import { PillInput } from \"@/components/boraui/pill-input\";",
+    "mention-input": "import { MentionInput } from \"@/components/boraui/mention-input\";",
+    "voice-input": "import { VoiceInput } from \"@/components/boraui/voice-input\";",
+    "depth-input": "import { DepthInput } from \"@/components/boraui/depth-input\";",
     "message": "import { Message } from \"@/components/boraui/message\";",
+    "streaming-answer": "import { StreamingAnswer } from \"@/components/boraui/streaming-answer\";",
     "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
@@ -4444,6 +5262,7 @@
     "file-diff": "import { FileDiff } from \"@/components/boraui/file-diff\";",
     "agent-room": "import { AgentRoom } from \"@/components/boraui/agent-room\";",
     "hold-button": "import { HoldButton } from \"@/components/boraui/hold-button\";",
+    "card-pocket": "import { CardPocket } from \"@/components/boraui/card-pocket\";",
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-flock": "import { AgentFlock } from \"@/components/boraui/agent-flock\";",
     "agent-watch": "import { AgentWatch } from \"@/components/boraui/agent-watch\";",
@@ -4468,6 +5287,7 @@
     "text-field": "import { TextField } from \"@/components/boraui/text-field\";",
     "switch": "import { Switch } from \"@/components/boraui/switch\";",
     "segmented-control": "import { SegmentedControl } from \"@/components/boraui/segmented-control\";",
+    "range-slider": "import { RangeSlider } from \"@/components/boraui/range-slider\";",
     "menu": "import { Menu } from \"@/components/boraui/menu\";",
     "command-menu": "import { CommandMenu } from \"@/components/boraui/command-menu\";",
     "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
@@ -4524,6 +5344,13 @@
     "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
     "pricing-page": "import { PricingPage } from \"@/components/boraui/pricing-page\";",
     "changelog-page": "import { ChangelogPage } from \"@/components/boraui/changelog-page\";",
+    "blueprint-page": "import { BlueprintPage } from \"@/components/boraui/blueprint-page\";",
+    "brand-page": "import { BrandPage } from \"@/components/boraui/brand-page\";",
+    "customers-page": "import { CustomersPage } from \"@/components/boraui/customers-page\";",
+    "about-page": "import { AboutPage } from \"@/components/boraui/about-page\";",
+    "contact-letter-page": "import { ContactLetterPage } from \"@/components/boraui/contact-letter-page\";",
+    "contact-lines-page": "import { ContactLinesPage } from \"@/components/boraui/contact-lines-page\";",
+    "contact-hours-page": "import { ContactHoursPage } from \"@/components/boraui/contact-hours-page\";",
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
@@ -4533,6 +5360,10 @@
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
+    "preview-rail": "import { PreviewRail } from \"@/components/boraui/preview-rail\";",
+    "picture-blinds": "import { PictureBlinds } from \"@/components/boraui/picture-blinds\";",
+    "kite-gallery": "import { KiteGallery } from \"@/components/boraui/kite-gallery\";",
+    "pop-dock": "import { PopDock } from \"@/components/boraui/pop-dock\";",
     "source-tether": "import { SourceTether } from \"@/components/boraui/source-tether\";",
     "page-peel": "import { PagePeel } from \"@/components/boraui/page-peel\";",
     "kite-progress": "import { KiteProgress } from \"@/components/boraui/kite-progress\";",

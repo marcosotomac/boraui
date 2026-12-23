@@ -5,7 +5,13 @@ Read the reference of an item before using it.
 ## Chat
 
 - [composer](references/composer.md): Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way. **When:** People write to an assistant or to each other.
+- [tool-input](references/tool-input.md): A question with the tools it may use in plain sight. Each one opens its name when you turn it on. **When:** The person decides, on each message, if the agent can search or run code.
+- [pill-input](references/pill-input.md): A small pill that opens when you write. What you send leaves with the wind. **When:** A quick message in a corner, a widget or the end of a page.
+- [mention-input](references/mention-input.md): Write @ and call an app by its name. It drops into the tray and goes with the message. **When:** A message can bring in apps, files or other agents.
+- [voice-input](references/voice-input.md): Type, or press the microphone and see your voice become words. **When:** People can say what they need, then correct it before sending.
+- [depth-input](references/depth-input.md): A question, and how deep the agent should go for the answer. The line sinks with it. **When:** A longer answer costs time or money, and the person should choose.
 - [message](references/message.md): One chat message with a face: retry it, compare the versions and say what was wrong. **When:** Showing what a person or an assistant wrote.
+- [streaming-answer](references/streaming-answer.md): A whole answer from its first word: text, code and sources that arrive without jumps. **When:** Showing a Markdown answer while a model writes it.
 - [conversation](references/conversation.md): A transcript that follows new text, lets people read in peace, and ties a knot at every question. **When:** Messages arrive while people read.
 - [reasoning](references/reasoning.md): A tangle while it thinks. It pulls straight and ties a bow when the answer is clear. **When:** The model spends time reasoning before it answers.
 - [sources](references/sources.md): Citations that show the exact words behind a claim, and a pile of sources that opens. **When:** An answer relies on documents or web pages.
@@ -24,6 +30,7 @@ Read the reference of an item before using it.
 - [file-diff](references/file-diff.md): What changed in a file, from a unified diff. **When:** An agent edited text or code.
 - [agent-room](references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward. **When:** People should feel that several agents are working together for them.
 - [hold-button](references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go. **When:** One deliberate action can't be undone, such as deleting or publishing.
+- [card-pocket](references/card-pocket.md): The card of an agent, in its own pocket. The stitches fill as it spends. **When:** An agent can pay on its own, with a limit.
 - [soft-send](references/soft-send.md): An agent's action drifts away slowly enough for you to catch it. **When:** An agent may act without asking, but a person should be able to stop it.
 - [agent-flock](references/agent-flock.md): A lead and its helpers, flying in formation. Open it and each one lands beside its task. **When:** One agent hands parts of a job to others, and the place is small.
 - [agent-watch](references/agent-watch.md): One agent kept in view while you do something else. Each finished step ties a bow on its tail. **When:** An agent works for minutes and may need a yes in the middle.
@@ -51,6 +58,7 @@ Read the reference of an item before using it.
 - [text-field](references/text-field.md): A labeled input whose error unfolds without a jump. **When:** Asking for a short text or number.
 - [switch](references/switch.md): A setting that is on or off. **When:** The change applies on its own.
 - [segmented-control](references/segmented-control.md): Two to five options with a pill that slides between them. **When:** Switching a view or a period.
+- [range-slider](references/range-slider.md): One value, six ways to feel it: a string, a wave, a tank, a bead, a ruler and stops. **When:** Choosing an amount where the feeling matters as much as the number.
 - [menu](references/menu.md): Actions or a single choice, opened from a button. **When:** There are several actions on one thing, or a choice like the model.
 - [command-menu](references/command-menu.md): Search every action from the keyboard. **When:** The app has many places or actions and frequent users.
 - [dialog](references/dialog.md): A focused question or a short form above the page. **When:** People must finish or cancel before going on.
@@ -116,6 +124,13 @@ Read the reference of an item before using it.
 - [launch-page](references/launch-page.md): A product page that lasts one night. It starts under the moon, and scrolling takes you to the morning with the work done. **When:** Presenting an AI product to new people.
 - [pricing-page](references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it. **When:** What people pay depends on how much they use.
 - [changelog-page](references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off. **When:** People come back to see what is new.
+- [blueprint-page](references/blueprint-page.md): The first steps as a drawing of a plane. Each one adds a part, and the last one lets it fly. **When:** New people have a few things to do before the product works.
+- [brand-page](references/brand-page.md): Brand rules you can touch: pull the logo, copy a color and write with the letters. **When:** Press, partners or your own team use your brand.
+- [customers-page](references/customers-page.md): A wall of customers. Press one and it takes room to speak, while the others step aside. **When:** You have six or more customers with something to say.
+- [about-page](references/about-page.md): A company told with coins: the people roll in, turn around and take you through the years. **When:** People want to know who is behind the product.
+- [contact-letter-page](references/contact-letter-page.md): Contact as a letter. It folds, gets its stamp and flies away while you watch. **When:** People write to you once, and a person will answer.
+- [contact-lines-page](references/contact-lines-page.md): Contact as a switchboard. Take the plug to a line, and whoever is there picks up. **When:** There are several ways to reach you, each with its own person.
+- [contact-hours-page](references/contact-hours-page.md): Contact as a day. Move the sun and see who is awake to talk with you. **When:** Your team lives in different cities and people book a call.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
 - [story-page](references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it. **When:** A real customer has results you can measure.
 - [compare-page](references/compare-page.md): The same job done two ways against one clock that people can wind back and forth. **When:** People are choosing between you and what they do today.
@@ -128,6 +143,10 @@ Read the reference of an item before using it.
 - [rewrite-text](references/rewrite-text.md): One version of a text becomes the next in front of you, word by word. **When:** An agent rewrites something people already read, so they can see what stayed.
 - [drift-list](references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave. **When:** A queue or a ranking changes while people look at it.
 - [marker-text](references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke. **When:** Point at the exact words an agent found or doubts.
+- [preview-rail](references/preview-rail.md): A row of small ticks. Move along it and each one shows you where it leads. **When:** Many places to go and little room, such as the edge of a canvas.
+- [picture-blinds](references/picture-blinds.md): Pictures as the slats of a blind. The one you touch opens and the others make room. **When:** Showing four to seven places or works with a picture each.
+- [kite-gallery](references/kite-gallery.md): A list of big names. The one you point at holds its picture by a string, like a kite. **When:** Showing works, places or people by their name first.
+- [pop-dock](references/pop-dock.md): A dock that opens into what you asked for, and changes shape as you go from one to another. **When:** A few quick panels that are always at hand.
 - [source-tether](references/source-tether.md): Every claim holds a string to its source. Touch one end and the other answers. **When:** People need to check where each part of an answer came from.
 - [page-peel](references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot. **When:** Compare a before and an after that share their layout, like a page, a photo or a design.
 - [kite-progress](references/kite-progress.md): Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink. **When:** Something long is running and people want to feel its pace.

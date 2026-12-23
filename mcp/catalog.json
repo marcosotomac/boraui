@@ -15,6 +15,62 @@
       ]
     },
     {
+      "name": "tool-input",
+      "title": "Tool Input",
+      "kind": "chat",
+      "description": "A question with the tools it may use in plain sight. Each one opens its name when you turn it on.",
+      "useWhen": "The person decides, on each message, if the agent can search or run code.",
+      "avoidWhen": "The tools never change. Use Composer.",
+      "files": [
+        "tool-input",
+        "menu"
+      ]
+    },
+    {
+      "name": "pill-input",
+      "title": "Pill Input",
+      "kind": "chat",
+      "description": "A small pill that opens when you write. What you send leaves with the wind.",
+      "useWhen": "A quick message in a corner, a widget or the end of a page.",
+      "avoidWhen": "People write long questions with files. Use Composer.",
+      "files": [
+        "pill-input"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "title": "Mention Input",
+      "kind": "chat",
+      "description": "Write @ and call an app by its name. It drops into the tray and goes with the message.",
+      "useWhen": "A message can bring in apps, files or other agents.",
+      "avoidWhen": "There are only two or three choices. Use Tool Input.",
+      "files": [
+        "mention-input"
+      ]
+    },
+    {
+      "name": "voice-input",
+      "title": "Voice Input",
+      "kind": "chat",
+      "description": "Type, or press the microphone and see your voice become words.",
+      "useWhen": "People can say what they need, then correct it before sending.",
+      "avoidWhen": "It is a live spoken conversation. This one only writes what it hears.",
+      "files": [
+        "voice-input"
+      ]
+    },
+    {
+      "name": "depth-input",
+      "title": "Depth Input",
+      "kind": "chat",
+      "description": "A question, and how deep the agent should go for the answer. The line sinks with it.",
+      "useWhen": "A longer answer costs time or money, and the person should choose.",
+      "avoidWhen": "The agent decides on its own how long to think.",
+      "files": [
+        "depth-input"
+      ]
+    },
+    {
       "name": "message",
       "title": "Message",
       "kind": "chat",
@@ -23,6 +79,20 @@
       "avoidWhen": "It is what the agent did. Use Tool Call.",
       "files": [
         "message"
+      ]
+    },
+    {
+      "name": "streaming-answer",
+      "title": "Streaming Answer",
+      "kind": "chat",
+      "description": "A whole answer from its first word: text, code and sources that arrive without jumps.",
+      "useWhen": "Showing a Markdown answer while a model writes it.",
+      "avoidWhen": "You want to lay out each part yourself. Use Message.",
+      "files": [
+        "streaming-answer",
+        "code-block",
+        "message",
+        "sources"
       ]
     },
     {
@@ -205,6 +275,19 @@
       "avoidWhen": "The action is routine or can be undone. Use Button, or Soft Send.",
       "files": [
         "hold-button"
+      ]
+    },
+    {
+      "name": "card-pocket",
+      "title": "Card Pocket",
+      "kind": "agents",
+      "description": "The card of an agent, in its own pocket. The stitches fill as it spends.",
+      "useWhen": "An agent can pay on its own, with a limit.",
+      "avoidWhen": "You compare what many agents spend. Use Data Table.",
+      "files": [
+        "card-pocket",
+        "agent-mark",
+        "status-icon"
       ]
     },
     {
@@ -510,6 +593,17 @@
       "avoidWhen": "Options are long or many. Use Menu.",
       "files": [
         "segmented-control"
+      ]
+    },
+    {
+      "name": "range-slider",
+      "title": "Range Slider",
+      "kind": "app",
+      "description": "One value, six ways to feel it: a string, a wave, a tank, a bead, a ruler and stops.",
+      "useWhen": "Choosing an amount where the feeling matters as much as the number.",
+      "avoidWhen": "People know the exact number. Use Text Field.",
+      "files": [
+        "range-slider"
       ]
     },
     {
@@ -1405,6 +1499,85 @@
       ]
     },
     {
+      "name": "blueprint-page",
+      "title": "Blueprint Page",
+      "kind": "pages",
+      "description": "The first steps as a drawing of a plane. Each one adds a part, and the last one lets it fly.",
+      "useWhen": "New people have a few things to do before the product works.",
+      "avoidWhen": "There are more than six steps. Use Onboarding.",
+      "files": [
+        "blueprint-page"
+      ]
+    },
+    {
+      "name": "brand-page",
+      "title": "Brand Page",
+      "kind": "pages",
+      "description": "Brand rules you can touch: pull the logo, copy a color and write with the letters.",
+      "useWhen": "Press, partners or your own team use your brand.",
+      "avoidWhen": "You document components. Use a design system site.",
+      "files": [
+        "brand-page"
+      ]
+    },
+    {
+      "name": "customers-page",
+      "title": "Customers Page",
+      "kind": "pages",
+      "description": "A wall of customers. Press one and it takes room to speak, while the others step aside.",
+      "useWhen": "You have six or more customers with something to say.",
+      "avoidWhen": "You have one great story. Use Story Page.",
+      "files": [
+        "customers-page"
+      ]
+    },
+    {
+      "name": "about-page",
+      "title": "About Page",
+      "kind": "pages",
+      "description": "A company told with coins: the people roll in, turn around and take you through the years.",
+      "useWhen": "People want to know who is behind the product.",
+      "avoidWhen": "The team is large. Show a few people and link to the rest.",
+      "files": [
+        "about-page"
+      ]
+    },
+    {
+      "name": "contact-letter-page",
+      "title": "Contact Letter Page",
+      "kind": "pages",
+      "description": "Contact as a letter. It folds, gets its stamp and flies away while you watch.",
+      "useWhen": "People write to you once, and a person will answer.",
+      "avoidWhen": "They need an answer right now. Use Contact Lines Page.",
+      "files": [
+        "contact-letter-page"
+      ]
+    },
+    {
+      "name": "contact-lines-page",
+      "title": "Contact Lines Page",
+      "kind": "pages",
+      "description": "Contact as a switchboard. Take the plug to a line, and whoever is there picks up.",
+      "useWhen": "There are several ways to reach you, each with its own person.",
+      "avoidWhen": "There is only one way. Use a link.",
+      "files": [
+        "contact-lines-page"
+      ]
+    },
+    {
+      "name": "contact-hours-page",
+      "title": "Contact Hours Page",
+      "kind": "pages",
+      "description": "Contact as a day. Move the sun and see who is awake to talk with you.",
+      "useWhen": "Your team lives in different cities and people book a call.",
+      "avoidWhen": "Everyone keeps the same hours. Use a list of free hours.",
+      "files": [
+        "contact-hours-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "sign-in-page",
       "title": "Sign In Page",
       "kind": "pages",
@@ -1514,6 +1687,50 @@
       "avoidWhen": "Most of the text matters. Write a summary.",
       "files": [
         "marker-text"
+      ]
+    },
+    {
+      "name": "preview-rail",
+      "title": "Preview Rail",
+      "kind": "motion",
+      "description": "A row of small ticks. Move along it and each one shows you where it leads.",
+      "useWhen": "Many places to go and little room, such as the edge of a canvas.",
+      "avoidWhen": "There are fewer than four. Use Wind Tabs.",
+      "files": [
+        "preview-rail"
+      ]
+    },
+    {
+      "name": "picture-blinds",
+      "title": "Picture Blinds",
+      "kind": "motion",
+      "description": "Pictures as the slats of a blind. The one you touch opens and the others make room.",
+      "useWhen": "Showing four to seven places or works with a picture each.",
+      "avoidWhen": "People need to compare them side by side.",
+      "files": [
+        "picture-blinds"
+      ]
+    },
+    {
+      "name": "kite-gallery",
+      "title": "Kite Gallery",
+      "kind": "motion",
+      "description": "A list of big names. The one you point at holds its picture by a string, like a kite.",
+      "useWhen": "Showing works, places or people by their name first.",
+      "avoidWhen": "The picture matters more than the name. Use Picture Blinds.",
+      "files": [
+        "kite-gallery"
+      ]
+    },
+    {
+      "name": "pop-dock",
+      "title": "Pop Dock",
+      "kind": "motion",
+      "description": "A dock that opens into what you asked for, and changes shape as you go from one to another.",
+      "useWhen": "A few quick panels that are always at hand.",
+      "avoidWhen": "The panels are full pages. Use App Shell.",
+      "files": [
+        "pop-dock"
       ]
     },
     {

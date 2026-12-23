@@ -9,7 +9,13 @@ MCP server: `npx -y github:marcosotomac/boraui`
 ## Chat
 
 - [Composer](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/composer.md): Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way.
+- [Tool Input](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tool-input.md): A question with the tools it may use in plain sight. Each one opens its name when you turn it on.
+- [Pill Input](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/pill-input.md): A small pill that opens when you write. What you send leaves with the wind.
+- [Mention Input](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mention-input.md): Write @ and call an app by its name. It drops into the tray and goes with the message.
+- [Voice Input](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/voice-input.md): Type, or press the microphone and see your voice become words.
+- [Depth Input](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/depth-input.md): A question, and how deep the agent should go for the answer. The line sinks with it.
 - [Message](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/message.md): One chat message with a face: retry it, compare the versions and say what was wrong.
+- [Streaming Answer](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/streaming-answer.md): A whole answer from its first word: text, code and sources that arrive without jumps.
 - [Conversation](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/conversation.md): A transcript that follows new text, lets people read in peace, and ties a knot at every question.
 - [Reasoning](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning.md): A tangle while it thinks. It pulls straight and ties a bow when the answer is clear.
 - [Sources](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sources.md): Citations that show the exact words behind a claim, and a pile of sources that opens.
@@ -28,6 +34,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [File Diff](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-diff.md): What changed in a file, from a unified diff.
 - [Agent Room](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward.
 - [Hold Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.
+- [Card Pocket](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/card-pocket.md): The card of an agent, in its own pocket. The stitches fill as it spends.
 - [Soft Send](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/soft-send.md): An agent's action drifts away slowly enough for you to catch it.
 - [Agent Flock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-flock.md): A lead and its helpers, flying in formation. Open it and each one lands beside its task.
 - [Agent Watch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-watch.md): One agent kept in view while you do something else. Each finished step ties a bow on its tail.
@@ -55,6 +62,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Text Field](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-field.md): A labeled input whose error unfolds without a jump.
 - [Switch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/switch.md): A setting that is on or off.
 - [Segmented Control](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/segmented-control.md): Two to five options with a pill that slides between them.
+- [Range Slider](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/range-slider.md): One value, six ways to feel it: a string, a wave, a tank, a bead, a ruler and stops.
 - [Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/menu.md): Actions or a single choice, opened from a button.
 - [Command Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/command-menu.md): Search every action from the keyboard.
 - [Dialog](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dialog.md): A focused question or a short form above the page.
@@ -120,6 +128,13 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Launch Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/launch-page.md): A product page that lasts one night. It starts under the moon, and scrolling takes you to the morning with the work done.
 - [Pricing Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it.
 - [Changelog Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off.
+- [Blueprint Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/blueprint-page.md): The first steps as a drawing of a plane. Each one adds a part, and the last one lets it fly.
+- [Brand Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/brand-page.md): Brand rules you can touch: pull the logo, copy a color and write with the letters.
+- [Customers Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/customers-page.md): A wall of customers. Press one and it takes room to speak, while the others step aside.
+- [About Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/about-page.md): A company told with coins: the people roll in, turn around and take you through the years.
+- [Contact Letter Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/contact-letter-page.md): Contact as a letter. It folds, gets its stamp and flies away while you watch.
+- [Contact Lines Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/contact-lines-page.md): Contact as a switchboard. Take the plug to a line, and whoever is there picks up.
+- [Contact Hours Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/contact-hours-page.md): Contact as a day. Move the sun and see who is awake to talk with you.
 - [Sign In Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password.
 - [Story Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it.
 - [Compare Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/compare-page.md): The same job done two ways against one clock that people can wind back and forth.
@@ -132,6 +147,10 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Rewrite Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rewrite-text.md): One version of a text becomes the next in front of you, word by word.
 - [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Marker Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke.
+- [Preview Rail](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/preview-rail.md): A row of small ticks. Move along it and each one shows you where it leads.
+- [Picture Blinds](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/picture-blinds.md): Pictures as the slats of a blind. The one you touch opens and the others make room.
+- [Kite Gallery](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/kite-gallery.md): A list of big names. The one you point at holds its picture by a string, like a kite.
+- [Pop Dock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/pop-dock.md): A dock that opens into what you asked for, and changes shape as you go from one to another.
 - [Source Tether](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-tether.md): Every claim holds a string to its source. Touch one end and the other answers.
 - [Page Peel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.
 - [Kite Progress](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/kite-progress.md): Progress as a kite on a string. Every step forward lifts it, and a stall lets it sink.

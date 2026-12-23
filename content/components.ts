@@ -42,6 +42,50 @@ export const components: ComponentDoc[] = [
   apps={{ logos: connected, onClick: openApps }}
 />`,
     ["Only onSend is required. Each part shows up when you pass its data.", "Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn’t send.", "The draft clears at once. A failed send restores it if nobody typed in the meantime.", "onDictate never touches the microphone. Connect it to your own speech to text."]),
+  doc("chat", "tool-input", "Tool Input", "A question with the tools it may use in plain sight. Each one opens its name when you turn it on.", "The person decides, on each message, if the agent can search or run code.", "The tools never change. Use Composer.",
+    `<ToolInput
+  tools={[{ id: "web", label: "Search", icon: <AgentIcon name="retrieve" size={18} /> }]}
+  active={active}
+  onActiveChange={setActive}
+  models={{ options: models, value: model, onChange: setModel }}
+  onSend={({ text, tools }) => ask(text, tools)}
+/>`,
+    ["Every tool is a real toggle button, with its name for screen readers even when only the icon shows.", "Enter sends and Shift Enter adds a line. A failed send gives the text back."]),
+  doc("chat", "pill-input", "Pill Input", "A small pill that opens when you write. What you send leaves with the wind.", "A quick message in a corner, a widget or the end of a page.", "People write long questions with files. Use Composer.",
+    `<PillInput
+  start={<AgentMark name="Support" size={26} label={null} />}
+  placeholder="Write to Support"
+  onSend={send}
+/>`,
+    ["The text flies above the pill, so leave about 100 pixels free there.", "With reduced motion the message simply leaves.", "A failed send gives the text back."]),
+  doc("chat", "mention-input", "Mention Input", "Write @ and call an app by its name. It drops into the tray and goes with the message.", "A message can bring in apps, files or other agents.", "There are only two or three choices. Use Tool Input.",
+    `<MentionInput
+  options={[
+    { id: "gmail", name: "Gmail", description: "Reads and drafts email", logo: <AppLogo app="gmail" size={20} label={null} /> },
+  ]}
+  onSend={({ text, mentions }) => ask(text, mentions)}
+/>`,
+    ["Arrows move through the list, Enter or Tab picks and Escape closes it.", "Erasing the name from the text takes the app out of the tray.", "Give each option a different name."]),
+  doc("chat", "voice-input", "Voice Input", "Type, or press the microphone and see your voice become words.", "People can say what they need, then correct it before sending.", "It is a live spoken conversation. This one only writes what it hears.",
+    `<VoiceInput
+  onListen={(heard, level) => {
+    const session = startSpeechToText({ onText: heard, onVolume: level });
+    return () => session.stop();
+  }}
+  onSend={send}
+/>`,
+    ["It never touches the microphone. Bring your own speech to text and call heard and level.", "What was already written stays, and the voice is added after it.", "Escape or the button stops listening. Nothing is sent on its own."]),
+  doc("chat", "depth-input", "Depth Input", "A question, and how deep the agent should go for the answer. The line sinks with it.", "A longer answer costs time or money, and the person should choose.", "The agent decides on its own how long to think.",
+    `<DepthInput
+  depths={[
+    { id: "quick", name: "Quick", hint: "A few seconds" },
+    { id: "deep", name: "Deep", hint: "10 min, about $0.40" },
+  ]}
+  value={depth}
+  onChange={setDepth}
+  onSend={({ text, depth }) => ask(text, depth)}
+/>`,
+    ["The depths are real radio buttons, so the arrows change them.", "Say in each hint what it costs, in time or in money."]),
   doc("chat", "message", "Message", "One chat message with a face: retry it, compare the versions and say what was wrong.", "Showing what a person or an assistant wrote.", "It is what the agent did. Use Tool Call.",
     `<Message
   from="assistant"
@@ -57,6 +101,16 @@ export const components: ComponentDoc[] = [
   <Markdown>{text}</Markdown>
 </Message>`,
     ["Actions wait until the answer ends, so nothing moves under the pointer.", "A bad vote opens the reasons, and onRate is called again with the one they pick.", "Only from and children are required. Each part shows up when you pass its data."]),
+  doc("chat", "streaming-answer", "Streaming Answer", "A whole answer from its first word: text, code and sources that arrive without jumps.", "Showing a Markdown answer while a model writes it.", "You want to lay out each part yourself. Use Message.",
+    `<StreamingAnswer
+  mark={<AgentMark name="Researcher" size={30} label={null} />}
+  name="Researcher"
+  text={text}
+  streaming={streaming}
+  sources={sources}
+  onRetry={regenerate}
+/>`,
+    ["Pass all the text so far, not only the new piece.", "Marks that are still open, such as half a bold or a code block, never show as raw signs.", "[1] in the text becomes a citation of the first source."]),
   doc("chat", "conversation", "Conversation", "A transcript that follows new text, lets people read in peace, and ties a knot at every question.", "Messages arrive while people read.", "The list doesn't grow. Use a normal scroll area.",
     `<Conversation trail busy={streaming} jumpKey={lastUserMessage.id}>
   {messages.map((message) => <Message key={message.id} {...message} />)}
@@ -174,6 +228,17 @@ export const components: ComponentDoc[] = [
   Delete 3 backups
 </HoldButton>`,
     ["Space and Enter work too, by holding the key.", "Screen readers and voice control, which can only click, confirm with a second click."]),
+  doc("agents", "card-pocket", "Card Pocket", "The card of an agent, in its own pocket. The stitches fill as it spends.", "An agent can pay on its own, with a limit.", "You compare what many agents spend. Use Data Table.",
+    `<CardPocket
+  agent={{ name: "Researcher", character: "peaks" }}
+  last4="4821"
+  spent={128.5}
+  limit={200}
+  details={[{ label: "Expires", value: "08/29" }]}
+  frozen={frozen}
+  onFreeze={setFrozen}
+/>`,
+    ["Pass only the last four digits. Never send the full number to the browser.", "The spend is also written, so the stitches are never the only way to read it."]),
   doc("agents", "soft-send", "Soft Send", "An agent's action drifts away slowly enough for you to catch it.", "An agent may act without asking, but a person should be able to stop it.", "It needs an explicit yes. Use Approval Card.",
     `<SoftSend
   agent="Support"
@@ -334,6 +399,17 @@ export const components: ComponentDoc[] = [
   value={period}
   onChange={setPeriod}
 />`),
+  doc("app", "range-slider", "Range Slider", "One value, six ways to feel it: a string, a wave, a tank, a bead, a ruler and stops.", "Choosing an amount where the feeling matters as much as the number.", "People know the exact number. Use Text Field.",
+    `<RangeSlider
+  variant="tank"
+  label="Monthly budget"
+  max={500}
+  step={10}
+  format={(value) => "$" + value}
+  value={budget}
+  onChange={setBudget}
+/>`,
+    ["Below there is always a native range input, so keys, touch and screen readers work the same in the six.", "format is also what a screen reader says.", "Use stops when each step has a name."]),
   doc("app", "menu", "Menu", "Actions or a single choice, opened from a button.", "There are several actions on one thing, or a choice like the model.", "There are more than about ten items. Use Command Menu.",
     `<Menu
   trigger="Sonnet"
@@ -783,6 +859,70 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("pages", "changelog-page", "Changelog Page", "What changed, told by who shipped it, with a bookmark where the reader left off.", "People come back to see what is new.", "It is one announcement. Use a toast or a post.",
     `<ChangelogPage title="New in Acme" releases={releases} lastSeenId={visitor.lastRelease} />`,
     ["It contains the h1 of the page.", "Save the id of the first release when someone visits, and pass it as lastSeenId the next time.", "Put a working piece of the change in demo, not a picture of it."]),
+  doc("pages", "blueprint-page", "Blueprint Page", "The first steps as a drawing of a plane. Each one adds a part, and the last one lets it fly.", "New people have a few things to do before the product works.", "There are more than six steps. Use Onboarding.",
+    `<BlueprintPage
+  title="Six small steps, and it flies"
+  steps={[{ id: "mail", title: "Connect your email", logo: <AppLogo app="gmail" size={22} label={null} /> }]}
+  done={done}
+  onDoneChange={setDone}
+  pilot={<AgentMark name="Pilot" size={60} label={null} />}
+  onLaunch={openWorkspace}
+/>`,
+    ["The plane has six parts, so pass six steps. They can be done in any order.", "The steps are checkboxes. The drawing is decoration, and the count is said out loud."]),
+  doc("pages", "brand-page", "Brand Page", "Brand rules you can touch: pull the logo, copy a color and write with the letters.", "Press, partners or your own team use your brand.", "You document components. Use a design system site.",
+    `<BrandPage
+  title="Take our name, treat it well"
+  logo={<Logo />}
+  minWidth={72}
+  colors={[{ name: "Night", hex: "#14293d", note: "Most of the page" }]}
+  type={{ name: "Geist", sample: "Write me something" }}
+/>`,
+    ["Draw the logo with currentColor and a viewBox, so that it can take any size.", "Colors need six digits. The page picks dark or light text for each one."]),
+  doc("pages", "customers-page", "Customers Page", "A wall of customers. Press one and it takes room to speak, while the others step aside.", "You have six or more customers with something to say.", "You have one great story. Use Story Page.",
+    `<CustomersPage
+  title="They do the work"
+  customers={[{ id: "miga", name: "Miga", logo: <MigaLogo />, quote: "Now I bake.", person: "Rosa Pinto", role: "Baker", result: "2 h", resultLabel: "more sleep" }]}
+/>`,
+    ["Use real words and real logos, with permission.", "Only the open tile is in the page for screen readers, and its button says that it is open."]),
+  doc("pages", "about-page", "About Page", "A company told with coins: the people roll in, turn around and take you through the years.", "People want to know who is behind the product.", "The team is large. Show a few people and link to the rest.",
+    `<AboutPage
+  title="A small company with a long memory"
+  people={[{ id: "ana", name: "Ana", role: "Customer care", face: <AgentMark name="Ana" size={80} label={null} />, back: "Answers letters by hand" }]}
+  years={[{ year: "2021", title: "A bakery asked for help", text: "It began on a weekend." }]}
+/>`,
+    ["A photo also works as the face of a coin.", "Keep the back of a coin under six words.", "The years are radio buttons, so the arrows roll the coin."]),
+  doc("pages", "contact-letter-page", "Contact Letter Page", "Contact as a letter. It folds, gets its stamp and flies away while you watch.", "People write to you once, and a person will answer.", "They need an answer right now. Use Contact Lines Page.",
+    `<ContactLetterPage
+  title="Write us a letter"
+  to="Acme"
+  topics={[{ id: "help", label: "Something broke", icon: <AgentIcon name="trace" size={19} /> }]}
+  reply="Ana reads the letters each morning."
+  onSend={({ name, email, topic, message }) => save(name, email, topic, message)}
+/>`,
+    ["It is a real form: the browser checks the fields and can fill in the name and the email.", "If onSend rejects, the letter unfolds with every word still there.", "With reduced motion it goes straight to the answer."]),
+  doc("pages", "contact-lines-page", "Contact Lines Page", "Contact as a switchboard. Take the plug to a line, and whoever is there picks up.", "There are several ways to reach you, each with its own person.", "There is only one way. Use a link.",
+    `<ContactLinesPage
+  title="Pick a line"
+  lines={[{
+    id: "email",
+    label: "Email",
+    description: "Anything that needs a file.",
+    icon: <AppLogo app="gmail" size={24} label={null} />,
+    who: { name: "Ana", role: "Customer care", mark: <AgentMark name="Ana" size={56} label={null} /> },
+    answer: "Writes back in about three hours.",
+    action: <a href="mailto:hello@acme.com">Write to Ana</a>,
+  }]}
+/>`,
+    ["The lines are radio buttons, so the plug also moves with the arrows or one press.", "Dragging is an extra. Letting go far from a line takes the plug back."]),
+  doc("pages", "contact-hours-page", "Contact Hours Page", "Contact as a day. Move the sun and see who is awake to talk with you.", "Your team lives in different cities and people book a call.", "Everyone keeps the same hours. Use a list of free hours.",
+    `<ContactHoursPage
+  title="Find an hour when we are both awake"
+  visitor={{ city: "Mexico City", utcOffset: -6 }}
+  day="Tuesday, January 12"
+  people={[{ id: "ana", name: "Ana", role: "Customer care", city: "Lima", utcOffset: -5, from: 8, to: 17 }]}
+  onBook={({ person, hour }) => book(person, hour)}
+/>`,
+    ["The sun is a native range input: drag it or use the arrows.", "utcOffset is the one of that day, so think of summer time.", "It knows working hours, not calendars. Check that the hour is free in onBook."]),
   doc("pages", "sign-in-page", "Sign In Page", "The team at the door. They read the email along with you and close their eyes for the password.", "People sign in on a page of their own.", "They sign in inside another page. Use Sign In.",
     `<SignInPage
   brand="Acme"
@@ -845,6 +985,33 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {contract}
 </MarkerText>`,
     ["Strokes follow the words over several lines, one after another.", "Screen readers hear the note after the marked words."]),
+  doc("motion", "preview-rail", "Preview Rail", "A row of small ticks. Move along it and each one shows you where it leads.", "Many places to go and little room, such as the edge of a canvas.", "There are fewer than four. Use Wind Tabs.",
+    `<PreviewRail
+  label="Your workspace"
+  items={[{ id: "runs", label: "Runs", description: "Jobs that repeat.", preview: <Runs /> }]}
+  value={current}
+  onChange={setCurrent}
+/>`,
+    ["The arrows move through it, Home and End go to the ends and Enter chooses.", "The preview is a picture. Don’t put buttons in it."]),
+  doc("motion", "picture-blinds", "Picture Blinds", "Pictures as the slats of a blind. The one you touch opens and the others make room.", "Showing four to seven places or works with a picture each.", "People need to compare them side by side.",
+    `<PictureBlinds
+  label="Your workspace"
+  items={[{ id: "memory", title: "Memory", note: "84 notes", picture: <IllustrationMemory /> }]}
+  onSelect={open}
+/>`,
+    ["On a narrow screen the slats lie down.", "By touch, the first press opens a slat and the second one selects it.", "A photo works too: pass an img that covers the space."]),
+  doc("motion", "kite-gallery", "Kite Gallery", "A list of big names. The one you point at holds its picture by a string, like a kite.", "Showing works, places or people by their name first.", "The picture matters more than the name. Use Picture Blinds.",
+    `<KiteGallery
+  label="Work"
+  items={[{ id: "miga", title: "Miga", note: "Lisbon", picture: <img src="/miga.jpg" alt="" /> }]}
+  onSelect={open}
+/>`,
+    ["The picture is decoration for screen readers, so say what matters in the title and the note.", "In a narrow space the picture stays above the names, without the string."]),
+  doc("motion", "pop-dock", "Pop Dock", "A dock that opens into what you asked for, and changes shape as you go from one to another.", "A few quick panels that are always at hand.", "The panels are full pages. Use App Shell.",
+    `<PopDock
+  items={[{ id: "agents", label: "Agents", icon: <AgentIcon name="agent" />, content: <Agents /> }]}
+/>`,
+    ["It opens upwards, so place it at the bottom.", "Escape or pressing the same button closes it."]),
   doc("motion", "source-tether", "Source Tether", "Every claim holds a string to its source. Touch one end and the other answers.", "People need to check where each part of an answer came from.", "The answer has one source. Use Sources.",
     `<SourceTether
   answer={["The budget is still ", { text: "$18,400", source: "sheet" }, "."]}
