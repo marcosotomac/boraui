@@ -338,6 +338,49 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByText("The email or password is wrong.").waitFor();
     assert.equal(await page.getByRole("textbox", { name: "Email" }).inputValue(), "ana@example.com");
   },
+  async "pricing: another amount picks another plan"(page) {
+    await page.goto(`${base}/pages/pricing-page`);
+    const slider = page.getByRole("slider", { name: "jobs a month" });
+    await slider.focus();
+    assert.match(String(await slider.getAttribute("aria-valuetext")), /Team fits/);
+    await page.keyboard.press("End");
+    assert.match(String(await slider.getAttribute("aria-valuetext")), /30,000 .* House fits/);
+    await page.keyboard.press("Home");
+    assert.match(String(await slider.getAttribute("aria-valuetext")), /Solo fits/);
+  },
+  async "sign-in page: they close their eyes, then celebrate"(page) {
+    await page.goto(`${base}/pages/sign-in-page`);
+    const door = page.locator("[data-mood]").first();
+    await door.getByRole("textbox", { name: "Email" }).fill("ana@example.com");
+    await page.locator('[data-mood="reading"]').waitFor();
+    await door.getByLabel("Password", { exact: true }).fill("secret");
+    await page.locator('[data-mood="private"]').waitFor();
+    await page.keyboard.press("Enter");
+    await page.locator('[data-mood="glad"]').waitFor();
+  },
+  async "compare: plays by itself and winds back"(page) {
+    await page.goto(`${base}/pages/compare-page`);
+    await page.getByRole("group", { name: "Refund a damaged jacket" }).scrollIntoViewIfNeeded();
+    await page.getByText("Done in 9 min").waitFor();
+    const slider = page.getByRole("slider", { name: "Time" });
+    await slider.focus();
+    await page.keyboard.press("Home");
+    assert.match(String(await slider.getAttribute("aria-valuetext")), /^09:00/);
+    await button(page, "Play").waitFor();
+  },
+  async "status: look back at a bad day"(page) {
+    await page.goto(`${base}/pages/status-page`);
+    const slider = page.getByRole("slider", { name: "Look back" }).first();
+    await slider.focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
+    await page.getByText("Calendar had trouble for 9 min").waitFor();
+  },
+  async "changelog: only what was fixed"(page) {
+    await page.goto(`${base}/pages/changelog-page`);
+    await page.getByRole("radio", { name: "Fixed" }).press("Space");
+    await page.getByRole("heading", { name: "More freedom, one step at a time" }).waitFor({ state: "hidden" });
+    await page.getByText("Usage adds up the same on every page").waitFor();
+  },
 };
 
 let failed = 0;
