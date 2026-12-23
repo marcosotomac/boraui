@@ -48,6 +48,11 @@ export const components: ComponentDoc[] = [
   {messages.map((message) => <Message key={message.id} {...message} />)}
 </Conversation>`,
     ["It needs a parent with a height and display flex.", "Latest appears when the end is out of view.", "Virtualize very long transcripts yourself."]),
+  doc("chat", "reasoning", "Reasoning", "What the model is thinking about, folded away under its time.", "The model spends time reasoning before it answers.", "Showing tool activity. Use Tool Call.",
+    `<Reasoning streaming={streaming} startedAt={startedAt} durationMs={duration}>
+  {summary}
+</Reasoning>`,
+    ["Show only the reasoning your provider allows."]),
 
   // Motion
 

@@ -52,6 +52,25 @@
       ]
     },
     {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "What the model is thinking about, folded away under its time.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/reasoning.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/reasoning.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",

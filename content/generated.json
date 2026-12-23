@@ -132,6 +132,44 @@
         "note": "Shown instead of the transcript when there are no children."
       }
     ],
+    "reasoning": [
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The reasoning summary your provider lets you show."
+      },
+      {
+        "name": "streaming",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "startedAt",
+        "optional": true,
+        "type": "number",
+        "note": "Epoch ms. Shows a live timer while streaming."
+      },
+      {
+        "name": "durationMs",
+        "optional": true,
+        "type": "number",
+        "note": "Total time in ms, shown once it ends."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "What it is working on right now."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -151,6 +189,7 @@
     "composer": "import { Composer } from \"@/components/boraui/composer\";",
     "message": "import { Message } from \"@/components/boraui/message\";",
     "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
+    "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";"
   }
 }
