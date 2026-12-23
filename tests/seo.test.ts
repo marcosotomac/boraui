@@ -13,7 +13,8 @@ test("every page has its own title, description and address", () => {
 });
 
 test("every shared link has a picture of something that exists", () => {
-  for (const { card } of addresses) if (card !== "creator") expect(cards[card], card).toBeDefined();
+  for (const { card } of addresses) if (card !== "creator" && card !== "boraui") expect(cards[card], card).toBeDefined();
+  expect(readFileSync("public/cover.jpg").length).toBeGreaterThan(0);
   for (const { piece } of Object.values(cards)) if (piece) expect(readFileSync(`mcp/previews/${piece}.jpg`).length).toBeGreaterThan(0);
 });
 

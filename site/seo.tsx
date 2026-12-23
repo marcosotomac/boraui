@@ -27,11 +27,14 @@ const headings: Record<Section, string> = {
   icons: "Free SVG icons for AI agents",
 };
 
+/** The home has a cover of its own, taken by scripts/cover.ts. */
+export const picture = (card: string) => (card === "boraui" ? "/cover.jpg" : `/og/${card}.png`);
+
 type Page = { title: string; description: string; path: string; card: string };
 
 /** Everything a search engine and a shared link need to know about a page. */
 export function meta({ title, description, path, card }: Page): Metadata {
-  const image = { url: `/og/${card}.png`, width: 1200, height: 630, alt: title };
+  const image = { url: picture(card), width: 1200, height: 630, alt: title };
   return {
     title,
     description,
@@ -49,7 +52,6 @@ export const pieceMeta = (doc: ComponentDoc) =>
 
 /** The pictures of shared links, by file name. */
 export const cards: Record<string, { title: string; text: string; piece?: string }> = {
-  boraui: { title: "Interfaces for AI agents", text: `${components.length} React pieces, free and open source`, piece: "approval-card" },
   agents: { title: "Coding agents", text: "Your coding agent already knows how to use it", piece: "composer" },
   ...Object.fromEntries((Object.keys(sections) as Section[]).map((section) => [`section-${section}`, {
     title: sections[section].title,
@@ -81,7 +83,7 @@ const crumbs = (...trail: [name: string, path: string][]) => ({
 
 export const homeData = [
   site,
-  { "@type": "SoftwareSourceCode", "@id": `${SITE}/#library`, name: "BoraUI", description: "Open-source React components for AI agents and the apps around them.", url: SITE, image: `${SITE}/og/boraui.png`, codeRepository: `https://github.com/${REPO}`, ...code },
+  { "@type": "SoftwareSourceCode", "@id": `${SITE}/#library`, name: "BoraUI", description: "Open-source React components for AI agents and the apps around them.", url: SITE, image: SITE + picture("boraui"), codeRepository: `https://github.com/${REPO}`, ...code },
 ];
 export const creatorData = [{ "@type": "ProfilePage", url: `${SITE}/creator`, name: creator.name, isPartOf: { "@id": site["@id"] }, mainEntity: person }, crumbs([creator.name, "/creator"])];
 export const sectionData = (section: Section) => {
