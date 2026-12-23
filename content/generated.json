@@ -2869,6 +2869,26 @@
         "type": "string",
         "note": ""
       }
+    ],
+    "illustration-beacon": [
+      {
+        "name": "initialLight",
+        "optional": true,
+        "type": "boolean",
+        "note": "Start with the lantern glowing."
+      },
+      {
+        "name": "onLightChange",
+        "optional": true,
+        "type": "(lit: boolean) => void",
+        "note": "Called when the visitor switches the lantern on or off."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
     ]
   },
   "imports": {
@@ -2959,6 +2979,7 @@
     "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
-    "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";"
+    "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";",
+    "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";"
   }
 }

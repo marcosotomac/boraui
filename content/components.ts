@@ -629,4 +629,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   // Illustrations
   doc("illustrations", "illustration-courier", "Night Courier", "A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.", "A message has left the outbox.", "Use Draft Review if the message still needs approval.",
     `<IllustrationCourier initialSky="night" />`),
+  doc("illustrations", "illustration-beacon", "Deep Signal", "A little jellyfish follows your pointer. Tap to turn its lantern on or off.", "Give an idle agent a quiet companion.", "Use a status indicator for connection health.",
+    `<IllustrationBeacon initialLight />`),
 ];

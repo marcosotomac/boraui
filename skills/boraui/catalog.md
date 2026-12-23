@@ -113,3 +113,4 @@ Read the reference of an item before using it.
 ## Illustrations
 
 - [illustration-courier](references/illustration-courier.md): A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn. **When:** A message has left the outbox.
+- [illustration-beacon](references/illustration-beacon.md): A little jellyfish follows your pointer. Tap to turn its lantern on or off. **When:** Give an idle agent a quiet companion.

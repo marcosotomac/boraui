@@ -1680,6 +1680,22 @@
           "target": "components/boraui/illustration-courier.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-beacon",
+      "type": "registry:component",
+      "title": "Deep Signal",
+      "description": "A little jellyfish follows your pointer. Tap to turn its lantern on or off.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-beacon.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-beacon.tsx"
+        }
+      ]
     }
   ]
 }
