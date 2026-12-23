@@ -1229,6 +1229,17 @@
       ]
     },
     {
+      "name": "page-peel",
+      "title": "Page Peel",
+      "kind": "motion",
+      "description": "Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.",
+      "useWhen": "Compare a before and an after that share their layout, like a page, a photo or a design.",
+      "avoidWhen": "The change is a few words. Use Rewrite Text or File Diff.",
+      "files": [
+        "page-peel"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

@@ -672,6 +672,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   sources={[{ id: "sheet", title: "Launch budget", detail: "Row 4", href: "/files/budget" }]}
 />`,
     ["Hover, focus or press a claim. Pressing keeps the string, and Escape lets it go.", "Touching a source pulls every claim that depends on it."]),
+  doc("motion", "page-peel", "Page Peel", "Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.", "Compare a before and an after that share their layout, like a page, a photo or a design.", "The change is a few words. Use Rewrite Text or File Diff.",
+    `<PagePeel
+  frontLabel="Your notes"
+  backLabel="What Writer made"
+  front={<img src="/before.png" alt="Handwritten notes" />}
+  back={<img src="/after.png" alt="A launch plan in a table" />}
+/>`,
+    ["Drag anywhere on the sheet, or use the arrow keys.", "Both sheets are for looking at. Links and buttons inside them can’t be pressed."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

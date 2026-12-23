@@ -113,6 +113,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Marker Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke.
 - [Source Tether](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-tether.md): Every claim holds a string to its source. Touch one end and the other answers.
+- [Page Peel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/page-peel.md): Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.
 - [Focus Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/focus-fan.md): A hand of cards that lifts your choice to the front.
 - [Reasoning Bloom](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent.
 - [Context Fold](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-fold.md): Fold the history of a conversation into a single memory.

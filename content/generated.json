@@ -3120,6 +3120,38 @@
         "note": "Name of the list of sources."
       }
     ],
+    "page-peel": [
+      {
+        "name": "front",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The sheet on top: what there was before."
+      },
+      {
+        "name": "back",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What waits underneath: what there is now. Same size as the front."
+      },
+      {
+        "name": "frontLabel",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "backLabel",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultPeeled",
+        "optional": true,
+        "type": "number",
+        "note": "How much of the sheet is peeled at first, from 0 to 100."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3518,6 +3550,7 @@
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
     "source-tether": "import { SourceTether } from \"@/components/boraui/source-tether\";",
+    "page-peel": "import { PagePeel } from \"@/components/boraui/page-peel\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

@@ -1684,6 +1684,22 @@
       ]
     },
     {
+      "name": "page-peel",
+      "type": "registry:component",
+      "title": "Page Peel",
+      "description": "Two versions stacked like paper. Pull the top sheet away to compare them in the same spot.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/page-peel.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/page-peel.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",
