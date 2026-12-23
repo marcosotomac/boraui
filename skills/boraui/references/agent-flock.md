@@ -39,6 +39,8 @@ export type FlockMember = {
   name: string;
   /** The model it runs on. Without it, the agent shows its creature. */
   brand?: AiBrand;
+  /** Any other mark, like the app it answers in. */
+  logo?: ReactNode;
   /** What it was handed: "Pull the prices of five shops". */
   task: string;
   status: Status;

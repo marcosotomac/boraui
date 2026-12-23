@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { AgentMark } from "./agent-mark";
 import { AiLogo, type AiBrand } from "./ai-logo";
 import { StatusIcon, type Status } from "./status-icon";
@@ -10,6 +10,8 @@ export type FlockMember = {
   name: string;
   /** The model it runs on. Without it, the agent shows its creature. */
   brand?: AiBrand;
+  /** Any other mark, like the app it answers in. */
+  logo?: ReactNode;
   /** What it was handed: "Pull the prices of five shops". */
   task: string;
   status: Status;
@@ -27,7 +29,7 @@ export type AgentFlockProps = {
   className?: string;
 };
 
-const Face = ({ name, brand, size, status }: { name: string; brand?: AiBrand; size: number; status?: Status }) => (brand ? <AiLogo brand={brand} size={size} label={null} /> : <AgentMark name={name} size={size + 7} status={status} label={null} />);
+const Face = ({ name, brand, logo, size, status }: { name: string; brand?: AiBrand; logo?: ReactNode; size: number; status?: Status }) => logo ?? (brand ? <AiLogo brand={brand} size={size} label={null} /> : <AgentMark name={name} size={size + 7} status={status} label={null} />);
 
 /** A lead and its helpers, flying in formation. Open it and each one lands beside its task. */
 export function AgentFlock({ title, lead, members, last, defaultOpen = false, className }: AgentFlockProps) {
