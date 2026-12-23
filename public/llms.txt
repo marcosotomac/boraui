@@ -18,6 +18,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 ## Agents
 
 - [Agent Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-fan.md): Pick a specialist from a hand of character cards.
+- [Tool Call](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tool-call.md): One agent tool call in one line, with a live timer, input and output on demand, and retry.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 

@@ -268,6 +268,68 @@
         "note": ""
       }
     ],
+    "tool-call": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What the tool does, in plain words: \"Search the docs\"."
+      },
+      {
+        "name": "status",
+        "optional": false,
+        "type": "ToolCallStatus",
+        "note": ""
+      },
+      {
+        "name": "summary",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Short detail beside the title: a path, a query, a result count."
+      },
+      {
+        "name": "startedAt",
+        "optional": true,
+        "type": "number",
+        "note": "Epoch ms. Shows a live timer while the call runs."
+      },
+      {
+        "name": "durationMs",
+        "optional": true,
+        "type": "number",
+        "note": "Final duration in ms, shown once the call ends."
+      },
+      {
+        "name": "input",
+        "optional": true,
+        "type": "unknown",
+        "note": "Arguments sent. Strings are shown as is, anything else as JSON."
+      },
+      {
+        "name": "output",
+        "optional": true,
+        "type": "unknown",
+        "note": ""
+      },
+      {
+        "name": "error",
+        "optional": true,
+        "type": "string",
+        "note": "Why it failed. Stays visible even when the row is closed."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": "Adds a Retry button when the call failed."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -424,6 +486,7 @@
     "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
     "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
     "agent-fan": "import { AgentFan } from \"@/components/boraui/agent-fan\";",
+    "tool-call": "import { ToolCall } from \"@/components/boraui/tool-call\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

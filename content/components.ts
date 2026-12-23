@@ -74,6 +74,16 @@ export const components: ComponentDoc[] = [
   doc("agents", "agent-fan", "Agent Fan", "Pick a specialist from a hand of character cards.", "Several agents can take the same request.", "You have a large team. Use Agent Tree.",
     `<AgentFan agents={team} value={agentId} onChange={setAgentId} />`,
     ["Each agent needs an id, name and specialty. Optional character and hue come from Agent Mark."]),
+  doc("agents", "tool-call", "Tool Call", "One agent tool call in one line, with a live timer, input and output on demand, and retry.", "An agent runs a tool and people should be able to follow or inspect it.", "The agent needs permission first. Use Approval Card, then show the call.",
+    `<ToolCall
+  title="Search the docs"
+  summary="12 results"
+  status="success"
+  durationMs={840}
+  input={{ query: "refund policy" }}
+  output={results}
+/>`,
+    ["Closed details can't be focused, and the live timer is hidden from screen readers.", "Remove secrets from input and output before passing them: everything is shown and can be copied."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

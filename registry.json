@@ -144,6 +144,25 @@
       ]
     },
     {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool Call",
+      "description": "One agent tool call in one line, with a live timer, input and output on demand, and retry.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/tool-call.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/tool-call.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",
