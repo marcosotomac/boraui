@@ -426,6 +426,7 @@ const css = `
   .bora-composer__tray > button:hover .bora-composer__apps > span:nth-child(even) { translate: 0 2px; }
 }
 @container (max-width: 340px) { .bora-composer__tray > button > span:first-child:not(:only-child, .bora-menu__value) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container (max-width: 290px) { .bora-composer .bora-composer__model > svg { display: none; } .bora-composer .bora-composer__model { padding-inline: 6px; } }
 @container (max-width: 430px) { .bora-composer__freedom .bora-menu__value > span { display: none; } .bora-composer .bora-composer__tray > button { gap: 9px; padding-inline: 8px; font-size: 13px; } }
 @media (pointer: coarse) {
   .bora-composer textarea { font-size: 16px; } /* iOS zooms into anything smaller */
