@@ -30,7 +30,7 @@ Read the reference of an item before using it.
 
 ## Motion
 
-
+- [shimmer-text](references/shimmer-text.md): A soft light passes over the text while something happens. **When:** Work is in progress and you can say what it is.
 
 ## Illustrations
 

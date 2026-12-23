@@ -50,6 +50,22 @@
           "target": "components/boraui/conversation.tsx"
         }
       ]
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:component",
+      "title": "Shimmer Text",
+      "description": "A soft light passes over the text while something happens.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/shimmer-text.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/shimmer-text.tsx"
+        }
+      ]
     }
   ]
 }

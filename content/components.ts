@@ -48,4 +48,11 @@ export const components: ComponentDoc[] = [
   {messages.map((message) => <Message key={message.id} {...message} />)}
 </Conversation>`,
     ["It needs a parent with a height and display flex.", "Latest appears when the end is out of view.", "Virtualize very long transcripts yourself."]),
+
+  // Motion
+
+
+  doc("motion", "shimmer-text", "Shimmer Text", "A soft light passes over the text while something happens.", "Work is in progress and you can say what it is.", "Nothing is happening.",
+    `<ShimmerText active={running}>Reading 12 files</ShimmerText>`,
+    ["The text itself never fades, so it is always readable."]),
 ];

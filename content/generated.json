@@ -131,11 +131,26 @@
         "type": "ReactNode",
         "note": "Shown instead of the transcript when there are no children."
       }
+    ],
+    "shimmer-text": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "string",
+        "note": "Say what is happening: \"Reading 12 files\"."
+      },
+      {
+        "name": "active",
+        "optional": true,
+        "type": "boolean",
+        "note": "Turn it off when the work ends. The text stays."
+      }
     ]
   },
   "imports": {
     "composer": "import { Composer } from \"@/components/boraui/composer\";",
     "message": "import { Message } from \"@/components/boraui/message\";",
-    "conversation": "import { Conversation } from \"@/components/boraui/conversation\";"
+    "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
+    "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";"
   }
 }

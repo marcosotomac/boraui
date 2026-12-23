@@ -33,7 +33,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 ## Motion
 
-
+- [Shimmer Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/shimmer-text.md): A soft light passes over the text while something happens.
 
 ## Illustrations
 
