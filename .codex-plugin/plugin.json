@@ -1,0 +1,19 @@
+{
+  "name": "boraui",
+  "version": "0.1.0",
+  "description": "Build and review interfaces for AI agents: search, see and read 100 React components, screens and illustrations.",
+  "author": { "name": "BoraUI", "url": "https://github.com/marcosotomac/boraui" },
+  "homepage": "https://github.com/marcosotomac/boraui",
+  "repository": "https://github.com/marcosotomac/boraui",
+  "license": "MIT",
+  "keywords": ["react", "ui", "components", "agents", "chat", "shadcn"],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "BoraUI",
+    "shortDescription": "React components for AI agents",
+    "developerName": "BoraUI",
+    "category": "Productivity",
+    "defaultPrompt": ["Build a screen to approve what my agents want to do"]
+  }
+}

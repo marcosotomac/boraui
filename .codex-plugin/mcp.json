@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "boraui": { "command": "node", "args": ["./mcp/server.mjs"], "cwd": "." }
+  }
+}
