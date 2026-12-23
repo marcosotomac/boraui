@@ -54,6 +54,7 @@ Read the reference of an item before using it.
 - [bar-chart](references/bar-chart.md): Amounts over time or by category, readable with the keyboard. **When:** Comparing one measure across periods or groups.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 - [empty-state](references/empty-state.md): What goes here, and how to start. **When:** A list, table or page has nothing to show.
+- [site-header](references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit. **When:** Pages people can visit without an account.
 
 ## Blocks
 

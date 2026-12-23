@@ -320,7 +320,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
   doc("app", "empty-state", "Empty State", "What goes here, and how to start.", "A list, table or page has nothing to show.", "The content is still loading.",
-    `<EmptyState title="No projects yet" description="Projects keep chats and files together." action={<Button>Create a project</Button>} />`),
+    `<EmptyState title="No projects yet" description="Projects keep chats and files together." action={<Button>Create a project</Button>} />`),  doc("app", "site-header", "Site Header", "The top of a public page, with links that fold into a menu when they don’t fit.", "Pages people can visit without an account.", "They are inside the app. Use App Shell.",
+    `<SiteHeader
+  brand={<a href="/">Acme</a>}
+  links={[{ label: "Pricing", href: "/pricing" }, { label: "Changelog", href: "/changelog" }]}
+  current="/pricing"
+  action={<a href="/start">Start free</a>}
+/>`),
+
   // Blocks
   doc("blocks", "draft-review", "Draft Review", "Edit a proposed reply, read the evidence and seal the approved draft.", "A person checks agent-written messages before delivery.", "A decision needs no editing. Use Approval Card.",
     `<DraftReview

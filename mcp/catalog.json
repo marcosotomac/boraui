@@ -529,6 +529,17 @@
       ]
     },
     {
+      "name": "site-header",
+      "title": "Site Header",
+      "kind": "app",
+      "description": "The top of a public page, with links that fold into a menu when they don’t fit.",
+      "useWhen": "Pages people can visit without an account.",
+      "avoidWhen": "They are inside the app. Use App Shell.",
+      "files": [
+        "site-header"
+      ]
+    },
+    {
       "name": "draft-review",
       "title": "Draft Review",
       "kind": "blocks",

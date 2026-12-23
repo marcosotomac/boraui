@@ -58,6 +58,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Bar Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bar-chart.md): Amounts over time or by category, readable with the keyboard.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 - [Empty State](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/empty-state.md): What goes here, and how to start.
+- [Site Header](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit.
 
 ## Blocks
 

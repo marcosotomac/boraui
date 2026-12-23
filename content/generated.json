@@ -1450,6 +1450,32 @@
         "note": "A line icon, optional."
       }
     ],
+    "site-header": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Name or logo, already linked if it leads home."
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "{ label: string; href: string }[]",
+        "note": ""
+      },
+      {
+        "name": "current",
+        "optional": true,
+        "type": "string",
+        "note": "The href of the page people are on."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "One button."
+      }
+    ],
     "draft-review": [
       {
         "name": "destination",
@@ -3033,6 +3059,7 @@
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
+    "site-header": "import { SiteHeader } from \"@/components/boraui/site-header\";",
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",

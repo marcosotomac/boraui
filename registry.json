@@ -781,6 +781,22 @@
       ]
     },
     {
+      "name": "site-header",
+      "type": "registry:component",
+      "title": "Site Header",
+      "description": "The top of a public page, with links that fold into a menu when they don’t fit.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/site-header.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/site-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "draft-review",
       "type": "registry:block",
       "title": "Draft Review",
