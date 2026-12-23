@@ -1871,6 +1871,25 @@
       ]
     },
     {
+      "name": "illustration-consensus",
+      "type": "registry:component",
+      "title": "Consensus Scene",
+      "description": "Three wind creatures propose in parallel and converge into one verified decision.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-consensus.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-consensus.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",

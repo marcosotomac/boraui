@@ -126,4 +126,5 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Handoff Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-handoff.md): One agent passes its work to the next, and the last one finishes it.
 - [Search Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-search.md): A lens passes over documents and the right passage lights up.
 - [Checkpoint Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-checkpoint.md): A wind creature rewinds to a saved snapshot and branches onto a verified path.
+- [Consensus Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-consensus.md): Three wind creatures propose in parallel and converge into one verified decision.
 - [Illustration](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration.md): The canvas the scenes share, to draw your own in the same style.

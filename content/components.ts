@@ -650,6 +650,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationSearch />`),
   doc("illustrations", "illustration-checkpoint", "Checkpoint Scene", "A wind creature rewinds to a saved snapshot and branches onto a verified path.", "Explaining agent checkpoints, rollbacks or safe experimentation.", "Showing real snapshots. Use Checkpoint Tree.",
     `<IllustrationCheckpoint />`),
+  doc("illustrations", "illustration-consensus", "Consensus Scene", "Three wind creatures propose in parallel and converge into one verified decision.", "Explaining multi-agent consensus or review workflows.", "Showing live agent proposals. Use Agent Consensus.",
+    `<IllustrationConsensus />`),
   doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
     `<Illustration>
   <rect className="card" x="80" y="40" width="160" height="120" rx="20" />
