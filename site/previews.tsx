@@ -19,6 +19,7 @@ const groups = {
   memory: () => import("./examples/memory").then((m) => m.memory),
   motion: () => import("./examples/motion").then((m) => m.motion),
   pages: () => import("./examples/pages").then((m) => m.pages),
+  play: () => import("./examples/play").then((m) => m.play),
   scenes: () => import("./examples/scenes").then((m) => m.scenes),
   screens: () => import("./examples/screens").then((m) => m.screens),
   stories: () => import("./examples/stories").then((m) => m.stories),

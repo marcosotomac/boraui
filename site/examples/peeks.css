@@ -4,3 +4,5 @@
 .marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 18px 8px; width: 100%; font-size: 13px; }
 .marks span { display: grid; align-content: start; text-align: center; justify-items: center; gap: 6px; }
 .marks svg { width: 100%; }
+.rail-room { transition: opacity 260ms; }
+div:has(> .bora-rail .bora-rail__card[data-shown]) > .rail-room { opacity: 0.12; }
