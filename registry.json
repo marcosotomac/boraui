@@ -206,6 +206,22 @@
       ]
     },
     {
+      "name": "text-swap",
+      "type": "registry:component",
+      "title": "Text Swap",
+      "description": "One label melts into the next, and the width follows.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/text-swap.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/text-swap.tsx"
+        }
+      ]
+    },
+    {
       "name": "smooth-height",
       "type": "registry:component",
       "title": "Smooth Height",

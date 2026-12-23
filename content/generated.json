@@ -372,6 +372,14 @@
         "note": "Turn it off when the work ends. The text stays."
       }
     ],
+    "text-swap": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "string",
+        "note": "When it changes, the old text melts into the new one and the width follows."
+      }
+    ],
     "smooth-height": [
       {
         "name": "children",
@@ -394,6 +402,7 @@
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
+    "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
   }
 }

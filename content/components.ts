@@ -93,6 +93,8 @@ export const components: ComponentDoc[] = [
   doc("motion", "shimmer-text", "Shimmer Text", "A soft light passes over the text while something happens.", "Work is in progress and you can say what it is.", "Nothing is happening.",
     `<ShimmerText active={running}>Reading 12 files</ShimmerText>`,
     ["The text itself never fades, so it is always readable."]),
+  doc("motion", "text-swap", "Text Swap", "One label melts into the next, and the width follows.", "A short label changes in place, like Save to Saved.", "The text is longer than a line.",
+    `<TextSwap>{saved ? "Saved" : "Save"}</TextSwap>`),
   doc("motion", "smooth-height", "Smooth Height", "Content changes size and the space around it glides along.", "A card gains or loses content.", "It wraps a long page or a list that grows all the time.",
     `<SmoothHeight>{open ? <Details /> : <Summary />}</SmoothHeight>`),
 ];
