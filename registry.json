@@ -685,6 +685,22 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A focused question or a short form above the page.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/dialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

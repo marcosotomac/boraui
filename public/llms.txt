@@ -51,6 +51,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Segmented Control](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/segmented-control.md): Two to five options with a pill that slides between them.
 - [Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/menu.md): Actions or a single choice, opened from a button.
 - [Command Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/command-menu.md): Search every action from the keyboard.
+- [Dialog](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dialog.md): A focused question or a short form above the page.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks

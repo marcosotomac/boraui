@@ -1234,6 +1234,50 @@
         "note": "Opens and closes with Command K or Control K."
       }
     ],
+    "dialog": [
+      {
+        "name": "open",
+        "optional": false,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onClose",
+        "optional": false,
+        "type": "() => void",
+        "note": "Called by Escape, the close button and a click outside."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons. Put the main action last."
+      },
+      {
+        "name": "strict",
+        "optional": true,
+        "type": "boolean",
+        "note": "Ignores clicks outside and hides the close button. Use it when closing would lose work."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1344,6 +1388,7 @@
     "segmented-control": "import { SegmentedControl } from \"@/components/boraui/segmented-control\";",
     "menu": "import { Menu } from \"@/components/boraui/menu\";",
     "command-menu": "import { CommandMenu } from \"@/components/boraui/command-menu\";",
+    "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

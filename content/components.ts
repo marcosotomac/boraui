@@ -286,6 +286,16 @@ export const components: ComponentDoc[] = [
   commands={[{ id: "new", label: "New chat", group: "Chats", shortcut: "N", onSelect: createChat }]}
 />`,
     ["Opens with Command K or Control K. Offer a visible button too.", "Search ignores accents and word order."]),
+  doc("app", "dialog", "Dialog", "A focused question or a short form above the page.", "People must finish or cancel before going on.", "It can be shown in the page.",
+    `<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Rename project"
+  footer={<Button onClick={rename}>Rename</Button>}
+>
+  <TextField label="Name" value={name} onChange={(event) => setName(event.target.value)} />
+</Dialog>`,
+    ["Uses the native dialog: focus stays inside and returns when it closes."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 
