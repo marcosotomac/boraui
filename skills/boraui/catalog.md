@@ -52,6 +52,7 @@ Read the reference of an item before using it.
 - [toast](references/toast.md): A short confirmation, with room for Undo. **When:** Something finished and people may want to undo it.
 - [data-table](references/data-table.md): Rows you can sort and select, with loading, empty and error built in. **When:** People compare many things with the same fields.
 - [key-figures](references/key-figures.md): The few numbers that answer the question, each with the breeze that brought it here. **When:** Two to four numbers sum up an answer or a page.
+- [tide-chart](references/tide-chart.md): A line against its past. Drag over the part you don’t understand and ask about it. **When:** Something changes over time, and people wonder why.
 - [bar-chart](references/bar-chart.md): Amounts over time or by category, readable with the keyboard. **When:** Comparing one measure across periods or groups.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 - [empty-state](references/empty-state.md): What goes here, and how to start. **When:** A list, table or page has nothing to show.

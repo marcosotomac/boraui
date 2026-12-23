@@ -321,6 +321,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("app", "key-figures", "Key Figures", "The few numbers that answer the question, each with the breeze that brought it here.", "Two to four numbers sum up an answer or a page.", "People compare many rows. Use Data Table.",
     `<KeyFigures than="than last year" figures={[{ label: "Revenue", value: "$1.16M", change: 22.4, trail: weekly }]} />`,
     ["The words more and less say the direction, so color is never alone.", "Set lowerIsBetter when going down is good news."]),
+  doc("app", "tide-chart", "Tide Chart", "A line against its past. Drag over the part you don’t understand and ask about it.", "Something changes over time, and people wonder why.", "You compare separate things. Use Bar Chart.",
+    `<TideChart
+  label="Weekly revenue"
+  data={weeks}
+  names={{ now: "This year", before: "Last year" }}
+  format={(value) => "$" + Math.round(value / 1000) + "K"}
+  onAsk={({ from, to }) => ask(weeks[from].label, weeks[to].label)}
+/>`,
+    ["Arrow keys read each point, and Shift with the arrows chooses a stretch.", "Points with a range are drawn as a forecast with its likely limits.", "Screen readers get a table with every value."]),
   doc("app", "bar-chart", "Bar Chart", "Amounts over time or by category, readable with the keyboard.", "Comparing one measure across periods or groups.", "There is one number. Show the number.",
     `<BarChart label="Runs per day" data={[{ label: "Mon", value: 42 }, { label: "Tue", value: 61 }]} />`,
     ["The axis starts at zero. Negative values are not supported.", "A table with the same data is there for screen readers."]),

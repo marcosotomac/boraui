@@ -508,6 +508,17 @@
       ]
     },
     {
+      "name": "tide-chart",
+      "title": "Tide Chart",
+      "kind": "app",
+      "description": "A line against its past. Drag over the part you don’t understand and ask about it.",
+      "useWhen": "Something changes over time, and people wonder why.",
+      "avoidWhen": "You compare separate things. Use Bar Chart.",
+      "files": [
+        "tide-chart"
+      ]
+    },
+    {
       "name": "bar-chart",
       "title": "Bar Chart",
       "kind": "app",

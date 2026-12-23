@@ -1434,6 +1434,50 @@
         "note": "What the change compares with: \"than last year\"."
       }
     ],
+    "tide-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it measures: \"Weekly revenue\"."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "TidePoint[]",
+        "note": ""
+      },
+      {
+        "name": "names",
+        "optional": true,
+        "type": "{ now: string; before: string }",
+        "note": "Names of the two lines: \"This year\", \"Last year\"."
+      },
+      {
+        "name": "note",
+        "optional": true,
+        "type": "{ at: number; text: string }",
+        "note": "Something worth saying about one point."
+      },
+      {
+        "name": "onAsk",
+        "optional": true,
+        "type": "(stretch: { from: number; to: number }) => void",
+        "note": "People choose a stretch of the chart and ask about it. Receives the first and last index."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": "Formats values in the axis and the tooltip."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
     "bar-chart": [
       {
         "name": "label",
@@ -3657,6 +3701,7 @@
     "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "key-figures": "import { KeyFigures } from \"@/components/boraui/key-figures\";",
+    "tide-chart": "import { TideChart } from \"@/components/boraui/tide-chart\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",

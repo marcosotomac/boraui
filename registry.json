@@ -752,6 +752,22 @@
       ]
     },
     {
+      "name": "tide-chart",
+      "type": "registry:component",
+      "title": "Tide Chart",
+      "description": "A line against its past. Drag over the part you don’t understand and ask about it.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/tide-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/tide-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:component",
       "title": "Bar Chart",
