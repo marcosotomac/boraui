@@ -43,7 +43,7 @@ export function Dialog({ open, onClose, title, description, children, footer, st
           event.preventDefault();
           onClose();
         }}
-        onClose={(event) => event.target === event.currentTarget && open && onClose()}
+        onClose={(event) => event.target === event.currentTarget && open && !event.currentTarget.open && onClose()}
         // Both ends of the click: selecting text and letting go outside must not close it
         onPointerDown={(event) => { pressedOutside.current = event.target === event.currentTarget; }}
         onClick={(event) => {
