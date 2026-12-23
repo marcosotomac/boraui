@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:browser": "node scripts/check-browser.ts",
     "test:flows": "node scripts/check-flows.ts",
-    "registry:validate": "shadcn registry validate"
+    "registry:validate": "shadcn registry validate",
+    "previews": "node scripts/previews.ts"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
