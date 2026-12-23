@@ -262,6 +262,13 @@ export const components: ComponentDoc[] = [
   doc("app", "switch", "Switch", "A setting that is on or off.", "The change applies on its own.", "It is one of several choices in a form. Use checkboxes.",
     `<Switch label="Weekly summary" description="Every Monday by email." checked={on} onChange={(event) => setOn(event.target.checked)} />`,
     ["Accepts every native checkbox prop."]),
+  doc("app", "segmented-control", "Segmented Control", "Two to five options with a pill that slides between them.", "Switching a view or a period.", "Options are long or many. Use Menu.",
+    `<SegmentedControl
+  label="Period"
+  options={[{ value: "7d", label: "7 days" }, { value: "30d", label: "30 days" }]}
+  value={period}
+  onChange={setPeriod}
+/>`),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 

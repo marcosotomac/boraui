@@ -1144,6 +1144,32 @@
         "note": "What changes when it is on."
       }
     ],
+    "segmented-control": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Accessible name of the group."
+      },
+      {
+        "name": "options",
+        "optional": false,
+        "type": "{ value: Value; label: string }[]",
+        "note": "Two to five short options. Use a menu for more."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "Value",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(value: Value) => void",
+        "note": ""
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1251,6 +1277,7 @@
     "button": "import { Button } from \"@/components/boraui/button\";",
     "text-field": "import { TextField } from \"@/components/boraui/text-field\";",
     "switch": "import { Switch } from \"@/components/boraui/switch\";",
+    "segmented-control": "import { SegmentedControl } from \"@/components/boraui/segmented-control\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
