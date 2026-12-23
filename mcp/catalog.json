@@ -962,6 +962,17 @@
       ]
     },
     {
+      "name": "logo-breeze",
+      "title": "Logo Breeze",
+      "kind": "blocks",
+      "description": "Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.",
+      "useWhen": "You have more logos than fit in a row.",
+      "avoidWhen": "There are fewer than eight. Put them in a row.",
+      "files": [
+        "logo-breeze"
+      ]
+    },
+    {
       "name": "app-shell",
       "title": "App Shell",
       "kind": "blocks",

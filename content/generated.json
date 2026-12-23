@@ -2500,6 +2500,32 @@
         "note": ""
       }
     ],
+    "logo-breeze": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the logos are: \"They hang their work here\"."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "{ name: string; logo: ReactNode }[]",
+        "note": "Eight or more. Fewer look better standing still."
+      },
+      {
+        "name": "speed",
+        "optional": true,
+        "type": "number",
+        "note": "Pixels a second. Negative goes the other way."
+      },
+      {
+        "name": "named",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows the name beside each logo."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -4226,6 +4252,7 @@
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
     "crew-sidebar": "import { CrewSidebar } from \"@/components/boraui/crew-sidebar\";",
+    "logo-breeze": "import { LogoBreeze } from \"@/components/boraui/logo-breeze\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",

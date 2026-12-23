@@ -1350,6 +1350,22 @@
       ]
     },
     {
+      "name": "logo-breeze",
+      "type": "registry:block",
+      "title": "Logo Breeze",
+      "description": "Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/logo-breeze.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/logo-breeze.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

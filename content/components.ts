@@ -531,6 +531,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   hours={hours}
 />`,
     ["Each blade of grass is one hour, and a red one had failures. Arrow keys read them."]),
+  doc("blocks", "logo-breeze", "Logo Breeze", "Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.", "You have more logos than fit in a row.", "There are fewer than eight. Put them in a row.",
+    `<LogoBreeze label="Apps it works with" items={[{ name: "Slack", logo: <AppLogo app="slack" size={22} label={null} /> }]} />`,
+    ["With reduced motion the logos stand still in rows, and all of them can be read.", "It stops while it is out of view."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
