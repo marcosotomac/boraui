@@ -24,7 +24,7 @@ import { AppLogo } from "@/components/boraui/app-logo";
 ## Types
 
 ```ts
-export type AppName = "instagram" | "tiktok" | "linkedin" | "gmail" | "outlook" | "google-calendar" | "google-drive" | "google-sheets" | "slack" | "teams" | "excel" | "onedrive" | "notion" | "github" | "linear" | "figma" | "stripe" | "salesforce" | "shopify" | "asana" | "zoom" | "dropbox" | "discord" | "whatsapp" | "trello";
+export type AppName = "facebook" | "odoo" | "sap" | "instagram" | "tiktok" | "x" | "linkedin" | "gmail" | "outlook" | "google-calendar" | "google-drive" | "google-sheets" | "slack" | "teams" | "excel" | "onedrive" | "notion" | "github" | "linear" | "figma" | "stripe" | "salesforce" | "shopify" | "asana" | "zoom" | "dropbox" | "discord" | "whatsapp" | "trello";
 ```
 
 ## Good to know

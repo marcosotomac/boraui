@@ -41,7 +41,7 @@ import { ChangeSummary } from "@/components/boraui/change-summary";
 export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
 
 // from "@/components/boraui/app-logo"
-export type AppName = "instagram" | "tiktok" | "linkedin" | "gmail" | "outlook" | "google-calendar" | "google-drive" | "google-sheets" | "slack" | "teams" | "excel" | "onedrive" | "notion" | "github" | "linear" | "figma" | "stripe" | "salesforce" | "shopify" | "asana" | "zoom" | "dropbox" | "discord" | "whatsapp" | "trello";
+export type AppName = "facebook" | "odoo" | "sap" | "instagram" | "tiktok" | "x" | "linkedin" | "gmail" | "outlook" | "google-calendar" | "google-drive" | "google-sheets" | "slack" | "teams" | "excel" | "onedrive" | "notion" | "github" | "linear" | "figma" | "stripe" | "salesforce" | "shopify" | "asana" | "zoom" | "dropbox" | "discord" | "whatsapp" | "trello";
 
 export type ChangedFile = {
   /** File path shown in the header. */
