@@ -1,37 +1,13 @@
 .story > figure[data-full] { min-height: 0; padding: 0; background: none; }
 .story > figure[data-full] > .tale { height: 440px; border-radius: 48px 14px 48px 14px; }
+.story[data-wide] > figure > button { right: 20px; bottom: 16px; color: #f1f5f9; }
 .story > figure > button { position: absolute; right: 12px; bottom: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 13px 5px 13px 5px; background: none; color: var(--text); cursor: pointer; }
 .story > figure > button:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
 .story > figure > button svg { width: 16px; fill: currentColor; }
 .story .tale p { color: var(--text); }
-.story[data-paused] .tale * { animation-play-state: paused !important; }
+.story[data-paused] :is(.tale, .copilot) * { animation-play-state: paused !important; }
 .tale { --glide: cubic-bezier(0.22, 1, 0.36, 1); }
 
-.tale-query { --tint: #dae3ec; --hue: #1f4f82; --deep: #1f4f82; }
-.tale-query__ask { width: max-content; max-width: calc(100% - 32px); margin: 18px 18px 0 auto; padding: 11px 17px; border-radius: 22px 22px 7px 22px; background: var(--hue); font-size: 15px; font-weight: 500; }
-.story .tale-query .tale-query__ask { color: #fff; }
-.tale-query__say { display: flex; align-items: center; gap: 11px; width: fit-content; max-width: min(410px, 100% - 36px); min-height: 60px; margin: 8px 18px 0; padding: 9px 17px; border-radius: 22px 22px 22px 7px; background: var(--card); font-size: 15px; font-weight: 500; line-height: 1.35; }
-.tale-query__say > svg { flex: none; }
-.tale-query[data-at="1"] .tale-query__say { font: 12px/1.500 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
-.tale-query > svg { position: absolute; bottom: 58px; left: 0; width: 100%; overflow: visible; }
-.tale-query .demo-choices { position: absolute; inset: auto 60px 12px; }
-.q-sale, .q-other { fill: #8ea6bf; transition: transform 1100ms var(--glide), opacity 700ms, fill 500ms; }
-.dark .q-sale, .dark .q-other { fill: #566f8a; }
-[data-at="1"] .q-sale, [data-at="2"] .q-sale { fill: #1f5fb4; }
-.dark [data-at="1"] .q-sale, .dark [data-at="2"] .q-sale { fill: #a9cdf6; }
-[data-at="1"] .q-other { opacity: 0.35; }
-[data-at="2"] .q-other { opacity: 0; }
-[data-at="2"] .q-sale[data-best] { fill: #dd8a1f; }
-.q-scan { fill: none; stroke: #dd8a1f; stroke-linecap: round; stroke-width: 4; animation: tale-scan 1500ms cubic-bezier(0.45, 0, 0.4, 1) both; }
-.q-station { opacity: 0; transition: opacity 600ms; }
-[data-at="2"] .q-station { opacity: 1; }
-.q-roof { fill: #fff; } .q-post { fill: none; stroke: #fff; stroke-width: 5; } .q-pump { fill: #35506e; } .q-hose { fill: none; stroke: #35506e; stroke-linecap: round; stroke-width: 2.500; }
-.q-station[data-best] .q-roof { fill: #dd8a1f; }
-.q-ground { fill: none; stroke: #9fb3c8; stroke-linecap: round; stroke-width: 3; opacity: 0; transition: opacity 600ms; }
-[data-at="2"] .q-ground { opacity: 1; }
-.dark .q-pump { fill: #7f9ab8; } .dark .q-hose { stroke: #7f9ab8; } .dark .q-ground { stroke: #4a6480; }
-.q-before { fill: none; stroke: var(--text); stroke-dasharray: 5 5; stroke-linecap: round; stroke-width: 2.500; opacity: 0; }
-[data-at="2"] .q-before { opacity: 1; transition: opacity 500ms 1500ms; }
 
 .tale-doors { --tint: #e5e3dd; --hue: #26394f; --deep: #3b4148; }
 .story > figure[data-full] > .tale-doors { height: 548px; }
@@ -104,9 +80,6 @@ button[aria-pressed="true"] > .tale-doors__way > :first-child { transform: none;
 [data-on] .t-beam { animation: tale-beam 1500ms 500ms cubic-bezier(0.45, 0, 0.4, 1) 2 alternate both; }
 
 @container (max-width: 440px) {
-  .tale-query__say { font-size: 14px; }
-  .tale-query .demo-choices { inset-inline: 12px 52px; }
-  .tale-query .demo-choices button { padding: 0 10px; }
   .tale-doors__ask, .tale-doors__reply { font-size: 14px; }
   .tale-doors__reply { left: 12px; translate: calc(var(--at) * 5cqw) 0; }
   .tale-doors__lead > p { margin-left: 9px; width: 116px; font-size: 13px; line-height: 1.2; white-space: normal; }
@@ -117,9 +90,8 @@ button[aria-pressed="true"] > .tale-doors__way > :first-child { transform: none;
   .tale-papers li > svg { height: 118px; }
   .tale-papers li b { font-size: 13px; }
 }
-@keyframes tale-scan { from { opacity: 0; transform: translateX(10px); } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateX(530px); } }
 @keyframes tale-pop { from { opacity: 0; transform: translateY(14px) scale(0.9); } }
 @keyframes tale-beam { from { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateY(142px); } }
-@media (prefers-reduced-motion: reduce) { .tale *, .tale *::before, .tale *::after { animation: none !important; transition: none !important; } .q-scan { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tale *, .tale *::before, .tale *::after { animation: none !important; transition: none !important; } }
 .tale-papers__thread circle { fill: var(--hue); stroke: none; animation: tale-pop 400ms 650ms both; }
 .dark .tale-papers__thread circle { fill: #a9c6e6; }

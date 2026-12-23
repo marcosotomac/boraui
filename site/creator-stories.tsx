@@ -3,37 +3,9 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AgentMark } from "../registry/boraui/agent-mark";
 import { AppLogo } from "../registry/boraui/app-logo";
-import { RewriteText } from "../registry/boraui/rewrite-text";
 import { TechLogo } from "../registry/boraui/tech-logo";
-import { Choices, useBeat, vars } from "./creator-beat";
+import { useBeat, vars } from "./creator-beat";
 import "./creator-stories.css";
-
-/* Each dot is a sale. The ones from Sunday pile up over the station that made them. */
-const piles = [5, 7, 4, 6, 8, 6, 9];
-const sunday = piles.flatMap((height, station) => Array.from({ length: height }, (_, row) => ({ x: 60 + station * 70, y: 184 - row * 14, station })));
-const sales = Array.from({ length: 126 }, (_, i) => ({ x: 20 + (i % 21) * 25 + ((i * 7) % 9) - 4, y: 58 + Math.floor(i / 21) * 22 + ((i * 5) % 11) - 5, pile: sunday[(i * 47) % 126] }));
-const sentences = ["Reading 10.26 million records", "SELECT TOP 1 station, SUM(liters) FROM sales WHERE day = '2026-12-20' GROUP BY station", "Station 7, with 12% more than the Sunday before."];
-export function Query() {
-  const [at, pick, ref] = useBeat(3, 3600, 2);
-  return (
-    <div className="mini tale tale-query" ref={ref} data-at={at}>
-      <p className="tale-query__ask">Which station sold the most last Sunday?</p>
-      <p className="tale-query__say">{at === 1 && <TechLogo tech="sqlserver" size={22} label="SQL Server" />}<RewriteText>{sentences[at]}</RewriteText></p>
-      <svg viewBox="0 0 540 250" aria-hidden="true">
-        {piles.map((_, i) => (
-          <g key={i} className="q-station" data-best={i === 6 || undefined} transform={`translate(${60 + i * 70} 0)`}>
-            <path className="q-roof" d="M-29 200c0-4 2-6 6-6h46c4 0 6 2 6 6v7h-58Z" /><path className="q-post" d="M-20 207v30M20 207v30" /><path className="q-pump" d="M-9 237v-20c0-3 1-4 4-4H5c3 0 4 1 4 4v20Z" /><path className="q-hose" d="M9 220c7 0 3 12 8 11" />
-          </g>
-        ))}
-        <path className="q-ground" d="M8 237.500h524" />
-        <path className="q-before" d="M463 80h34" />
-        {sales.map(({ x, y, pile }, i) => <circle key={i} r="5" className={pile ? "q-sale" : "q-other"} data-best={pile?.station === 6 || undefined} style={{ transform: at === 2 && pile ? `translate(${pile.x}px, ${pile.y}px) scale(1.25)` : `translate(${x}px, ${y}px)`, transitionDelay: at === 2 && pile ? `${pile.station * 70 + (184 - pile.y) * 3}ms` : `${x * 1.500}ms` }} />)}
-        {at === 1 && <path className="q-scan" d="M0 42v144" />}
-      </svg>
-      <Choices label="Steps of the copilot" names={["Ask", "Query", "Answer"]} at={at} onPick={pick} />
-    </div>
-  );
-}
 
 const doors = [
   { name: "Facebook", logo: <AppLogo app="facebook" size={28} label={null} />, small: <AppLogo app="facebook" size={18} label={null} />, who: "Lucía", ask: "Do you have it in white?", reply: "Yes, and I can hold one for you", body: "drop", hue: "blue" },

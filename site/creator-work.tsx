@@ -10,7 +10,8 @@ import { TechLogo, techNames, techTitle, type TechName } from "../registry/borau
 import { toast } from "../registry/boraui/toast";
 import { YearMeadow } from "../registry/boraui/year-meadow";
 import { Playing, PlayIcon, usePlaying } from "./creator-beat";
-import { Channels, Documents, Query } from "./creator-stories";
+import { Copilot } from "./creator-copilot";
+import { Channels, Documents } from "./creator-stories";
 
 /** Two threads drawn to scale: 45 minutes, and 3. */
 function Threads() {
@@ -39,13 +40,13 @@ export function Tools({ names }: { names: readonly (TechName | AppName)[] }) {
 const daily: TechName[] = ["python", "langgraph", "fastapi", "typescript", "react", "postgresql", "docker", "kubernetes", "airflow", "redis", "langchain", "aws", "sqlserver", "unity", "opentelemetry"];
 export const Stack = () => <LogoBreeze label="What I work with" named={false} items={daily.map((tech) => ({ name: techTitle(tech), logo: <TechLogo tech={tech} size={30} /> }))} />;
 
-const demos = { query: Query, channels: Channels, documents: Documents, threads: Threads };
+const demos = { copilot: Copilot, channels: Channels, documents: Documents, threads: Threads };
 
-export function Story({ place, title, children, tools, demo, full }: { place: keyof typeof places; title: string; children: ReactNode; tools: readonly (TechName | AppName)[]; demo: keyof typeof demos; full?: boolean }) {
+export function Story({ place, title, children, tools, demo, full, wide }: { place: keyof typeof places; title: string; children: ReactNode; tools: readonly (TechName | AppName)[]; demo: keyof typeof demos; full?: boolean; wide?: boolean }) {
   const Demo = demos[demo];
   const [playing, toggle] = usePlaying();
   return (
-    <article className="story" data-paused={!playing || undefined}>
+    <article className="story" data-paused={!playing || undefined} data-wide={wide || undefined}>
       <div>
         <p className="story__place"><Place of={place} />{places[place]}</p>
         <h3>{title}</h3>
