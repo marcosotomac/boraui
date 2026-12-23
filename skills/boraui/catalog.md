@@ -70,6 +70,7 @@ Read the reference of an item before using it.
 ## Motion
 
 - [focus-fan](references/focus-fan.md): A hand of cards that lifts your choice to the front. **When:** A handful of visual options deserve a closer look.
+- [reasoning-bloom](references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent. **When:** A voice or chat session needs an expressive presence.
 - [shimmer-text](references/shimmer-text.md): A soft light passes over the text while something happens. **When:** Work is in progress and you can say what it is.
 - [text-swap](references/text-swap.md): One label melts into the next, and the width follows. **When:** A short label changes in place, like Save to Saved.
 - [smooth-height](references/smooth-height.md): Content changes size and the space around it glides along. **When:** A card gains or loses content.

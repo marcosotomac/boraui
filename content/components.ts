@@ -338,6 +338,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),
+  doc("motion", "reasoning-bloom", "Reasoning Bloom", "A folded flower listens, thinks and speaks with the agent.", "A voice or chat session needs an expressive presence.", "The viewer needs an exact run history. Use Run Replay.",
+    `<ReasoningBloom phase={session.phase} size={180} />`,
+    ["Set --bora-bloom to keep your brand color in every pose. With reduced motion each state has its own silhouette."]),
 
 
   doc("motion", "shimmer-text", "Shimmer Text", "A soft light passes over the text while something happens.", "Work is in progress and you can say what it is.", "Nothing is happening.",

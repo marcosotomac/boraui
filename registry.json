@@ -819,6 +819,22 @@
       ]
     },
     {
+      "name": "reasoning-bloom",
+      "type": "registry:component",
+      "title": "Reasoning Bloom",
+      "description": "A folded flower listens, thinks and speaks with the agent.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/reasoning-bloom.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/reasoning-bloom.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",

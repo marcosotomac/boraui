@@ -1514,6 +1514,26 @@
         "note": ""
       }
     ],
+    "reasoning-bloom": [
+      {
+        "name": "phase",
+        "optional": false,
+        "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+        "note": "Drive the flower with events from a voice or text session."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width and height in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Pass null to hide it alongside a live transcript."
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -1592,6 +1612,7 @@
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
+    "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
