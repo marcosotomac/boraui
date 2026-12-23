@@ -1098,6 +1098,38 @@
         "note": "Icon before the label. An icon-only button also needs an aria-label."
       }
     ],
+    "text-field": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "hint",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Help that people need before typing."
+      },
+      {
+        "name": "error",
+        "optional": true,
+        "type": "string",
+        "note": "How to fix it: \"Enter an email like name@example.com\"."
+      },
+      {
+        "name": "prefix",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Inside the field, before the text: a currency, an icon."
+      },
+      {
+        "name": "suffix",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Inside the field, after the text: a unit, a small button."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1203,6 +1235,7 @@
     "token-flow": "import { TokenFlow } from \"@/components/boraui/token-flow\";",
     "model-picker": "import { ModelPicker } from \"@/components/boraui/model-picker\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
+    "text-field": "import { TextField } from \"@/components/boraui/text-field\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

@@ -605,6 +605,22 @@
       ]
     },
     {
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text Field",
+      "description": "A labeled input whose error unfolds without a jump.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/text-field.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/text-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

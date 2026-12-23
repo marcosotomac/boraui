@@ -256,6 +256,9 @@ export const components: ComponentDoc[] = [
   Save changes
 </Button>`,
     ["While loading it uses aria-disabled, not disabled, so keyboard focus stays.", "Loading also blocks form submission from that button.", "Accepts every native button prop. type defaults to \"button\"."]),
+  doc("app", "text-field", "Text Field", "A labeled input whose error unfolds without a jump.", "Asking for a short text or number.", "The answer is one of a few options. Use Segmented Control or Menu.",
+    `<TextField label="Email" type="email" name="email" error={errors.email} />`,
+    ["Accepts every native input prop except prefix."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 
