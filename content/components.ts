@@ -53,6 +53,10 @@ export const components: ComponentDoc[] = [
   {summary}
 </Reasoning>`,
     ["Show only the reasoning your provider allows."]),
+  doc("chat", "sources", "Sources", "Numbered citations inside an answer, and the list they point to.", "An answer relies on documents or web pages.", "There is one link. Put it in the text.",
+    `<p>Refunds take 5 days <Citation number={1} source={sources[0]} /></p>
+<Sources items={sources} />`,
+    ["Also exports Citation.", "Only http and https become links, since URLs may come from a model."]),
 
   // Motion
 

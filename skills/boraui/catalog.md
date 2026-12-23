@@ -8,6 +8,7 @@ Read the reference of an item before using it.
 - [message](references/message.md): One chat message, with copy, retry and rating once the answer is complete. **When:** Showing what a person or an assistant wrote.
 - [conversation](references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read. **When:** Messages arrive while people read.
 - [reasoning](references/reasoning.md): What the model is thinking about, folded away under its time. **When:** The model spends time reasoning before it answers.
+- [sources](references/sources.md): Numbered citations inside an answer, and the list they point to. **When:** An answer relies on documents or web pages.
 
 ## Agents
 

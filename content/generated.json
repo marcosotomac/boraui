@@ -170,6 +170,20 @@
         "note": ""
       }
     ],
+    "sources": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "Source[]",
+        "note": "In the order the answer cites them."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -190,6 +204,7 @@
     "message": "import { Message } from \"@/components/boraui/message\";",
     "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
+    "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";"
   }
 }

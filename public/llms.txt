@@ -11,6 +11,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Message](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/message.md): One chat message, with copy, retry and rating once the answer is complete.
 - [Conversation](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read.
 - [Reasoning](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning.md): What the model is thinking about, folded away under its time.
+- [Sources](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sources.md): Numbered citations inside an answer, and the list they point to.
 
 ## Agents
 

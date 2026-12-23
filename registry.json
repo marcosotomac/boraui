@@ -71,6 +71,22 @@
       ]
     },
     {
+      "name": "sources",
+      "type": "registry:component",
+      "title": "Sources",
+      "description": "Numbered citations inside an answer, and the list they point to.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sources.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sources.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",
