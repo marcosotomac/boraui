@@ -474,6 +474,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   taskActions={(task) => task.status === "waiting" && <Button onClick={() => approve(task.id)}>Approve</Button>}
 />`,
     ["Hours are decimals, so 9.5 is half past nine.", "The clock is a range input: arrow keys move it minute by minute."]),
+  doc("screens", "apps-screen", "Apps Screen", "The directory of apps, and threads that show which agent touches which one.", "People connect the tools their agents use.", "There is one agent with a few apps. Use Connector Ring.",
+    `<AppsScreen
+  shell={shell}
+  apps={apps}
+  onConnect={(app) => signInTo(app.app)}
+  onManage={(app) => openPermissions(app.app)}
+/>`,
+    ["An app counts as connected when at least one agent uses it."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

@@ -2148,6 +2148,32 @@
         "note": "Buttons for the selected task, such as the answer it waits for."
       }
     ],
+    "apps-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"title\" | \"actions\" | \"children\" | \"panel\" | \"panelLabel\">",
+        "note": "Everything App Shell needs except its title and content."
+      },
+      {
+        "name": "apps",
+        "optional": false,
+        "type": "DirectoryApp[]",
+        "note": "The whole directory. An app is connected when some agent uses it."
+      },
+      {
+        "name": "onConnect",
+        "optional": false,
+        "type": "(app: DirectoryApp) => void | Promise<void>",
+        "note": "Start the real sign-in here, then give the app its agents."
+      },
+      {
+        "name": "onManage",
+        "optional": false,
+        "type": "(app: DirectoryApp) => void",
+        "note": "Opens the permissions of a connected app."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2361,6 +2387,7 @@
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
+    "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

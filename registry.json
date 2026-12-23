@@ -1197,6 +1197,28 @@
       ]
     },
     {
+      "name": "apps-screen",
+      "type": "registry:block",
+      "title": "Apps Screen",
+      "description": "The directory of apps, and threads that show which agent touches which one.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/apps-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/apps-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",
