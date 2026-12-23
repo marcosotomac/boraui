@@ -9,6 +9,7 @@ import { SettingsScreen } from "../../registry/boraui/settings-screen";
 import { SignIn } from "../../registry/boraui/sign-in";
 import { UsageOverview, type UsagePeriod } from "../../registry/boraui/usage-overview";
 import { agents, contextParts, spans } from "./agents";
+import { useRichComposer } from "./chat";
 import { wait, type Examples } from "./shared";
 import { useSimulatedChat } from "./simulated-chat";
 
@@ -21,7 +22,8 @@ const models = [
 function Chat() {
   const chat = useSimulatedChat();
   const [model, setModel] = useState("balanced");
-  return <div className="frame" style={{ height: 640 }}><AgentChat {...chat} models={models} model={model} onModelChange={setModel} accept="image/*,.pdf" /></div>;
+  const { models: _, folders: _folders, apps: _apps, ...composer } = useRichComposer();
+  return <div className="frame" style={{ height: 640 }}><AgentChat {...chat} models={models} model={model} onModelChange={setModel} composer={composer} accept="image/*,.pdf" /></div>;
 }
 
 function Screen() {

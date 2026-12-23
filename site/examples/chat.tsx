@@ -1,19 +1,65 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AgentIcon } from "../../registry/boraui/agent-icon";
+import { AiLogo } from "../../registry/boraui/ai-logo";
+import { AppLogo } from "../../registry/boraui/app-logo";
 import { CodeBlock } from "../../registry/boraui/code-block";
-import { Composer } from "../../registry/boraui/composer";
+import { Composer, type ComposerProps } from "../../registry/boraui/composer";
 import { Conversation } from "../../registry/boraui/conversation";
 import { Message } from "../../registry/boraui/message";
 import { QuestionCard } from "../../registry/boraui/question-card";
 import { Reasoning } from "../../registry/boraui/reasoning";
 import { Citation, Sources, type Source } from "../../registry/boraui/sources";
+import { toast } from "../../registry/boraui/toast";
 import { useLoop, wait, type Examples } from "./shared";
 
 const sources: Source[] = [
   { title: "Refund policy", url: "https://example.com/refunds", snippet: "Refunds go back to the original payment method within 5 business days." },
   { title: "Returns by mail", url: "https://help.example.com/returns" },
 ];
+
+/** Stands in for real speech to text, which would call `heard` the same way. */
+function pretendToHear(heard: (text: string, final: boolean) => void) {
+  const words = "Tell Ana the refund is on its way and ask if she wants the jacket in blue.".split(" ");
+  let count = 0;
+  const timer = setInterval(() => {
+    count++;
+    heard(words.slice(0, count).join(" "), count === words.length);
+    if (count === words.length) clearInterval(timer);
+  }, 210);
+  return () => clearInterval(timer);
+}
+
+/** Everything the composer can carry, for the screens that show it whole. */
+export function useRichComposer() {
+  const [model, setModel] = useState("auto");
+  const [freedom, setFreedom] = useState("ask");
+  const [folder, setFolder] = useState<string>();
+  const say = (title: string) => () => void toast({ title });
+  return {
+    actions: [
+      { label: "Make a plan first", description: "Agree on the steps before it starts", icon: <AgentIcon name="plan" />, onSelect: say("It will show you a plan first") },
+      { label: "Use a skill", icon: <AgentIcon name="tool" />, onSelect: say("Opening your skills") },
+      { label: "Page from Notion", icon: <AppLogo app="notion" size={16} label={null} />, onSelect: say("Pick a page") },
+    ],
+    autonomy: { value: freedom, onChange: setFreedom, options: [
+      { id: "ask", name: "Ask me first", description: "Prepares everything and waits" },
+      { id: "routine", name: "Handle the routine", description: "Asks before anything you can’t undo" },
+      { id: "full", name: "Go ahead", description: "Works alone and tells you after" },
+    ] },
+    models: { value: model, onChange: setModel, options: [
+      { id: "auto", name: "Auto", description: "Picks one for each step", logo: <AgentIcon name="handoff" /> },
+      { id: "claude", name: "Claude Opus 5.6", description: "Long and careful work", logo: <AiLogo brand="claude" size={17} label={null} /> },
+      { id: "gemini", name: "Gemini", description: "Video and long documents", logo: <AiLogo brand="gemini" size={17} label={null} /> },
+      { id: "deepseek", name: "DeepSeek", description: "Code at a low price", logo: <AiLogo brand="deepseek" size={17} label={null} /> },
+      { id: "kimi", name: "Kimi", description: "Research with many sources", logo: <AiLogo brand="kimi" size={17} label={null} /> },
+    ] },
+    onDictate: pretendToHear,
+    folders: { value: folder, onChange: setFolder, options: [{ id: "launch", name: "Winter launch" }, { id: "support", name: "Customer replies" }, { id: "site", name: "acme-web", logo: <AppLogo app="github" size={16} label={null} /> }] },
+    apps: { onClick: say("Opening your apps"), logos: (["gmail", "slack", "google-calendar"] as const).map((app) => <AppLogo key={app} app={app} size={18} label={null} />) },
+  } satisfies Partial<ComposerProps>;
+}
 
 function ComposerExample() {
   const [busy, setBusy] = useState(false);
@@ -22,7 +68,17 @@ function ComposerExample() {
     const timer = setTimeout(() => setBusy(false), 2600);
     return () => clearTimeout(timer);
   }, [busy]);
-  return <Composer accept="image/*,.pdf" busy={busy} onStop={() => setBusy(false)} onSend={() => setBusy(true)} />;
+  const rich = useRichComposer();
+  return (
+    <Composer
+      accept="image/*,.pdf"
+      busy={busy}
+      onStop={() => setBusy(false)}
+      onSend={() => setBusy(true)}
+      placeholder="What should we work on?"
+      {...rich}
+    />
+  );
 }
 
 function LiveConversation() {

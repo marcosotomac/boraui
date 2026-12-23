@@ -15,6 +15,7 @@ import { FocusFan } from "../../registry/boraui/focus-fan";
 import { VoiceScreen } from "../../registry/boraui/voice-screen";
 import { Desktop } from "../desktop";
 import { AcmeLogo } from "./acme";
+import { useRichComposer } from "./chat";
 import { useVoiceDemo } from "./kinetic";
 import { wait, type Examples } from "./shared";
 
@@ -91,6 +92,7 @@ function Workspace({ start = "new", standalone = false }: { start?: string; stan
   const [agent, choose] = useState("echo");
   const [model, change] = useState("claude");
   const [prompt, ask] = useState("");
+  const rich = useRichComposer();
   const active = team.find((a) => a.id === agent)!;
   function navigate(id: string) {
     ask("");
@@ -109,8 +111,7 @@ function Workspace({ start = "new", standalone = false }: { start?: string; stan
   const assistant: AssistantPageProps = {
     heading: "What’s on your desk, Ana?",
     team: { agents: team, value: agent, onChange: choose },
-    model: { models, value: model, onChange: change },
-    composer: { placeholder: `Ask ${active.name}…`, onSend: ({ text }) => { ask(text); select("custom"); } },
+    composer: { ...rich, models: { options: models.map(({ id, name, brand }) => ({ id, name, logo: <AiLogo brand={brand} size={17} label={null} /> })), value: model, onChange: change }, accept: "image/*,.pdf", placeholder: `Ask ${active.name}…`, onSend: ({ text }) => { ask(text); select("custom"); } },
     suggestions: work.map((item) => ({ label: item.action, app: item.app, onClick: () => navigate(item.id) })),
   };
   if (standalone && current === "new") return <AssistantPage {...assistant} />;

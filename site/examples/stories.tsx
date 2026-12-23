@@ -18,6 +18,7 @@ import { NotFoundPage } from "../../registry/boraui/not-found-page";
 import { toast } from "../../registry/boraui/toast";
 import { Desktop } from "../desktop";
 import { useAcme } from "./acme";
+import { useRichComposer } from "./chat";
 import { wait, type Examples } from "./shared";
 
 const say = (title: string) => () => void toast({ title });
@@ -112,15 +113,13 @@ function ShellDemo() {
   return <Desktop height={720}><AppShell {...shell} title="Launch plan" actions={<Button size="sm" variant="secondary">Share</Button>} panel={<p className="quiet" style={{ padding: 24 }}>Details go here.</p>}><p className="quiet" style={{ padding: 24 }}>Your page goes here.</p></AppShell></Desktop>;
 }
 
-export const stories: Examples = {
-  "app-shell": [["Narrow the sidebar, or change place", <ShellDemo />]],
-  "connector-ring": [["Connect something", <Ring />]],
-  "day-brief": [["Relive the night", <DayBrief title="While you were away" events={night} />], ["One event", <DayBrief title="This afternoon" events={[{ ...night[1], time: "15:30" }]} />]],
-  "decision-deck": [["Drag a card, or use the buttons", <Deck />], ["The answer isn’t saved", <Deck flaky />], ["Nothing left", <DecisionDeck decisions={[]} onAnswer={() => {}} />]],
-  "margin-review": [["Wake somebody in the margin", <Review />]],
-  "home-screen": [["Start the day", <InShell title="Today">
+function Morning() {
+  const composer = useRichComposer();
+  return (
+  <InShell title="Today">
     <HomeScreen
       greeting="Good morning, Ana"
+      composer={{ ...composer, accept: "image/*,.pdf" }}
       agents={team}
       onAgentsClick={say("Opening the team")}
       brief={{ title: "While you were away", events: night }}
@@ -134,7 +133,18 @@ export const stories: Examples = {
         { label: "Summarize this week", agent: "Analyst", logo: logo("slack"), onClick: say("Analyst is on it") },
       ]}
     />
-  </InShell>]],  "create-agent-screen": [["Give it a name", <InShell title="New agent"><CreateAgentScreen levels={levels} defaultValue={{ autonomy: "routine" }} onCreate={() => wait(1800)} next={(agent) => <Button size="lg" onClick={say(`${agent.name} says hello`)}>Say hello</Button>} /></InShell>]],
+  </InShell>
+  );
+}
+
+export const stories: Examples = {
+  "app-shell": [["Narrow the sidebar, or change place", <ShellDemo />]],
+  "connector-ring": [["Connect something", <Ring />]],
+  "day-brief": [["Relive the night", <DayBrief title="While you were away" events={night} />], ["One event", <DayBrief title="This afternoon" events={[{ ...night[1], time: "15:30" }]} />]],
+  "decision-deck": [["Drag a card, or use the buttons", <Deck />], ["The answer isn’t saved", <Deck flaky />], ["Nothing left", <DecisionDeck decisions={[]} onAnswer={() => {}} />]],
+  "margin-review": [["Wake somebody in the margin", <Review />]],
+  "home-screen": [["Start the day", <Morning />]],
+  "create-agent-screen": [["Give it a name", <InShell title="New agent"><CreateAgentScreen levels={levels} defaultValue={{ autonomy: "routine" }} onCreate={() => wait(1800)} next={(agent) => <Button size="lg" onClick={say(`${agent.name} says hello`)}>Say hello</Button>} /></InShell>]],
   "launch-page": [["Move the pointer around", page(
     <LaunchPage
       brand="Acme"
