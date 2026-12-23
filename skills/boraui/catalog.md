@@ -67,6 +67,7 @@ Read the reference of an item before using it.
 - [sign-in](references/sign-in.md): Email and password, with errors that say how to go on. **When:** The app has its own accounts.
 - [agent-crew](references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls. **When:** An operator monitors several active agents and needs to interrupt or retry individuals.
 - [change-summary](references/change-summary.md): Multi-file agent patch review with expandable diffs, per-file revert and batch accept. **When:** An agent edited several files and a person reviews the whole patch set.
+- [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
 
 ## Screens
 

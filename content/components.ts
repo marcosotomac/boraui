@@ -410,6 +410,20 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onDiscardAll={discardPatch}
 />`,
     ["Composes File Diff for each file and totals added and removed lines automatically."]),
+  // Screens
+  doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
+    `<AppShell
+  workspace={{ name: "Acme", logo: <Logo /> }}
+  nav={[{ id: "home", label: "Home" }, { id: "inbox", label: "Inbox", count: 3 }]}
+  groups={[{ label: "Agents", items: [{ id: "writer", label: "Writer", agent: "Writer", status: "running" }] }]}
+  current={page}
+  onNavigate={setPage}
+  title="Inbox"
+  panel={<Details />}
+>
+  <Inbox />
+</AppShell>`,
+    ["The sidebar becomes a drawer on narrow screens, and the panel moves under the page.", "Its layout depends on the space it gets, not on the window."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

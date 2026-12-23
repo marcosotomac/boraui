@@ -1872,6 +1872,80 @@
         "note": "Called when the person reverts a single file."
       }
     ],
+    "app-shell": [
+      {
+        "name": "workspace",
+        "optional": false,
+        "type": "{ name: string; logo?: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "nav",
+        "optional": false,
+        "type": "ShellItem[]",
+        "note": "The main places of the app."
+      },
+      {
+        "name": "groups",
+        "optional": true,
+        "type": "{ label: string; items: ShellItem[] }[]",
+        "note": "More places under a title: agents, projects, recent chats."
+      },
+      {
+        "name": "current",
+        "optional": false,
+        "type": "string",
+        "note": "The id of the open place."
+      },
+      {
+        "name": "onNavigate",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onSearch",
+        "optional": true,
+        "type": "() => void",
+        "note": "Shows the search button. Open a Command Menu here."
+      },
+      {
+        "name": "account",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The person, at the bottom of the sidebar."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Title of the open place."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons on the right of the title."
+      },
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "panel",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A second sheet on the right. It moves under the page when there is no room."
+      },
+      {
+        "name": "panelLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the panel."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -2038,6 +2112,7 @@
     "sign-in": "import { SignIn } from \"@/components/boraui/sign-in\";",
     "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
     "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
+    "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
