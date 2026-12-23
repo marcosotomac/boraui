@@ -66,6 +66,7 @@ Read the reference of an item before using it.
 - [usage-overview](references/usage-overview.md): What was spent, when, and by whom. **When:** People control the cost of agents or models.
 - [sign-in](references/sign-in.md): Email and password, with errors that say how to go on. **When:** The app has its own accounts.
 - [agent-crew](references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls. **When:** An operator monitors several active agents and needs to interrupt or retry individuals.
+- [change-summary](references/change-summary.md): Multi-file agent patch review with expandable diffs, per-file revert and batch accept. **When:** An agent edited several files and a person reviews the whole patch set.
 
 ## Screens
 

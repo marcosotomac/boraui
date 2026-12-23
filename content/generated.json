@@ -1816,6 +1816,62 @@
         "note": "ISO currency code. Defaults to USD."
       }
     ],
+    "change-summary": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "Short title for the patch set, like \"Fix double tax calculation\"."
+      },
+      {
+        "name": "author",
+        "optional": true,
+        "type": "string",
+        "note": "Agent or run that produced these edits."
+      },
+      {
+        "name": "brand",
+        "optional": true,
+        "type": "AiBrand",
+        "note": "Official AI brand logo of the model that generated the patch."
+      },
+      {
+        "name": "app",
+        "optional": true,
+        "type": "AppName",
+        "note": "Repository host or connected app, like \"github\" or \"linear\"."
+      },
+      {
+        "name": "files",
+        "optional": false,
+        "type": "ChangedFile[]",
+        "note": "Files included in the patch set."
+      },
+      {
+        "name": "acceptLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Label for the accept action."
+      },
+      {
+        "name": "onAcceptAll",
+        "optional": true,
+        "type": "() => void | Promise<void>",
+        "note": "Called when the person accepts all remaining changes."
+      },
+      {
+        "name": "onDiscardAll",
+        "optional": true,
+        "type": "() => void | Promise<void>",
+        "note": "Called when the person discards all changes."
+      },
+      {
+        "name": "onRevertFile",
+        "optional": true,
+        "type": "(file: string) => void | Promise<void>",
+        "note": "Called when the person reverts a single file."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1981,6 +2037,7 @@
     "usage-overview": "import { UsageOverview } from \"@/components/boraui/usage-overview\";",
     "sign-in": "import { SignIn } from \"@/components/boraui/sign-in\";",
     "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
+    "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

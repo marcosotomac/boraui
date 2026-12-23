@@ -400,6 +400,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onResume={(member) => retryAgent(member.id)}
 />`,
     ["Supports official AI brand logos next to each agent's model name.", "A failed stop or retry keeps the crew state intact and announces the error."]),
+  doc("blocks", "change-summary", "Change Summary", "Multi-file agent patch review with expandable diffs, per-file revert and batch accept.", "An agent edited several files and a person reviews the whole patch set.", "Only one file changed. Use File Diff.",
+    `<ChangeSummary
+  title="Fix double tax calculation"
+  author="Writer"
+  files={files}
+  onRevertFile={(file) => revert(file)}
+  onAcceptAll={acceptPatch}
+  onDiscardAll={discardPatch}
+/>`,
+    ["Composes File Diff for each file and totals added and removed lines automatically."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

@@ -989,6 +989,31 @@
       ]
     },
     {
+      "name": "change-summary",
+      "type": "registry:block",
+      "title": "Change Summary",
+      "description": "Multi-file agent patch review with expandable diffs, per-file revert and batch accept.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/empty-state",
+        "marcosotomac/boraui/file-diff"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/change-summary.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/change-summary.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",
