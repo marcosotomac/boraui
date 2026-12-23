@@ -83,7 +83,7 @@ export function StatusPage({ header, title, description, services, today, incide
             {(["puff", "kite", "drop"] as const).map((character, index) => <AgentMark key={character} name={character} character={character} hue={(["blue", "pink", "teal"] as const)[index]} size={[150, 92, 74][index]} status={down ? "error" : rough.length ? "waiting" : undefined} label={null} follow />)}
           </div>
         </div>
-        <section className="bora-weather__record" aria-label={`The last ${count} days`} style={{ "--day": (day + 0.5) / count } as CSSProperties}>
+        <div className="bora-weather__record" role="group" aria-label={`The last ${count} days`} style={{ "--day": (day + 0.5) / count } as CSSProperties}>
           <div className="bora-weather__look">
             <label htmlFor={id}>Look back</label>
             <input id={id} type="range" min={0} max={count - 1} value={day} onChange={(event) => setDay(Number(event.target.value))} aria-valuetext={`${date}. ${told}.`} />
@@ -104,8 +104,8 @@ export function StatusPage({ header, title, description, services, today, incide
               );
             })}
           </ul>
-        </section>
-        <section className="bora-weather__incidents" aria-label="What happened">
+        </div>
+        <section className="bora-weather__incidents">
           <h2>What happened</h2>
           <ol>
             {incidents.map((incident) => (
