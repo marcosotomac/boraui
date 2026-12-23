@@ -2166,6 +2166,12 @@
         "note": "A second sheet on the right. It moves under the page when there is no room."
       },
       {
+        "name": "defaultSlim",
+        "optional": true,
+        "type": "boolean",
+        "note": "Starts with a narrow sidebar, for pages that need the room."
+      },
+      {
         "name": "panelLabel",
         "optional": true,
         "type": "string",

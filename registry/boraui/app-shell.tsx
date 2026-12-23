@@ -36,17 +36,19 @@ export type AppShellProps = {
   children: ReactNode;
   /** A second sheet on the right. It moves under the page when there is no room. */
   panel?: ReactNode;
+  /** Starts with a narrow sidebar, for pages that need the room. */
+  defaultSlim?: boolean;
   /** Accessible name of the panel. */
   panelLabel?: string;
   className?: string;
 };
 
 /** The frame of an app: a sidebar where agents live, a sheet for the page and another for its details. */
-export function AppShell({ workspace, nav, groups = [], current, onNavigate, onSearch, account, title, actions, children, panel, panelLabel = "Details", className }: AppShellProps) {
+export function AppShell({ workspace, nav, groups = [], current, onNavigate, onSearch, account, title, actions, children, panel, panelLabel = "Details", defaultSlim = false, className }: AppShellProps) {
   const id = useId();
   const drawer = useRef<HTMLDialogElement>(null);
   const aside = useRef<HTMLElement>(null);
-  const [slim, setSlim] = useState(false);
+  const [slim, setSlim] = useState(defaultSlim);
   const [mark, setMark] = useState<{ y: number; h: number }>();
 
   // One highlight slides between places instead of jumping
@@ -214,6 +216,7 @@ const css = `
   .bora-shell__body[data-slim] { grid-template-columns: 50px minmax(0, 1fr); }
   .bora-shell__body[data-slim] .bora-shell__label { opacity: 0; }
   .bora-shell__body[data-slim] nav p { opacity: 0; }
+  .bora-shell__body[data-slim] > aside nav li:not(:has(svg, img)) { display: none; }
   .bora-shell__body[data-slim] nav small { display: none; }
   .bora-shell__body[data-slim] .bora-shell__top { padding-inline: 4px; }
   .bora-shell__body[data-slim] .bora-shell__top > :not(button), .bora-shell__body[data-slim] .bora-shell__account { display: none; }

@@ -38,6 +38,7 @@ import { AppShell } from "@/components/boraui/app-shell";
 - `actions?: ReactNode` Buttons on the right of the title.
 - `children: ReactNode`
 - `panel?: ReactNode` A second sheet on the right. It moves under the page when there is no room.
+- `defaultSlim?: boolean` Starts with a narrow sidebar, for pages that need the room.
 - `panelLabel?: string` Accessible name of the panel.
 
 ## Types

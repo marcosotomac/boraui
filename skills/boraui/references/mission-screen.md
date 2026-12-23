@@ -56,6 +56,8 @@ export type AppShellProps = {
   children: ReactNode;
   /** A second sheet on the right. It moves under the page when there is no room. */
   panel?: ReactNode;
+  /** Starts with a narrow sidebar, for pages that need the room. */
+  defaultSlim?: boolean;
   /** Accessible name of the panel. */
   panelLabel?: string;
   className?: string;
