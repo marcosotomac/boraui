@@ -2686,7 +2686,7 @@
       {
         "name": "headline",
         "optional": false,
-        "type": "(string | { character: AgentCharacter; hue: AgentHue })[]",
+        "type": "(string | Agent)[]",
         "note": "Words and agents in one sentence. The agents stand among the words."
       },
       {
@@ -2711,19 +2711,25 @@
         "name": "logos",
         "optional": true,
         "type": "{ label: string; items: ReactNode[] }",
-        "note": "Logos of the apps and models it works with, under the action."
+        "note": "Logos of the apps and models it works with, drawn as a constellation. Six to twelve work best."
       },
       {
         "name": "stories",
         "optional": false,
-        "type": "{ title: string; text: string; agent: { character: AgentCharacter; hue: AgentHue }; demo: ReactNode }[]",
-        "note": "What it does, each with a live piece of the product."
+        "type": "{ time: string; title: string; text: string; agent: Agent; demo: ReactNode }[]",
+        "note": "What happens during the night, in order, each with a live piece of the product. Time is a 24-hour clock: \"02:15\"."
+      },
+      {
+        "name": "night",
+        "optional": true,
+        "type": "{ from: string; until: string }",
+        "note": "When the page falls asleep and when it wakes up."
       },
       {
         "name": "closing",
         "optional": false,
         "type": "string",
-        "note": "Last words before the action."
+        "note": "Last words before the action, already in the morning."
       },
       {
         "name": "footer",

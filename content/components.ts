@@ -590,16 +590,19 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   composer={{ onSend: send }}
   suggestions={shortcuts}
 />`),
-  doc("pages", "launch-page", "Launch Page", "A product page where the agents stand between the words and follow the visitor with their eyes.", "Presenting an AI product to new people.", "They already use it. Use Home Screen.",
+  doc("pages", "launch-page", "Launch Page", "A product page that lasts one night. It starts under the moon, and scrolling takes you to the morning with the work done.", "Presenting an AI product to new people.", "They already use it. Use Home Screen.",
     `<LaunchPage
   brand="Acme"
   headline={["Meet the", { character: "crest", hue: "teal" }, "team that never sleeps"]}
   description="Agents for support, billing and research."
   action={<a href="/start">Start free</a>}
-  stories={stories}
-  closing="Give them something to do"
+  stories={[
+    { time: "22:30", title: "You leave them the keys", text: "Connect an app before bed.", agent: { character: "drop", hue: "teal" }, demo: <ConnectorRing {...apps} /> },
+    { time: "06:40", title: "Wake up to finished work", text: "Read the night in a minute.", agent: { character: "puff", hue: "blue" }, demo: <DayBrief {...night} /> },
+  ]}
+  closing="Good morning. It’s done."
 />`,
-    ["It contains the h1 of the page.", "Put working pieces of the product in each demo, not pictures of it."]),
+    ["It contains the h1 of the page.", "Put working pieces of the product in each demo, not pictures of it.", "The sky, the clock and the messenger follow the scroll. With reduced motion the page stays still and complete."]),
   doc("pages", "pricing-page", "Pricing Page", "Prices by the work people hand over. Moving the amount wakes the agents who would do it.", "What people pay depends on how much they use.", "There is one price. Say it in a sentence.",
     `<PricingPage
   title="Pay for work, not for seats"

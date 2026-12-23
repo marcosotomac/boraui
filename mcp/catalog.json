@@ -1083,7 +1083,7 @@
       "name": "launch-page",
       "title": "Launch Page",
       "kind": "pages",
-      "description": "A product page where the agents stand between the words and follow the visitor with their eyes.",
+      "description": "A product page that lasts one night. It starts under the moon, and scrolling takes you to the morning with the work done.",
       "useWhen": "Presenting an AI product to new people.",
       "avoidWhen": "They already use it. Use Home Screen.",
       "files": [

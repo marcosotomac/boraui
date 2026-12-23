@@ -94,7 +94,7 @@ Read the reference of an item before using it.
 ## Pages
 
 - [assistant-page](references/assistant-page.md): Choose a specialist, switch models and start with a prompt or a connected app. **When:** Your product starts with an open question.
-- [launch-page](references/launch-page.md): A product page where the agents stand between the words and follow the visitor with their eyes. **When:** Presenting an AI product to new people.
+- [launch-page](references/launch-page.md): A product page that lasts one night. It starts under the moon, and scrolling takes you to the morning with the work done. **When:** Presenting an AI product to new people.
 - [pricing-page](references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it. **When:** What people pay depends on how much they use.
 - [changelog-page](references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off. **When:** People come back to see what is new.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
