@@ -88,8 +88,7 @@ const css = `
 .bora-assistant .bora-agent-fan { max-width: 282px; }
 .bora-assistant .bora-agent-fan [role=status], .bora-assistant__foot { color: var(--_muted); font-size: 13px; text-align: center; }
 .bora-assistant h1 { margin: 0 0 5px; font-size: clamp(25px,5.4cqi,38px); font-weight: 500; line-height: 1.12; letter-spacing: -.045em; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
-.bora-assistant .bora-composer { text-align: start; box-shadow: var(--_shadow-float); }
-.bora-assistant .bora-composer textarea { min-height: 70px; }
+.bora-assistant .bora-composer { text-align: start; }
 .bora-assistant .bora-model__trigger { min-width: 0; max-width: 56%; }
 .bora-assistant__ideas { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .bora-assistant__ideas button { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--_edge); border-radius: 13px; color: var(--_ink); background: var(--_surface); font: inherit; font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
