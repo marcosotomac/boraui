@@ -2954,6 +2954,7 @@
         "note": ""
       }
     ],
+    "illustration-approval": [],
     "illustration": [
       {
         "name": "children",
@@ -3064,6 +3065,7 @@
     "illustration-windmill": "import { IllustrationWindmill } from \"@/components/boraui/illustration-windmill\";",
     "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";",
     "illustration-memory": "import { IllustrationMemory } from \"@/components/boraui/illustration-memory\";",
+    "illustration-approval": "import { IllustrationApproval } from \"@/components/boraui/illustration-approval\";",
     "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
   }
 }

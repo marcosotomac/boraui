@@ -642,6 +642,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("illustrations", "illustration-memory", "Memory Scene", "Passages from separate documents wind into a single memory.", "Introduce a knowledge base or the first import.", "People need to inspect an actual match. Use Memory Screen.",
     `<IllustrationMemory />`),
 
+  doc("illustrations", "illustration-approval", "Approval Scene", "A request arrives, someone presses the button, the check draws itself.", "Explaining that people stay in control.", "Next to a real approval.",
+    `<IllustrationApproval />`),
   doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
     `<Illustration>
   <rect className="card" x="80" y="40" width="160" height="120" rx="20" />

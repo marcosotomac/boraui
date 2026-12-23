@@ -122,4 +122,5 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Windmill](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-windmill.md): A mill whose sails are the models you can choose.
 - [Memory Jar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-jar.md): What an agent remembers, kept as lights in a jar. Point at one to read it.
 - [Memory Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-memory.md): Passages from separate documents wind into a single memory.
+- [Approval Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-approval.md): A request arrives, someone presses the button, the check draws itself.
 - [Illustration](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration.md): The canvas the scenes share, to draw your own in the same style.

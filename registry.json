@@ -1795,6 +1795,25 @@
       ]
     },
     {
+      "name": "illustration-approval",
+      "type": "registry:component",
+      "title": "Approval Scene",
+      "description": "A request arrives, someone presses the button, the check draws itself.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-approval.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-approval.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",
