@@ -1946,6 +1946,44 @@
         "note": "Accessible name of the panel."
       }
     ],
+    "assistant-page": [
+      {
+        "name": "heading",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "team",
+        "optional": false,
+        "type": "AgentFanProps",
+        "note": "A selection of agents and the active specialist."
+      },
+      {
+        "name": "model",
+        "optional": true,
+        "type": "ModelPickerProps",
+        "note": "Optional model menu, controlled by the host."
+      },
+      {
+        "name": "composer",
+        "optional": false,
+        "type": "ComposerProps",
+        "note": ""
+      },
+      {
+        "name": "suggestions",
+        "optional": true,
+        "type": "{ label: string; app: AppName; onClick: () => void }[]",
+        "note": "Shortcuts invoke their actions only when clicked."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -2113,6 +2151,7 @@
     "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
     "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
+    "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

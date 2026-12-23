@@ -424,6 +424,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <Inbox />
 </AppShell>`,
     ["The sidebar becomes a drawer on narrow screens, and the panel moves under the page.", "Its layout depends on the space it gets, not on the window."]),
+  // Pages
+  doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
+    `<AssistantPage
+  heading="What’s on your desk?"
+  team={{ agents, value: agentId, onChange: setAgentId }}
+  composer={{ onSend: send }}
+  suggestions={shortcuts}
+/>`),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

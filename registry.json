@@ -1034,6 +1034,28 @@
       ]
     },
     {
+      "name": "assistant-page",
+      "type": "registry:block",
+      "title": "Assistant Page",
+      "description": "Choose a specialist, switch models and start with a prompt or a connected app.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-fan",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/composer",
+        "marcosotomac/boraui/model-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/assistant-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/assistant-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

@@ -75,7 +75,7 @@ Read the reference of an item before using it.
 
 ## Pages
 
-
+- [assistant-page](references/assistant-page.md): Choose a specialist, switch models and start with a prompt or a connected app. **When:** Your product starts with an open question.
 
 ## Motion
 
