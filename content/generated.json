@@ -2957,6 +2957,14 @@
     "illustration-approval": [],
     "illustration-handoff": [],
     "illustration-search": [],
+    "illustration-checkpoint": [
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Describe the scene only when surrounding text does not."
+      }
+    ],
     "illustration": [
       {
         "name": "children",
@@ -3070,6 +3078,7 @@
     "illustration-approval": "import { IllustrationApproval } from \"@/components/boraui/illustration-approval\";",
     "illustration-handoff": "import { IllustrationHandoff } from \"@/components/boraui/illustration-handoff\";",
     "illustration-search": "import { IllustrationSearch } from \"@/components/boraui/illustration-search\";",
+    "illustration-checkpoint": "import { IllustrationCheckpoint } from \"@/components/boraui/illustration-checkpoint\";",
     "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
   }
 }

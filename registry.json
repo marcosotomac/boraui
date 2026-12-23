@@ -1852,6 +1852,25 @@
       ]
     },
     {
+      "name": "illustration-checkpoint",
+      "type": "registry:component",
+      "title": "Checkpoint Scene",
+      "description": "A wind creature rewinds to a saved snapshot and branches onto a verified path.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-checkpoint.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-checkpoint.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",

@@ -648,6 +648,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationHandoff />`),
   doc("illustrations", "illustration-search", "Search Scene", "A lens passes over documents and the right passage lights up.", "Explaining search or answers with sources.", "Showing real results.",
     `<IllustrationSearch />`),
+  doc("illustrations", "illustration-checkpoint", "Checkpoint Scene", "A wind creature rewinds to a saved snapshot and branches onto a verified path.", "Explaining agent checkpoints, rollbacks or safe experimentation.", "Showing real snapshots. Use Checkpoint Tree.",
+    `<IllustrationCheckpoint />`),
   doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
     `<Illustration>
   <rect className="card" x="80" y="40" width="160" height="120" rx="20" />
