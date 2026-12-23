@@ -1146,6 +1146,19 @@
       ]
     },
     {
+      "name": "compare-page",
+      "title": "Compare Page",
+      "kind": "pages",
+      "description": "The same job done two ways against one clock that people can wind back and forth.",
+      "useWhen": "People are choosing between you and what they do today.",
+      "avoidWhen": "The difference is a list of features. Use a table.",
+      "files": [
+        "compare-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",

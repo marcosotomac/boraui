@@ -2908,6 +2908,68 @@
         "note": ""
       }
     ],
+    "compare-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A Site Header."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "job",
+        "optional": false,
+        "type": "string",
+        "note": "The job both sides do: \"Refund a damaged jacket\"."
+      },
+      {
+        "name": "lanes",
+        "optional": false,
+        "type": "[CompareLane, CompareLane]",
+        "note": "The slower side first."
+      },
+      {
+        "name": "startsAt",
+        "optional": true,
+        "type": "number",
+        "note": "Minutes after midnight when both begin. Defaults to 9:00."
+      },
+      {
+        "name": "rows",
+        "optional": false,
+        "type": "{ label: string; values: [ReactNode, ReactNode]; /** The side that comes out ahead, if one does. */ wins?: 0 | 1 }[]",
+        "note": "One row for each thing people weigh. Say it plainly when the other side wins."
+      },
+      {
+        "name": "notFor",
+        "optional": true,
+        "type": "{ title: string; items: string[] }",
+        "note": "Cases where the first side is the better choice."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3319,6 +3381,7 @@
     "changelog-page": "import { ChangelogPage } from \"@/components/boraui/changelog-page\";",
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
+    "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

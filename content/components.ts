@@ -626,6 +626,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   chapters={chapters}
 />`,
     ["It contains the h1 of the page.", "Only publish names, words and numbers the customer has approved."]),
+  doc("pages", "compare-page", "Compare Page", "The same job done two ways against one clock that people can wind back and forth.", "People are choosing between you and what they do today.", "The difference is a list of features. Use a table.",
+    `<ComparePage
+  title="A refund by hand, and a refund with Acme"
+  description="Drag the clock to see where the time goes."
+  job="Refund a damaged jacket"
+  lanes={[byHand, withAcme]}
+  rows={rows}
+  notFor={{ title: "When you’re better off without us", items: reasons }}
+/>`,
+    ["It contains the h1 of the page.", "The clock starts when it comes into view, and shows the end right away with reduced motion.", "Measure the times you show, and mark the rows where the other side wins."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),

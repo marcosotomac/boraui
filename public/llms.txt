@@ -103,6 +103,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Changelog Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off.
 - [Sign In Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password.
 - [Story Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it.
+- [Compare Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/compare-page.md): The same job done two ways against one clock that people can wind back and forth.
 - [Not Found Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/not-found-page.md): A missing page, with somebody already looking for it.
 
 ## Motion

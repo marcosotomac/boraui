@@ -1563,6 +1563,25 @@
       ]
     },
     {
+      "name": "compare-page",
+      "type": "registry:block",
+      "title": "Compare Page",
+      "description": "The same job done two ways against one clock that people can wind back and forth.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/compare-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/compare-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",
