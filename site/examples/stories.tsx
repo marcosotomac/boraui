@@ -145,7 +145,7 @@ export const stories: Examples = {
   "margin-review": [["Wake somebody in the margin", <Review />]],
   "home-screen": [["Start the day", <Morning />]],
   "create-agent-screen": [["Give it a name", <InShell title="New agent"><CreateAgentScreen levels={levels} defaultValue={{ autonomy: "routine" }} onCreate={() => wait(1800)} next={(agent) => <Button size="lg" onClick={say(`${agent.name} says hello`)}>Say hello</Button>} /></InShell>]],
-  "launch-page": [["Move the pointer around", page(
+  "launch-page": [["Scroll through the night", page(
     <LaunchPage
       brand="Acme"
       links={[{ label: "Agents", href: "#agents" }, { label: "Pricing", href: "#pricing" }]}
@@ -154,11 +154,11 @@ export const stories: Examples = {
       action={<Button size="lg" onClick={say("Welcome to Acme")}>Meet your first agent</Button>}
       logos={{ label: "Works inside the tools you have", items: [logo("gmail", 26), logo("outlook", 26), logo("slack", 26), logo("notion", 26), logo("stripe", 26), logo("github", 26), <AiLogo key="claude" brand="claude" size={26} />, <AiLogo key="codex" brand="codex" size={26} />, <AiLogo key="deepseek" brand="deepseek" size={26} />, <AiLogo key="kimi" brand="kimi" size={26} />] }}
       stories={[
-        { title: "Wake up to finished work", text: "Every morning opens with the night’s story. Walk through it hour by hour.", agent: { character: "puff", hue: "blue" }, demo: <DayBrief title="Last night" events={night} /> },
-        { title: "Decide with a flick", text: "What needs you comes as a small pile. Right for yes, left for not now.", agent: { character: "peaks", hue: "violet" }, demo: <Deck /> },
-        { title: "Tie in what you use", text: "Connect an app and see exactly what the agent may do with it.", agent: { character: "drop", hue: "teal" }, demo: <Ring /> },
+        { time: "22:30", title: "You leave them the keys", text: "Tie in an app before bed and see exactly what each agent may do with it.", agent: { character: "drop", hue: "teal" }, demo: <Ring /> },
+        { time: "02:15", title: "Nothing big without you", text: "What needs a yes waits in a small pile. Flick right to approve, left for not now.", agent: { character: "peaks", hue: "violet" }, demo: <Deck /> },
+        { time: "06:40", title: "Wake up to finished work", text: "Every morning opens with the night’s story. Walk through it hour by hour.", agent: { character: "puff", hue: "blue" }, demo: <DayBrief title="Last night" events={night} /> },
       ]}
-      closing="They’re ready when you are"
+      closing="Good morning. It’s done."
       footer="Acme is a made-up company for this example. The logos belong to their owners."
     />,
   )]],
