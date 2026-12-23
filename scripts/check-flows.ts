@@ -166,6 +166,24 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await button(page, "Latest").click();
     assert.ok((await gap()) < 4);
   },
+  async "conversation: a knot goes back to its question"(page) {
+    await page.goto(`${base}/components/conversation`);
+    const log = page.getByRole("log").first();
+    await button(page, "Do I pay for the shipping?").click();
+    await page.waitForTimeout(900);
+    const [question, box] = await Promise.all([log.getByText("Do I pay for the shipping?").boundingBox(), log.boundingBox()]);
+    assert.ok(question && box && question.y - box.y > 0 && question.y - box.y < 80, "the question is at the top");
+    assert.equal(await button(page, "Do I pay for the shipping?").getAttribute("aria-current"), "step");
+  },
+  async "sources: a citation shows its words"(page) {
+    await page.goto(`${base}/components/sources`);
+    const words = page.locator(".bora-citation__card", { hasText: "with its tags" });
+    assert.equal(await words.isVisible(), false);
+    await page.getByRole("link", { name: "Source 3: Ana in #returns" }).hover();
+    await words.waitFor();
+    await page.keyboard.press("Escape");
+    await words.waitFor({ state: "hidden" });
+  },
   async "agent tree: keyboard"(page) {
     await page.goto(`${base}/components/agent-tree`);
     await page.getByRole("treeitem", { name: /^Writer/ }).focus();

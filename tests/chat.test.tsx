@@ -1,10 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test, vi } from "vitest";
+import { CodeBlock } from "../registry/boraui/code-block";
 import { Composer } from "../registry/boraui/composer";
 import { Conversation } from "../registry/boraui/conversation";
 import { Message } from "../registry/boraui/message";
 import { QuestionCard } from "../registry/boraui/question-card";
+import { Citation, Sources } from "../registry/boraui/sources";
 
 afterEach(cleanup);
 
@@ -75,4 +77,43 @@ test("feedback waits for the stream to finish and a second click removes the vot
   rerender(view(false));
   await userEvent.dblClick(screen.getByRole("button", { name: "Good answer" }));
   expect(rate.mock.calls).toEqual([["up"], [null]]);
+});
+
+test("a bad vote asks why, and the versions stop at both ends", async () => {
+  const rate = vi.fn();
+  const change = vi.fn();
+  render(<Message from="assistant" onRate={rate} reasons={["Too long"]} versions={{ current: 1, total: 2, onChange: change }}>Done</Message>);
+  await userEvent.click(screen.getByRole("button", { name: "Bad answer" }));
+  await userEvent.click(screen.getByRole("button", { name: "Too long" }));
+  expect(rate.mock.calls).toEqual([["down"], ["down", "Too long"]]);
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: "Previous version" }).disabled).toBe(true);
+  await userEvent.click(screen.getByRole("button", { name: "Next version" }));
+  expect(change).toHaveBeenCalledWith(2);
+});
+
+test("number keys pick an answer, except while writing one", async () => {
+  const answer = vi.fn();
+  render(<QuestionCard question="Which?" options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} allowOther onAnswer={answer} />);
+  screen.getByLabelText("A").focus();
+  await userEvent.keyboard("2");
+  expect(screen.getByLabelText<HTMLInputElement>("B").checked).toBe(true);
+  await userEvent.type(screen.getByRole("textbox"), "1 of each");
+  await userEvent.click(screen.getByRole("button", { name: "Answer" }));
+  expect(answer).toHaveBeenCalledWith({ values: [], other: "1 of each" });
+});
+
+test("only web addresses become links, in the list and in the text", () => {
+  const source = { title: "Odd", url: "javascript:alert(1)", snippet: "The words" };
+  render(<><Citation number={1} source={source} /><Sources items={[source]} defaultOpen /></>);
+  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getByRole("note", { name: "Source 1: Odd" })).toBeTruthy();
+});
+
+test("the code stays exact under its colors, and a note opens on its line", async () => {
+  const code = "const url = \"https://a.pe\"; // it's fine\n\nreturn `a\n${b}`;";
+  const { container } = render(<CodeBlock code={code} title="a.ts" notes={[{ line: 1, text: "First" }, { line: 3, text: "Third" }]} />);
+  expect([...container.querySelectorAll(".bora-code__line")].map((line) => line.textContent).join("")).toBe(code);
+  expect(screen.getByRole("note").textContent).toBe("First");
+  await userEvent.click(screen.getByRole("button", { name: "Note on line 3" }));
+  expect(screen.getByRole("note").textContent).toBe("Third");
 });
