@@ -179,6 +179,16 @@ export const components: ComponentDoc[] = [
   carries={[{ label: "Competitor notes", detail: "3 pages" }]}
 />`,
     ["List in carries what the next agent really receives. Missing context is the usual reason a handoff fails."]),
+  doc("agents", "autonomy-dial", "Autonomy Dial", "How far an agent may go alone, with the consequences in view.", "Someone decides how much an agent can do without asking.", "Each permission is set on its own. Use Switch, as in Settings Screen.",
+    `<AutonomyDial
+  levels={[
+    { value: "ask", label: "Ask first", description: "It waits for your yes.", asks: ["Refunds"] },
+    { value: "routine", label: "Routine", description: "It asks about the rest.", alone: ["Refunds under $50"] },
+  ]}
+  value={level}
+  onChange={setLevel}
+/>`,
+    ["The dial is only the interface. Enforce the limits on the server."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),

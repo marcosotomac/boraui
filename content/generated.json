@@ -726,6 +726,38 @@
         "note": "What travels with the task. Nothing else is known to the next agent."
       }
     ],
+    "autonomy-dial": [
+      {
+        "name": "levels",
+        "optional": false,
+        "type": "AutonomyLevel[]",
+        "note": "From the least freedom to the most. Three to five work best."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(value: string) => void",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Question above the dial."
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -845,6 +877,7 @@
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",
+    "autonomy-dial": "import { AutonomyDial } from \"@/components/boraui/autonomy-dial\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

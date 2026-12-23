@@ -383,6 +383,22 @@
       ]
     },
     {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy Dial",
+      "description": "How far an agent may go alone, with the consequences in view.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/autonomy-dial.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/autonomy-dial.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",
