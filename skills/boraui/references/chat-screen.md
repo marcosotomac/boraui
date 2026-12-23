@@ -71,7 +71,11 @@ export type ChatPart =
   | { type: "reasoning"; text?: string; streaming?: boolean; startedAt?: number; durationMs?: number }
   | ({ type: "tool"; id: string } & ToolCallProps)
   | { type: "approval"; id: string; title: string; description?: string; details?: { label: string; value: string }[]; approveLabel?: string; status: ApprovalStatus }
-  | { type: "sources"; items: Source[] };
+  | { type: "sources"; items: Source[] }
+  /** Anything else inside the answer: a chart, a table, a map. */
+  | { type: "view"; id: string; node: ReactNode; title?: string }
+  /** What to ask next, one click away. */
+  | { type: "next"; items: { label: string; onClick: () => void }[] };
 
 // from "@/components/boraui/tool-call"
 export type ToolCallProps = {

@@ -14,7 +14,11 @@ export type ChatPart =
   | { type: "reasoning"; text?: string; streaming?: boolean; startedAt?: number; durationMs?: number }
   | ({ type: "tool"; id: string } & ToolCallProps)
   | { type: "approval"; id: string; title: string; description?: string; details?: { label: string; value: string }[]; approveLabel?: string; status: ApprovalStatus }
-  | { type: "sources"; items: Source[] };
+  | { type: "sources"; items: Source[] }
+  /** Anything else inside the answer: a chart, a table, a map. */
+  | { type: "view"; id: string; node: ReactNode; title?: string }
+  /** What to ask next, one click away. */
+  | { type: "next"; items: { label: string; onClick: () => void }[] };
 
 export type ChatMessage = { id: string; from: "user" | "assistant"; parts: ChatPart[]; error?: string };
 
@@ -69,6 +73,8 @@ export function AgentChat({ messages, busy = false, onSend, onStop, onDecide, on
                         }
                         case "approval": return <ApprovalCard key={part.id} title={part.title} description={part.description} details={part.details} approveLabel={part.approveLabel} status={part.status} onApprove={() => onDecide?.(part.id, true)} onDeny={() => onDecide?.(part.id, false)} />;
                         case "sources": return <Sources key={index} items={part.items} />;
+                        case "view": return <div key={part.id} className="bora-chat__view">{part.node}</div>;
+                        case "next": return <div key={index} className="bora-chat__next">{part.items.map((item) => <button type="button" key={item.label} disabled={busy} onClick={item.onClick}>{item.label}</button>)}</div>;
                       }
                     })}
                   </div>
@@ -100,5 +106,13 @@ const css = `
 .bora-chat__text > :first-child { margin-top: 0; }
 .bora-chat__text > :last-child { margin-bottom: 0; }
 .bora-chat__text { padding-block: 4px; white-space: pre-line; }
+.bora-chat__view { min-width: 0; margin-block: 8px; }
+.bora-chat__next { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.bora-chat__next button { min-height: 34px; margin: 0; padding: 0 13px; border: 0; border-radius: 14px 5px 14px 5px; background: var(--bora-subtle, color-mix(in srgb, currentColor 6%, transparent)); color: inherit; font: inherit; font-size: 13px; text-align: start; cursor: pointer; transition: border-radius 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms; }
+.bora-chat__next button:focus-visible { outline: 2px solid var(--bora-focus, #0e7490); outline-offset: 2px; }
+.bora-chat__next button:disabled { opacity: 0.5; cursor: default; }
+@media (hover: hover) { .bora-chat__next button:not(:disabled):hover { border-radius: 17px; background: color-mix(in srgb, currentColor 11%, transparent); } }
+@media (pointer: coarse) { .bora-chat__next button { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .bora-chat__next button { transition: none; } }
 .bora-chat__composer { box-sizing: border-box; width: 100%; max-width: 720px; margin-inline: auto; padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
 `;
