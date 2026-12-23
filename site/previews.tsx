@@ -6,6 +6,7 @@ import { app } from "./examples/app";
 import { blocks } from "./examples/blocks";
 import { breeze } from "./examples/breeze";
 import { chat } from "./examples/chat";
+import { crew } from "./examples/crew";
 import { work } from "./examples/work";
 import { workspaceExamples } from "./examples/workspace";
 import { kinetic } from "./examples/kinetic";
@@ -19,7 +20,7 @@ import { scenes } from "./examples/scenes";
 import { screens } from "./examples/screens";
 import type { Examples } from "./examples/shared";
 
-const all: Examples = { "agent-icon": [["Select a glyph", <IconPicker compact />]], ...workspaceExamples, ...kinetic, ...memory, ...chat, ...agentExamples, ...app, ...blocks, ...motion, ...breeze, ...work, ...suite, ...stories, ...pages, ...screens, ...scenes };
+const all: Examples = { "agent-icon": [["Select a glyph", <IconPicker compact />]], ...workspaceExamples, ...kinetic, ...memory, ...chat, ...agentExamples, ...app, ...blocks, ...motion, ...breeze, ...work, ...crew, ...suite, ...stories, ...pages, ...screens, ...scenes };
 
 export const Preview = ({ slug }: { slug: string }) => (peeks[slug] ?? all[slug][0][1]);
 
