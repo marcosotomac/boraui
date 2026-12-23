@@ -123,6 +123,27 @@
       ]
     },
     {
+      "name": "agent-fan",
+      "type": "registry:component",
+      "title": "Agent Fan",
+      "description": "Pick a specialist from a hand of character cards.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/focus-fan",
+        "marcosotomac/boraui/text-swap"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-fan.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-fan.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

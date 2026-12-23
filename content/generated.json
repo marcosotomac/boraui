@@ -242,6 +242,32 @@
         "note": "Highlighted markup of the same code, for example from Shiki. Plain text without it."
       }
     ],
+    "agent-fan": [
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "FanAgent[]",
+        "note": "Three to five specialists."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -397,6 +423,7 @@
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
     "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
+    "agent-fan": "import { AgentFan } from \"@/components/boraui/agent-fan\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

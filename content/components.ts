@@ -71,6 +71,9 @@ export const components: ComponentDoc[] = [
   doc("chat", "code-block", "Code Block", "Code with copy and wrap, ready for your highlighter.", "Showing code or terminal output people may copy.", "Showing what changed. Use File Diff.",
     `<CodeBlock title="checkout.ts" code={code} />`),
   // Agents
+  doc("agents", "agent-fan", "Agent Fan", "Pick a specialist from a hand of character cards.", "Several agents can take the same request.", "You have a large team. Use Agent Tree.",
+    `<AgentFan agents={team} value={agentId} onChange={setAgentId} />`,
+    ["Each agent needs an id, name and specialty. Optional character and hue come from Agent Mark."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
