@@ -1532,6 +1532,26 @@
         "note": "Stop the current response without disconnecting."
       }
     ],
+    "source-import": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": "The agent that will be allowed to retrieve these documents."
+      },
+      {
+        "name": "onImport",
+        "optional": false,
+        "type": "(files: File[]) => Promise<void> | void",
+        "note": "Resolve when the entire batch has been accepted. Reject to keep it for retry."
+      },
+      {
+        "name": "extensions",
+        "optional": true,
+        "type": "SourceDropzoneProps[\"extensions\"]",
+        "note": ""
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1670,6 +1690,7 @@
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
+    "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

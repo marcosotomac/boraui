@@ -825,6 +825,29 @@
       ]
     },
     {
+      "name": "source-import",
+      "type": "registry:block",
+      "title": "Source Import",
+      "description": "Review the files an agent will be able to use before adding them to memory.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/signal-trace",
+        "marcosotomac/boraui/smooth-height",
+        "marcosotomac/boraui/source-dropzone"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/source-import.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/source-import.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

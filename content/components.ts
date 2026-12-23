@@ -345,6 +345,10 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
 />`,
     ["The demo plays a scripted exchange without using the microphone. Connect your own audio transport in your app."]),
 
+  doc("blocks", "source-import", "Source Import", "Review the files an agent will be able to use before adding them to memory.", "People need to check a batch before indexing it.", "Files are temporary chat attachments. Use Composer.",
+    `<SourceImport agent={agent.name} onImport={indexDocuments} />`,
+    ["Accepts up to eight documents at a time. A rejected batch stays available to retry."]),
+
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
