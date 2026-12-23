@@ -65,6 +65,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Source Import](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-import.md): Review the files an agent will be able to use before adding them to memory.
 - [Agent Chat](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu.
 - [Agent Run](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-run.md): One run in full: plan, agents, timeline and context.
+- [Approval Inbox](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/approval-inbox.md): Everything waiting for a person, answered one after another.
 
 ## Screens
 

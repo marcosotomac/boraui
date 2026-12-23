@@ -899,6 +899,27 @@
       ]
     },
     {
+      "name": "approval-inbox",
+      "type": "registry:block",
+      "title": "Approval Inbox",
+      "description": "Everything waiting for a person, answered one after another.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/approval-card",
+        "marcosotomac/boraui/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/approval-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/approval-inbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

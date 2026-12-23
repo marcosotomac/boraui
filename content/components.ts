@@ -370,6 +370,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onStop={stop}
 />`,
     ["Use the same id for an agent and its span to select them together."]),
+  doc("blocks", "approval-inbox", "Approval Inbox", "Everything waiting for a person, answered one after another.", "Several agents ask for permission.", "The request belongs to one chat. Use Approval Card there.",
+    `<ApprovalInbox requests={requests} onApprove={approve} onDeny={deny} />`,
+    ["Remove a request from the list once its promise resolves. The next one opens by itself."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

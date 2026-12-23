@@ -1682,6 +1682,32 @@
         "note": "Shown when the run failed."
       }
     ],
+    "approval-inbox": [
+      {
+        "name": "requests",
+        "optional": false,
+        "type": "ApprovalRequest[]",
+        "note": "Oldest first. Remove a request once it is answered."
+      },
+      {
+        "name": "onApprove",
+        "optional": false,
+        "type": "(id: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "onDeny",
+        "optional": false,
+        "type": "(id: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the inbox."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1823,6 +1849,7 @@
     "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",
     "agent-chat": "import { AgentChat } from \"@/components/boraui/agent-chat\";",
     "agent-run": "import { AgentRun } from \"@/components/boraui/agent-run\";",
+    "approval-inbox": "import { ApprovalInbox } from \"@/components/boraui/approval-inbox\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
