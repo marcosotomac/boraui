@@ -222,6 +222,22 @@
       ]
     },
     {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace Waterfall",
+      "description": "Where the time of a run went, step by step on one timeline.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/trace-waterfall.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/trace-waterfall.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

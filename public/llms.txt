@@ -22,6 +22,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Approval Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/approval-card.md): Asks a person before an agent acts, and recovers when the answer can't be saved.
 - [Task Plan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/task-plan.md): The steps an agent intends to take, and how far it got.
 - [Agent Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-tree.md): Who started whom: agents and their helpers, with status, time and cost.
+- [Trace Waterfall](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/trace-waterfall.md): Where the time of a run went, step by step on one timeline.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 

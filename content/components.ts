@@ -112,6 +112,15 @@ export const components: ComponentDoc[] = [
   onSelect={(agent) => setSelected(agent.id)}
 />`,
     ["Each cost includes everything below it, so pass only the agent's own cost.", "Arrow keys move, open and close. Enter selects."]),
+  doc("agents", "trace-waterfall", "Trace Waterfall", "Where the time of a run went, step by step on one timeline.", "Finding out why a run is slow or where it failed.", "People only need to know what happened. Use Task Plan.",
+    `<TraceWaterfall
+  spans={[
+    { id: "a", name: "Run", kind: "agent", start: 0, end: 4200 },
+    { id: "b", parentId: "a", name: "Plan", kind: "model", start: 0, end: 1300 },
+    { id: "c", parentId: "a", name: "Search", kind: "tool", start: 1300, end: 4200 },
+  ]}
+/>`,
+    ["Spans without an end grow live, and then start must be epoch milliseconds."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
