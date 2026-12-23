@@ -142,6 +142,11 @@ export const components: ComponentDoc[] = [
   pass={{ id: "handoff-1", from: "lead", to: "writer", label: "Brief" }}
 />`,
     ["Give each pass a new id: that is what makes it fly.", "An agent with status waiting always takes the front, and it is announced."]),
+  doc("agents", "hold-button", "Hold Button", "A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.", "One deliberate action can't be undone, such as deleting or publishing.", "The action is routine or can be undone. Use Button, or Soft Send.",
+    `<HoldButton tone="danger" doneLabel="Backups deleted" onConfirm={() => deleteBackups()}>
+  Delete 3 backups
+</HoldButton>`,
+    ["Space and Enter work too, by holding the key.", "Screen readers and voice control, which can only click, confirm with a second click."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

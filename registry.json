@@ -290,6 +290,22 @@
       ]
     },
     {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/hold-button.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/hold-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",
