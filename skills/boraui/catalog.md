@@ -80,6 +80,7 @@ Read the reference of an item before using it.
 - [decision-deck](references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse. **When:** Several small decisions wait and each takes a glance.
 - [margin-review](references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word. **When:** Agents suggest changes to something a person wrote.
 - [flow-canvas](references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs. **When:** Steps depend on each other, or several agents work at once.
+- [crew-sidebar](references/crew-sidebar.md): The side of an app where agents work all day. Put one to sleep with a switch, and read the day in the grass. **When:** People watch over a few agents that run by themselves.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
 
 ## Screens

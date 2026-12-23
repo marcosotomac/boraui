@@ -1328,6 +1328,28 @@
       ]
     },
     {
+      "name": "crew-sidebar",
+      "type": "registry:block",
+      "title": "Crew Sidebar",
+      "description": "The side of an app where agents work all day. Put one to sleep with a switch, and read the day in the grass.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/crew-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/crew-sidebar.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

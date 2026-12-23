@@ -2450,6 +2450,56 @@
         "note": "Buttons at the bottom right: test, run."
       }
     ],
+    "crew-sidebar": [
+      {
+        "name": "workspace",
+        "optional": false,
+        "type": "{ name: string; logo?: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "nav",
+        "optional": false,
+        "type": "ShellItem[]",
+        "note": ""
+      },
+      {
+        "name": "current",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onNavigate",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "SidebarAgent[]",
+        "note": "The ones people keep an eye on. Two to five."
+      },
+      {
+        "name": "onToggle",
+        "optional": false,
+        "type": "(id: string, on: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "hours",
+        "optional": false,
+        "type": "{ label: string; runs: number; failed?: number }[]",
+        "note": "The last hours, oldest first, up to 24. Each one grows a blade of grass."
+      },
+      {
+        "name": "account",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -4175,6 +4225,7 @@
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
+    "crew-sidebar": "import { CrewSidebar } from \"@/components/boraui/crew-sidebar\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",

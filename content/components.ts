@@ -520,6 +520,17 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onLink={(from, to) => link(from, to)}
 />`,
     ["Give a step the status running after the one before it succeeds, and the job travels along the string.", "Arrow keys move a step, with Shift for longer moves. The small sail at its end connects it, also with the keyboard.", "Pinch or hold Ctrl with the wheel to zoom. It fits everything in view until someone moves it.", "ask hangs a question from a step, for an agent that is stuck."]),
+  doc("blocks", "crew-sidebar", "Crew Sidebar", "The side of an app where agents work all day. Put one to sleep with a switch, and read the day in the grass.", "People watch over a few agents that run by themselves.", "Agents are only one part of the app. Use App Shell.",
+    `<CrewSidebar
+  workspace={{ name: "Acme" }}
+  nav={nav}
+  current={current}
+  onNavigate={open}
+  agents={[{ id: "support", name: "Support", note: "215 replies today", apps: ["gmail", "stripe"], on: true, status: "running" }]}
+  onToggle={toggle}
+  hours={hours}
+/>`,
+    ["Each blade of grass is one hour, and a red one had failures. Arrow keys read them."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
