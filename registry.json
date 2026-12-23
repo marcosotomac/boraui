@@ -123,6 +123,25 @@
       ]
     },
     {
+      "name": "agent-mark",
+      "type": "registry:component",
+      "title": "Agent Mark",
+      "description": "Twelve hand-drawn wind creatures that give each agent a face and a mood.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-mark.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",

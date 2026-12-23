@@ -14,6 +14,7 @@ Read the reference of an item before using it.
 
 ## Agents
 
+- [agent-mark](references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood. **When:** Several agents appear and people should tell them apart at a glance.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 
 ## App

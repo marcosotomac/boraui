@@ -242,6 +242,56 @@
         "note": "Highlighted markup of the same code, for example from Shiki. Plain text without it."
       }
     ],
+    "agent-mark": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "The same name always gets the same character."
+      },
+      {
+        "name": "status",
+        "optional": true,
+        "type": "Status",
+        "note": "Changes its expression: it looks around while running and closes its eyes while queued."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side in pixels."
+      },
+      {
+        "name": "character",
+        "optional": true,
+        "type": "AgentCharacter",
+        "note": "Choose the character yourself instead of letting the name decide."
+      },
+      {
+        "name": "hue",
+        "optional": true,
+        "type": "AgentHue",
+        "note": "Choose the color yourself instead of letting the name decide."
+      },
+      {
+        "name": "follow",
+        "optional": true,
+        "type": "boolean",
+        "note": "The eyes follow the pointer. For large, friendly moments, not for lists."
+      },
+      {
+        "name": "look",
+        "optional": true,
+        "type": "[x: number, y: number]",
+        "note": "Where it looks, from -1 to 1: [right, down]. Wins over follow."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Defaults to the name. Pass null when the name is written beside it."
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -313,6 +363,7 @@
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
     "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
     "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
+    "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
