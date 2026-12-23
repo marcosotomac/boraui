@@ -133,7 +133,7 @@ export const pages: Examples = {
   )]],
   "sign-in-page": [
     ["Type an email, then a password", <Desktop key="page" height={820}><SignInPage brand="Acme" title="They kept your seat warm" description="Your agents finished 14 things since yesterday." signIn={{ ...signIn, onSubmit: async () => { await wait(1100); toast({ title: "Welcome back", tone: "success" }); } }} /></Desktop>],
-    ["Wrong password", <Desktop key="wrong" height={820}><SignInPage brand="Acme" title="They kept your seat warm" signIn={{ ...signIn, onSubmit: async () => { await wait(700); return "That email and password don’t match. Check them and try again."; } }} /></Desktop>],
+    ["Wrong password", <Desktop key="wrong" height={820}><SignInPage brand="Acme" title="They kept your seat warm" signIn={{ ...signIn, title: "Try again", onSubmit: async () => { await wait(700); return "That email and password don’t match. Check them and try again."; } }} /></Desktop>],
   ],
   "story-page": [["A night at a bakery", page(
     <StoryPage
@@ -182,7 +182,7 @@ export const pages: Examples = {
   )]],
   "status-page": [
     ["A calm day", page(<StatusPage header={header()} description="We check every service once a minute, from five cities." services={services} today="2026-12-22" incidents={incidents} action={<Button variant="secondary" onClick={say("We’ll write when something changes")}>Tell me when it changes</Button>} footer={footer} />)],
-    ["Some wind", page(<StatusPage header={header()} description="Replies arrive two to five minutes late. Nothing is lost." services={rough} today="2026-12-22" incidents={[now, ...incidents]} footer={footer} />)],
+    ["Some wind", page(<StatusPage description="Replies arrive two to five minutes late. Nothing is lost." services={rough} today="2026-12-22" incidents={[now, ...incidents]} footer={footer} />)],
   ],
   "site-header": [["Folds when it doesn’t fit", <div key="header" style={{ width: "100%", minHeight: 230, borderRadius: 20, background: "var(--card)" }}>{header("#pricing")}</div>]],
 };
