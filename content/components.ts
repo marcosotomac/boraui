@@ -639,4 +639,11 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationWindmill brands={["claude", "openai", "gemini", "deepseek", "kimi"]} />`),
   doc("illustrations", "illustration-jar", "Memory Jar", "What an agent remembers, kept as lights in a jar. Point at one to read it.", "Explaining memory, or greeting someone who comes back.", "People need to edit what is remembered. Use Memory Screen.",
     `<IllustrationJar memories={["Ana likes short emails", "Lamps ship on Tuesdays"]} />`),
+
+  doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
+    `<Illustration>
+  <rect className="card" x="80" y="40" width="160" height="120" rx="20" />
+  <rect className="bar" x="100" y="62" width="90" height="9" rx="4.5" />
+</Illustration>`,
+    ["Classes: card, soft, bar, solid, accent, tint, line, mark. Add part and an animation name to move something.", "Scenes play once and again on hover, and rest on their last frame."]),
 ];

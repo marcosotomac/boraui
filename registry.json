@@ -1774,6 +1774,22 @@
           "target": "components/boraui/illustration-jar.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration",
+      "type": "registry:component",
+      "title": "Illustration",
+      "description": "The canvas the scenes share, to draw your own in the same style.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration.tsx"
+        }
+      ]
     }
   ]
 }

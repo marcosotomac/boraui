@@ -2945,6 +2945,20 @@
         "type": "string",
         "note": "Accessible name of the group of lights."
       }
+    ],
+    "illustration": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "SVG content on a 320 by 200 canvas."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Describe it only when it says something the text around it doesn't."
+      }
     ]
   },
   "imports": {
@@ -3040,6 +3054,7 @@
     "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";",
     "illustration-kites": "import { IllustrationKites } from \"@/components/boraui/illustration-kites\";",
     "illustration-windmill": "import { IllustrationWindmill } from \"@/components/boraui/illustration-windmill\";",
-    "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";"
+    "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";",
+    "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
   }
 }
