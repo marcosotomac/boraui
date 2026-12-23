@@ -67,7 +67,8 @@
 .teach__brands li { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 20px 20px 20px 7px; background: #fff; color: #18181b; }
 .teach .command { width: 100%; margin-top: 22px; background: #1f2e42; box-shadow: inset 0 0 0 1px #3a4d66; }
 .teach .command code { flex: 1; }
-.teach .command__copy { color: #f1f5f9; }
+.teach .command .command__copy { color: #f1f5f9; }
+.teach .command .command__copy:hover { background: #3a4d66; }
 .teach__more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: #f1f5f9; font-weight: 500; }
 
 @media (max-width: 720px) {
