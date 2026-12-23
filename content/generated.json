@@ -1740,6 +1740,38 @@
         "note": "Spending limit for the period shown. Adds what is left."
       }
     ],
+    "sign-in": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onSubmit",
+        "optional": false,
+        "type": "(values: { email: string; password: string }) => Promise<string | void>",
+        "note": "Resolve with a message to show an error, or with nothing when it worked."
+      },
+      {
+        "name": "providers",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Other ways to sign in, above the form."
+      },
+      {
+        "name": "forgotPasswordUrl",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "For example a link to create an account."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1903,6 +1935,7 @@
     "agent-run": "import { AgentRun } from \"@/components/boraui/agent-run\";",
     "approval-inbox": "import { ApprovalInbox } from \"@/components/boraui/approval-inbox\";",
     "usage-overview": "import { UsageOverview } from \"@/components/boraui/usage-overview\";",
+    "sign-in": "import { SignIn } from \"@/components/boraui/sign-in\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

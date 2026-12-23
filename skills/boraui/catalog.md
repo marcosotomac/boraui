@@ -64,6 +64,7 @@ Read the reference of an item before using it.
 - [agent-run](references/agent-run.md): One run in full: plan, agents, timeline and context. **When:** People follow or debug the work of several agents.
 - [approval-inbox](references/approval-inbox.md): Everything waiting for a person, answered one after another. **When:** Several agents ask for permission.
 - [usage-overview](references/usage-overview.md): What was spent, when, and by whom. **When:** People control the cost of agents or models.
+- [sign-in](references/sign-in.md): Email and password, with errors that say how to go on. **When:** The app has its own accounts.
 
 ## Screens
 

@@ -382,6 +382,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     breakdown: [{ name: "Support", runs: 412, tokens: 8_200_000, spend: 38 }],
   }]}
 />`),
+  doc("blocks", "sign-in", "Sign In", "Email and password, with errors that say how to go on.", "The app has its own accounts.", "Your auth provider ships its own page.",
+    `<SignIn
+  forgotPasswordUrl="/reset"
+  onSubmit={async (values) => {
+    const result = await signIn(values);
+    if (!result.ok) return "The email or password is wrong.";
+  }}
+/>`,
+    ["Password managers and pasting work.", "Never tell whether the email exists."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
