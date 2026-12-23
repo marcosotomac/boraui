@@ -1524,6 +1524,26 @@
       ]
     },
     {
+      "name": "sign-in-page",
+      "type": "registry:block",
+      "title": "Sign In Page",
+      "description": "The team at the door. They read the email along with you and close their eyes for the password.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/sign-in"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sign-in-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sign-in-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",

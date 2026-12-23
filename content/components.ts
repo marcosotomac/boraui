@@ -609,6 +609,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("pages", "changelog-page", "Changelog Page", "What changed, told by who shipped it, with a bookmark where the reader left off.", "People come back to see what is new.", "It is one announcement. Use a toast or a post.",
     `<ChangelogPage title="New in Acme" releases={releases} lastSeenId={visitor.lastRelease} />`,
     ["It contains the h1 of the page.", "Save the id of the first release when someone visits, and pass it as lastSeenId the next time.", "Put a working piece of the change in demo, not a picture of it."]),
+  doc("pages", "sign-in-page", "Sign In Page", "The team at the door. They read the email along with you and close their eyes for the password.", "People sign in on a page of their own.", "They sign in inside another page. Use Sign In.",
+    `<SignInPage
+  brand="Acme"
+  title="They kept your seat warm"
+  signIn={{ onSubmit: signIn, forgotPasswordUrl: "/reset" }}
+/>`,
+    ["It contains the h1 of the page. The form is the Sign In block, with the same errors and keyboard behavior.", "The characters never receive what people type. They only know which field has focus and how long the email is."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),

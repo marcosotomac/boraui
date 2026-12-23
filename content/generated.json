@@ -2814,6 +2814,32 @@
         "note": ""
       }
     ],
+    "sign-in-page": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "signIn",
+        "optional": false,
+        "type": "Omit<SignInProps, \"className\">",
+        "note": "Everything the Sign In block takes."
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3223,6 +3249,7 @@
     "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
     "pricing-page": "import { PricingPage } from \"@/components/boraui/pricing-page\";",
     "changelog-page": "import { ChangelogPage } from \"@/components/boraui/changelog-page\";",
+    "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

@@ -1117,6 +1117,22 @@
       ]
     },
     {
+      "name": "sign-in-page",
+      "title": "Sign In Page",
+      "kind": "pages",
+      "description": "The team at the door. They read the email along with you and close their eyes for the password.",
+      "useWhen": "People sign in on a page of their own.",
+      "avoidWhen": "They sign in inside another page. Use Sign In.",
+      "files": [
+        "sign-in-page",
+        "agent-mark",
+        "status-icon",
+        "sign-in",
+        "button",
+        "text-field"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",
