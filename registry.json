@@ -1241,6 +1241,28 @@
       ]
     },
     {
+      "name": "live-screen",
+      "type": "registry:block",
+      "title": "Live Screen",
+      "description": "Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/live-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/live-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

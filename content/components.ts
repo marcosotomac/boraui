@@ -491,6 +491,21 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onDone={(id) => archive(id)}
 />`,
     ["If onSend rejects, the message and its text stay open.", "The note continues the agent's name: \"Support found the invoice in Stripe.\""]),
+  doc("screens", "live-screen", "Live Screen", "Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over.", "An agent works on websites and someone may need to step in.", "It calls APIs. Use Tool Call or Agent Run.",
+    `<LiveScreen
+  shell={shell}
+  title="Billing is in a browser"
+  agent="Billing"
+  goal="Bring the two missing invoices"
+  steps={steps}
+  step={step}
+  url="portal.example.com/invoices"
+  driving={driving}
+  onDrivingChange={setDriving}
+>
+  <BrowserStream />
+</LiveScreen>`,
+    ["The page ignores clicks until the person takes over."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

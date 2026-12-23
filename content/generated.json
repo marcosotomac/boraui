@@ -2206,6 +2206,74 @@
         "note": "Marks a message as handled without answering."
       }
     ],
+    "live-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"title\" | \"actions\" | \"children\" | \"panel\" | \"panelLabel\">",
+        "note": "Everything App Shell needs except its title and content."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "goal",
+        "optional": false,
+        "type": "string",
+        "note": "What it was asked to do."
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "LiveStep[]",
+        "note": ""
+      },
+      {
+        "name": "step",
+        "optional": false,
+        "type": "number",
+        "note": "Index of the current step. Use the number of steps once it is finished."
+      },
+      {
+        "name": "url",
+        "optional": false,
+        "type": "string",
+        "note": "The address the browser shows."
+      },
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The page itself: a video, an image stream or a live view."
+      },
+      {
+        "name": "driving",
+        "optional": false,
+        "type": "boolean",
+        "note": "The person drives. The page takes clicks and the agent waits on the edge."
+      },
+      {
+        "name": "onDrivingChange",
+        "optional": false,
+        "type": "(driving: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "result",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Shown once every step is done."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2421,6 +2489,7 @@
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
     "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",
+    "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

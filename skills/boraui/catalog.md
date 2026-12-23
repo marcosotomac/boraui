@@ -81,6 +81,7 @@ Read the reference of an item before using it.
 - [mission-screen](references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself. **When:** Several agents work in parallel and hand results to each other.
 - [apps-screen](references/apps-screen.md): The directory of apps, and threads that show which agent touches which one. **When:** People connect the tools their agents use.
 - [mail-screen](references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done. **When:** An agent reads mail before a person does.
+- [live-screen](references/live-screen.md): Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over. **When:** An agent works on websites and someone may need to step in.
 
 ## Pages
 

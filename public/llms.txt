@@ -84,6 +84,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Mission Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself.
 - [Apps Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/apps-screen.md): The directory of apps, and threads that show which agent touches which one.
 - [Mail Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done.
+- [Live Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/live-screen.md): Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over.
 
 ## Pages
 
