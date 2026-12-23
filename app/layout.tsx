@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { REPO } from "../content/components.ts";
+import { AppLogo } from "../registry/boraui/app-logo";
 import { Toaster } from "../registry/boraui/toast";
 import { ThemeToggle } from "../site/theme-toggle";
 import { LibraryNav } from "../site/library-nav";
@@ -37,13 +38,14 @@ export default function Layout({ children }: { children: ReactNode }) {
           <LibraryNav />
           <div className="header-actions">
             <Link href="/agents">Agents</Link>
-            <a href={`https://github.com/${REPO}`}>GitHub</a>
+            <Link href="/creator">Creator</Link>
+            <a href={`https://github.com/${REPO}`} aria-label="GitHub"><AppLogo app="github" size={19} label={null} /></a>
             <ThemeToggle />
           </div>
         </header>
         <main id="main">{children}</main>
         <footer className="footer wrap">
-          <span>MIT licensed</span>
+          <span>MIT licensed, made by <Link href="/creator">Marco Soto Maceda</Link></span>
           <a href="/llms.txt">llms.txt</a>
         </footer>
         <Toaster />

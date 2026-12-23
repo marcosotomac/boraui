@@ -5,6 +5,7 @@ import { sections } from "../content/sections";
 import { AgentMark } from "../registry/boraui/agent-mark";
 import { TextReveal } from "../registry/boraui/text-reveal";
 import { AgentRunDemo } from "../site/agent-run-demo";
+import { CreatorScene } from "../site/creator-scene";
 import { CopyCommand } from "../site/copy-command";
 import { Tile } from "../site/tile";
 
@@ -67,6 +68,12 @@ export default function Home() {
           <p className="note"><Link href="/agents">Set up your coding agent →</Link></p>
         </div>
       </section>
+      <CreatorScene className="maker-band">
+        <p className="maker-hello">Made by</p>
+        <h2>Marco Soto Maceda</h2>
+        <p className="maker-lead">AI Software Engineer in Lima. I build agents for companies, and the screens that help people trust them.</p>
+        <div className="maker-actions"><Link className="maker-button" href="/creator">Meet the creator</Link></div>
+      </CreatorScene>
     </>
   );
 }
