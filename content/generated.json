@@ -2946,6 +2946,14 @@
         "note": "Accessible name of the group of lights."
       }
     ],
+    "illustration-memory": [
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "illustration": [
       {
         "name": "children",
@@ -3055,6 +3063,7 @@
     "illustration-kites": "import { IllustrationKites } from \"@/components/boraui/illustration-kites\";",
     "illustration-windmill": "import { IllustrationWindmill } from \"@/components/boraui/illustration-windmill\";",
     "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";",
+    "illustration-memory": "import { IllustrationMemory } from \"@/components/boraui/illustration-memory\";",
     "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
   }
 }

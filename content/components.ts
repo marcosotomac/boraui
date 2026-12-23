@@ -639,6 +639,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationWindmill brands={["claude", "openai", "gemini", "deepseek", "kimi"]} />`),
   doc("illustrations", "illustration-jar", "Memory Jar", "What an agent remembers, kept as lights in a jar. Point at one to read it.", "Explaining memory, or greeting someone who comes back.", "People need to edit what is remembered. Use Memory Screen.",
     `<IllustrationJar memories={["Ana likes short emails", "Lamps ship on Tuesdays"]} />`),
+  doc("illustrations", "illustration-memory", "Memory Scene", "Passages from separate documents wind into a single memory.", "Introduce a knowledge base or the first import.", "People need to inspect an actual match. Use Memory Screen.",
+    `<IllustrationMemory />`),
 
   doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
     `<Illustration>

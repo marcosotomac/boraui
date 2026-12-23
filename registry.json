@@ -1776,6 +1776,25 @@
       ]
     },
     {
+      "name": "illustration-memory",
+      "type": "registry:component",
+      "title": "Memory Scene",
+      "description": "Passages from separate documents wind into a single memory.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-memory.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-memory.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",
