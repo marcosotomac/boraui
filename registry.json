@@ -1118,6 +1118,25 @@
       ]
     },
     {
+      "name": "decision-deck",
+      "type": "registry:block",
+      "title": "Decision Deck",
+      "description": "Pending decisions as cards you can hold: push right to approve, left to refuse.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/decision-deck.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/decision-deck.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

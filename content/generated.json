@@ -1972,6 +1972,32 @@
         "note": "In order of time. They may cross midnight. Three to eight work best."
       }
     ],
+    "decision-deck": [
+      {
+        "name": "decisions",
+        "optional": false,
+        "type": "Decision[]",
+        "note": ""
+      },
+      {
+        "name": "onAnswer",
+        "optional": false,
+        "type": "(id: string, answer: \"approve\" | \"deny\") => void | Promise<void>",
+        "note": "Reject to bring the card back."
+      },
+      {
+        "name": "onUndo",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Shows Undo after each answer."
+      },
+      {
+        "name": "empty",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Shown when nothing is left."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2255,6 +2281,7 @@
     "voice-screen": "import { VoiceScreen } from \"@/components/boraui/voice-screen\";",
     "connector-ring": "import { ConnectorRing } from \"@/components/boraui/connector-ring\";",
     "day-brief": "import { DayBrief } from \"@/components/boraui/day-brief\";",
+    "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

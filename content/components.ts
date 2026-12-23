@@ -435,6 +435,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   ]}
 />`,
     ["Pass times in the reader's own time zone, on a 24-hour clock. They may cross midnight.", "Show only what matters: eight events at most."]),
+  doc("blocks", "decision-deck", "Decision Deck", "Pending decisions as cards you can hold: push right to approve, left to refuse.", "Several small decisions wait and each takes a glance.", "A decision needs reading or comparing. Use Approval Inbox.",
+    `<DecisionDeck
+  decisions={[{ id: "1", agent: "Billing", title: "Refund $48.00 to Ana?", details: [{ label: "Order", value: "10482" }] }]}
+  onAnswer={(id, answer) => save(id, answer)}
+  onUndo={(id) => reopen(id)}
+/>`,
+    ["The buttons do the same as dragging, so nobody depends on the gesture.", "Keep answered decisions in the list until the page reloads, so Undo can bring them back. Pass onUndo only if it really can be undone."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
