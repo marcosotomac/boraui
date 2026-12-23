@@ -1,0 +1,367 @@
+// Uses the components like a person would, in a real browser with motion on.
+// Needs the site running and Google Chrome. BASE_URL is optional.
+import assert from "node:assert/strict";
+import { chromium, type Page } from "playwright-core";
+
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+const browser = await chromium.launch({ channel: "chrome" });
+const focused = (page: Page) => page.evaluate(() => document.activeElement?.getAttribute("aria-label") || document.activeElement?.textContent || document.activeElement?.tagName);
+const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" }).first();
+
+const flows: Record<string, (page: Page) => Promise<void>> = {
+  async "home: approve with the keyboard"(page) {
+    await page.goto(base);
+    await button(page, "Deploy").focus();
+    await page.keyboard.press("Enter");
+    await page.getByText("Approved", { exact: true }).waitFor();
+    assert.match(String(await focused(page)), /Approved/);
+    await button(page, "Run again").waitFor();
+  },
+  async "menu: arrows, typing, choice and focus"(page) {
+    await page.goto(`${base}/components/menu`);
+    const trigger = button(page, "Model: Balanced");
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    assert.match(String(await focused(page)), /^Balanced/, "starts on the checked item");
+    await page.keyboard.press("d");
+    assert.match(String(await focused(page)), /^Deep/);
+    const [menu, anchor] = await Promise.all([page.getByRole("menu").boundingBox(), trigger.boundingBox()]);
+    assert.ok(menu && anchor && Math.abs(menu.x - anchor.x) < 12 && Math.abs(menu.y - anchor.y) < menu.height + 60, "sits next to its button");
+    await page.keyboard.press("Enter");
+    assert.match(String(await focused(page)), /Model: Deep/);
+    await button(page, "Model: Deep").click();
+    await page.getByRole("menu").waitFor();
+    await button(page, "Model: Deep").click();
+    await page.getByRole("menu").waitFor({ state: "hidden" });
+    await button(page, "Model: Deep").click();
+    await page.keyboard.press("Escape");
+    await page.getByRole("menu").waitFor({ state: "hidden" });
+    assert.match(String(await focused(page)), /Model: Deep/);
+  },
+  async "command menu: search and run"(page) {
+    await page.goto(`${base}/components/command-menu`);
+    await button(page, "Search commands").waitFor();
+    await page.waitForTimeout(300);
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox").fill("cost");
+    assert.equal(await page.getByRole("option").count(), 1);
+    await page.keyboard.press("Enter");
+    await page.getByRole("region", { name: "Notifications" }).getByText("Usage").waitFor();
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox").fill("zzz");
+    await page.getByText("Nothing matches").first().waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByRole("combobox").waitFor({ state: "hidden" });
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox").waitFor();
+    assert.equal(await page.getByRole("combobox").inputValue(), "", "starts clean");
+  },
+  async "dialog: Escape, outside click and focus"(page) {
+    await page.goto(`${base}/components/dialog`);
+    const open = button(page, /^Rename “/);
+    for (const close of [() => page.keyboard.press("Escape"), () => page.mouse.click(8, 8), () => button(page, "Close").click()]) {
+      await open.click();
+      await page.getByRole("dialog").waitFor();
+      assert.equal(await page.evaluate(() => document.activeElement?.tagName), "INPUT");
+      await close();
+      await page.getByRole("dialog").waitFor({ state: "hidden" });
+      assert.match(String(await focused(page)), /^Rename/);
+    }
+    await open.click();
+    await page.getByRole("textbox", { name: "Name" }).fill("Launch");
+    await page.keyboard.press("Enter");
+    await button(page, "Rename “Launch”").waitFor();
+  },
+  async "toast: undo, and hover stops the clock"(page) {
+    await page.goto(`${base}/components/toast`);
+    await button(page, "Archive").click();
+    await button(page, "Undo").click();
+    const restored = page.getByText("Project restored");
+    await restored.hover();
+    await page.waitForTimeout(4600);
+    assert.ok(await restored.isVisible());
+    await page.mouse.move(5, 5);
+    await restored.waitFor({ state: "detached", timeout: 6000 });
+  },
+  async "composer: new line, failed send and retry"(page) {
+    await page.goto(`${base}/components/composer`);
+    const field = page.getByRole("textbox", { name: "Message that fails once" });
+    await field.fill("One");
+    await page.keyboard.press("Shift+Enter");
+    await page.keyboard.type("two");
+    await page.keyboard.press("Enter");
+    assert.equal(await field.inputValue(), "", "clears at once");
+    await page.getByText("wasn’t sent").first().waitFor();
+    assert.equal(await field.inputValue(), "One\ntwo", "gives the draft back");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(700);
+    assert.equal(await field.inputValue(), "");
+    await page.locator("input[type=file]").first().setInputFiles({ name: "note.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") });
+    await button(page, "Remove note.pdf").click();
+    assert.equal(await page.getByText("note.pdf").count(), 0);
+  },
+  async "conversation: follows, but not someone who reads"(page) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${base}/components/conversation`);
+    const log = page.getByRole("log").first();
+    const gap = () => log.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+    await log.evaluate((el) => (el.style.maxHeight = "190px"));
+    await page.waitForTimeout(100);
+    await button(page, "Try again").click();
+    await page.waitForTimeout(1500);
+    assert.ok((await gap()) < 4, "follows the answer");
+    await log.hover();
+    await page.mouse.wheel(0, -160);
+    await page.waitForTimeout(900);
+    const away = await gap();
+    assert.ok(away > 60, `stays where the reader is (${away})`);
+    await button(page, "Latest").click();
+    assert.ok((await gap()) < 4);
+  },
+  async "agent tree: keyboard"(page) {
+    await page.goto(`${base}/components/agent-tree`);
+    await page.getByRole("treeitem", { name: /^Writer/ }).focus();
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await page.getByRole("treeitem", { name: /^Editor/ }).count(), 0);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    assert.match(String(await focused(page)), /^Editor/);
+    await page.keyboard.press("Home");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getByRole("treeitem", { name: /^Lead/ }).getAttribute("aria-selected"), "true");
+    assert.match(String(await focused(page)), /\$0\.125/, "adds up the branch");
+  },
+  async "data table: sort and select"(page) {
+    await page.goto(`${base}/components/data-table`);
+    const table = page.getByRole("table", { name: "Runs", exact: true });
+    await table.getByRole("button", { name: "Cost" }).click();
+    assert.match(String(await table.getByRole("row").nth(1).textContent()), /Refund queue/);
+    await table.getByRole("button", { name: "Cost" }).click();
+    assert.match(String(await table.getByRole("row").nth(1).textContent()), /Pricing research/);
+    await table.getByRole("checkbox", { name: "Select all" }).check();
+    assert.equal(await table.getByRole("checkbox", { checked: true }).count(), 5);
+  },
+  async "question card: needs an answer, then keeps it"(page) {
+    await page.goto(`${base}/components/question-card`);
+    await button(page, "Answer").click();
+    await page.getByText("Pick an answer first.").first().waitFor();
+    await page.getByRole("textbox", { name: "Your own answer" }).first().fill("A trial");
+    await button(page, "Answer").click();
+    await page.getByText("A trial").waitFor();
+    await page.waitForTimeout(100);
+    assert.match(String(await focused(page)), /A trial/);
+  },
+  async "bar chart: arrow keys"(page) {
+    await page.goto(`${base}/components/bar-chart`);
+    await page.getByRole("group", { name: /^Runs per day/ }).focus();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowLeft");
+    await page.getByRole("status").filter({ hasText: "Sat: 1.2K" }).waitFor();
+  },
+  async "inbox: answer everything"(page) {
+    await page.goto(`${base}/components/approval-inbox`);
+    for (const name of ["Publish", "Send", "Keep them"]) await button(page, name).click();
+    await page.getByText("You’re up to date").nth(1).waitFor();
+  },
+  async "agent chat: approve, then send and stop"(page) {
+    await page.goto(`${base}/components/agent-chat`);
+    await button(page, "Refund").click();
+    await page.getByText("Approved", { exact: true }).waitFor();
+    await page.getByText("I sent the confirmation.").waitFor({ timeout: 9000 });
+    const field = page.getByRole("textbox", { name: "Message" });
+    await field.fill("And the shoes?");
+    await page.keyboard.press("Enter");
+    await button(page, "Stop").click();
+    await button(page, "Send").waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "TEXTAREA");
+  },
+  async "chat screen: drawer on a phone"(page) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${base}/components/chat-screen`);
+    await button(page, "Open chats").click();
+    await page.getByRole("dialog").getByRole("button", { name: "Homepage headline" }).click();
+    await page.getByRole("dialog").waitFor({ state: "hidden" });
+    await page.getByRole("heading", { name: "Homepage headline" }).waitFor();
+  },
+  async "settings: check, save and delete"(page) {
+    await page.goto(`${base}/components/settings-screen`);
+    await page.getByRole("textbox", { name: "Daily limit" }).fill("lots");
+    await button(page, "Save changes").click();
+    await page.getByText("Enter an amount").first().waitFor();
+    await page.getByRole("textbox", { name: "Daily limit" }).fill("30");
+    await page.getByRole("switch", { name: "Deleting files" }).check();
+    await button(page, "Save changes").click();
+    await page.getByText("Saved", { exact: true }).waitFor();
+    await button(page, "Delete…").click();
+    await button(page, "Delete agent").click();
+    await page.getByRole("dialog").waitFor({ state: "hidden" });
+  },
+  async "hold button: letting go cancels, holding confirms, a click asks twice"(page) {
+    await page.goto(`${base}/components/hold-button`);
+    const hold = button(page, "Delete 3 backups");
+    await hold.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await hold.hover();
+    await page.mouse.down();
+    await page.waitForTimeout(400);
+    await page.mouse.up();
+    await page.waitForTimeout(1300);
+    assert.ok(await hold.isVisible(), "an early release does nothing");
+    await hold.focus();
+    await page.keyboard.down("Enter");
+    await button(page, "Backups deleted").waitFor();
+    await page.keyboard.up("Enter");
+    const publish = button(page, "Publish the page");
+    await publish.evaluate((el: HTMLElement) => el.click());
+    await page.getByText("Press once more to confirm").first().waitFor();
+    await publish.evaluate((el: HTMLElement) => el.click());
+    await button(page, "Published").waitFor();
+  },
+  async "soft send: hold, release and deliver"(page) {
+    await page.goto(`${base}/components/soft-send`);
+    await button(page, "Hold it").click();
+    await page.waitForTimeout(1200);
+    assert.ok(await button(page, "Let it go").isVisible(), "it waits while held");
+    await button(page, "Don’t send").click();
+    await page.getByText("It stayed here").first().waitFor();
+    await button(page, "Start over").click();
+    await page.getByText("Delivered").first().waitFor({ timeout: 12_000 });
+  },
+  async "replay and autonomy: keyboard"(page) {
+    await page.goto(`${base}/components/run-replay`);
+    const slider = page.getByRole("slider", { name: "Moment" }).first();
+    await slider.focus();
+    await page.waitForTimeout(300);
+    await page.keyboard.press("ArrowRight");
+    assert.match(String(await slider.getAttribute("aria-valuetext")), /0:02\.3, Researcher/);
+    await button(page, "Play").click();
+    await page.waitForTimeout(500);
+    await button(page, "Pause").click();
+    await page.goto(`${base}/components/autonomy-dial`);
+    await page.getByRole("radio", { name: "Routine" }).first().focus();
+    await page.waitForTimeout(300);
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await page.getByRole("radio", { name: "Full" }).isChecked());
+    await page.getByText("It acts within the daily limit").waitFor();
+  },
+  async "decision deck: drag, undo and a failed answer"(page) {
+    await page.goto(`${base}/blocks/decision-deck`);
+    const deck = page.getByRole("group", { name: "Decisions" }).first();
+    const card = deck.getByRole("article", { name: "Refund $48.00 to Ana?" });
+    await card.scrollIntoViewIfNeeded();
+    const box = (await card.boundingBox())!;
+    await page.mouse.move(box.x + 120, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 300, box.y + 60, { steps: 8 });
+    await page.mouse.up();
+    await deck.getByText("Approved. 3 left").waitFor();
+    await deck.getByRole("button", { name: "Undo" }).click();
+    await deck.getByText("4 waiting").waitFor();
+    const flaky = page.getByRole("group", { name: "Decisions" }).nth(1);
+    await flaky.getByRole("button", { name: "Refund" }).click();
+    await flaky.getByText("That answer wasn’t saved. The card is back.").waitFor();
+  },
+  async "margin review: accept an idea"(page) {
+    await page.goto(`${base}/blocks/margin-review`);
+    await page.getByText("3 ideas in the margin").waitFor();
+    await button(page, /Editor/).click();
+    await button(page, /^(Use|Accept|Take|Apply)/).click();
+    await page.getByText("Replies are now two times faster.").first().waitFor();
+    await page.getByText("2 ideas in the margin").waitFor();
+  },
+  async "connector ring: connect an app"(page) {
+    await page.goto(`${base}/blocks/connector-ring`);
+    await button(page, "Outlook, not connected").click();
+    await button(page, "Connect").click();
+    await button(page, "Outlook, connected").waitFor();
+  },
+  async "app shell: narrow sidebar and phone drawer"(page) {
+    await page.goto(`${base}/blocks/app-shell`);
+    await button(page, "Narrow the sidebar").click();
+    await button(page, "Widen the sidebar").click();
+    await page.setViewportSize({ width: 390, height: 800 });
+    await button(page, "Open the menu").click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await menu.getByRole("button", { name: /Memory/ }).click();
+    await menu.waitFor({ state: "hidden" });
+  },
+  async "mission: undo the day and come back"(page) {
+    await page.goto(`${base}/screens/mission-screen`);
+    await button(page, "Publish it").waitFor();
+    await page.getByRole("slider", { name: "Time of day" }).fill("9");
+    await page.getByText("Not yet", { exact: true }).waitFor();
+    assert.equal(await button(page, "Publish it").count(), 0, "no answer in the past");
+    await button(page, "Back to now").click();
+    await button(page, /Invoices, it failed/i).click();
+    await button(page, "Add the receipts").waitFor();
+  },
+  async "apps: search, filter and connect"(page) {
+    await page.goto(`${base}/screens/apps-screen`);
+    await page.getByRole("searchbox", { name: "Search apps" }).fill("whats");
+    assert.equal(await page.getByRole("list", { name: "Directory" }).getByRole("listitem").count(), 1);
+    await button(page, "Connect WhatsApp").click();
+    await button(page, "Manage WhatsApp").waitFor();
+    await button(page, "WhatsApp, used by Support").waitFor();
+  },
+  async "mail: choose a version and send it"(page) {
+    await page.goto(`${base}/screens/mail-screen`);
+    await button(page, /Jonas Weber/).click();
+    const reply = page.getByRole("textbox", { name: "Reply to Jonas Weber" });
+    await button(page, "Short").click();
+    assert.match(await reply.inputValue(), /Sorry about that/);
+    await button(page, "Send").click();
+    await page.getByRole("heading", { name: "Forty lamps for our Lisbon shop" }).waitFor();
+    await page.getByText("Support sent your answer").first().waitFor();
+  },
+  async "live: take over the page and give it back"(page) {
+    await page.goto(`${base}/screens/live-screen`);
+    await page.getByText("Step 3 of 6").waitFor();
+    await button(page, "Take over").click();
+    await page.getByRole("button", { name: /2038/ }).click();
+    await page.getByRole("button", { name: "Download 1" }).waitFor();
+    await button(page, "Give it back to Billing").click();
+    await page.getByText("Welcome back. Billing continues from here.").waitFor();
+  },
+  async "memory jar: read with the keyboard"(page) {
+    await page.goto(`${base}/illustrations/illustration-jar`);
+    await button(page, "Lisbon pays in euros").focus();
+    await page.getByRole("status").getByText("Lisbon pays in euros").waitFor();
+  },
+  async "sign in: errors in order"(page) {
+    await page.goto(`${base}/components/sign-in`);
+    await button(page, "Sign in").click();
+    await page.getByText("Enter your email.").first().waitFor();
+    assert.equal(await page.evaluate(() => (document.activeElement as HTMLInputElement).name), "email");
+    await page.getByRole("textbox", { name: "Email" }).fill("ana@example.com");
+    await page.getByRole("textbox", { name: "Password" }).fill("nope");
+    await page.keyboard.press("Enter");
+    await page.getByText("The email or password is wrong.").waitFor();
+    assert.equal(await page.getByRole("textbox", { name: "Email" }).inputValue(), "ana@example.com");
+  },
+};
+
+let failed = 0;
+// ONLY="mail|live" runs the flows whose name matches
+const jobs = Object.entries(flows).filter(([name]) => new RegExp(process.env.ONLY ?? "").test(name));
+const total = jobs.length;
+await Promise.all(Array.from({ length: 5 }, async () => {
+  for (let job; (job = jobs.shift()); ) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    context.setDefaultTimeout(6000);
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+    try {
+      await job[1](page);
+      assert.deepEqual(errors, []);
+    } catch (error) {
+      failed++;
+      console.log(`FAIL ${job[0]}\n  ${String((error as Error).message).split("\n").slice(0, 6).join("\n  ")}`);
+    }
+    await context.close();
+  }
+}));
+await browser.close();
+console.log(`${total - failed} of ${total} flows pass`);
+process.exit(failed ? 1 : 0);
