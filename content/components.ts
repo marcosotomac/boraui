@@ -121,6 +121,15 @@ export const components: ComponentDoc[] = [
   ]}
 />`,
     ["Spans without an end grow live, and then start must be epoch milliseconds."]),
+  doc("agents", "context-meter", "Context Meter", "How full the context window is, and what fills it.", "Long conversations can run out of room.", "Showing money or quotas. Use Usage Overview.",
+    `<ContextMeter
+  limit={200_000}
+  parts={[
+    { label: "Conversation", tokens: 64_000 },
+    { label: "Files", tokens: 38_000 },
+  ]}
+/>`,
+    ["It warns from 80%."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

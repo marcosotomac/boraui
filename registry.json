@@ -238,6 +238,22 @@
       ]
     },
     {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context Meter",
+      "description": "How full the context window is, and what fills it.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/context-meter.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/context-meter.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

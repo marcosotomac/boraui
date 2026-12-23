@@ -23,6 +23,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Task Plan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/task-plan.md): The steps an agent intends to take, and how far it got.
 - [Agent Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-tree.md): Who started whom: agents and their helpers, with status, time and cost.
 - [Trace Waterfall](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/trace-waterfall.md): Where the time of a run went, step by step on one timeline.
+- [Context Meter](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-meter.md): How full the context window is, and what fills it.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 

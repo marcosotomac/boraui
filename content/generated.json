@@ -464,6 +464,26 @@
         "note": ""
       }
     ],
+    "context-meter": [
+      {
+        "name": "parts",
+        "optional": false,
+        "type": "{ label: string; tokens: number }[]",
+        "note": "What fills the window. The four largest get a color, the rest becomes Other."
+      },
+      {
+        "name": "limit",
+        "optional": false,
+        "type": "number",
+        "note": "Size of the model's context window, in tokens."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "{ label: string; onClick: () => void }",
+        "note": "Adds a button, for example to compact the conversation."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -625,6 +645,7 @@
     "task-plan": "import { TaskPlan } from \"@/components/boraui/task-plan\";",
     "agent-tree": "import { AgentTree } from \"@/components/boraui/agent-tree\";",
     "trace-waterfall": "import { TraceWaterfall } from \"@/components/boraui/trace-waterfall\";",
+    "context-meter": "import { ContextMeter } from \"@/components/boraui/context-meter\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
