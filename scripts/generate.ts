@@ -1,4 +1,4 @@
-// Writes registry.json, the props, the skill references and llms.txt. `--check` only compares.
+// Writes registry.json, the props, the skill references, the MCP catalog and llms.txt. `--check` only compares.
 // Sources: content/components.ts and the prop comments in registry/boraui/*.tsx.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -157,9 +157,21 @@ files["public/llms.txt"] = `# BoraUI
 
 Install: \`npx shadcn@latest add ${REPO}/<name>\`. Files land in components/boraui.
 Agent skill: \`npx skills add ${REPO}\`
+MCP server: \`npx -y github:${REPO}\`
 
 ${byKind((c) => `- [${c.name}](https://github.com/${REPO}/blob/main/skills/boraui/references/${c.slug}.md): ${c.description}`)}
 `;
+
+const filesOf = (slug: string, seen = new Set<string>()): string[] => {
+  seen.add(slug);
+  for (const [, next] of source(slug).matchAll(/from "\.\/([^"]+)"/g)) if (!seen.has(next)) filesOf(next, seen);
+  return [...seen];
+};
+files["mcp/catalog.json"] = json({
+  version: JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8")).version,
+  repo: REPO,
+  items: components.map((c) => ({ name: c.slug, title: c.name, kind: c.kind, description: c.description, useWhen: c.useWhen, avoidWhen: c.avoidWhen, files: filesOf(c.slug) })),
+});
 
 const check = process.argv.includes("--check");
 const stale: string[] = [];

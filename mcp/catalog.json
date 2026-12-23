@@ -1,0 +1,1374 @@
+{
+  "version": "0.1.0",
+  "repo": "marcosotomac/boraui",
+  "items": [
+    {
+      "name": "composer",
+      "title": "Composer",
+      "kind": "chat",
+      "description": "A message box with attachments, stop and a draft that survives a failed send.",
+      "useWhen": "People write to an assistant or to each other.",
+      "avoidWhen": "It is a search or a single field in a form. Use Text Field.",
+      "files": [
+        "composer"
+      ]
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "kind": "chat",
+      "description": "One chat message, with copy, retry and rating once the answer is complete.",
+      "useWhen": "Showing what a person or an assistant wrote.",
+      "avoidWhen": "It is what the agent did. Use Tool Call.",
+      "files": [
+        "message"
+      ]
+    },
+    {
+      "name": "conversation",
+      "title": "Conversation",
+      "kind": "chat",
+      "description": "A transcript that follows new text, and stops following when someone scrolls up to read.",
+      "useWhen": "Messages arrive while people read.",
+      "avoidWhen": "The list doesn't grow. Use a normal scroll area.",
+      "files": [
+        "conversation"
+      ]
+    },
+    {
+      "name": "reasoning",
+      "title": "Reasoning",
+      "kind": "chat",
+      "description": "What the model is thinking about, folded away under its time.",
+      "useWhen": "The model spends time reasoning before it answers.",
+      "avoidWhen": "Showing tool activity. Use Tool Call.",
+      "files": [
+        "reasoning",
+        "shimmer-text"
+      ]
+    },
+    {
+      "name": "sources",
+      "title": "Sources",
+      "kind": "chat",
+      "description": "Numbered citations inside an answer, and the list they point to.",
+      "useWhen": "An answer relies on documents or web pages.",
+      "avoidWhen": "There is one link. Put it in the text.",
+      "files": [
+        "sources"
+      ]
+    },
+    {
+      "name": "question-card",
+      "title": "Question Card",
+      "kind": "chat",
+      "description": "The agent asks something with ready answers, and room for your own words.",
+      "useWhen": "The agent can't continue without a decision.",
+      "avoidWhen": "It needs permission to act. Use Approval Card.",
+      "files": [
+        "question-card",
+        "button",
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "kind": "chat",
+      "description": "Code with copy and wrap, ready for your highlighter.",
+      "useWhen": "Showing code or terminal output people may copy.",
+      "avoidWhen": "Showing what changed. Use File Diff.",
+      "files": [
+        "code-block"
+      ]
+    },
+    {
+      "name": "agent-fan",
+      "title": "Agent Fan",
+      "kind": "agents",
+      "description": "Pick a specialist from a hand of character cards.",
+      "useWhen": "Several agents can take the same request.",
+      "avoidWhen": "You have a large team. Use Agent Tree.",
+      "files": [
+        "agent-fan",
+        "agent-mark",
+        "status-icon",
+        "focus-fan",
+        "text-swap"
+      ]
+    },
+    {
+      "name": "tool-call",
+      "title": "Tool Call",
+      "kind": "agents",
+      "description": "One agent tool call in one line, with a live timer, input and output on demand, and retry.",
+      "useWhen": "An agent runs a tool and people should be able to follow or inspect it.",
+      "avoidWhen": "The agent needs permission first. Use Approval Card, then show the call.",
+      "files": [
+        "tool-call",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "approval-card",
+      "title": "Approval Card",
+      "kind": "agents",
+      "description": "Asks a person before an agent acts, and recovers when the answer can't be saved.",
+      "useWhen": "An agent is about to spend, send, publish, change or delete something.",
+      "avoidWhen": "The action is harmless or easy to undo: do it, then offer Undo. For several at once use Approval Inbox or Decision Deck.",
+      "files": [
+        "approval-card",
+        "button",
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "task-plan",
+      "title": "Task Plan",
+      "kind": "agents",
+      "description": "The steps an agent intends to take, and how far it got.",
+      "useWhen": "The work has several steps worth following.",
+      "avoidWhen": "There is one step. Use Tool Call.",
+      "files": [
+        "task-plan",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "title": "Agent Tree",
+      "kind": "agents",
+      "description": "Who started whom: agents and their helpers, with status, time and cost.",
+      "useWhen": "An agent delegates to other agents.",
+      "avoidWhen": "There is one agent. Use Task Plan.",
+      "files": [
+        "agent-tree",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "title": "Trace Waterfall",
+      "kind": "agents",
+      "description": "Where the time of a run went, step by step on one timeline.",
+      "useWhen": "Finding out why a run is slow or where it failed.",
+      "avoidWhen": "People only need to know what happened. Use Task Plan.",
+      "files": [
+        "trace-waterfall"
+      ]
+    },
+    {
+      "name": "context-meter",
+      "title": "Context Meter",
+      "kind": "agents",
+      "description": "How full the context window is, and what fills it.",
+      "useWhen": "Long conversations can run out of room.",
+      "avoidWhen": "Showing money or quotas. Use Usage Overview.",
+      "files": [
+        "context-meter"
+      ]
+    },
+    {
+      "name": "file-diff",
+      "title": "File Diff",
+      "kind": "agents",
+      "description": "What changed in a file, from a unified diff.",
+      "useWhen": "An agent edited text or code.",
+      "avoidWhen": "Showing a whole file. Use Code Block.",
+      "files": [
+        "file-diff"
+      ]
+    },
+    {
+      "name": "agent-room",
+      "title": "Agent Room",
+      "kind": "agents",
+      "description": "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.",
+      "useWhen": "People should feel that several agents are working together for them.",
+      "avoidWhen": "They need numbers or the full history. Use Agent Run.",
+      "files": [
+        "agent-room",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "hold-button",
+      "title": "Hold Button",
+      "kind": "agents",
+      "description": "A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.",
+      "useWhen": "One deliberate action can't be undone, such as deleting or publishing.",
+      "avoidWhen": "The action is routine or can be undone. Use Button, or Soft Send.",
+      "files": [
+        "hold-button"
+      ]
+    },
+    {
+      "name": "soft-send",
+      "title": "Soft Send",
+      "kind": "agents",
+      "description": "An agent's action drifts away slowly enough for you to catch it.",
+      "useWhen": "An agent may act without asking, but a person should be able to stop it.",
+      "avoidWhen": "It needs an explicit yes. Use Approval Card.",
+      "files": [
+        "soft-send",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "agent-mark",
+      "title": "Agent Mark",
+      "kind": "agents",
+      "description": "Twelve hand-drawn wind creatures that give each agent a face and a mood.",
+      "useWhen": "Several agents appear and people should tell them apart at a glance.",
+      "avoidWhen": "It stands for a person. Use their photo or initials.",
+      "files": [
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "agent-presence",
+      "title": "Agent Presence",
+      "kind": "agents",
+      "description": "Who is working right now, with whoever needs you first.",
+      "useWhen": "The header or sidebar of an app where agents work in the background.",
+      "avoidWhen": "People need the detail of each agent. Use Agent Tree.",
+      "files": [
+        "agent-presence",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "handoff-card",
+      "title": "Handoff Card",
+      "kind": "agents",
+      "description": "One agent gives its work to another, and you see exactly what goes with it.",
+      "useWhen": "Work moves between agents, or from an agent to a person.",
+      "avoidWhen": "An agent only calls a helper and keeps the work. Use Agent Tree.",
+      "files": [
+        "handoff-card",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "autonomy-dial",
+      "title": "Autonomy Dial",
+      "kind": "agents",
+      "description": "How far an agent may go alone, with the consequences in view.",
+      "useWhen": "Someone decides how much an agent can do without asking.",
+      "avoidWhen": "Each permission is set on its own. Use Switch, as in Settings Screen.",
+      "files": [
+        "autonomy-dial"
+      ]
+    },
+    {
+      "name": "run-replay",
+      "title": "Run Replay",
+      "kind": "agents",
+      "description": "A finished run you can play again, moment by moment.",
+      "useWhen": "Understanding how an agent got to a result, or where it went wrong.",
+      "avoidWhen": "The question is where the time went. Use Trace Waterfall.",
+      "files": [
+        "run-replay",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "app-logo",
+      "title": "App Logo",
+      "kind": "agents",
+      "description": "The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.",
+      "useWhen": "Naming the app where an agent reads or acts.",
+      "avoidWhen": "It would suggest a partnership or an endorsement that doesn't exist.",
+      "files": [
+        "app-logo"
+      ]
+    },
+    {
+      "name": "ai-logo",
+      "title": "AI Logo",
+      "kind": "agents",
+      "description": "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.",
+      "useWhen": "Saying which model or product does the work.",
+      "avoidWhen": "It would suggest a partnership or an endorsement that doesn't exist.",
+      "files": [
+        "ai-logo"
+      ]
+    },
+    {
+      "name": "status-icon",
+      "title": "Status Icon",
+      "kind": "agents",
+      "description": "One icon per state, the same everywhere.",
+      "useWhen": "Showing the state of agent work beside its name.",
+      "avoidWhen": "It would be decoration.",
+      "files": [
+        "status-icon"
+      ]
+    },
+    {
+      "name": "agent-icon",
+      "title": "Agent Icon",
+      "kind": "agents",
+      "description": "A set of original glyphs for orchestration, memory and inference.",
+      "useWhen": "An agent action needs a recognizable mark.",
+      "avoidWhen": "A status needs a live indicator. Use Status Icon.",
+      "files": [
+        "agent-icon"
+      ]
+    },
+    {
+      "name": "source-dropzone",
+      "title": "Source Dropzone",
+      "kind": "agents",
+      "description": "Choose local documents for an agent to read.",
+      "useWhen": "You need a file picker for retrieval sources.",
+      "avoidWhen": "You need to review the entire batch. Use Source Import.",
+      "files": [
+        "source-dropzone",
+        "agent-icon"
+      ]
+    },
+    {
+      "name": "checkpoint-tree",
+      "title": "Checkpoint Tree",
+      "kind": "agents",
+      "description": "Rewindable agent history with branched lanes, rollback preview and safe two-step rewind.",
+      "useWhen": "People should be able to inspect snapshots, fork an approach or roll an agent back.",
+      "avoidWhen": "You only need a read-only replay. Use Run Replay.",
+      "files": [
+        "checkpoint-tree",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "ai-logo",
+        "app-logo",
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "agent-consensus",
+      "title": "Agent Consensus",
+      "kind": "agents",
+      "description": "Compares parallel proposals from multiple agents with converging lanes to pick or merge them.",
+      "useWhen": "Several agents propose competing answers or plans and a person chooses the winner.",
+      "avoidWhen": "One agent hands off sequentially to another. Use Handoff Card.",
+      "files": [
+        "agent-consensus",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "ai-logo",
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "token-flow",
+      "title": "Token Flow",
+      "kind": "agents",
+      "description": "Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost.",
+      "useWhen": "Showing how one turn or run spent tokens and whether prompt caching helped.",
+      "avoidWhen": "Showing how full the context window is. Use Context Meter.",
+      "files": [
+        "token-flow",
+        "agent-icon"
+      ]
+    },
+    {
+      "name": "model-picker",
+      "title": "Model Picker",
+      "kind": "agents",
+      "description": "Compare and switch AI models with official brand marks, context windows, cost and capabilities.",
+      "useWhen": "People choose between models with different strengths, limits or prices.",
+      "avoidWhen": "There are two or three plain choices with no metadata. Use Menu.",
+      "files": [
+        "model-picker",
+        "agent-icon",
+        "ai-logo",
+        "badge"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "kind": "app",
+      "description": "A button that keeps its width and keyboard focus while it loads.",
+      "useWhen": "Someone triggers an action.",
+      "avoidWhen": "It goes to another page. Use a link.",
+      "files": [
+        "button"
+      ]
+    },
+    {
+      "name": "text-field",
+      "title": "Text Field",
+      "kind": "app",
+      "description": "A labeled input whose error unfolds without a jump.",
+      "useWhen": "Asking for a short text or number.",
+      "avoidWhen": "The answer is one of a few options. Use Segmented Control or Menu.",
+      "files": [
+        "text-field"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "kind": "app",
+      "description": "A setting that is on or off.",
+      "useWhen": "The change applies on its own.",
+      "avoidWhen": "It is one of several choices in a form. Use checkboxes.",
+      "files": [
+        "switch"
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "kind": "app",
+      "description": "Two to five options with a pill that slides between them.",
+      "useWhen": "Switching a view or a period.",
+      "avoidWhen": "Options are long or many. Use Menu.",
+      "files": [
+        "segmented-control"
+      ]
+    },
+    {
+      "name": "menu",
+      "title": "Menu",
+      "kind": "app",
+      "description": "Actions or a single choice, opened from a button.",
+      "useWhen": "There are several actions on one thing, or a choice like the model.",
+      "avoidWhen": "There are more than about ten items. Use Command Menu.",
+      "files": [
+        "menu"
+      ]
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "kind": "app",
+      "description": "Search every action from the keyboard.",
+      "useWhen": "The app has many places or actions and frequent users.",
+      "avoidWhen": "There are a few actions. Show them.",
+      "files": [
+        "command-menu"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "kind": "app",
+      "description": "A focused question or a short form above the page.",
+      "useWhen": "People must finish or cancel before going on.",
+      "avoidWhen": "It can be shown in the page.",
+      "files": [
+        "dialog"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "kind": "app",
+      "description": "A short confirmation, with room for Undo.",
+      "useWhen": "Something finished and people may want to undo it.",
+      "avoidWhen": "People must act on it. Show it in the page.",
+      "files": [
+        "toast"
+      ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "kind": "app",
+      "description": "Rows you can sort and select, with loading, empty and error built in.",
+      "useWhen": "People compare many things with the same fields.",
+      "avoidWhen": "There are thousands of rows. Page them on the server.",
+      "files": [
+        "data-table"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar Chart",
+      "kind": "app",
+      "description": "Amounts over time or by category, readable with the keyboard.",
+      "useWhen": "Comparing one measure across periods or groups.",
+      "avoidWhen": "There is one number. Show the number.",
+      "files": [
+        "bar-chart"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "kind": "app",
+      "description": "A word or two about the state of something.",
+      "useWhen": "A state helps to scan a list.",
+      "avoidWhen": "It is only there to add color.",
+      "files": [
+        "badge"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "title": "Empty State",
+      "kind": "app",
+      "description": "What goes here, and how to start.",
+      "useWhen": "A list, table or page has nothing to show.",
+      "avoidWhen": "The content is still loading.",
+      "files": [
+        "empty-state"
+      ]
+    },
+    {
+      "name": "draft-review",
+      "title": "Draft Review",
+      "kind": "blocks",
+      "description": "Edit a proposed reply, read the evidence and seal the approved draft.",
+      "useWhen": "A person checks agent-written messages before delivery.",
+      "avoidWhen": "A decision needs no editing. Use Approval Card.",
+      "files": [
+        "draft-review",
+        "agent-icon",
+        "app-logo",
+        "button",
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "voice-session",
+      "title": "Voice Session",
+      "kind": "blocks",
+      "description": "A voice agent that shows when it can hear you and lets you interrupt an answer.",
+      "useWhen": "You already have audio events and a transcript.",
+      "avoidWhen": "You need to record or transcribe audio. This is the interface only.",
+      "files": [
+        "voice-session",
+        "agent-icon",
+        "button",
+        "reasoning-bloom",
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "source-import",
+      "title": "Source Import",
+      "kind": "blocks",
+      "description": "Review the files an agent will be able to use before adding them to memory.",
+      "useWhen": "People need to check a batch before indexing it.",
+      "avoidWhen": "Files are temporary chat attachments. Use Composer.",
+      "files": [
+        "source-import",
+        "agent-icon",
+        "button",
+        "signal-trace",
+        "smooth-height",
+        "source-dropzone"
+      ]
+    },
+    {
+      "name": "agent-chat",
+      "title": "Agent Chat",
+      "kind": "blocks",
+      "description": "A complete chat: answers, reasoning, tools, approvals, sources and a model menu.",
+      "useWhen": "Adding an assistant to a product.",
+      "avoidWhen": "You need the whole page with its history. Use Chat Screen.",
+      "files": [
+        "agent-chat",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "composer",
+        "conversation",
+        "menu",
+        "message",
+        "reasoning",
+        "shimmer-text",
+        "sources",
+        "tool-call",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "agent-run",
+      "title": "Agent Run",
+      "kind": "blocks",
+      "description": "One run in full: plan, agents, timeline and context.",
+      "useWhen": "People follow or debug the work of several agents.",
+      "avoidWhen": "They only need the result. Show the result.",
+      "files": [
+        "agent-run",
+        "agent-tree",
+        "agent-mark",
+        "status-icon",
+        "badge",
+        "button",
+        "context-meter",
+        "task-plan",
+        "trace-waterfall"
+      ]
+    },
+    {
+      "name": "approval-inbox",
+      "title": "Approval Inbox",
+      "kind": "blocks",
+      "description": "Everything waiting for a person, answered one after another.",
+      "useWhen": "Several agents ask for permission.",
+      "avoidWhen": "The request belongs to one chat. Use Approval Card there.",
+      "files": [
+        "approval-inbox",
+        "agent-mark",
+        "status-icon",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "empty-state"
+      ]
+    },
+    {
+      "name": "usage-overview",
+      "title": "Usage Overview",
+      "kind": "blocks",
+      "description": "What was spent, when, and by whom.",
+      "useWhen": "People control the cost of agents or models.",
+      "avoidWhen": "They need an invoice.",
+      "files": [
+        "usage-overview",
+        "bar-chart",
+        "data-table",
+        "rolling-number",
+        "segmented-control"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign In",
+      "kind": "blocks",
+      "description": "Email and password, with errors that say how to go on.",
+      "useWhen": "The app has its own accounts.",
+      "avoidWhen": "Your auth provider ships its own page.",
+      "files": [
+        "sign-in",
+        "button",
+        "text-field"
+      ]
+    },
+    {
+      "name": "agent-crew",
+      "title": "Agent Crew",
+      "kind": "blocks",
+      "description": "Live roster of agents working together, with state filters, spend and stop or retry controls.",
+      "useWhen": "An operator monitors several active agents and needs to interrupt or retry individuals.",
+      "avoidWhen": "You want a spatial ambient view of the team. Use Agent Room.",
+      "files": [
+        "agent-crew",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "ai-logo",
+        "app-logo",
+        "badge",
+        "button",
+        "empty-state",
+        "segmented-control"
+      ]
+    },
+    {
+      "name": "change-summary",
+      "title": "Change Summary",
+      "kind": "blocks",
+      "description": "Multi-file agent patch review with expandable diffs, per-file revert and batch accept.",
+      "useWhen": "An agent edited several files and a person reviews the whole patch set.",
+      "avoidWhen": "Only one file changed. Use File Diff.",
+      "files": [
+        "change-summary",
+        "agent-icon",
+        "ai-logo",
+        "app-logo",
+        "badge",
+        "button",
+        "empty-state",
+        "file-diff"
+      ]
+    },
+    {
+      "name": "assistant-home",
+      "title": "Assistant Home",
+      "kind": "screens",
+      "description": "A quiet start for a new conversation, with specialists, model selection and recent projects.",
+      "useWhen": "You need a home for several agents.",
+      "avoidWhen": "Use Assistant Page for a standalone prompt.",
+      "files": [
+        "assistant-home",
+        "app-shell",
+        "agent-mark",
+        "status-icon",
+        "assistant-page",
+        "agent-fan",
+        "focus-fan",
+        "text-swap",
+        "app-logo",
+        "composer",
+        "model-picker",
+        "agent-icon",
+        "ai-logo",
+        "badge"
+      ]
+    },
+    {
+      "name": "agent-chat-screen",
+      "title": "Agent Chat",
+      "kind": "screens",
+      "description": "Follow a team conversation while checking the sources and editing a draft beside it.",
+      "useWhen": "A person works alongside an agent on a specific deliverable.",
+      "avoidWhen": "Use Chat Screen for a single conversation without a review panel.",
+      "files": [
+        "agent-chat-screen",
+        "agent-chat",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "composer",
+        "conversation",
+        "menu",
+        "message",
+        "reasoning",
+        "shimmer-text",
+        "sources",
+        "tool-call",
+        "status-icon",
+        "agent-presence",
+        "agent-mark",
+        "app-shell",
+        "draft-review",
+        "agent-icon",
+        "app-logo"
+      ]
+    },
+    {
+      "name": "voice-screen",
+      "title": "Voice Screen",
+      "kind": "screens",
+      "description": "A voice workspace with a live turn, interruptions and a written record.",
+      "useWhen": "A person needs to see past turns while talking.",
+      "avoidWhen": "Use Voice Session for a compact call.",
+      "files": [
+        "voice-screen",
+        "app-shell",
+        "agent-mark",
+        "status-icon",
+        "voice-session",
+        "agent-icon",
+        "button",
+        "reasoning-bloom",
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "connector-ring",
+      "title": "Connector Ring",
+      "kind": "blocks",
+      "description": "The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.",
+      "useWhen": "People choose which apps an agent may use.",
+      "avoidWhen": "There are dozens of apps to search. Use a list.",
+      "files": [
+        "connector-ring",
+        "agent-mark",
+        "status-icon",
+        "app-logo",
+        "button"
+      ]
+    },
+    {
+      "name": "day-brief",
+      "title": "Day Brief",
+      "kind": "blocks",
+      "description": "What the agents did, told as a landscape whose light follows the hour.",
+      "useWhen": "Someone comes back and wants to know what happened.",
+      "avoidWhen": "They need to search or filter. Use Runs Screen.",
+      "files": [
+        "day-brief",
+        "agent-mark",
+        "status-icon",
+        "button"
+      ]
+    },
+    {
+      "name": "decision-deck",
+      "title": "Decision Deck",
+      "kind": "blocks",
+      "description": "Pending decisions as cards you can hold: push right to approve, left to refuse.",
+      "useWhen": "Several small decisions wait and each takes a glance.",
+      "avoidWhen": "A decision needs reading or comparing. Use Approval Inbox.",
+      "files": [
+        "decision-deck",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "margin-review",
+      "title": "Margin Review",
+      "kind": "blocks",
+      "description": "Agents read along in the margin, and their ideas open inside the text, word by word.",
+      "useWhen": "Agents suggest changes to something a person wrote.",
+      "avoidWhen": "The change is code. Use File Diff.",
+      "files": [
+        "margin-review",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "title": "App Shell",
+      "kind": "blocks",
+      "description": "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.",
+      "useWhen": "Several pages share navigation and agents.",
+      "avoidWhen": "The product is one page.",
+      "files": [
+        "app-shell",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "mission-screen",
+      "title": "Mission Screen",
+      "kind": "screens",
+      "description": "Every agent on the same clock. Pull it back and the day undoes itself.",
+      "useWhen": "Several agents work in parallel and hand results to each other.",
+      "avoidWhen": "There is one agent. Use Run Replay.",
+      "files": [
+        "mission-screen",
+        "agent-mark",
+        "status-icon",
+        "app-shell"
+      ]
+    },
+    {
+      "name": "apps-screen",
+      "title": "Apps Screen",
+      "kind": "screens",
+      "description": "The directory of apps, and threads that show which agent touches which one.",
+      "useWhen": "People connect the tools their agents use.",
+      "avoidWhen": "There is one agent with a few apps. Use Connector Ring.",
+      "files": [
+        "apps-screen",
+        "agent-mark",
+        "status-icon",
+        "app-logo",
+        "app-shell",
+        "button"
+      ]
+    },
+    {
+      "name": "mail-screen",
+      "title": "Mail Screen",
+      "kind": "screens",
+      "description": "A mailbox somebody already went through: what needs you, what is written, what is done.",
+      "useWhen": "An agent reads mail before a person does.",
+      "avoidWhen": "Nobody reviews the answers before they leave.",
+      "files": [
+        "mail-screen",
+        "agent-mark",
+        "status-icon",
+        "app-logo",
+        "app-shell",
+        "button"
+      ]
+    },
+    {
+      "name": "live-screen",
+      "title": "Live Screen",
+      "kind": "screens",
+      "description": "Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over.",
+      "useWhen": "An agent works on websites and someone may need to step in.",
+      "avoidWhen": "It calls APIs. Use Tool Call or Agent Run.",
+      "files": [
+        "live-screen",
+        "agent-mark",
+        "status-icon",
+        "app-shell",
+        "button"
+      ]
+    },
+    {
+      "name": "home-screen",
+      "title": "Home Screen",
+      "kind": "screens",
+      "description": "The first page of the day: what happened, what needs you, and room to ask for more.",
+      "useWhen": "It is the landing page of an app where agents work for someone.",
+      "avoidWhen": "The product is a single chat. Use Chat Screen.",
+      "files": [
+        "home-screen",
+        "agent-mark",
+        "status-icon",
+        "agent-presence",
+        "composer",
+        "day-brief",
+        "button",
+        "decision-deck"
+      ]
+    },
+    {
+      "name": "create-agent-screen",
+      "title": "Create Agent Screen",
+      "kind": "screens",
+      "description": "Bringing an agent to life: it watches you while you decide who it is.",
+      "useWhen": "Someone creates or personalizes an agent.",
+      "avoidWhen": "They change limits of an existing one. Use Settings Screen.",
+      "files": [
+        "create-agent-screen",
+        "agent-mark",
+        "status-icon",
+        "autonomy-dial",
+        "button",
+        "text-field"
+      ]
+    },
+    {
+      "name": "memory-screen",
+      "title": "Memory Screen",
+      "kind": "screens",
+      "description": "Inspect the passage an agent retrieved and control which documents it can use next.",
+      "useWhen": "An agent answers questions from a private collection.",
+      "avoidWhen": "You only need to cite the answer. Use Sources.",
+      "files": [
+        "memory-screen",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "button",
+        "smooth-height",
+        "source-import",
+        "signal-trace",
+        "source-dropzone",
+        "switch"
+      ]
+    },
+    {
+      "name": "chat-screen",
+      "title": "Chat Screen",
+      "kind": "screens",
+      "description": "A full chat app: history on the side, conversation in the middle, a drawer on phones.",
+      "useWhen": "The assistant is the product, or a page of it.",
+      "avoidWhen": "The chat is part of another page. Use Agent Chat.",
+      "files": [
+        "chat-screen",
+        "agent-chat",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "composer",
+        "conversation",
+        "menu",
+        "message",
+        "reasoning",
+        "shimmer-text",
+        "sources",
+        "tool-call",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "settings-screen",
+      "title": "Settings Screen",
+      "kind": "screens",
+      "description": "Name, limits and permissions of an agent, with saving and deletion done right.",
+      "useWhen": "People configure an agent.",
+      "avoidWhen": "There are one or two settings. Put them where they apply.",
+      "files": [
+        "settings-screen",
+        "button",
+        "dialog",
+        "switch",
+        "text-field"
+      ]
+    },
+    {
+      "name": "runs-screen",
+      "title": "Runs Screen",
+      "kind": "screens",
+      "description": "Master-detail workbench for searching, filtering and inspecting live and past agent runs.",
+      "useWhen": "People supervise many runs across agents and inspect traces, plans and context.",
+      "avoidWhen": "You are only showing one run inside another page. Use Agent Run.",
+      "files": [
+        "runs-screen",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "agent-run",
+        "agent-tree",
+        "badge",
+        "button",
+        "context-meter",
+        "task-plan",
+        "trace-waterfall",
+        "ai-logo",
+        "app-logo",
+        "empty-state",
+        "segmented-control"
+      ]
+    },
+    {
+      "name": "approvals-screen",
+      "title": "Approvals Screen",
+      "kind": "screens",
+      "description": "Human-in-the-loop operations screen with live approval queue, decision history and guardrail rules.",
+      "useWhen": "A team manages sign-offs across multiple agents and tunes what needs approval.",
+      "avoidWhen": "There is only an inbox with no history or policy rules. Use Approval Inbox.",
+      "files": [
+        "approvals-screen",
+        "agent-icon",
+        "agent-mark",
+        "status-icon",
+        "app-logo",
+        "approval-inbox",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "empty-state",
+        "badge",
+        "segmented-control",
+        "switch"
+      ]
+    },
+    {
+      "name": "assistant-page",
+      "title": "Assistant Page",
+      "kind": "pages",
+      "description": "Choose a specialist, switch models and start with a prompt or a connected app.",
+      "useWhen": "Your product starts with an open question.",
+      "avoidWhen": "Use Assistant Home if people also need project navigation.",
+      "files": [
+        "assistant-page",
+        "agent-fan",
+        "agent-mark",
+        "status-icon",
+        "focus-fan",
+        "text-swap",
+        "app-logo",
+        "composer",
+        "model-picker",
+        "agent-icon",
+        "ai-logo",
+        "badge"
+      ]
+    },
+    {
+      "name": "launch-page",
+      "title": "Launch Page",
+      "kind": "pages",
+      "description": "A product page where the agents stand between the words and follow the visitor with their eyes.",
+      "useWhen": "Presenting an AI product to new people.",
+      "avoidWhen": "They already use it. Use Home Screen.",
+      "files": [
+        "launch-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "title": "Not Found Page",
+      "kind": "pages",
+      "description": "A missing page, with somebody already looking for it.",
+      "useWhen": "An address leads nowhere.",
+      "avoidWhen": "The page exists but failed to load. Say so, and offer to try again.",
+      "files": [
+        "not-found-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "focus-fan",
+      "title": "Focus Fan",
+      "kind": "motion",
+      "description": "A hand of cards that lifts your choice to the front.",
+      "useWhen": "A handful of visual options deserve a closer look.",
+      "avoidWhen": "The labels are long or the list is large. Use a menu.",
+      "files": [
+        "focus-fan"
+      ]
+    },
+    {
+      "name": "reasoning-bloom",
+      "title": "Reasoning Bloom",
+      "kind": "motion",
+      "description": "A folded flower listens, thinks and speaks with the agent.",
+      "useWhen": "A voice or chat session needs an expressive presence.",
+      "avoidWhen": "The viewer needs an exact run history. Use Run Replay.",
+      "files": [
+        "reasoning-bloom"
+      ]
+    },
+    {
+      "name": "context-fold",
+      "title": "Context Fold",
+      "kind": "motion",
+      "description": "Fold the history of a conversation into a single memory.",
+      "useWhen": "Explain when older messages become a summary.",
+      "avoidWhen": "People need to inspect individual messages. Use Conversation.",
+      "files": [
+        "context-fold",
+        "agent-icon"
+      ]
+    },
+    {
+      "name": "signal-trace",
+      "title": "Signal Trace",
+      "kind": "motion",
+      "description": "Three streams of evidence converge on a single agent.",
+      "useWhen": "Show retrieval or handoff activity without inventing progress.",
+      "avoidWhen": "You know the exact number of steps. Use Task Plan.",
+      "files": [
+        "signal-trace"
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "title": "Shimmer Text",
+      "kind": "motion",
+      "description": "A soft light passes over the text while something happens.",
+      "useWhen": "Work is in progress and you can say what it is.",
+      "avoidWhen": "Nothing is happening.",
+      "files": [
+        "shimmer-text"
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "title": "Rolling Number",
+      "kind": "motion",
+      "description": "Digits roll to their new value.",
+      "useWhen": "A number changes while people look at it.",
+      "avoidWhen": "It changes several times per second.",
+      "files": [
+        "rolling-number"
+      ]
+    },
+    {
+      "name": "text-swap",
+      "title": "Text Swap",
+      "kind": "motion",
+      "description": "One label melts into the next, and the width follows.",
+      "useWhen": "A short label changes in place, like Save to Saved.",
+      "avoidWhen": "The text is longer than a line.",
+      "files": [
+        "text-swap"
+      ]
+    },
+    {
+      "name": "smooth-height",
+      "title": "Smooth Height",
+      "kind": "motion",
+      "description": "Content changes size and the space around it glides along.",
+      "useWhen": "A card gains or loses content.",
+      "avoidWhen": "It wraps a long page or a list that grows all the time.",
+      "files": [
+        "smooth-height"
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "title": "Text Reveal",
+      "kind": "motion",
+      "description": "Words come into focus one by one, once.",
+      "useWhen": "The headline of a page.",
+      "avoidWhen": "Body text, or more than one headline per page.",
+      "files": [
+        "text-reveal"
+      ]
+    },
+    {
+      "name": "token-stream",
+      "title": "Token Stream",
+      "kind": "motion",
+      "description": "Newly streamed text chunks settle softly into focus without disturbing earlier words.",
+      "useWhen": "Live assistant prose arrives chunk by chunk.",
+      "avoidWhen": "The full text is already static. Use Text Reveal or plain text.",
+      "files": [
+        "token-stream"
+      ]
+    },
+    {
+      "name": "stagger-list",
+      "title": "Stagger List",
+      "kind": "motion",
+      "description": "Calm staggered entrance for steps, search results or cards with a capped total cascade.",
+      "useWhen": "A short list enters view and benefits from gentle pacing.",
+      "avoidWhen": "The list updates rapidly or has hundreds of rows.",
+      "files": [
+        "stagger-list"
+      ]
+    },
+    {
+      "name": "illustration-courier",
+      "title": "Night Courier",
+      "kind": "illustrations",
+      "description": "A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.",
+      "useWhen": "A message has left the outbox.",
+      "avoidWhen": "Use Draft Review if the message still needs approval.",
+      "files": [
+        "illustration-courier"
+      ]
+    },
+    {
+      "name": "illustration-beacon",
+      "title": "Deep Signal",
+      "kind": "illustrations",
+      "description": "A little jellyfish follows your pointer. Tap to turn its lantern on or off.",
+      "useWhen": "Give an idle agent a quiet companion.",
+      "avoidWhen": "Use a status indicator for connection health.",
+      "files": [
+        "illustration-beacon"
+      ]
+    },
+    {
+      "name": "illustration-garden",
+      "title": "Connection Garden",
+      "kind": "illustrations",
+      "description": "Each app grows on its own stem. Select a flower to send a signal to the others.",
+      "useWhen": "Introduce a handful of connections.",
+      "avoidWhen": "Managing real permissions needs a settings screen.",
+      "files": [
+        "illustration-garden",
+        "app-logo"
+      ]
+    },
+    {
+      "name": "illustration-kites",
+      "title": "Kites",
+      "kind": "illustrations",
+      "description": "An agent flying the apps it holds as kites, at the end of the day.",
+      "useWhen": "Introducing integrations, or an empty list of apps.",
+      "avoidWhen": "People need to connect or disconnect one. Use Connector Ring.",
+      "files": [
+        "illustration-kites",
+        "agent-mark",
+        "status-icon",
+        "app-logo"
+      ]
+    },
+    {
+      "name": "illustration-windmill",
+      "title": "Windmill",
+      "kind": "illustrations",
+      "description": "A mill whose sails are the models you can choose.",
+      "useWhen": "Saying that a product works with many models.",
+      "avoidWhen": "People have to choose one. Use Model Picker.",
+      "files": [
+        "illustration-windmill",
+        "agent-mark",
+        "status-icon",
+        "ai-logo"
+      ]
+    },
+    {
+      "name": "illustration-jar",
+      "title": "Memory Jar",
+      "kind": "illustrations",
+      "description": "What an agent remembers, kept as lights in a jar. Point at one to read it.",
+      "useWhen": "Explaining memory, or greeting someone who comes back.",
+      "avoidWhen": "People need to edit what is remembered. Use Memory Screen.",
+      "files": [
+        "illustration-jar",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
+      "name": "illustration-memory",
+      "title": "Memory Scene",
+      "kind": "illustrations",
+      "description": "Passages from separate documents wind into a single memory.",
+      "useWhen": "Introduce a knowledge base or the first import.",
+      "avoidWhen": "People need to inspect an actual match. Use Memory Screen.",
+      "files": [
+        "illustration-memory",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration-approval",
+      "title": "Approval Scene",
+      "kind": "illustrations",
+      "description": "A request arrives, someone presses the button, the check draws itself.",
+      "useWhen": "Explaining that people stay in control.",
+      "avoidWhen": "Next to a real approval.",
+      "files": [
+        "illustration-approval",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration-handoff",
+      "title": "Handoff Scene",
+      "kind": "illustrations",
+      "description": "One agent passes its work to the next, and the last one finishes it.",
+      "useWhen": "Explaining how agents work together.",
+      "avoidWhen": "Showing a real run. Use Agent Tree.",
+      "files": [
+        "illustration-handoff",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration-search",
+      "title": "Search Scene",
+      "kind": "illustrations",
+      "description": "A lens passes over documents and the right passage lights up.",
+      "useWhen": "Explaining search or answers with sources.",
+      "avoidWhen": "Showing real results.",
+      "files": [
+        "illustration-search",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration-checkpoint",
+      "title": "Checkpoint Scene",
+      "kind": "illustrations",
+      "description": "A wind creature rewinds to a saved snapshot and branches onto a verified path.",
+      "useWhen": "Explaining agent checkpoints, rollbacks or safe experimentation.",
+      "avoidWhen": "Showing real snapshots. Use Checkpoint Tree.",
+      "files": [
+        "illustration-checkpoint",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration-consensus",
+      "title": "Consensus Scene",
+      "kind": "illustrations",
+      "description": "Three wind creatures propose in parallel and converge into one verified decision.",
+      "useWhen": "Explaining multi-agent consensus or review workflows.",
+      "avoidWhen": "Showing live agent proposals. Use Agent Consensus.",
+      "files": [
+        "illustration-consensus",
+        "illustration"
+      ]
+    },
+    {
+      "name": "illustration",
+      "title": "Illustration",
+      "kind": "illustrations",
+      "description": "The canvas the scenes share, to draw your own in the same style.",
+      "useWhen": "You need a scene that isn't here.",
+      "avoidWhen": "An icon is enough.",
+      "files": [
+        "illustration"
+      ]
+    }
+  ]
+}

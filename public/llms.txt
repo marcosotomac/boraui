@@ -4,6 +4,7 @@
 
 Install: `npx shadcn@latest add marcosotomac/boraui/<name>`. Files land in components/boraui.
 Agent skill: `npx skills add marcosotomac/boraui`
+MCP server: `npx -y github:marcosotomac/boraui`
 
 ## Chat
 

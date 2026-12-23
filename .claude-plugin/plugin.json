@@ -1,0 +1,14 @@
+{
+  "name": "boraui",
+  "displayName": "BoraUI",
+  "version": "0.1.0",
+  "description": "Build and review interfaces for AI agents: search, see and read 100 React components, screens and illustrations.",
+  "author": { "name": "BoraUI", "url": "https://github.com/marcosotomac/boraui" },
+  "homepage": "https://github.com/marcosotomac/boraui",
+  "repository": "https://github.com/marcosotomac/boraui",
+  "license": "MIT",
+  "keywords": ["react", "ui", "components", "agents", "chat", "shadcn"],
+  "mcpServers": {
+    "boraui": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"] }
+  }
+}

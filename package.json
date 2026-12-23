@@ -1,10 +1,13 @@
 {
   "name": "boraui",
   "version": "0.1.0",
-  "description": "React components for AI agents.",
+  "description": "React components for AI agents, and an MCP server so coding agents can use them.",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "boraui-mcp": "mcp/server.mjs"
+  },
   "scripts": {
     "dev": "next dev",
     "build:site": "next build",
