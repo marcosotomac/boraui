@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { AgentMark, agentHues, type AgentCharacter, type AgentHue } from "./agent-mark";
 import { Button } from "./button";
 import { RewriteText } from "./rewrite-text";
@@ -47,7 +47,9 @@ export function HatchScreen({ brand, onLearn, tones, characters = ["crest", "puf
   const agent: HatchedAgent = { sites: known.map((site) => site.url), tone, character, hue, name: name.trim() || "Your assistant" };
   const says = answer || (step === 1 || step === 2 ? tones.find((item) => item.id === tone)!.sample : step === 3 ? `Hello! I’m ${agent.name}. Ask me something.` : "");
 
-  function go(next: number) { setProblem(""); setStep(next); requestAnimationFrame(() => title.current?.focus()); }
+  const moved = useRef(false);
+  useEffect(() => { if (moved.current) title.current?.focus(); }, [step]);
+  function go(next: number) { moved.current = true; setProblem(""); setStep(next); }
   async function learn(event: FormEvent) {
     event.preventDefault();
     const url = tidy(draft);
