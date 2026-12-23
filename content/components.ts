@@ -482,6 +482,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onManage={(app) => openPermissions(app.app)}
 />`,
     ["An app counts as connected when at least one agent uses it."]),
+  doc("screens", "mail-screen", "Mail Screen", "A mailbox somebody already went through: what needs you, what is written, what is done.", "An agent reads mail before a person does.", "Nobody reviews the answers before they leave.",
+    `<MailScreen
+  shell={shell}
+  agent="Support"
+  mails={mails}
+  onSend={(id, text) => reply(id, text)}
+  onDone={(id) => archive(id)}
+/>`,
+    ["If onSend rejects, the message and its text stay open.", "The note continues the agent's name: \"Support found the invoice in Stripe.\""]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

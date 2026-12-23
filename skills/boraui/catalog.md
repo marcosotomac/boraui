@@ -80,6 +80,7 @@ Read the reference of an item before using it.
 - [voice-screen](references/voice-screen.md): A voice workspace with a live turn, interruptions and a written record. **When:** A person needs to see past turns while talking.
 - [mission-screen](references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself. **When:** Several agents work in parallel and hand results to each other.
 - [apps-screen](references/apps-screen.md): The directory of apps, and threads that show which agent touches which one. **When:** People connect the tools their agents use.
+- [mail-screen](references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done. **When:** An agent reads mail before a person does.
 
 ## Pages
 

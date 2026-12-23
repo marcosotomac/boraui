@@ -2174,6 +2174,38 @@
         "note": "Opens the permissions of a connected app."
       }
     ],
+    "mail-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"title\" | \"actions\" | \"children\" | \"panel\" | \"panelLabel\">",
+        "note": "Everything App Shell needs except its title and content."
+      },
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": "The agent that reads the mail first."
+      },
+      {
+        "name": "mails",
+        "optional": false,
+        "type": "Mail[]",
+        "note": ""
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(id: string, text: string) => void | Promise<void>",
+        "note": "Reject to keep the message where it was."
+      },
+      {
+        "name": "onDone",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": "Marks a message as handled without answering."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2388,6 +2420,7 @@
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
+    "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
