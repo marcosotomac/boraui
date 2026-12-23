@@ -1,0 +1,32 @@
+// Single source for the site, the registry, the agent skill and llms.txt.
+// Props come from the comments in each component. Run `pnpm generate` after editing either.
+export const REPO = "marcosotomac/boraui";
+
+export const kinds = {
+  chat: "Chat",
+  agents: "Agents",
+  app: "App",
+  blocks: "Blocks",
+  screens: "Screens",
+  pages: "Pages",
+  motion: "Motion",
+  illustrations: "Illustrations",
+} as const;
+
+export type Kind = keyof typeof kinds;
+
+export type ComponentDoc = {
+  slug: string;
+  name: string;
+  kind: Kind;
+  description: string;
+  useWhen: string;
+  avoidWhen: string;
+  usage: string;
+  behavior: string[];
+};
+
+const doc = (kind: Kind, slug: string, name: string, description: string, useWhen: string, avoidWhen: string, usage: string, behavior: string[] = []): ComponentDoc => ({ kind, slug, name, description, useWhen, avoidWhen, usage, behavior });
+
+export const components: ComponentDoc[] = [
+];

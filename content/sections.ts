@@ -1,0 +1,25 @@
+import type { ComponentDoc, Kind } from "./components.ts";
+
+export const sections = {
+  components: { title: "Components", description: "Give people a way to follow a run, steer an agent and review its work.", kinds: ["agents", "chat", "app"] },
+  blocks: { title: "Blocks", description: "Drop a working conversation, review queue or run inspector into your app.", kinds: ["blocks"] },
+  screens: { title: "Screens", description: "Whole pages for working with agents, from the first prompt to the permissions they need.", kinds: ["screens"] },
+  pages: { title: "Pages", description: "Standalone pages to introduce an agent, start a conversation or find your way back.", kinds: ["pages"] },
+  illustrations: { title: "Illustrations", description: "Animated scenes that show how agents find evidence, hand off work and wait for a decision.", kinds: ["illustrations"] },
+  motion: { title: "Motion", description: "Keep changes easy to follow as tokens arrive, numbers update and details unfold.", kinds: ["motion"] },
+  icons: { title: "Icons", description: "Original SVGs for the steps of an agent run. Pick a symbol to copy its React markup.", kinds: [] },
+} as const satisfies Record<string, { title: string; description: string; kinds: readonly Kind[] }>;
+
+export type Section = keyof typeof sections;
+export const sectionNames = Object.keys(sections) as Section[];
+export const catalogSections = sectionNames.filter((s) => s !== "icons");
+export function sectionOf(kind: Kind) {
+  return catalogSections.find((s) => sections[s].kinds.some((k) => k === kind))!;
+}
+export function detailPath(doc: Pick<ComponentDoc, "kind" | "slug">) {
+  return `/${sectionOf(doc.kind)}/${doc.slug}`;
+}
+
+export function isWide(kind: Kind) {
+  return kind === "blocks" || kind === "screens" || kind === "pages";
+}
