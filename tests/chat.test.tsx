@@ -34,6 +34,24 @@ test("an untouched draft returns after rejection and IME confirmation does not s
   expect(screen.getByDisplayValue("要約")).toBe(field);
 });
 
+test("dictation shows partial words, keeps the final ones and goes out with the draft", async () => {
+  const send = vi.fn();
+  const stop = vi.fn();
+  let heard!: (text: string, final: boolean) => void;
+  render(<Composer onSend={send} onDictate={(callback) => { heard = callback; return stop; }} />);
+  await userEvent.type(screen.getByRole("textbox"), "Hello");
+  await userEvent.click(screen.getByRole("button", { name: "Dictate" }));
+  act(() => heard("two wor", false));
+  screen.getByDisplayValue("Hello two wor");
+  act(() => heard("two words", true));
+  act(() => heard("and more", false));
+  await userEvent.click(screen.getByRole("button", { name: "Send" }));
+  expect(stop).toHaveBeenCalledTimes(1);
+  expect(send).toHaveBeenCalledWith({ text: "Hello two words and more", files: [] });
+  act(() => heard("late", true));
+  expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe("");
+});
+
 test("the transcript renders numeric answers and its empty state without a resize observer", () => {
   const { rerender } = render(<Conversation empty="Start here">{0}</Conversation>);
   expect(screen.getByRole("log").textContent).toBe("0");
