@@ -168,6 +168,16 @@ export const components: ComponentDoc[] = [
   members={[{ id: "a", name: "Gemini", brand: "gemini", task: "Draw the comparison", status: "running" }]}
   last={{ from: "Claude", to: "Gemini", text: "Put Team in the middle" }}
 />`),
+  doc("agents", "agent-watch", "Agent Watch", "One agent kept in view while you do something else. Each finished step ties a bow on its tail.", "An agent works for minutes and may need a yes in the middle.", "People study every step. Use Agent Run.",
+    `<AgentWatch
+  agent="Publisher"
+  job="Release 3.2"
+  status="running"
+  steps={finished}
+  now={{ title: "Writing the notes", startedAt }}
+  total={5}
+/>`,
+    ["With ask, show the exact command. When the card has focus, Y allows it and N refuses it.", "Pass startedAt as a time in milliseconds. The clock runs by itself."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

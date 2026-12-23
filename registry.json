@@ -349,6 +349,26 @@
       ]
     },
     {
+      "name": "agent-watch",
+      "type": "registry:component",
+      "title": "Agent Watch",
+      "description": "One agent kept in view while you do something else. Each finished step ties a bow on its tail.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/ai-logo"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-watch.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-watch.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

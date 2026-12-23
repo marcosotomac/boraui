@@ -686,6 +686,80 @@
         "note": ""
       }
     ],
+    "agent-watch": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "job",
+        "optional": false,
+        "type": "string",
+        "note": "What it was asked to do: \"Release 3.2 of the web app\"."
+      },
+      {
+        "name": "brand",
+        "optional": true,
+        "type": "AiBrand",
+        "note": ""
+      },
+      {
+        "name": "status",
+        "optional": false,
+        "type": "\"running\" | \"paused\" | \"waiting\" | \"done\" | \"error\"",
+        "note": ""
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "WatchedStep[]",
+        "note": "Finished steps, oldest first."
+      },
+      {
+        "name": "now",
+        "optional": true,
+        "type": "WatchedStep & { startedAt: number }",
+        "note": "The step in hand, and when it began."
+      },
+      {
+        "name": "total",
+        "optional": true,
+        "type": "number",
+        "note": "How many steps it expects, to draw the ones to come."
+      },
+      {
+        "name": "cost",
+        "optional": true,
+        "type": "string",
+        "note": "What it has cost so far, already formatted."
+      },
+      {
+        "name": "ask",
+        "optional": true,
+        "type": "{ command: string; onAllow: () => void; onDeny: () => void }",
+        "note": "The exact thing it wants to run, waiting for a yes."
+      },
+      {
+        "name": "onPause",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onResume",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onStop",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -3962,6 +4036,7 @@
     "hold-button": "import { HoldButton } from \"@/components/boraui/hold-button\";",
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-flock": "import { AgentFlock } from \"@/components/boraui/agent-flock\";",
+    "agent-watch": "import { AgentWatch } from \"@/components/boraui/agent-watch\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",

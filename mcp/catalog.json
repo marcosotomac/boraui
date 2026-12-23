@@ -233,6 +233,20 @@
       ]
     },
     {
+      "name": "agent-watch",
+      "title": "Agent Watch",
+      "kind": "agents",
+      "description": "One agent kept in view while you do something else. Each finished step ties a bow on its tail.",
+      "useWhen": "An agent works for minutes and may need a yes in the middle.",
+      "avoidWhen": "People study every step. Use Agent Run.",
+      "files": [
+        "agent-watch",
+        "agent-mark",
+        "status-icon",
+        "ai-logo"
+      ]
+    },
+    {
       "name": "agent-mark",
       "title": "Agent Mark",
       "kind": "agents",
