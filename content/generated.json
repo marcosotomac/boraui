@@ -3080,6 +3080,26 @@
         "note": "Space between items in pixels."
       }
     ],
+    "marker-text": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "marks",
+        "optional": false,
+        "type": "TextMark[]",
+        "note": "Drawn one after another, in the order of the text."
+      },
+      {
+        "name": "active",
+        "optional": true,
+        "type": "boolean",
+        "note": "Turn it off to leave the text clean, and on again to draw."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3476,6 +3496,7 @@
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
+    "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

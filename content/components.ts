@@ -656,6 +656,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {runs.map((run) => <RunCard key={run.id} {...run} />)}
 </DriftList>`,
     ["Give every child a stable key.", "A change in the middle of a move continues from where each item is."]),
+  doc("motion", "marker-text", "Marker Text", "An agent reads with a marker in its hand, stroke by stroke.", "Point at the exact words an agent found or doubts.", "Most of the text matters. Write a summary.",
+    `<MarkerText
+  marks={[
+    { text: "60 days before that date", note: "the last day is December 31" },
+    { text: "a reasonable time", kind: "underline", hue: "teal" },
+  ]}
+>
+  {contract}
+</MarkerText>`,
+    ["Strokes follow the words over several lines, one after another.", "Screen readers hear the note after the marked words."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

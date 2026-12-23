@@ -1207,6 +1207,17 @@
       ]
     },
     {
+      "name": "marker-text",
+      "title": "Marker Text",
+      "kind": "motion",
+      "description": "An agent reads with a marker in its hand, stroke by stroke.",
+      "useWhen": "Point at the exact words an agent found or doubts.",
+      "avoidWhen": "Most of the text matters. Write a summary.",
+      "files": [
+        "marker-text"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

@@ -1652,6 +1652,22 @@
       ]
     },
     {
+      "name": "marker-text",
+      "type": "registry:component",
+      "title": "Marker Text",
+      "description": "An agent reads with a marker in its hand, stroke by stroke.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/marker-text.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/marker-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",
