@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { detailPath, isWide } from "../content/sections";
 import { Preview } from "./previews";
 import type { GalleryItem } from "./tile";
@@ -21,6 +21,7 @@ export function Miniature({ item, still }: { item: GalleryItem; still?: boolean 
     const content = paper.current;
     if (!box || !content) return;
     const fit = () => {
+      if (!content.offsetHeight) return; // still on its way
       const scale = Math.min(1, box.clientWidth * .9 / (content.querySelector(":scope > :not(style)")?.clientWidth || content.offsetWidth), box.clientHeight * .88 / content.offsetHeight);
       content.style.transform = `scale(${scale})`;
       content.style.opacity = "1";
@@ -33,7 +34,7 @@ export function Miniature({ item, still }: { item: GalleryItem; still?: boolean 
   return (
     <div className="miniature" ref={frame}>
       {visible && <div ref={paper} className="miniature-sheet" data-wide={isWide(item.kind) || undefined} inert aria-hidden="true">
-        <Preview slug={item.slug} />
+        <Suspense><Preview slug={item.slug} /></Suspense>
       </div>}
       {!still && <Link href={detailPath(item)} aria-label={`Open ${item.name} preview`} prefetch={false} />}
     </div>

@@ -1,6 +1,6 @@
 // Writes registry.json, the props, the skill references, the MCP catalog and llms.txt. `--check` only compares.
 // Sources: content/components.ts and the prop comments in registry/boraui/*.tsx.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { isWide } from "../content/sections.ts";
 import { components, kinds, REPO, type Kind } from "../content/components.ts";
@@ -87,6 +87,14 @@ const importOf = (slug: string, usage: string) => {
 };
 const imports = Object.fromEntries(components.map((c) => [c.slug, importOf(c.slug, c.usage)]));
 files["content/generated.json"] = json({ props, imports });
+
+// Which file holds each example, so a page only downloads its own
+files["site/examples/index.json"] = json(Object.fromEntries(readdirSync("site/examples").flatMap((file) => {
+  const text = readFileSync(`site/examples/${file}`, "utf8");
+  const start = text.search(/^export const \w+: Examples = \{/m);
+  if (start < 0) return [];
+  return [...text.slice(start, text.indexOf("\n};", start)).matchAll(/^  (?:"([\w-]+)"|(\w+)): \[/gm)].map((key) => [key[1] ?? key[2], file.replace(".tsx", "")]);
+})));
 
 files["registry.json"] = json({
   $schema: "https://ui.shadcn.com/schema/registry.json",

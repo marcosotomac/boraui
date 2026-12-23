@@ -1,6 +1,5 @@
 "use client";
 
-import "./peeks.css";
 import type { ReactNode } from "react";
 import { Button } from "../../registry/boraui/button";
 import { CommandMenu } from "../../registry/boraui/command-menu";

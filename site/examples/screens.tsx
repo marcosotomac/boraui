@@ -11,7 +11,6 @@ import { toast } from "../../registry/boraui/toast";
 import { Desktop } from "../desktop";
 import { useAcme } from "./acme";
 import { wait, type Examples } from "./shared";
-import "./screens.css";
 
 const logo = (app: AppName) => <AppLogo app={app} size={17} label={null} />;
 
