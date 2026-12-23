@@ -169,6 +169,16 @@ export const components: ComponentDoc[] = [
   onClick={openAgents}
 />`,
     ["Agent names must be unique in the list."]),
+  doc("agents", "handoff-card", "Handoff Card", "One agent gives its work to another, and you see exactly what goes with it.", "Work moves between agents, or from an agent to a person.", "An agent only calls a helper and keeps the work. Use Agent Tree.",
+    `<HandoffCard
+  from="Researcher"
+  to="Writer"
+  task="Write the pricing page copy"
+  status="passing"
+  reason="The comparison is done."
+  carries={[{ label: "Competitor notes", detail: "3 pages" }]}
+/>`,
+    ["List in carries what the next agent really receives. Missing context is the usual reason a handoff fails."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),

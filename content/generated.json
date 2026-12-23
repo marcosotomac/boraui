@@ -688,6 +688,44 @@
         "note": "Makes it a button, to open the list of agents for example."
       }
     ],
+    "handoff-card": [
+      {
+        "name": "from",
+        "optional": false,
+        "type": "string",
+        "note": "The agent that lets go of the work."
+      },
+      {
+        "name": "to",
+        "optional": false,
+        "type": "string",
+        "note": "The agent, or person, that takes it."
+      },
+      {
+        "name": "task",
+        "optional": false,
+        "type": "string",
+        "note": "What the next one has to do."
+      },
+      {
+        "name": "status",
+        "optional": false,
+        "type": "HandoffStatus",
+        "note": ""
+      },
+      {
+        "name": "reason",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Why it was passed on, or why it came back."
+      },
+      {
+        "name": "carries",
+        "optional": true,
+        "type": "{ label: string; detail?: string }[]",
+        "note": "What travels with the task. Nothing else is known to the next agent."
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -806,6 +844,7 @@
     "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
+    "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

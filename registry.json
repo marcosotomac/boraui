@@ -364,6 +364,25 @@
       ]
     },
     {
+      "name": "handoff-card",
+      "type": "registry:component",
+      "title": "Handoff Card",
+      "description": "One agent gives its work to another, and you see exactly what goes with it.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/handoff-card.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/handoff-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",
