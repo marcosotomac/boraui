@@ -49,6 +49,7 @@ Read the reference of an item before using it.
 - [menu](references/menu.md): Actions or a single choice, opened from a button. **When:** There are several actions on one thing, or a choice like the model.
 - [command-menu](references/command-menu.md): Search every action from the keyboard. **When:** The app has many places or actions and frequent users.
 - [dialog](references/dialog.md): A focused question or a short form above the page. **When:** People must finish or cancel before going on.
+- [toast](references/toast.md): A short confirmation, with room for Undo. **When:** Something finished and people may want to undo it.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 
 ## Blocks

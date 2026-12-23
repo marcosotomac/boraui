@@ -1278,6 +1278,38 @@
         "note": "Ignores clicks outside and hides the close button. Use it when closing would lose work."
       }
     ],
+    "toast": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "tone",
+        "optional": true,
+        "type": "\"neutral\" | \"success\" | \"danger\"",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "{ label: string; onClick: () => void }",
+        "note": "For example Undo. The toast closes after it runs."
+      },
+      {
+        "name": "duration",
+        "optional": true,
+        "type": "number",
+        "note": "Milliseconds. Errors and toasts with an action stay longer by default."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1389,6 +1421,7 @@
     "menu": "import { Menu } from \"@/components/boraui/menu\";",
     "command-menu": "import { CommandMenu } from \"@/components/boraui/command-menu\";",
     "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
+    "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

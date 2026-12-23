@@ -52,6 +52,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/menu.md): Actions or a single choice, opened from a button.
 - [Command Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/command-menu.md): Search every action from the keyboard.
 - [Dialog](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dialog.md): A focused question or a short form above the page.
+- [Toast](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/toast.md): A short confirmation, with room for Undo.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks

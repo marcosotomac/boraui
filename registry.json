@@ -701,6 +701,22 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "A short confirmation, with room for Undo.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/toast.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

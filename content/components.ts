@@ -296,6 +296,13 @@ export const components: ComponentDoc[] = [
   <TextField label="Name" value={name} onChange={(event) => setName(event.target.value)} />
 </Dialog>`,
     ["Uses the native dialog: focus stays inside and returns when it closes."]),
+  doc("app", "toast", "Toast", "A short confirmation, with room for Undo.", "Something finished and people may want to undo it.", "People must act on it. Show it in the page.",
+    `// once, near the root
+<Toaster />
+
+// anywhere
+toast({ title: "Project archived", action: { label: "Undo", onClick: restore } });`,
+    ["Hover or focus stops the clock.", "Errors that block the task belong next to their cause, not here."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 
