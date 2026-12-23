@@ -60,7 +60,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 ## Blocks
 
-
+- [Draft Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/draft-review.md): Edit a proposed reply, read the evidence and seal the approved draft.
 
 ## Screens
 

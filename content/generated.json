@@ -1450,6 +1450,44 @@
         "note": "A line icon, optional."
       }
     ],
+    "draft-review": [
+      {
+        "name": "destination",
+        "optional": false,
+        "type": "AppName",
+        "note": ""
+      },
+      {
+        "name": "recipient",
+        "optional": false,
+        "type": "string",
+        "note": "The person or channel this draft is for."
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": "Editable message, controlled by the host."
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(text: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onApprove",
+        "optional": false,
+        "type": "(text: string) => void | Promise<void>",
+        "note": "Resolve only when the host has saved the approved draft."
+      },
+      {
+        "name": "evidence",
+        "optional": true,
+        "type": "{ app: AppName; title: string; excerpt: string }[]",
+        "note": "Context used by the writer."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1552,6 +1590,7 @@
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
+    "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",

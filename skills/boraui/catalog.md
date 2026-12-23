@@ -57,7 +57,7 @@ Read the reference of an item before using it.
 
 ## Blocks
 
-
+- [draft-review](references/draft-review.md): Edit a proposed reply, read the evidence and seal the approved draft. **When:** A person checks agent-written messages before delivery.
 
 ## Screens
 

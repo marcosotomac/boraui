@@ -321,6 +321,18 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<Badge tone="success">Paid</Badge>`),
   doc("app", "empty-state", "Empty State", "What goes here, and how to start.", "A list, table or page has nothing to show.", "The content is still loading.",
     `<EmptyState title="No projects yet" description="Projects keep chats and files together." action={<Button>Create a project</Button>} />`),
+  // Blocks
+  doc("blocks", "draft-review", "Draft Review", "Edit a proposed reply, read the evidence and seal the approved draft.", "A person checks agent-written messages before delivery.", "A decision needs no editing. Use Approval Card.",
+    `<DraftReview
+  key={draft.id}
+  destination="gmail"
+  recipient={draft.to}
+  value={text}
+  onChange={setText}
+  onApprove={saveDraft}
+  evidence={sources}
+/>`,
+    ["Saving a draft does not send it. Reject the promise to keep edits for retry."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
