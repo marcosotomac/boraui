@@ -314,6 +314,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   ]}
 />`,
     ["Sorting happens in the browser, on the rows you pass."]),
+  doc("app", "bar-chart", "Bar Chart", "Amounts over time or by category, readable with the keyboard.", "Comparing one measure across periods or groups.", "There is one number. Show the number.",
+    `<BarChart label="Runs per day" data={[{ label: "Mon", value: 42 }, { label: "Tue", value: 61 }]} />`,
+    ["The axis starts at zero. Negative values are not supported.", "A table with the same data is there for screen readers."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 

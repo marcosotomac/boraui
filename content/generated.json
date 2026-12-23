@@ -1384,6 +1384,32 @@
         "note": "Names a row for its checkbox. The first column by default."
       }
     ],
+    "bar-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the bars measure, for example \"Tokens per day\"."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "{ label: string; value: number }[]",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": "Formats values in the axis and the tooltip."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1497,6 +1523,7 @@
     "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
     "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
+    "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

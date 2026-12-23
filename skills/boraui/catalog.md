@@ -51,6 +51,7 @@ Read the reference of an item before using it.
 - [dialog](references/dialog.md): A focused question or a short form above the page. **When:** People must finish or cancel before going on.
 - [toast](references/toast.md): A short confirmation, with room for Undo. **When:** Something finished and people may want to undo it.
 - [data-table](references/data-table.md): Rows you can sort and select, with loading, empty and error built in. **When:** People compare many things with the same fields.
+- [bar-chart](references/bar-chart.md): Amounts over time or by category, readable with the keyboard. **When:** Comparing one measure across periods or groups.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 
 ## Blocks
