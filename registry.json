@@ -920,6 +920,28 @@
       ]
     },
     {
+      "name": "usage-overview",
+      "type": "registry:block",
+      "title": "Usage Overview",
+      "description": "What was spent, when, and by whom.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/bar-chart",
+        "marcosotomac/boraui/data-table",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/usage-overview.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/usage-overview.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

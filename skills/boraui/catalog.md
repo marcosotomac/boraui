@@ -63,6 +63,7 @@ Read the reference of an item before using it.
 - [agent-chat](references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu. **When:** Adding an assistant to a product.
 - [agent-run](references/agent-run.md): One run in full: plan, agents, timeline and context. **When:** People follow or debug the work of several agents.
 - [approval-inbox](references/approval-inbox.md): Everything waiting for a person, answered one after another. **When:** Several agents ask for permission.
+- [usage-overview](references/usage-overview.md): What was spent, when, and by whom. **When:** People control the cost of agents or models.
 
 ## Screens
 

@@ -373,6 +373,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("blocks", "approval-inbox", "Approval Inbox", "Everything waiting for a person, answered one after another.", "Several agents ask for permission.", "The request belongs to one chat. Use Approval Card there.",
     `<ApprovalInbox requests={requests} onApprove={approve} onDeny={deny} />`,
     ["Remove a request from the list once its promise resolves. The next one opens by itself."]),
+  doc("blocks", "usage-overview", "Usage Overview", "What was spent, when, and by whom.", "People control the cost of agents or models.", "They need an invoice.",
+    `<UsageOverview
+  budget={400}
+  periods={[{
+    id: "7d", label: "7 days",
+    spend: [{ label: "Mon", value: 38 }],
+    breakdown: [{ name: "Support", runs: 412, tokens: 8_200_000, spend: 38 }],
+  }]}
+/>`),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

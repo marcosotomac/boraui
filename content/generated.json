@@ -1708,6 +1708,38 @@
         "note": "Accessible name of the inbox."
       }
     ],
+    "usage-overview": [
+      {
+        "name": "periods",
+        "optional": false,
+        "type": "UsagePeriod[]",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "breakdownLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Header of the first table column: \"Agent\"."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "budget",
+        "optional": true,
+        "type": "number",
+        "note": "Spending limit for the period shown. Adds what is left."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1870,6 +1902,7 @@
     "agent-chat": "import { AgentChat } from \"@/components/boraui/agent-chat\";",
     "agent-run": "import { AgentRun } from \"@/components/boraui/agent-run\";",
     "approval-inbox": "import { ApprovalInbox } from \"@/components/boraui/approval-inbox\";",
+    "usage-overview": "import { UsageOverview } from \"@/components/boraui/usage-overview\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

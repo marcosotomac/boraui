@@ -66,6 +66,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Agent Chat](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu.
 - [Agent Run](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-run.md): One run in full: plan, agents, timeline and context.
 - [Approval Inbox](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/approval-inbox.md): Everything waiting for a person, answered one after another.
+- [Usage Overview](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/usage-overview.md): What was spent, when, and by whom.
 
 ## Screens
 
