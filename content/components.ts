@@ -231,6 +231,18 @@ export const components: ComponentDoc[] = [
   onSynthesize={(all) => mergeProposals(all)}
 />`,
     ["A rejected choice keeps the proposals open and shows the error so you can try again.", "After a decision succeeds, focus moves to the status confirmation."]),
+  doc("agents", "token-flow", "Token Flow", "Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost.", "Showing how one turn or run spent tokens and whether prompt caching helped.", "Showing how full the context window is. Use Context Meter.",
+    `<TokenFlow
+  input={14_200}
+  cached={38_600}
+  reasoning={4_180}
+  output={1_420}
+  tokensPerSec={86}
+  ttftMs={340}
+  cost={0.0412}
+  streaming={streaming}
+/>`,
+    ["Derives total tokens and cache hit rate automatically.", "Flow packets pause cleanly when prefers-reduced-motion is set."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>

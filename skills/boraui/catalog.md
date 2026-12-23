@@ -37,6 +37,7 @@ Read the reference of an item before using it.
 - [source-dropzone](references/source-dropzone.md): Choose local documents for an agent to read. **When:** You need a file picker for retrieval sources.
 - [checkpoint-tree](references/checkpoint-tree.md): Rewindable agent history with branched lanes, rollback preview and safe two-step rewind. **When:** People should be able to inspect snapshots, fork an approach or roll an agent back.
 - [agent-consensus](references/agent-consensus.md): Compares parallel proposals from multiple agents with converging lanes to pick or merge them. **When:** Several agents propose competing answers or plans and a person chooses the winner.
+- [token-flow](references/token-flow.md): Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost. **When:** Showing how one turn or run spent tokens and whether prompt caching helped.
 
 ## App
 

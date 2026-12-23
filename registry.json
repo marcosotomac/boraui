@@ -549,6 +549,25 @@
       ]
     },
     {
+      "name": "token-flow",
+      "type": "registry:component",
+      "title": "Token Flow",
+      "description": "Architectural flow conduit showing prompt, cached, reasoning and output tokens with throughput and cost.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/token-flow.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/token-flow.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

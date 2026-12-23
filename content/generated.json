@@ -972,6 +972,68 @@
         "note": "Optional action to merge points across proposals instead of picking one."
       }
     ],
+    "token-flow": [
+      {
+        "name": "input",
+        "optional": false,
+        "type": "number",
+        "note": "Fresh prompt tokens sent to the model."
+      },
+      {
+        "name": "cached",
+        "optional": true,
+        "type": "number",
+        "note": "Tokens served from prompt cache."
+      },
+      {
+        "name": "reasoning",
+        "optional": true,
+        "type": "number",
+        "note": "Hidden reasoning tokens used before answering."
+      },
+      {
+        "name": "output",
+        "optional": false,
+        "type": "number",
+        "note": "Visible answer or tool-call tokens emitted."
+      },
+      {
+        "name": "tokensPerSec",
+        "optional": true,
+        "type": "number",
+        "note": "Output generation speed in tokens per second."
+      },
+      {
+        "name": "ttftMs",
+        "optional": true,
+        "type": "number",
+        "note": "Time to first token, in milliseconds."
+      },
+      {
+        "name": "cost",
+        "optional": true,
+        "type": "number",
+        "note": "Estimated cost of the call, in currency units."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": "ISO currency code. Defaults to USD."
+      },
+      {
+        "name": "streaming",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows living wind packets flowing through the conduit while tokens arrive."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Heading label. Defaults to \"Token flow\"."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -1100,6 +1162,7 @@
     "source-dropzone": "import { SourceDropzone } from \"@/components/boraui/source-dropzone\";",
     "checkpoint-tree": "import { CheckpointTree } from \"@/components/boraui/checkpoint-tree\";",
     "agent-consensus": "import { AgentConsensus } from \"@/components/boraui/agent-consensus\";",
+    "token-flow": "import { TokenFlow } from \"@/components/boraui/token-flow\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
