@@ -42,6 +42,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 ## App
 
 - [Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/button.md): A button that keeps its width and keyboard focus while it loads.
+- [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks
 

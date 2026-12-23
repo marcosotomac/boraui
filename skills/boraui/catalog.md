@@ -39,6 +39,7 @@ Read the reference of an item before using it.
 ## App
 
 - [button](references/button.md): A button that keeps its width and keyboard focus while it loads. **When:** Someone triggers an action.
+- [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 
 ## Blocks
 

@@ -910,6 +910,20 @@
         "note": "Icon before the label. An icon-only button also needs an aria-label."
       }
     ],
+    "badge": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "tone",
+        "optional": true,
+        "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+        "note": "Color only supports the words. Never rely on it alone."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -997,6 +1011,7 @@
     "agent-icon": "import { AgentIcon } from \"@/components/boraui/agent-icon\";",
     "source-dropzone": "import { SourceDropzone } from \"@/components/boraui/source-dropzone\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
+    "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",

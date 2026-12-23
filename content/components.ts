@@ -220,6 +220,8 @@ export const components: ComponentDoc[] = [
   Save changes
 </Button>`,
     ["While loading it uses aria-disabled, not disabled, so keyboard focus stays.", "Loading also blocks form submission from that button.", "Accepts every native button prop. type defaults to \"button\"."]),
+  doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
+    `<Badge tone="success">Paid</Badge>`),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
