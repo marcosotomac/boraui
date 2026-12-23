@@ -1056,6 +1056,26 @@
       ]
     },
     {
+      "name": "voice-screen",
+      "type": "registry:block",
+      "title": "Voice Screen",
+      "description": "A voice workspace with a live turn, interruptions and a written record.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/voice-session"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/voice-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/voice-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

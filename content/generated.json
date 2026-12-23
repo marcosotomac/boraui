@@ -1912,6 +1912,26 @@
         "note": "Change id for each new proposed message."
       }
     ],
+    "voice-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "session",
+        "optional": false,
+        "type": "VoiceSessionProps",
+        "note": ""
+      },
+      {
+        "name": "turns",
+        "optional": false,
+        "type": "{ id: string; speaker: string; text: string }[]",
+        "note": "Finalized turns in chronological order."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2192,6 +2212,7 @@
     "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
     "assistant-home": "import { AssistantHome } from \"@/components/boraui/assistant-home\";",
     "agent-chat-screen": "import { AgentChatScreen } from \"@/components/boraui/agent-chat-screen\";",
+    "voice-screen": "import { VoiceScreen } from \"@/components/boraui/voice-screen\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

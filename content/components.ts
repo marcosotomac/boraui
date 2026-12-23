@@ -416,6 +416,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("screens", "agent-chat-screen", "Agent Chat", "Follow a team conversation while checking the sources and editing a draft beside it.", "A person works alongside an agent on a specific deliverable.", "Use Chat Screen for a single conversation without a review panel.",
     `<AgentChatScreen shell={workspace} chat={chat} agents={agents} draft={draft} />`,
     ["Change shell.current when changing threads. Each proposed reply needs a stable id."]),
+  doc("screens", "voice-screen", "Voice Screen", "A voice workspace with a live turn, interruptions and a written record.", "A person needs to see past turns while talking.", "Use Voice Session for a compact call.",
+    `<VoiceScreen shell={workspace} session={session} turns={turns} />`),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
