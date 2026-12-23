@@ -2855,6 +2855,20 @@
         "type": "number",
         "note": "Space between items in pixels. Defaults to 8."
       }
+    ],
+    "illustration-courier": [
+      {
+        "name": "initialSky",
+        "optional": true,
+        "type": "\"dawn\" | \"night\"",
+        "note": "The horizon changes as the message arrives."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
     ]
   },
   "imports": {
@@ -2944,6 +2958,7 @@
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";",
     "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
-    "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";"
+    "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
+    "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";"
   }
 }

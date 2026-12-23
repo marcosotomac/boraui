@@ -1664,6 +1664,22 @@
           "target": "components/boraui/stagger-list.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-courier",
+      "type": "registry:component",
+      "title": "Night Courier",
+      "description": "A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-courier.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-courier.tsx"
+        }
+      ]
     }
   ]
 }

@@ -626,4 +626,7 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {items.map((item) => <div key={item.id}>{item.label}</div>)}
 </StaggerList>`,
     ["Total cascade delay is capped at 420 ms so longer lists never drag."]),
+  // Illustrations
+  doc("illustrations", "illustration-courier", "Night Courier", "A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.", "A message has left the outbox.", "Use Draft Review if the message still needs approval.",
+    `<IllustrationCourier initialSky="night" />`),
 ];

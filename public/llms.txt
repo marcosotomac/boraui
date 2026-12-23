@@ -115,4 +115,4 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 ## Illustrations
 
-
+- [Night Courier](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-courier.md): A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.
