@@ -1484,6 +1484,26 @@
       ]
     },
     {
+      "name": "pricing-page",
+      "type": "registry:block",
+      "title": "Pricing Page",
+      "description": "Prices by the work people hand over. Moving the amount wakes the agents who would do it.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pricing-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pricing-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",

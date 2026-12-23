@@ -95,6 +95,7 @@ Read the reference of an item before using it.
 
 - [assistant-page](references/assistant-page.md): Choose a specialist, switch models and start with a prompt or a connected app. **When:** Your product starts with an open question.
 - [launch-page](references/launch-page.md): A product page where the agents stand between the words and follow the visitor with their eyes. **When:** Presenting an AI product to new people.
+- [pricing-page](references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it. **When:** What people pay depends on how much they use.
 - [not-found-page](references/not-found-page.md): A missing page, with somebody already looking for it. **When:** An address leads nowhere.
 
 ## Motion

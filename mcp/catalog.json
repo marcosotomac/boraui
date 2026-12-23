@@ -1089,6 +1089,20 @@
       ]
     },
     {
+      "name": "pricing-page",
+      "title": "Pricing Page",
+      "kind": "pages",
+      "description": "Prices by the work people hand over. Moving the amount wakes the agents who would do it.",
+      "useWhen": "What people pay depends on how much they use.",
+      "avoidWhen": "There is one price. Say it in a sentence.",
+      "files": [
+        "pricing-page",
+        "agent-mark",
+        "status-icon",
+        "rolling-number"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",

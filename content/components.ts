@@ -596,6 +596,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   closing="Give them something to do"
 />`,
     ["It contains the h1 of the page.", "Put working pieces of the product in each demo, not pictures of it."]),
+  doc("pages", "pricing-page", "Pricing Page", "Prices by the work people hand over. Moving the amount wakes the agents who would do it.", "What people pay depends on how much they use.", "There is one price. Say it in a sentence.",
+    `<PricingPage
+  title="Pay for work, not for seats"
+  description="You only pay for what the agents finish."
+  unit="jobs"
+  amounts={[100, 250, 1000, 2500, 5000, 10000, 20000, 30000]}
+  picture={(amount) => "About " + Math.round(amount / 30) + " emails a day"}
+  plans={plans}
+/>`,
+    ["It contains the h1 of the page.", "It marks the smallest plan whose limit covers the amount. Arrow keys move the amount too."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),

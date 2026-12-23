@@ -2684,6 +2684,86 @@
         "note": ""
       }
     ],
+    "pricing-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A Site Header."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "plans",
+        "optional": false,
+        "type": "PricingPlan[]",
+        "note": "From the smallest to the largest."
+      },
+      {
+        "name": "amounts",
+        "optional": false,
+        "type": "number[]",
+        "note": "The amounts to choose from, eight to twelve. Each one wakes another agent."
+      },
+      {
+        "name": "defaultAmount",
+        "optional": true,
+        "type": "number",
+        "note": "The index of the amount to begin with."
+      },
+      {
+        "name": "unit",
+        "optional": false,
+        "type": "string",
+        "note": "What people pay for: \"jobs\"."
+      },
+      {
+        "name": "picture",
+        "optional": true,
+        "type": "(amount: number) => string",
+        "note": "Turns an amount into something people can picture: \"About 60 emails a day\"."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "string",
+        "note": "Set it explicitly so the server and the browser agree."
+      },
+      {
+        "name": "included",
+        "optional": true,
+        "type": "{ label: string; items: ReactNode[] }",
+        "note": "Logos that every plan includes."
+      },
+      {
+        "name": "questions",
+        "optional": true,
+        "type": "{ question: string; answer: ReactNode }[]",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3091,6 +3171,7 @@
     "approvals-screen": "import { ApprovalsScreen } from \"@/components/boraui/approvals-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
+    "pricing-page": "import { PricingPage } from \"@/components/boraui/pricing-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
