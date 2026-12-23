@@ -487,7 +487,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await canvas.getByRole("button", { name: "Run it again" }).waitFor({ timeout: 9000 });
   },
   async "flow-screen: a piece lands where it is dropped, or after the last"(page) {
-    await page.goto(`${base}/screens/flow-screen`);
+    await page.goto(`${base}/screens/flow-screen`, { waitUntil: "networkidle" });
     const steps = page.locator("[data-step]");
     const count = await steps.count();
     await button(page, /^Add Writer/).dragTo(page.getByRole("group", { name: "Refund a damaged order" }), { targetPosition: { x: 150, y: 60 } });
