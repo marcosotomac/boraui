@@ -515,6 +515,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onAnswer={answer}
   onAsk={({ text }) => start(text)}
 />`),
+  doc("screens", "create-agent-screen", "Create Agent Screen", "Bringing an agent to life: it watches you while you decide who it is.", "Someone creates or personalizes an agent.", "They change limits of an existing one. Use Settings Screen.",
+    `<CreateAgentScreen
+  levels={levels}
+  onCreate={(agent) => createAgent(agent)}
+  next={(agent) => <a href="/chat">Say hello to {agent.name}</a>}
+/>`,
+    ["If onCreate rejects, everything typed stays."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

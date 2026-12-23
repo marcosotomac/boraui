@@ -1286,6 +1286,28 @@
       ]
     },
     {
+      "name": "create-agent-screen",
+      "type": "registry:block",
+      "title": "Create Agent Screen",
+      "description": "Bringing an agent to life: it watches you while you decide who it is.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/autonomy-dial",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/text-field"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/create-agent-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/create-agent-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

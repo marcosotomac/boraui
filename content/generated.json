@@ -2336,6 +2336,32 @@
         "note": "Brand or navigation, on the left of the top bar."
       }
     ],
+    "create-agent-screen": [
+      {
+        "name": "levels",
+        "optional": false,
+        "type": "AutonomyLevel[]",
+        "note": "From the least freedom to the most, as in Autonomy Dial."
+      },
+      {
+        "name": "defaultValue",
+        "optional": true,
+        "type": "Partial<NewAgent>",
+        "note": ""
+      },
+      {
+        "name": "onCreate",
+        "optional": false,
+        "type": "(agent: NewAgent) => void | Promise<void>",
+        "note": "Reject to keep the form and let the person try again."
+      },
+      {
+        "name": "next",
+        "optional": true,
+        "type": "(agent: NewAgent) => ReactNode",
+        "note": "Shown once the agent exists: a link to its first chat, for example."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2553,6 +2579,7 @@
     "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",
     "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
+    "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
