@@ -333,6 +333,17 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   evidence={sources}
 />`,
     ["Saving a draft does not send it. Reject the promise to keep edits for retry."]),
+  doc("blocks", "voice-session", "Voice Session", "A voice agent that shows when it can hear you and lets you interrupt an answer.", "You already have audio events and a transcript.", "You need to record or transcribe audio. This is the interface only.",
+    `<VoiceSession
+  agent="Echo"
+  phase={session.phase}
+  transcript={session.transcript}
+  partial={session.streaming}
+  onStart={connect}
+  onEnd={disconnect}
+  onInterrupt={stopReply}
+/>`,
+    ["The demo plays a scripted exchange without using the microphone. Connect your own audio transport in your app."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

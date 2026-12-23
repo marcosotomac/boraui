@@ -803,6 +803,28 @@
       ]
     },
     {
+      "name": "voice-session",
+      "type": "registry:block",
+      "title": "Voice Session",
+      "description": "A voice agent that shows when it can hear you and lets you interrupt an answer.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/reasoning-bloom",
+        "marcosotomac/boraui/smooth-height"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/voice-session.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/voice-session.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

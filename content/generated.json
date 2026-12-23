@@ -1488,6 +1488,50 @@
         "note": "Context used by the writer."
       }
     ],
+    "voice-session": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "phase",
+        "optional": false,
+        "type": "ReasoningBloomProps[\"phase\"]",
+        "note": "Connect to the transport state. The block itself never requests microphone access."
+      },
+      {
+        "name": "transcript",
+        "optional": true,
+        "type": "string",
+        "note": "Partial or final transcript of the current turn."
+      },
+      {
+        "name": "partial",
+        "optional": true,
+        "type": "boolean",
+        "note": "True until the turn has finished streaming."
+      },
+      {
+        "name": "onStart",
+        "optional": false,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onEnd",
+        "optional": false,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onInterrupt",
+        "optional": true,
+        "type": "() => void",
+        "note": "Stop the current response without disconnecting."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1611,6 +1655,7 @@
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
+    "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
