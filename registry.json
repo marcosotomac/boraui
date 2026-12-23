@@ -1263,6 +1263,29 @@
       ]
     },
     {
+      "name": "home-screen",
+      "type": "registry:block",
+      "title": "Home Screen",
+      "description": "The first page of the day: what happened, what needs you, and room to ask for more.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/agent-presence",
+        "marcosotomac/boraui/composer",
+        "marcosotomac/boraui/day-brief",
+        "marcosotomac/boraui/decision-deck"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/home-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/home-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

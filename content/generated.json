@@ -2274,6 +2274,68 @@
         "note": "Shown once every step is done."
       }
     ],
+    "home-screen": [
+      {
+        "name": "greeting",
+        "optional": false,
+        "type": "string",
+        "note": "\"Good morning, Ana\"."
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "PresentAgent[]",
+        "note": ""
+      },
+      {
+        "name": "brief",
+        "optional": false,
+        "type": "{ title: string; events: BriefEvent[] }",
+        "note": "What happened since the last visit."
+      },
+      {
+        "name": "decisions",
+        "optional": false,
+        "type": "DecisionDeckProps[\"decisions\"]",
+        "note": ""
+      },
+      {
+        "name": "onAnswer",
+        "optional": false,
+        "type": "DecisionDeckProps[\"onAnswer\"]",
+        "note": ""
+      },
+      {
+        "name": "onUndo",
+        "optional": true,
+        "type": "DecisionDeckProps[\"onUndo\"]",
+        "note": ""
+      },
+      {
+        "name": "onAsk",
+        "optional": false,
+        "type": "ComposerProps[\"onSend\"]",
+        "note": "Starts something new."
+      },
+      {
+        "name": "onAgentsClick",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "ideas",
+        "optional": true,
+        "type": "{ label: string; agent: string; logo?: ReactNode; onClick: () => void }[]",
+        "note": "First ideas to click, such as \"Prepare the weekly report\"."
+      },
+      {
+        "name": "brand",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Brand or navigation, on the left of the top bar."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2490,6 +2552,7 @@
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
     "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",
     "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
+    "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

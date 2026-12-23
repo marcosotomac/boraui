@@ -82,6 +82,7 @@ Read the reference of an item before using it.
 - [apps-screen](references/apps-screen.md): The directory of apps, and threads that show which agent touches which one. **When:** People connect the tools their agents use.
 - [mail-screen](references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done. **When:** An agent reads mail before a person does.
 - [live-screen](references/live-screen.md): Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over. **When:** An agent works on websites and someone may need to step in.
+- [home-screen](references/home-screen.md): The first page of the day: what happened, what needs you, and room to ask for more. **When:** It is the landing page of an app where agents work for someone.
 
 ## Pages
 

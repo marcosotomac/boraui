@@ -506,6 +506,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <BrowserStream />
 </LiveScreen>`,
     ["The page ignores clicks until the person takes over."]),
+  doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
+    `<HomeScreen
+  greeting="Good morning, Ana"
+  agents={agents}
+  brief={{ title: "While you were away", events }}
+  decisions={decisions}
+  onAnswer={answer}
+  onAsk={({ text }) => start(text)}
+/>`),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

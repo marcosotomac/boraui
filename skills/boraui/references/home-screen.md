@@ -1,0 +1,121 @@
+# Home Screen
+
+The first page of the day: what happened, what needs you, and room to ask for more.
+
+- **Use it when:** It is the landing page of an app where agents work for someone.
+- **Not when:** The product is a single chat. Use Chat Screen.
+
+```bash
+npx shadcn@latest add marcosotomac/boraui/home-screen
+```
+
+```tsx
+import { HomeScreen } from "@/components/boraui/home-screen";
+
+<HomeScreen
+  greeting="Good morning, Ana"
+  agents={agents}
+  brief={{ title: "While you were away", events }}
+  decisions={decisions}
+  onAnswer={answer}
+  onAsk={({ text }) => start(text)}
+/>
+```
+
+## Props
+
+- `greeting: string` "Good morning, Ana".
+- `agents: PresentAgent[]`
+- `brief: { title: string; events: BriefEvent[] }` What happened since the last visit.
+- `decisions: DecisionDeckProps["decisions"]`
+- `onAnswer: DecisionDeckProps["onAnswer"]`
+- `onUndo?: DecisionDeckProps["onUndo"]`
+- `onAsk: ComposerProps["onSend"]` Starts something new.
+- `onAgentsClick?: () => void`
+- `ideas?: { label: string; agent: string; logo?: ReactNode; onClick: () => void }[]` First ideas to click, such as "Prepare the weekly report".
+- `brand?: ReactNode` Brand or navigation, on the left of the top bar.
+
+## Types
+
+```ts
+// from "@/components/boraui/agent-presence"
+export type PresentAgent = {
+  name: string;
+  character?: AgentCharacter;
+  hue?: AgentHue;
+  status: Status;
+  /** What it is doing, as a short phrase: "Drafting the copy". */
+  activity?: string;
+};
+
+// from "@/components/boraui/agent-mark"
+export type AgentCharacter = "sail" | "puff" | "drop" | "crest" | "kite" | "pebble" | "peaks" | "clover" | "dome" | "reed" | "sprout" | "curl";
+
+// from "@/components/boraui/agent-mark"
+export type AgentHue = "blue" | "violet" | "teal" | "pink" | "green" | "ink";
+
+// from "@/components/boraui/status-icon"
+export type Status = "queued" | "running" | "waiting" | "success" | "error" | "skipped";
+
+// from "@/components/boraui/day-brief"
+export type BriefEvent = {
+  id: string;
+  /** 24-hour clock: "03:12". */
+  time: string;
+  agent: string;
+  title: string;
+  detail?: string;
+  /** Use waiting for what needs the reader, and error for what failed. */
+  status?: Status;
+  /** The logo of the app where it happened, 18 pixels wide. */
+  logo?: ReactNode;
+  /** One thing to do about it. */
+  action?: { label: string; onClick: () => void };
+};
+
+// from "@/components/boraui/decision-deck"
+export type DecisionDeckProps = {
+  decisions: Decision[];
+  /** Reject to bring the card back. */
+  onAnswer: (id: string, answer: "approve" | "deny") => void | Promise<void>;
+  /** Shows Undo after each answer. */
+  onUndo?: (id: string) => void;
+  /** Shown when nothing is left. */
+  empty?: ReactNode;
+  className?: string;
+};
+
+// from "@/components/boraui/decision-deck"
+export type Decision = {
+  id: string;
+  agent: string;
+  /** A question that yes or no answers: "Refund $48.00 to Ana?". */
+  title: string;
+  description?: string;
+  /** The logo of the app it happens in, 22 pixels wide. */
+  logo?: ReactNode;
+  /** Facts to decide with. */
+  details?: { label: string; value: ReactNode }[];
+  approveLabel?: string;
+  denyLabel?: string;
+};
+
+// from "@/components/boraui/composer"
+export type ComposerProps = {
+  /** Return a promise that settles once the message is accepted. If it rejects, an untouched draft comes back. */
+  onSend: (message: { text: string; files: File[] }) => void | Promise<void>;
+  /** An answer is being written: Send becomes Stop. Typing the next message still works. */
+  busy?: boolean;
+  onStop?: () => void;
+  placeholder?: string;
+  /** Accessible name of the text field. */
+  label?: string;
+  /** Turns on attachments by button, paste and drop. Same syntax as an input: "image/*,.pdf". */
+  accept?: string;
+  maxFiles?: number;
+  /** Controls on the left of the bar, for example a model menu. */
+  tools?: ReactNode;
+  autoFocus?: boolean;
+  className?: string;
+};
+```
