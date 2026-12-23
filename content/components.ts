@@ -589,6 +589,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   closing="Give them something to do"
 />`,
     ["It contains the h1 of the page.", "Put working pieces of the product in each demo, not pictures of it."]),
+  doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
+    `<NotFoundPage action={<a href="/">Go home</a>} />`,
+    ["It contains the h1 of the page."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

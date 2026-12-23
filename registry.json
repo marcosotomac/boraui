@@ -1468,6 +1468,25 @@
       ]
     },
     {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Not Found Page",
+      "description": "A missing page, with somebody already looking for it.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/not-found-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/not-found-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

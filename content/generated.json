@@ -2658,6 +2658,26 @@
         "note": ""
       }
     ],
+    "not-found-page": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The way back: a link home, a search field."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -2845,6 +2865,7 @@
     "approvals-screen": "import { ApprovalsScreen } from \"@/components/boraui/approvals-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
+    "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
