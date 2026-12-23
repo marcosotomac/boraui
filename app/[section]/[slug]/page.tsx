@@ -2,12 +2,12 @@ import { notFound } from "next/navigation";
 import { components } from "../../../content/components";
 import { sectionOf } from "../../../content/sections";
 import { Documentation } from "../../../site/documentation";
+import { pieceData, pieceMeta, StructuredData } from "../../../site/seo";
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => components
-  .map(({ kind, slug }) => ({ section: sectionOf(kind), slug }))
-  .filter(({ section }) => section !== "components");
+  .map(({ kind, slug }) => ({ section: sectionOf(kind), slug }));
 
 async function find(params: Props["params"]) {
   const { section, slug } = await params;
@@ -15,10 +15,10 @@ async function find(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const doc = await find(params);
-  return { title: doc.name, description: doc.description };
+  return pieceMeta(await find(params));
 }
 
 export default async function DetailPage({ params }: Props) {
-  return <Documentation doc={await find(params)} />;
+  const doc = await find(params);
+  return <><StructuredData graph={pieceData(doc)} /><Documentation doc={doc} /></>;
 }

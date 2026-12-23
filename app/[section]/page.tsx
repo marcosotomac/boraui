@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { catalogSections, sections } from "../../content/sections";
+import { catalogSections } from "../../content/sections";
 import { Catalog } from "../../site/catalog";
+import { sectionData, sectionMeta, StructuredData } from "../../site/seo";
 
 type Props = { params: Promise<{ section: string }> };
 export const dynamicParams = false;
@@ -12,11 +13,10 @@ async function getSection(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { title, description } = sections[await getSection(params)];
-  return { title, description };
+  return sectionMeta(await getSection(params));
 }
 
 export default async function CatalogPage({ params }: Props) {
   const section = await getSection(params);
-  return <Catalog section={section} />;
+  return <><StructuredData graph={sectionData(section)} /><Catalog section={section} /></>;
 }

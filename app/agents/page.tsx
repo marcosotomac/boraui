@@ -5,12 +5,15 @@ import { detailPath } from "../../content/sections";
 import { AgentSetup } from "../../site/agent-setup";
 import { CopyCommand } from "../../site/copy-command";
 import { IllustrationBeacon } from "../../registry/boraui/illustration-beacon";
+import { meta } from "../../site/seo";
 import "./agents.css";
 
-export const metadata = {
-  title: "Coding agents",
-  description: "Give your coding agent BoraUI’s component references, types and interaction guidelines.",
-};
+export const metadata = meta({
+  title: "Skill and MCP server for coding agents",
+  description: "Give Claude Code, Codex, Cursor or Copilot BoraUI’s component references, types and interaction guidelines.",
+  path: "/agents",
+  card: "agents",
+});
 
 export default function AgentsPage() {
   const example = components.find((c) => c.slug === "illustration-beacon")!;

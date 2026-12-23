@@ -10,7 +10,14 @@ import { CopyCommand } from "../site/copy-command";
 import { CreatorScene } from "../site/creator-scene";
 import { Finder } from "../site/finder";
 import { Miniature } from "../site/miniature";
+import { homeData, meta, StructuredData } from "../site/seo";
 import "../site/landing.css";
+
+const TITLE = "BoraUI, open-source React components for AI agents";
+export const metadata = {
+  ...meta({ title: TITLE, description: `${components.length} free React components, blocks, screens and animations to follow AI agents, approve what they do and chat with them. MIT licensed, installs with shadcn.`, path: "/", card: "boraui" }),
+  title: { absolute: TITLE },
+};
 
 const card = (slug: string) => {
   const { name, kind, description } = components.find((item) => item.slug === slug)!;
@@ -26,6 +33,7 @@ const count = (part: Section) => part === "icons" ? agentIconNames.length : comp
 export default function Home() {
   return (
     <>
+      <StructuredData graph={homeData} />
       <section className="hello">
         <h1><TextReveal>Interfaces for AI agents</TextReveal></h1>
         <Finder items={library} start={start} />

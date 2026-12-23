@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import { active, commits, contributions, creator, made, path, repos, streak, studies, total } from "../../content/creator";
 import { TextReveal } from "../../registry/boraui/text-reveal";
 import { TechLogo } from "../../registry/boraui/tech-logo";
 import { Demos } from "../../site/creator-demos";
+import { creatorData, meta, StructuredData } from "../../site/seo";
 import { CreatorScene } from "../../site/creator-scene";
 import { CopyEmail, Links, Story, Marks, Place, Stack, Year } from "../../site/creator-work";
 
-export const metadata: Metadata = {
-  title: "Creator",
-  description: "Marco Soto Maceda builds AI agents and the interfaces around them, from Lima.",
-};
+export const metadata = meta({
+  title: "Marco Soto Maceda, AI Software Engineer",
+  description: "Marco Soto Maceda builds AI agents and the interfaces around them, from Lima, Peru. See the systems behind his work and the open source he makes.",
+  path: "/creator",
+  card: "creator",
+});
 
 const wrote = { "vista-movil": "javascript", "sound-dock": "swift", "pi-orchestrator": "typescript", "agent-mem": "rust", "unity-ai": "csharp", "t3code-themes": "python" } as const;
 const known = { TypeScript: "typescript", Python: "python", JavaScript: "javascript", "Jupyter Notebook": "jupyter" } as const;
@@ -23,6 +25,7 @@ const links = [
 export default function CreatorPage() {
   return (
     <div className="maker">
+      <StructuredData graph={creatorData} />
       <CreatorScene className="maker-hero">
         <p className="maker-hello">AI Software Engineer in Lima, Peru</p>
         <h1><TextReveal>{creator.name}</TextReveal></h1>

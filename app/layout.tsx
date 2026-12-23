@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -6,6 +6,7 @@ import { REPO } from "../content/components.ts";
 import { AppLogo } from "../registry/boraui/app-logo";
 import { Toaster } from "../registry/boraui/toast";
 import { ThemeToggle } from "../site/theme-toggle";
+import { SITE } from "../site/seo";
 import { LibraryNav } from "../site/library-nav";
 import "./globals.css";
 import "./catalog.css";
@@ -13,9 +14,16 @@ import "./catalog.css";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://boraui.pages.dev"),
+  metadataBase: new URL(SITE),
   title: { default: "BoraUI", template: "%s | BoraUI" },
   description: "Open-source React components for AI agents and the apps around them.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
 };
 
 // Runs before paint, so the page never flashes the wrong theme
