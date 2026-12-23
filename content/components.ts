@@ -38,4 +38,9 @@ export const components: ComponentDoc[] = [
   accept="image/*,.pdf"
 />`,
     ["Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn't send.", "The draft clears at once. A failed send restores it only if you have not started a new draft.", "accept is checked in the browser only. Validate files on the server too."]),
+  doc("chat", "message", "Message", "One chat message, with copy, retry and rating once the answer is complete.", "Showing what a person or an assistant wrote.", "It is what the agent did. Use Tool Call.",
+    `<Message from="assistant" streaming={streaming} copyText={text} onRetry={regenerate}>
+  <Markdown>{text}</Markdown>
+</Message>`,
+    ["Actions wait until the answer ends, so nothing moves under the pointer."]),
 ];

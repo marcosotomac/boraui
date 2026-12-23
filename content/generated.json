@@ -55,9 +55,54 @@
         "type": "boolean",
         "note": ""
       }
+    ],
+    "message": [
+      {
+        "name": "from",
+        "optional": false,
+        "type": "\"user\" | \"assistant\"",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Rendered content. Sanitize model output before turning it into HTML."
+      },
+      {
+        "name": "streaming",
+        "optional": true,
+        "type": "boolean",
+        "note": "The answer is still arriving. Actions wait until it ends."
+      },
+      {
+        "name": "copyText",
+        "optional": true,
+        "type": "string",
+        "note": "Plain text for the Copy action. Leave it out to hide the action."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": "Adds a Try again action."
+      },
+      {
+        "name": "onRate",
+        "optional": true,
+        "type": "(rating: \"up\" | \"down\" | null) => void",
+        "note": "Adds a thumbs up and down. Called with null when the vote is removed."
+      },
+      {
+        "name": "error",
+        "optional": true,
+        "type": "string",
+        "note": "What went wrong. The text received so far stays visible."
+      }
     ]
   },
   "imports": {
-    "composer": "import { Composer } from \"@/components/boraui/composer\";"
+    "composer": "import { Composer } from \"@/components/boraui/composer\";",
+    "message": "import { Message } from \"@/components/boraui/message\";"
   }
 }

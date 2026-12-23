@@ -8,6 +8,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 ## Chat
 
 - [Composer](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/composer.md): A message box with attachments, stop and a draft that survives a failed send.
+- [Message](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/message.md): One chat message, with copy, retry and rating once the answer is complete.
 
 ## Agents
 

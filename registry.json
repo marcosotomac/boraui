@@ -18,6 +18,22 @@
           "target": "components/boraui/composer.tsx"
         }
       ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "One chat message, with copy, retry and rating once the answer is complete.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/message.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/message.tsx"
+        }
+      ]
     }
   ]
 }
