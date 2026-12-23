@@ -1352,6 +1352,28 @@
       ]
     },
     {
+      "name": "settings-screen",
+      "type": "registry:block",
+      "title": "Settings Screen",
+      "description": "Name, limits and permissions of an agent, with saving and deletion done right.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/dialog",
+        "marcosotomac/boraui/switch",
+        "marcosotomac/boraui/text-field"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/settings-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/settings-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

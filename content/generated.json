@@ -2432,6 +2432,38 @@
         "note": "Bottom of the sidebar: account or settings."
       }
     ],
+    "settings-screen": [
+      {
+        "name": "value",
+        "optional": false,
+        "type": "AgentSettings",
+        "note": ""
+      },
+      {
+        "name": "rules",
+        "optional": false,
+        "type": "{ id: string; label: string; description?: string }[]",
+        "note": "The actions a person can require approval for."
+      },
+      {
+        "name": "onSave",
+        "optional": false,
+        "type": "(value: AgentSettings) => void | Promise<void>",
+        "note": "Rejecting keeps the changes on screen."
+      },
+      {
+        "name": "onDelete",
+        "optional": false,
+        "type": "() => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "currencySymbol",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2652,6 +2684,7 @@
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
     "chat-screen": "import { ChatScreen } from \"@/components/boraui/chat-screen\";",
+    "settings-screen": "import { SettingsScreen } from \"@/components/boraui/settings-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

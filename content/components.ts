@@ -544,6 +544,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   />
 </div>`,
     ["Accepts every prop of Agent Chat."]),
+  doc("screens", "settings-screen", "Settings Screen", "Name, limits and permissions of an agent, with saving and deletion done right.", "People configure an agent.", "There are one or two settings. Put them where they apply.",
+    `<SettingsScreen
+  value={{ name: "Support", dailyLimit: 25, approvals: { email: true } }}
+  rules={[{ id: "email", label: "Sending email" }]}
+  onSave={save}
+  onDelete={remove}
+/>`,
+    ["A failed save keeps the changes on screen."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

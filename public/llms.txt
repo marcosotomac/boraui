@@ -89,6 +89,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Create Agent Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/create-agent-screen.md): Bringing an agent to life: it watches you while you decide who it is.
 - [Memory Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/memory-screen.md): Inspect the passage an agent retrieved and control which documents it can use next.
 - [Chat Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/chat-screen.md): A full chat app: history on the side, conversation in the middle, a drawer on phones.
+- [Settings Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/settings-screen.md): Name, limits and permissions of an agent, with saving and deletion done right.
 
 ## Pages
 
