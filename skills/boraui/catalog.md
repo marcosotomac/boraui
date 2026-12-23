@@ -22,6 +22,7 @@ Read the reference of an item before using it.
 - [trace-waterfall](references/trace-waterfall.md): Where the time of a run went, step by step on one timeline. **When:** Finding out why a run is slow or where it failed.
 - [context-meter](references/context-meter.md): How full the context window is, and what fills it. **When:** Long conversations can run out of room.
 - [file-diff](references/file-diff.md): What changed in a file, from a unified diff. **When:** An agent edited text or code.
+- [agent-room](references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward. **When:** People should feel that several agents are working together for them.
 - [agent-mark](references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood. **When:** Several agents appear and people should tell them apart at a glance.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 

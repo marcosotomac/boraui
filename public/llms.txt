@@ -25,6 +25,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Trace Waterfall](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/trace-waterfall.md): Where the time of a run went, step by step on one timeline.
 - [Context Meter](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-meter.md): How full the context window is, and what fills it.
 - [File Diff](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-diff.md): What changed in a file, from a unified diff.
+- [Agent Room](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward.
 - [Agent Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-mark.md): Twelve hand-drawn wind creatures that give each agent a face and a mood.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 

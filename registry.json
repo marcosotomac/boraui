@@ -270,6 +270,26 @@
       ]
     },
     {
+      "name": "agent-room",
+      "type": "registry:component",
+      "title": "Agent Room",
+      "description": "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-room.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-room.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

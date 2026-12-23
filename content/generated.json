@@ -510,6 +510,32 @@
         "note": "Long diffs start cut at this many lines."
       }
     ],
+    "agent-room": [
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "RoomAgent[]",
+        "note": "The first one leads. Up to seven fit comfortably."
+      },
+      {
+        "name": "pass",
+        "optional": true,
+        "type": "{ id: string; from: string; to: string; label: string }",
+        "note": "The latest piece of work that changed hands. A new id sends it flying once."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(agent: RoomAgent) => void",
+        "note": "Called with the agent someone picks."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the room."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -673,6 +699,7 @@
     "trace-waterfall": "import { TraceWaterfall } from \"@/components/boraui/trace-waterfall\";",
     "context-meter": "import { ContextMeter } from \"@/components/boraui/context-meter\";",
     "file-diff": "import { FileDiff } from \"@/components/boraui/file-diff\";",
+    "agent-room": "import { AgentRoom } from \"@/components/boraui/agent-room\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

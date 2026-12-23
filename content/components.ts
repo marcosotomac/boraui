@@ -133,6 +133,15 @@ export const components: ComponentDoc[] = [
   doc("agents", "file-diff", "File Diff", "What changed in a file, from a unified diff.", "An agent edited text or code.", "Showing a whole file. Use Code Block.",
     `<FileDiff file="src/cart.ts" diff={patch} />`,
     ["Accepts the output of git diff for one file."]),
+  doc("agents", "agent-room", "Agent Room", "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.", "People should feel that several agents are working together for them.", "They need numbers or the full history. Use Agent Run.",
+    `<AgentRoom
+  agents={[
+    { id: "lead", name: "Lead", status: "success" },
+    { id: "writer", name: "Writer", status: "running", activity: "Drafting the copy" },
+  ]}
+  pass={{ id: "handoff-1", from: "lead", to: "writer", label: "Brief" }}
+/>`,
+    ["Give each pass a new id: that is what makes it fly.", "An agent with status waiting always takes the front, and it is announced."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
