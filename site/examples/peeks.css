@@ -1,0 +1,6 @@
+.peek { display: grid; justify-items: center; width: 100%; }
+.peek .bora-menu, .peek .bora-command, .peek .bora-toasts, .peek .bora-dialog { position: static; width: 100%; max-width: 380px; margin: 0; opacity: 1; transform: none; }
+.peek .bora-menu { max-width: 260px; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 18px 8px; width: 100%; font-size: 13px; }
+.marks span { display: grid; align-content: start; text-align: center; justify-items: center; gap: 6px; }
+.marks svg { width: 100%; }
