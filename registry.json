@@ -1176,6 +1176,27 @@
       ]
     },
     {
+      "name": "mission-screen",
+      "type": "registry:block",
+      "title": "Mission Screen",
+      "description": "Every agent on the same clock. Pull it back and the day undoes itself.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mission-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mission-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

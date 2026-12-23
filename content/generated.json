@@ -2104,6 +2104,50 @@
         "note": "Accessible name of the panel."
       }
     ],
+    "mission-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"title\" | \"actions\" | \"children\" | \"panel\" | \"panelLabel\">",
+        "note": "Everything App Shell needs except its title and content."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "lanes",
+        "optional": false,
+        "type": "{ agent: string; role: string; tasks: MissionTask[] }[]",
+        "note": "One row each."
+      },
+      {
+        "name": "hours",
+        "optional": false,
+        "type": "[from: number, to: number]",
+        "note": "First and last hour on the clock."
+      },
+      {
+        "name": "now",
+        "optional": false,
+        "type": "number",
+        "note": "The present, in hours with decimals."
+      },
+      {
+        "name": "figures",
+        "optional": true,
+        "type": "{ label: string; value: ReactNode }[]",
+        "note": "Two to four numbers over the clock."
+      },
+      {
+        "name": "taskActions",
+        "optional": true,
+        "type": "(task: MissionTask, agent: string) => ReactNode",
+        "note": "Buttons for the selected task, such as the answer it waits for."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2316,6 +2360,7 @@
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
+    "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

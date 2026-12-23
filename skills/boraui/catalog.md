@@ -78,6 +78,7 @@ Read the reference of an item before using it.
 - [assistant-home](references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects. **When:** You need a home for several agents.
 - [agent-chat-screen](references/agent-chat-screen.md): Follow a team conversation while checking the sources and editing a draft beside it. **When:** A person works alongside an agent on a specific deliverable.
 - [voice-screen](references/voice-screen.md): A voice workspace with a live turn, interruptions and a written record. **When:** A person needs to see past turns while talking.
+- [mission-screen](references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself. **When:** Several agents work in parallel and hand results to each other.
 
 ## Pages
 

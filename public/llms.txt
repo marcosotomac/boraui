@@ -81,6 +81,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Assistant Home](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects.
 - [Agent Chat](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-chat-screen.md): Follow a team conversation while checking the sources and editing a draft beside it.
 - [Voice Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/voice-screen.md): A voice workspace with a live turn, interruptions and a written record.
+- [Mission Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself.
 
 ## Pages
 

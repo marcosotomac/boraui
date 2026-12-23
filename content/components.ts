@@ -464,6 +464,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <Inbox />
 </AppShell>`,
     ["The sidebar becomes a drawer on narrow screens, and the panel moves under the page.", "Its layout depends on the space it gets, not on the window."]),
+  doc("screens", "mission-screen", "Mission Screen", "Every agent on the same clock. Pull it back and the day undoes itself.", "Several agents work in parallel and hand results to each other.", "There is one agent. Use Run Replay.",
+    `<MissionScreen
+  shell={shell}
+  title="Today"
+  lanes={lanes}
+  hours={[8, 18]}
+  now={13.2}
+  taskActions={(task) => task.status === "waiting" && <Button onClick={() => approve(task.id)}>Approve</Button>}
+/>`,
+    ["Hours are decimals, so 9.5 is half past nine.", "The clock is a range input: arrow keys move it minute by minute."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage
