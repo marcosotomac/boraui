@@ -574,6 +574,50 @@
         "note": ""
       }
     ],
+    "soft-send": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": "The agent that is about to act."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What is leaving: \"Reply to Ana\"."
+      },
+      {
+        "name": "to",
+        "optional": false,
+        "type": "string",
+        "note": "Where it goes: \"ana@example.com\"."
+      },
+      {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The logo of the app it leaves from, 24 pixels wide."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "() => void | Promise<void>",
+        "note": "Runs when the time is up, never before."
+      },
+      {
+        "name": "onKeep",
+        "optional": true,
+        "type": "() => void",
+        "note": "Called when the person keeps it from leaving."
+      },
+      {
+        "name": "seconds",
+        "optional": true,
+        "type": "number",
+        "note": "Time to catch it, in seconds."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -739,6 +783,7 @@
     "file-diff": "import { FileDiff } from \"@/components/boraui/file-diff\";",
     "agent-room": "import { AgentRoom } from \"@/components/boraui/agent-room\";",
     "hold-button": "import { HoldButton } from \"@/components/boraui/hold-button\";",
+    "soft-send": "import { SoftSend } from \"@/components/boraui/soft-send\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

@@ -147,6 +147,16 @@ export const components: ComponentDoc[] = [
   Delete 3 backups
 </HoldButton>`,
     ["Space and Enter work too, by holding the key.", "Screen readers and voice control, which can only click, confirm with a second click."]),
+  doc("agents", "soft-send", "Soft Send", "An agent's action drifts away slowly enough for you to catch it.", "An agent may act without asking, but a person should be able to stop it.", "It needs an explicit yes. Use Approval Card.",
+    `<SoftSend
+  agent="Support"
+  title="Reply to Ana"
+  to="ana@example.com"
+  seconds={8}
+  onSend={() => sendReply(draft.id)}
+  onKeep={() => keepDraft(draft.id)}
+/>`,
+    ["onSend runs only when the time is up. If the page closes earlier, nothing is sent, so schedule it on the server when it must happen."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

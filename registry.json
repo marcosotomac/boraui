@@ -306,6 +306,25 @@
       ]
     },
     {
+      "name": "soft-send",
+      "type": "registry:component",
+      "title": "Soft Send",
+      "description": "An agent's action drifts away slowly enough for you to catch it.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/soft-send.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/soft-send.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",
