@@ -476,6 +476,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onDismiss={(suggestion) => remove(suggestion.id)}
 />`,
     ["The reason continues the agent's name: \"Editor says it in half the words.\"", "Escape closes an idea without answering it."]),
+  doc("blocks", "flow-canvas", "Flow Canvas", "Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.", "Steps depend on each other, or several agents work at once.", "Steps go one after another and nobody edits them. Use Task Plan.",
+    `<FlowCanvas
+  label="Refund a damaged order"
+  steps={steps}
+  links={[{ from: "mail", to: "read" }, { from: "read", to: "refund", label: "Under $50" }]}
+  onMove={(id, place) => move(id, place)}
+  onLink={(from, to) => link(from, to)}
+/>`,
+    ["Give a step the status running after the one before it succeeds, and the job travels along the string.", "Arrow keys move a step, with Shift for longer moves. The small sail at its end connects it, also with the keyboard.", "Pinch or hold Ctrl with the wheel to zoom. It fits everything in view until someone moves it.", "ask hangs a question from a step, for an agent that is stuck."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}

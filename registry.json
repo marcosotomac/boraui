@@ -1225,6 +1225,26 @@
       ]
     },
     {
+      "name": "flow-canvas",
+      "type": "registry:block",
+      "title": "Flow Canvas",
+      "description": "Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/flow-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/flow-canvas.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

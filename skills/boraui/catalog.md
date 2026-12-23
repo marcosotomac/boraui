@@ -75,6 +75,7 @@ Read the reference of an item before using it.
 - [day-brief](references/day-brief.md): What the agents did, told as a landscape whose light follows the hour. **When:** Someone comes back and wants to know what happened.
 - [decision-deck](references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse. **When:** Several small decisions wait and each takes a glance.
 - [margin-review](references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word. **When:** Agents suggest changes to something a person wrote.
+- [flow-canvas](references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs. **When:** Steps depend on each other, or several agents work at once.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
 
 ## Screens

@@ -876,6 +876,19 @@
       ]
     },
     {
+      "name": "flow-canvas",
+      "title": "Flow Canvas",
+      "kind": "blocks",
+      "description": "Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.",
+      "useWhen": "Steps depend on each other, or several agents work at once.",
+      "avoidWhen": "Steps go one after another and nobody edits them. Use Task Plan.",
+      "files": [
+        "flow-canvas",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "app-shell",
       "title": "App Shell",
       "kind": "blocks",

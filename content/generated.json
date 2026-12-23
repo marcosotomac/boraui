@@ -2194,6 +2194,68 @@
         "note": "Remove the suggestion."
       }
     ],
+    "flow-canvas": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the flow does, for screen readers."
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "FlowStep[]",
+        "note": ""
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "FlowLink[]",
+        "note": ""
+      },
+      {
+        "name": "direction",
+        "optional": true,
+        "type": "\"right\" | \"down\"",
+        "note": "The way the work goes. A flow to the right turns by itself to go down on a phone."
+      },
+      {
+        "name": "selected",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string | undefined) => void",
+        "note": ""
+      },
+      {
+        "name": "onMove",
+        "optional": true,
+        "type": "(id: string, place: { x: number; y: number }) => void",
+        "note": "Makes steps movable, with the pointer or the arrow keys."
+      },
+      {
+        "name": "onLink",
+        "optional": true,
+        "type": "(from: string, to: string) => void",
+        "note": "Lets people pull a string from one step to another."
+      },
+      {
+        "name": "onDrop",
+        "optional": true,
+        "type": "(text: string, place: { x: number; y: number }) => void",
+        "note": "Receives the text dragged from a palette, and where it landed."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons at the bottom right: test, run."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -3762,6 +3824,7 @@
     "day-brief": "import { DayBrief } from \"@/components/boraui/day-brief\";",
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
+    "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
