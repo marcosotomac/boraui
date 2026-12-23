@@ -77,26 +77,8 @@
 .threads-demo > svg:last-child { margin-bottom: 0; stroke: #12a094; }
 .threads-demo > svg > path { stroke-dasharray: 1; }
 
-.maker-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.maker-projects a { --tint: #ffe1d6; --line2: #b8452a; display: block; height: 100%; padding: 14px 14px 24px; border-radius: 44px 14px 44px 14px; background: var(--stage); text-decoration: none; transition: border-radius 600ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms; }
-.maker-projects a > svg { display: block; width: 100%; height: 190px; border-radius: 32px 10px 32px 10px; background: color-mix(in srgb, var(--tint) 46%, var(--card)); fill: none; stroke: var(--line2); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.500; }
-.maker-projects li:nth-child(2) a { --tint: #dcebfb; --line2: #235fb0; }
-.maker-projects li:nth-child(3) a { --tint: #e6def9; --line2: #5f43b8; }
-.maker-projects li:nth-child(4) a { --tint: #d3efea; --line2: #0c776e; }
-.maker-projects li:nth-child(5) a { --tint: #fbe9bd; --line2: #87600a; }
-.maker-projects li:nth-child(6) a { --tint: #f8dcea; --line2: #a8336d; }
-.dark .maker-projects a > svg { background: color-mix(in srgb, var(--line2) 26%, var(--card)); stroke: color-mix(in srgb, var(--tint) 88%, var(--line2)); }
-.maker-projects .d-fill { fill: color-mix(in srgb, var(--tint) 90%, var(--line2) 6%); }
-.dark .maker-projects .d-fill { fill: color-mix(in srgb, var(--line2) 55%, var(--card)); }
-.maker-projects a > span { display: flex; align-items: center; justify-content: space-between; margin: 18px 10px 4px; }
-.maker-projects b { font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.025em; }
-.maker-projects p { padding-inline: 10px; color: var(--soft); }
 .maker-more { margin-top: 24px; }
 .maker-more a { display: inline-block; padding-block: 10px; font-weight: 500; }
-.maker-projects a > svg :is(g, path, circle) { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
-.maker-projects .d-fan > :nth-child(1) { transform: translateX(-14px) rotate(-9deg); }
-.maker-projects .d-fan > :nth-child(2) { transform: translateX(14px) rotate(9deg); }
-.maker-projects .d-turn { transform-origin: 50% 50%; }
 
 .maker-facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; width: min(100% - 16px, 1160px); margin: 40px auto 0; }
 .maker-facts > p { display: flex; align-items: center; gap: 14px; }
@@ -146,20 +128,6 @@
 .maker-path small, .maker-path li > span:last-child { color: var(--soft); font-size: 13.5px; line-height: 1.45; }
 .maker-path b { font-weight: 500; line-height: 1.35; letter-spacing: -0.012em; }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .maker-projects a:hover { border-radius: 32px; }
-  .maker-projects a:hover .d-rise { transform: translateY(-9px); }
-  .maker-projects a:hover .d-slide > :nth-child(1) { transform: translateX(40px); }
-  .maker-projects a:hover .d-slide > :nth-child(2) { transform: translateX(-44px); }
-  .maker-projects a:hover .d-slide > :nth-child(3) { transform: translateX(24px); }
-  .maker-projects a:hover .d-fan > :nth-child(1) { transform: translateX(-42px) rotate(-17deg); }
-  .maker-projects a:hover .d-fan > :nth-child(2) { transform: translateX(42px) rotate(17deg); }
-  .maker-projects a:hover .d-turn { transform: translateY(-7px) rotate(-10deg) scale(1.06); }
-  .maker-projects a:hover .d-sway > :nth-child(1) { transform: translate(-9px, -5px) rotate(-14deg); }
-  .maker-projects a:hover .d-sway > :nth-child(2) { transform: translateY(-5px) rotate(8deg); }
-  .maker-projects a:hover .d-sway > :nth-child(3) { transform: translate(9px, -5px) rotate(14deg); }
-  .maker-projects a:hover .d-wave { transform: scaleY(1.9); transform-origin: 50% 50%; }
-}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .story { animation: maker-in linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
@@ -182,7 +150,6 @@
   .maker-end .coast-scene__copy { padding-right: 24px; }
   .story, .story:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
   .story:nth-child(odd) > div { order: 0; }
-  .maker-projects { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .maker-facts { justify-content: flex-start; }
   .maker-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .maker-git, .maker-paths { grid-template-columns: minmax(0, 1fr); }

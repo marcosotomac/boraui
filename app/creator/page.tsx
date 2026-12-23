@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { active, commits, contributions, creator, made, path, projects, repos, streak, studies, total } from "../../content/creator";
+import { active, commits, contributions, creator, made, path, repos, streak, studies, total } from "../../content/creator";
 import { TextReveal } from "../../registry/boraui/text-reveal";
 import { TechLogo } from "../../registry/boraui/tech-logo";
-import { drawings } from "../../site/creator-drawings";
+import { Demos } from "../../site/creator-demos";
 import { CreatorScene } from "../../site/creator-scene";
 import { CopyEmail, Links, Story, Marks, Place, Stack, Year } from "../../site/creator-work";
 
@@ -86,18 +86,7 @@ export default function CreatorPage() {
       </section>
 
       <section className="maker-section" aria-labelledby="open-title">
-        <header><h2 id="open-title">Open source</h2><p>Tools I needed for my own work, free to use.</p></header>
-        <ul className="maker-projects">
-          {projects.map((project) => (
-            <li key={project.id}>
-              <a href={project.href}>
-                <svg viewBox="0 0 200 145" aria-hidden="true" data-drawing={project.id}>{drawings[project.id]}</svg>
-                <span><b>{project.name}</b><Marks names={project.made} /></span>
-                <p>{project.text}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Demos />
         <p className="maker-more"><a href={`${creator.github}?tab=repositories`}>All my repositories</a></p>
       </section>
 

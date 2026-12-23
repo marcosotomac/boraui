@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { active, contributions, path, projects, total } from "../content/creator";
 import { CommitCalendar } from "../registry/boraui/commit-calendar";
 import { PortraitKite } from "../registry/boraui/portrait-kite";
 import { YearMeadow } from "../registry/boraui/year-meadow";
+import { Demos } from "../site/creator-demos";
 
 afterEach(cleanup);
 
@@ -41,4 +42,27 @@ test("the saved calendar is a whole year and adds up", () => {
   expect(contributions.reduce((sum, day) => sum + day.count, 0)).toBe(total);
   expect(active).toBeLessThan(contributions.length);
   expect(new Set([...projects.map((p) => p.href), ...path.map((p) => p.what)]).size).toBe(projects.length + path.length);
+});
+
+test("the projects can be tried by hand", async () => {
+  vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  render(<Demos />);
+  expect(screen.getAllByRole("listitem").filter((item) => item.querySelector(".mini")).length).toBe(projects.length);
+
+  await userEvent.click(screen.getByRole("button", { name: "Round the invoice total" }));
+  screen.getByText("relates to");
+
+  const volume = () => screen.getByRole("slider", { name: "Volume of Discord" }).getAttribute("aria-valuetext");
+  expect(volume()).toBe("80%");
+  await userEvent.click(screen.getByRole("button", { name: /Answer the call/ }));
+  expect(volume()).toBe("16%");
+
+  await userEvent.click(screen.getByRole("button", { name: "Stop Codex and its helper" }));
+  expect(screen.getAllByText("Stopped").length).toBe(2);
+  screen.getByText("1 at work");
+
+  await userEvent.click(screen.getByRole("button", { name: "Português" }));
+  screen.getByText("Você me ouve bem?");
+  vi.unstubAllGlobals();
 });
