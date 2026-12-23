@@ -2764,6 +2764,56 @@
         "note": ""
       }
     ],
+    "changelog-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A Site Header."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "releases",
+        "optional": false,
+        "type": "Release[]",
+        "note": "Newest first."
+      },
+      {
+        "name": "lastSeenId",
+        "optional": true,
+        "type": "string",
+        "note": "The newest release this person has already seen. Leaves a bookmark there."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A way to hear about the next one."
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "string",
+        "note": "Set it explicitly so the server and the browser agree."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3172,6 +3222,7 @@
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "launch-page": "import { LaunchPage } from \"@/components/boraui/launch-page\";",
     "pricing-page": "import { PricingPage } from \"@/components/boraui/pricing-page\";",
+    "changelog-page": "import { ChangelogPage } from \"@/components/boraui/changelog-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

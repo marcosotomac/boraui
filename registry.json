@@ -1504,6 +1504,26 @@
       ]
     },
     {
+      "name": "changelog-page",
+      "type": "registry:block",
+      "title": "Changelog Page",
+      "description": "What changed, told by who shipped it, with a bookmark where the reader left off.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/changelog-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/changelog-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",

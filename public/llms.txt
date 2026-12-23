@@ -100,6 +100,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Assistant Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/assistant-page.md): Choose a specialist, switch models and start with a prompt or a connected app.
 - [Launch Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/launch-page.md): A product page where the agents stand between the words and follow the visitor with their eyes.
 - [Pricing Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/pricing-page.md): Prices by the work people hand over. Moving the amount wakes the agents who would do it.
+- [Changelog Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/changelog-page.md): What changed, told by who shipped it, with a bookmark where the reader left off.
 - [Not Found Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/not-found-page.md): A missing page, with somebody already looking for it.
 
 ## Motion

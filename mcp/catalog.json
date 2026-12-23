@@ -1103,6 +1103,20 @@
       ]
     },
     {
+      "name": "changelog-page",
+      "title": "Changelog Page",
+      "kind": "pages",
+      "description": "What changed, told by who shipped it, with a bookmark where the reader left off.",
+      "useWhen": "People come back to see what is new.",
+      "avoidWhen": "It is one announcement. Use a toast or a post.",
+      "files": [
+        "changelog-page",
+        "agent-mark",
+        "status-icon",
+        "segmented-control"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",

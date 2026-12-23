@@ -606,6 +606,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   plans={plans}
 />`,
     ["It contains the h1 of the page.", "It marks the smallest plan whose limit covers the amount. Arrow keys move the amount too."]),
+  doc("pages", "changelog-page", "Changelog Page", "What changed, told by who shipped it, with a bookmark where the reader left off.", "People come back to see what is new.", "It is one announcement. Use a toast or a post.",
+    `<ChangelogPage title="New in Acme" releases={releases} lastSeenId={visitor.lastRelease} />`,
+    ["It contains the h1 of the page.", "Save the id of the first release when someone visits, and pass it as lastSeenId the next time.", "Put a working piece of the change in demo, not a picture of it."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),
