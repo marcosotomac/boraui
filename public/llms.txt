@@ -73,6 +73,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Connector Ring](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/connector-ring.md): The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.
 - [Day Brief](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/day-brief.md): What the agents did, told as a landscape whose light follows the hour.
 - [Decision Deck](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse.
+- [Margin Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word.
 - [App Shell](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.
 
 ## Screens

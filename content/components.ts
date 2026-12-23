@@ -442,6 +442,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onUndo={(id) => reopen(id)}
 />`,
     ["The buttons do the same as dragging, so nobody depends on the gesture.", "Keep answered decisions in the list until the page reloads, so Undo can bring them back. Pass onUndo only if it really can be undone."]),
+  doc("blocks", "margin-review", "Margin Review", "Agents read along in the margin, and their ideas open inside the text, word by word.", "Agents suggest changes to something a person wrote.", "The change is code. Use File Diff.",
+    `<MarginReview
+  title="Release notes"
+  blocks={blocks}
+  suggestions={[{ id: "s1", blockId: "intro", agent: "Editor", reason: "says it in half the words.", text: "Replies are now twice as fast." }]}
+  onAccept={(suggestion) => apply(suggestion)}
+  onDismiss={(suggestion) => remove(suggestion.id)}
+/>`,
+    ["The reason continues the agent's name: \"Editor says it in half the words.\"", "Escape closes an idea without answering it."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}

@@ -1998,6 +1998,38 @@
         "note": "Shown when nothing is left."
       }
     ],
+    "margin-review": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "blocks",
+        "optional": false,
+        "type": "{ id: string; text: string }[]",
+        "note": "The document, paragraph by paragraph."
+      },
+      {
+        "name": "suggestions",
+        "optional": false,
+        "type": "MarginSuggestion[]",
+        "note": "At most one open suggestion per paragraph is shown at a time."
+      },
+      {
+        "name": "onAccept",
+        "optional": false,
+        "type": "(suggestion: MarginSuggestion) => void",
+        "note": "Update the paragraph in blocks and remove the suggestion."
+      },
+      {
+        "name": "onDismiss",
+        "optional": false,
+        "type": "(suggestion: MarginSuggestion) => void",
+        "note": "Remove the suggestion."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2282,6 +2314,7 @@
     "connector-ring": "import { ConnectorRing } from \"@/components/boraui/connector-ring\";",
     "day-brief": "import { DayBrief } from \"@/components/boraui/day-brief\";",
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
+    "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

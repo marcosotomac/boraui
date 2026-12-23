@@ -70,6 +70,7 @@ Read the reference of an item before using it.
 - [connector-ring](references/connector-ring.md): The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer. **When:** People choose which apps an agent may use.
 - [day-brief](references/day-brief.md): What the agents did, told as a landscape whose light follows the hour. **When:** Someone comes back and wants to know what happened.
 - [decision-deck](references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse. **When:** Several small decisions wait and each takes a glance.
+- [margin-review](references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word. **When:** Agents suggest changes to something a person wrote.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
 
 ## Screens

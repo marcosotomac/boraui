@@ -1137,6 +1137,25 @@
       ]
     },
     {
+      "name": "margin-review",
+      "type": "registry:block",
+      "title": "Margin Review",
+      "description": "Agents read along in the margin, and their ideas open inside the text, word by word.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/margin-review.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/margin-review.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",
