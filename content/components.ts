@@ -636,6 +636,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onFinish={(agent) => save(agent)}
 />`,
     ["onLearn resolves with how many pages it read, and rejects when the site doesn’t open.", "Write every tone as the same answer said in another way, so people hear only the voice change.", "It contains the h1 of the page."]),
+  doc("screens", "setup-screen", "Setup Screen", "The first minutes in an app, walked together. Every step climbs a bit more of the hill, and the view opens at the top.", "New people need a few things ready before the app is useful.", "There is one thing to fill in. Ask for it when it is needed.",
+    `<SetupScreen
+  title="Two minutes to the top"
+  at={at}
+  onMove={setAt}
+  steps={[{ id: "apps", label: "Your apps", title: "What may your agents open?", description: "They only read.", content: <Apps />, ready: apps.length > 0 }]}
+  arrival={<a href="/today">Go to Today</a>}
+/>`,
+    ["Set ready to false to hold the Continue button, and optional to offer Later.", "The flags take people back to steps they have finished."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"

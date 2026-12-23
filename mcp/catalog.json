@@ -1148,6 +1148,20 @@
       ]
     },
     {
+      "name": "setup-screen",
+      "title": "Setup Screen",
+      "kind": "screens",
+      "description": "The first minutes in an app, walked together. Every step climbs a bit more of the hill, and the view opens at the top.",
+      "useWhen": "New people need a few things ready before the app is useful.",
+      "avoidWhen": "There is one thing to fill in. Ask for it when it is needed.",
+      "files": [
+        "setup-screen",
+        "agent-mark",
+        "status-icon",
+        "button"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",

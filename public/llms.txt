@@ -102,6 +102,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Analyst Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/analyst-screen.md): Ask about the numbers and keep the answers worth showing. The report writes itself beside the chat.
 - [Files Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/files-screen.md): Everything people and agents have made, told by day and by who touched it last.
 - [Hatch Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/hatch-screen.md): Setting up an assistant feels like raising one. It hatches from what it reads, finds its voice and opens its eyes.
+- [Setup Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/setup-screen.md): The first minutes in an app, walked together. Every step climbs a bit more of the hill, and the view opens at the top.
 - [Home Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/home-screen.md): The first page of the day: what happened, what needs you, and room to ask for more.
 - [Create Agent Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/create-agent-screen.md): Bringing an agent to life: it watches you while you decide who it is.
 - [Memory Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/memory-screen.md): Inspect the passage an agent retrieved and control which documents it can use next.

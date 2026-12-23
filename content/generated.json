@@ -2966,6 +2966,44 @@
         "note": "Called at the end. Reject to stay on the last step."
       }
     ],
+    "setup-screen": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "SetupStep[]",
+        "note": "Three to six."
+      },
+      {
+        "name": "at",
+        "optional": false,
+        "type": "number",
+        "note": "The index of the open step. The length of steps means they have arrived."
+      },
+      {
+        "name": "onMove",
+        "optional": false,
+        "type": "(at: number) => void",
+        "note": ""
+      },
+      {
+        "name": "guide",
+        "optional": true,
+        "type": "{ name: string; character?: AgentCharacter; hue?: AgentHue }",
+        "note": "Who walks with them."
+      },
+      {
+        "name": "arrival",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Shown at the top of the hill, once everything is ready."
+      }
+    ],
     "home-screen": [
       {
         "name": "greeting",
@@ -4301,6 +4339,7 @@
     "analyst-screen": "import { AnalystScreen } from \"@/components/boraui/analyst-screen\";",
     "files-screen": "import { FilesScreen } from \"@/components/boraui/files-screen\";",
     "hatch-screen": "import { HatchScreen } from \"@/components/boraui/hatch-screen\";",
+    "setup-screen": "import { SetupScreen } from \"@/components/boraui/setup-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
