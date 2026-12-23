@@ -26,6 +26,26 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Enter");
     await page.waitForURL("**/components/tide-chart");
   },
+  async "library: the list stays where you pressed"(page) {
+    const index = page.getByRole("navigation", { name: "Library", exact: true });
+    const top = async (name: string) => (await index.getByRole("link", { name, exact: true }).boundingBox())!.y;
+    await page.goto(`${base}/screens/setup-screen`);
+    await page.waitForLoadState("networkidle");
+    assert.ok(await index.getByRole("link", { name: "Setup Screen", exact: true }).evaluate((el) => el.getBoundingClientRect().bottom < innerHeight), "opens at the current piece");
+    for (const [name, path] of [["Home Screen", "screens/home-screen"], ["Mail Screen", "screens/mail-screen"], ["Logo Breeze", "blocks/logo-breeze"]]) {
+      await page.mouse.move(900, 500);
+      await page.mouse.wheel(0, 700);
+      await page.waitForFunction(() => scrollY > 300);
+      await page.waitForTimeout(300); // the wheel settles
+      await index.getByRole("link", { name, exact: true }).hover(); // brings it into view
+      const before = await top(name);
+      await index.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**/${path}`);
+      await page.waitForFunction(() => scrollY === 0);
+      const after = await top(name);
+      assert.ok(Math.abs(after - before) < 3, `${name} moved from ${before} to ${after}`);
+    }
+  },
   async "menu: arrows, typing, choice and focus"(page) {
     await page.goto(`${base}/components/menu`);
     const trigger = button(page, "Model: Balanced");
@@ -603,7 +623,16 @@ await Promise.all(Array.from({ length: 5 }, async () => {
   for (let job; (job = jobs.shift()); ) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     context.setDefaultTimeout(6000);
+    // A test is not a visit
+    await context.route("https://static.cloudflareinsights.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
     const page = await context.newPage();
+    // Nobody can press a button before React is listening to it
+    const goto = page.goto.bind(page);
+    page.goto = async (...args) => {
+      const response = await goto(...args);
+      await page.waitForFunction(() => [...document.querySelectorAll("main :is(button, input, textarea)")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))));
+      return response;
+    };
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));

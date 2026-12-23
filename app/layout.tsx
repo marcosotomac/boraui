@@ -31,7 +31,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":mat
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={geist.className} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={geist.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

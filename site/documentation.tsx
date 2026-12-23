@@ -7,6 +7,7 @@ import generated from "../content/generated.json";
 import registry from "../registry.json";
 import { CodeBlock } from "../registry/boraui/code-block";
 import { CopyCommand } from "./copy-command";
+import { LibraryIndex } from "./library-index";
 import { States } from "./previews";
 
 export async function Documentation({ doc }: { doc: ComponentDoc }) {
@@ -18,7 +19,7 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
   const code = `${generated.imports[doc.slug as keyof typeof generated.imports]}\n\n${doc.usage}`;
   return (
     <div className="wrap docs">
-      <nav className="index" aria-label="Library">
+      <LibraryIndex>
         {(Object.keys(kinds) as Kind[]).map((kind) => (
           <section key={kind}>
             <p>{kinds[kind]}</p>
@@ -27,7 +28,7 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
             ))}
           </section>
         ))}
-      </nav>
+      </LibraryIndex>
       <div className="doc">
         <Link className="breadcrumb" href={`/${sectionOf(doc.kind)}`}>← {sections[sectionOf(doc.kind)].title}</Link>
         <h1>{doc.name}</h1>
