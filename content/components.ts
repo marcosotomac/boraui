@@ -102,6 +102,16 @@ export const components: ComponentDoc[] = [
     { id: "3", title: "Publish", status: "queued" },
   ]}
 />`),
+  doc("agents", "agent-tree", "Agent Tree", "Who started whom: agents and their helpers, with status, time and cost.", "An agent delegates to other agents.", "There is one agent. Use Task Plan.",
+    `<AgentTree
+  agents={[{
+    id: "lead", name: "Lead", task: "Launch the page", status: "running", cost: 0.12,
+    children: [{ id: "copy", name: "Writer", status: "success", durationMs: 8200, cost: 0.04 }],
+  }]}
+  selectedId={selected}
+  onSelect={(agent) => setSelected(agent.id)}
+/>`,
+    ["Each cost includes everything below it, so pass only the agent's own cost.", "Arrow keys move, open and close. Enter selects."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),

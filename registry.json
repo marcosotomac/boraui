@@ -202,6 +202,26 @@
       ]
     },
     {
+      "name": "agent-tree",
+      "type": "registry:component",
+      "title": "Agent Tree",
+      "description": "Who started whom: agents and their helpers, with status, time and cost.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-tree.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

@@ -406,6 +406,38 @@
         "note": "Keep each id stable while the plan changes."
       }
     ],
+    "agent-tree": [
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "AgentNode[]",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the tree."
+      },
+      {
+        "name": "selectedId",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(agent: AgentNode) => void",
+        "note": ""
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -565,6 +597,7 @@
     "tool-call": "import { ToolCall } from \"@/components/boraui/tool-call\";",
     "approval-card": "import { ApprovalCard } from \"@/components/boraui/approval-card\";",
     "task-plan": "import { TaskPlan } from \"@/components/boraui/task-plan\";",
+    "agent-tree": "import { AgentTree } from \"@/components/boraui/agent-tree\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
