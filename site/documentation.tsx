@@ -1,5 +1,6 @@
 import { agentPrompt, installCommand, referenceUrl } from "../content/agent-prompt";
 import { readFile } from "node:fs/promises";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { components, kinds, REPO, type ComponentDoc, type Kind } from "../content/components";
 import { detailPath, isWide, sectionOf, sections } from "../content/sections";
@@ -29,7 +30,7 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
           </section>
         ))}
       </LibraryIndex>
-      <div className="doc">
+      <ViewTransition enter="piece-in" exit="piece-out" update="none" default="none"><div className="doc">
         <Link className="breadcrumb" href={`/${sectionOf(doc.kind)}`}>← {sections[sectionOf(doc.kind)].title}</Link>
         <h1>{doc.name}</h1>
         <p className="lead">{doc.description}</p>
@@ -79,7 +80,7 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
             <ul>{doc.behavior.map((b) => <li key={b}>{b}</li>)}</ul>
           </>
         )}
-      </div>
+      </div></ViewTransition>
     </div>
   );
 }

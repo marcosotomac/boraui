@@ -78,9 +78,17 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .index { position: sticky; top: 0; align-self: start; max-height: 100dvh; margin-left: -12px; padding-block: 16px; overflow: auto; font-size: 14px; overscroll-behavior: contain; scrollbar-width: none; }
 .index section { margin-bottom: 20px; }
 .index p { padding: 4px 12px; font-weight: 500; }
-.index a { display: block; padding: 5px 12px; border-radius: 9px; color: var(--soft); text-decoration: none; transition: background-color 180ms, color 180ms; }
+.index a { position: relative; z-index: 1; display: block; padding: 5px 12px; border-radius: 9px; color: var(--soft); text-decoration: none; transition: background-color 180ms, color 180ms; }
 .index a:hover { color: var(--text); }
-.index a[aria-current] { background: var(--stage); color: var(--text); }
+.index a[aria-current] { z-index: 0; color: var(--text); }
+.index a[aria-current]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--stage); }
+/* From one piece to the next: the old one breathes out, the new one settles */
+::view-transition { pointer-events: none; }
+::view-transition-old(.piece-out) { animation: piece-out 200ms ease-out both; }
+::view-transition-new(.piece-in) { animation: piece-in 560ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes piece-out { to { opacity: 0; } }
+@keyframes piece-in { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 .doc { min-width: 0; max-width: 820px; padding-top: 16px; }
 .doc h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
 .doc > h2 { margin: 64px 0 16px; font-size: 1.5rem; }
