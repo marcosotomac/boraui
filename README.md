@@ -23,7 +23,7 @@ npx shadcn@latest add marcosotomac/boraui/tool-call
 | Agents | `agent-mark`, `tool-call`, `approval-card`, `handoff-card`, `autonomy-dial`, `run-replay` |
 | App | `button`, `text-field`, `menu`, `command-menu`, `dialog`, `data-table` |
 | Blocks | `app-shell`, `agent-run`, `decision-deck`, `connector-ring`, `day-brief` |
-| Screens and pages | `mission-screen`, `mail-screen`, `apps-screen`, `live-screen`, `launch-page` |
+| Screens and pages | `mission-screen`, `mail-screen`, `apps-screen`, `live-screen`, `launch-page`, `pricing-page`, `status-page` |
 | Motion and illustrations | `text-swap`, `smooth-height`, `illustration-handoff` |
 
 See [the full catalog](skills/boraui/catalog.md), with when to use each one.
