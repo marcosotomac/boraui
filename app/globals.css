@@ -116,7 +116,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 
 /* A whole app, drawn at desktop size and scaled to fit */
 .desktop { width: 100%; }
-.desktop__frame { overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(0 0 0 / 0.22); }
+.desktop__frame { overflow: clip; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(0 0 0 / 0.22); }
 .desktop__frame > div { transform-origin: 0 0; }
 .desktop__frame:fullscreen { border-radius: 0; }
 .desktop > button { display: block; min-height: 36px; margin: 8px auto 0; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: var(--soft); font: inherit; font-size: 13px; cursor: pointer; }
