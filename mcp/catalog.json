@@ -1005,6 +1005,32 @@
       ]
     },
     {
+      "name": "analyst-screen",
+      "title": "Analyst Screen",
+      "kind": "screens",
+      "description": "Ask about the numbers and keep the answers worth showing. The report writes itself beside the chat.",
+      "useWhen": "People explore data by asking and then have to tell someone.",
+      "avoidWhen": "They look at the same numbers every day. Use Usage Overview.",
+      "files": [
+        "analyst-screen",
+        "agent-chat",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "composer",
+        "menu",
+        "conversation",
+        "message",
+        "reasoning",
+        "shimmer-text",
+        "sources",
+        "tool-call",
+        "status-icon",
+        "app-shell",
+        "agent-mark"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",

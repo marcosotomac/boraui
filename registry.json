@@ -1394,6 +1394,26 @@
       ]
     },
     {
+      "name": "analyst-screen",
+      "type": "registry:block",
+      "title": "Analyst Screen",
+      "description": "Ask about the numbers and keep the answers worth showing. The report writes itself beside the chat.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-chat",
+        "marcosotomac/boraui/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/analyst-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/analyst-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "home-screen",
       "type": "registry:block",
       "title": "Home Screen",

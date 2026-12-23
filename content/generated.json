@@ -2582,6 +2582,38 @@
         "note": "Settings of the selected step."
       }
     ],
+    "analyst-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"children\" | \"panel\" | \"panelLabel\" | \"defaultSlim\">",
+        "note": "Everything App Shell needs except its content."
+      },
+      {
+        "name": "chat",
+        "optional": false,
+        "type": "AgentChatProps",
+        "note": "Answers with charts come as parts of type \"view\". Give them a title so people can keep them."
+      },
+      {
+        "name": "kept",
+        "optional": false,
+        "type": "string[]",
+        "note": "The ids of the views that people kept, in order."
+      },
+      {
+        "name": "onKeep",
+        "optional": false,
+        "type": "(kept: string[]) => void",
+        "note": ""
+      },
+      {
+        "name": "share",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Button to share or export the report."
+      }
+    ],
     "home-screen": [
       {
         "name": "greeting",
@@ -3908,6 +3940,7 @@
     "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
     "workbench-screen": "import { WorkbenchScreen } from \"@/components/boraui/workbench-screen\";",
     "flow-screen": "import { FlowScreen } from \"@/components/boraui/flow-screen\";",
+    "analyst-screen": "import { AnalystScreen } from \"@/components/boraui/analyst-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",

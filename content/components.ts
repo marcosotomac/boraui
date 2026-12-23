@@ -558,6 +558,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   settings={selected && <StepSettings id={selected} />}
 />`,
     ["Pieces can be dragged, or added with a click after the selected step."]),
+  doc("screens", "analyst-screen", "Analyst Screen", "Ask about the numbers and keep the answers worth showing. The report writes itself beside the chat.", "People explore data by asking and then have to tell someone.", "They look at the same numbers every day. Use Usage Overview.",
+    `<AnalystScreen
+  shell={shell}
+  chat={{ messages, onSend }}
+  kept={kept}
+  onKeep={setKept}
+  share={<Button size="sm">Send it</Button>}
+/>`,
+    ["Charts are message parts: { type: \"view\", id, title, node }. Only views with a title can be kept."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"
