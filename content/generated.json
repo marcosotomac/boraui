@@ -2520,6 +2520,50 @@
         "note": "ISO currency code. Defaults to USD."
       }
     ],
+    "approvals-screen": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "Heading for the approvals workspace."
+      },
+      {
+        "name": "requests",
+        "optional": false,
+        "type": "ApprovalRequest[]",
+        "note": "Live pending approval requests."
+      },
+      {
+        "name": "history",
+        "optional": true,
+        "type": "ApprovalHistoryItem[]",
+        "note": "Past decisions shown in the history tab."
+      },
+      {
+        "name": "rules",
+        "optional": true,
+        "type": "GuardrailRule[]",
+        "note": "Policy toggles shown in the rules tab."
+      },
+      {
+        "name": "onApprove",
+        "optional": false,
+        "type": "(id: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "onDeny",
+        "optional": false,
+        "type": "(id: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "onToggleRule",
+        "optional": true,
+        "type": "(id: string, enabled: boolean) => void | Promise<void>",
+        "note": "Called when a guardrail toggle changes. Rejecting reverts the toggle and shows an alert."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2742,6 +2786,7 @@
     "chat-screen": "import { ChatScreen } from \"@/components/boraui/chat-screen\";",
     "settings-screen": "import { SettingsScreen } from \"@/components/boraui/settings-screen\";",
     "runs-screen": "import { RunsScreen } from \"@/components/boraui/runs-screen\";",
+    "approvals-screen": "import { ApprovalsScreen } from \"@/components/boraui/approvals-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

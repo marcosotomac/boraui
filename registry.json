@@ -1401,6 +1401,32 @@
       ]
     },
     {
+      "name": "approvals-screen",
+      "type": "registry:block",
+      "title": "Approvals Screen",
+      "description": "Human-in-the-loop operations screen with live approval queue, decision history and guardrail rules.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/approval-inbox",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/empty-state",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/approvals-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/approvals-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

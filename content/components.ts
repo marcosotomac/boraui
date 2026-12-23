@@ -561,6 +561,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   />
 </div>`,
     ["Collapses the run rail into a native modal drawer on narrow screens.", "Pass renderExtra to attach checkpoints or token flow below the selected run."]),
+  doc("screens", "approvals-screen", "Approvals Screen", "Human-in-the-loop operations screen with live approval queue, decision history and guardrail rules.", "A team manages sign-offs across multiple agents and tunes what needs approval.", "There is only an inbox with no history or policy rules. Use Approval Inbox.",
+    `<ApprovalsScreen
+  requests={requests}
+  history={history}
+  rules={rules}
+  onApprove={approve}
+  onDeny={deny}
+  onToggleRule={toggleRule}
+/>`,
+    ["Separates pending actions, searchable decision history and guardrail switches cleanly."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

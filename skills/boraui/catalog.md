@@ -88,6 +88,7 @@ Read the reference of an item before using it.
 - [chat-screen](references/chat-screen.md): A full chat app: history on the side, conversation in the middle, a drawer on phones. **When:** The assistant is the product, or a page of it.
 - [settings-screen](references/settings-screen.md): Name, limits and permissions of an agent, with saving and deletion done right. **When:** People configure an agent.
 - [runs-screen](references/runs-screen.md): Master-detail workbench for searching, filtering and inspecting live and past agent runs. **When:** People supervise many runs across agents and inspect traces, plans and context.
+- [approvals-screen](references/approvals-screen.md): Human-in-the-loop operations screen with live approval queue, decision history and guardrail rules. **When:** A team manages sign-offs across multiple agents and tunes what needs approval.
 
 ## Pages
 

@@ -91,6 +91,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Chat Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/chat-screen.md): A full chat app: history on the side, conversation in the middle, a drawer on phones.
 - [Settings Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/settings-screen.md): Name, limits and permissions of an agent, with saving and deletion done right.
 - [Runs Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/runs-screen.md): Master-detail workbench for searching, filtering and inspecting live and past agent runs.
+- [Approvals Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/approvals-screen.md): Human-in-the-loop operations screen with live approval queue, decision history and guardrail rules.
 
 ## Pages
 
