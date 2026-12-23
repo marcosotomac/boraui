@@ -2506,6 +2506,50 @@
         "note": "Shown once every step is done."
       }
     ],
+    "workbench-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"children\" | \"panel\" | \"panelLabel\" | \"defaultSlim\">",
+        "note": "Everything App Shell needs except its content."
+      },
+      {
+        "name": "chat",
+        "optional": false,
+        "type": "AgentChatProps",
+        "note": "The conversation that steers the work."
+      },
+      {
+        "name": "stage",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What is being made: a Flow Canvas, a document, a page."
+      },
+      {
+        "name": "stageLabel",
+        "optional": false,
+        "type": "string",
+        "note": "The name of that side: \"Agents\", \"Flow\", \"Page\"."
+      },
+      {
+        "name": "stageNote",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "How it is going, over the stage: \"2 of 4 done\"."
+      },
+      {
+        "name": "shelf",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Results or logs under the stage."
+      },
+      {
+        "name": "waiting",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows a mark on the chat side when a person has to answer there."
+      }
+    ],
     "home-screen": [
       {
         "name": "greeting",
@@ -3830,6 +3874,7 @@
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
     "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",
     "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
+    "workbench-screen": "import { WorkbenchScreen } from \"@/components/boraui/workbench-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",

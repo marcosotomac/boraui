@@ -963,6 +963,33 @@
       ]
     },
     {
+      "name": "workbench-screen",
+      "title": "Workbench Screen",
+      "kind": "screens",
+      "description": "Talk on one side, watch it happen on the other. The edge between them moves.",
+      "useWhen": "A conversation changes something people want to see: a flow, a page, a team at work.",
+      "avoidWhen": "The answers are only text. Use Agent Chat Screen.",
+      "files": [
+        "workbench-screen",
+        "agent-chat",
+        "approval-card",
+        "button",
+        "smooth-height",
+        "composer",
+        "menu",
+        "conversation",
+        "message",
+        "reasoning",
+        "shimmer-text",
+        "sources",
+        "tool-call",
+        "status-icon",
+        "app-shell",
+        "agent-mark",
+        "segmented-control"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",

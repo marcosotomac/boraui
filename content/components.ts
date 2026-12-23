@@ -540,6 +540,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <BrowserStream />
 </LiveScreen>`,
     ["The page ignores clicks until the person takes over."]),
+  doc("screens", "workbench-screen", "Workbench Screen", "Talk on one side, watch it happen on the other. The edge between them moves.", "A conversation changes something people want to see: a flow, a page, a team at work.", "The answers are only text. Use Agent Chat Screen.",
+    `<WorkbenchScreen
+  shell={shell}
+  chat={chat}
+  stageLabel="Agents"
+  stageNote="2 of 4 done"
+  stage={<FlowCanvas label="The team" steps={steps} links={links} />}
+/>`,
+    ["On a phone both sides become tabs. Set waiting to call people back to the chat.", "Arrow keys move the edge between the two sides."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"

@@ -1352,6 +1352,27 @@
       ]
     },
     {
+      "name": "workbench-screen",
+      "type": "registry:block",
+      "title": "Workbench Screen",
+      "description": "Talk on one side, watch it happen on the other. The edge between them moves.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-chat",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/workbench-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/workbench-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "home-screen",
       "type": "registry:block",
       "title": "Home Screen",
