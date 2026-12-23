@@ -9,6 +9,7 @@ Read the reference of an item before using it.
 - [conversation](references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read. **When:** Messages arrive while people read.
 - [reasoning](references/reasoning.md): What the model is thinking about, folded away under its time. **When:** The model spends time reasoning before it answers.
 - [sources](references/sources.md): Numbered citations inside an answer, and the list they point to. **When:** An answer relies on documents or web pages.
+- [question-card](references/question-card.md): The agent asks something with ready answers, and room for your own words. **When:** The agent can't continue without a decision.
 
 ## Agents
 

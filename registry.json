@@ -87,6 +87,26 @@
       ]
     },
     {
+      "name": "question-card",
+      "type": "registry:component",
+      "title": "Question Card",
+      "description": "The agent asks something with ready answers, and room for your own words.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/smooth-height"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/question-card.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/question-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

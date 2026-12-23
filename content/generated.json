@@ -184,6 +184,44 @@
         "note": ""
       }
     ],
+    "question-card": [
+      {
+        "name": "question",
+        "optional": false,
+        "type": "string",
+        "note": "One question at a time."
+      },
+      {
+        "name": "options",
+        "optional": false,
+        "type": "{ value: string; label: string; description?: string }[]",
+        "note": "Two to five options. Put the one you recommend first and say why in its description."
+      },
+      {
+        "name": "multiple",
+        "optional": true,
+        "type": "boolean",
+        "note": "Lets the person pick several."
+      },
+      {
+        "name": "allowOther",
+        "optional": true,
+        "type": "boolean",
+        "note": "Adds a field to answer in their own words."
+      },
+      {
+        "name": "onAnswer",
+        "optional": false,
+        "type": "(answer: { values: string[]; other?: string }) => void | Promise<void>",
+        "note": "Return a promise: the card waits for it and keeps the answer if it rejects."
+      },
+      {
+        "name": "onSkip",
+        "optional": true,
+        "type": "() => void",
+        "note": "Adds a Skip button."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -239,6 +277,7 @@
     "conversation": "import { Conversation } from \"@/components/boraui/conversation\";",
     "reasoning": "import { Reasoning } from \"@/components/boraui/reasoning\";",
     "sources": "import { Sources, Citation } from \"@/components/boraui/sources\";",
+    "question-card": "import { QuestionCard } from \"@/components/boraui/question-card\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"

@@ -57,6 +57,17 @@ export const components: ComponentDoc[] = [
     `<p>Refunds take 5 days <Citation number={1} source={sources[0]} /></p>
 <Sources items={sources} />`,
     ["Also exports Citation.", "Only http and https become links, since URLs may come from a model."]),
+  doc("chat", "question-card", "Question Card", "The agent asks something with ready answers, and room for your own words.", "The agent can't continue without a decision.", "It needs permission to act. Use Approval Card.",
+    `<QuestionCard
+  question="Which plan should the page show first?"
+  options={[
+    { value: "annual", label: "Annual", description: "Most customers choose it." },
+    { value: "monthly", label: "Monthly" },
+  ]}
+  allowOther
+  onAnswer={({ values, other }) => reply(values, other)}
+/>`,
+    ["The answer is kept if saving fails."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>
