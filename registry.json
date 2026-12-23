@@ -254,6 +254,22 @@
       ]
     },
     {
+      "name": "file-diff",
+      "type": "registry:component",
+      "title": "File Diff",
+      "description": "What changed in a file, from a unified diff.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/file-diff.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/file-diff.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

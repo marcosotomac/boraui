@@ -484,6 +484,32 @@
         "note": "Adds a button, for example to compact the conversation."
       }
     ],
+    "file-diff": [
+      {
+        "name": "file",
+        "optional": false,
+        "type": "string",
+        "note": "File path."
+      },
+      {
+        "name": "diff",
+        "optional": false,
+        "type": "string",
+        "note": "Unified diff, as printed by git diff. Headers are optional."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "maxLines",
+        "optional": true,
+        "type": "number",
+        "note": "Long diffs start cut at this many lines."
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -646,6 +672,7 @@
     "agent-tree": "import { AgentTree } from \"@/components/boraui/agent-tree\";",
     "trace-waterfall": "import { TraceWaterfall } from \"@/components/boraui/trace-waterfall\";",
     "context-meter": "import { ContextMeter } from \"@/components/boraui/context-meter\";",
+    "file-diff": "import { FileDiff } from \"@/components/boraui/file-diff\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
