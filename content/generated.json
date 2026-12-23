@@ -3060,6 +3060,26 @@
         "note": "Tints the new words for a moment, so people notice them."
       }
     ],
+    "drift-list": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Give every child a key. It is how the list knows who moved."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "What the list holds, for screen readers."
+      },
+      {
+        "name": "gap",
+        "optional": true,
+        "type": "number",
+        "note": "Space between items in pixels."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -3455,6 +3475,7 @@
     "status-page": "import { StatusPage } from \"@/components/boraui/status-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
+    "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "context-fold": "import { ContextFold } from \"@/components/boraui/context-fold\";",

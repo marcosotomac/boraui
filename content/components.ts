@@ -651,6 +651,11 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("motion", "rewrite-text", "Rewrite Text", "One version of a text becomes the next in front of you, word by word.", "An agent rewrites something people already read, so they can see what stayed.", "The text is new, or people must approve each change. Use Margin Review.",
     `<RewriteText>{draft}</RewriteText>`,
     ["Words that both versions share glide to their new place. New words keep a tint for a moment.", "It is made for a paragraph or two, not for long documents."]),
+  doc("motion", "drift-list", "Drift List", "Items lean into the wind as they change places, land when they arrive and blow away when they leave.", "A queue or a ranking changes while people look at it.", "The order never changes. Use Stagger List.",
+    `<DriftList label="Queue">
+  {runs.map((run) => <RunCard key={run.id} {...run} />)}
+</DriftList>`,
+    ["Give every child a stable key.", "A change in the middle of a move continues from where each item is."]),
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",
     `<FocusFan label="Model" items={choices} value={model} onChange={setModel} />`,
     ["Each face is decorative. Provide a unique id and readable label per choice. Arrow keys switch cards."]),

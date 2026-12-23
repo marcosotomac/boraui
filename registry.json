@@ -1636,6 +1636,22 @@
       ]
     },
     {
+      "name": "drift-list",
+      "type": "registry:component",
+      "title": "Drift List",
+      "description": "Items lean into the wind as they change places, land when they arrive and blow away when they leave.",
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/drift-list.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/drift-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

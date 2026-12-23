@@ -1196,6 +1196,17 @@
       ]
     },
     {
+      "name": "drift-list",
+      "title": "Drift List",
+      "kind": "motion",
+      "description": "Items lean into the wind as they change places, land when they arrive and blow away when they leave.",
+      "useWhen": "A queue or a ranking changes while people look at it.",
+      "avoidWhen": "The order never changes. Use Stagger List.",
+      "files": [
+        "drift-list"
+      ]
+    },
+    {
       "name": "focus-fan",
       "title": "Focus Fan",
       "kind": "motion",

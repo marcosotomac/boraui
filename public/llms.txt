@@ -110,6 +110,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 ## Motion
 
 - [Rewrite Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rewrite-text.md): One version of a text becomes the next in front of you, word by word.
+- [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Focus Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/focus-fan.md): A hand of cards that lifts your choice to the front.
 - [Reasoning Bloom](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning-bloom.md): A folded flower listens, thinks and speaks with the agent.
 - [Context Fold](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-fold.md): Fold the history of a conversation into a single memory.
