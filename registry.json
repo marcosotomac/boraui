@@ -1097,6 +1097,27 @@
       ]
     },
     {
+      "name": "day-brief",
+      "type": "registry:block",
+      "title": "Day Brief",
+      "description": "What the agents did, told as a landscape whose light follows the hour.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/day-brief.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/day-brief.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

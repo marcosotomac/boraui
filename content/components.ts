@@ -426,6 +426,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onDisconnect={(connector) => revoke(connector.id)}
 />`,
     ["Update connected yourself when the sign-in ends. A rejected promise offers another try.", "Say in can what it really may do, in words people understand."]),
+  doc("blocks", "day-brief", "Day Brief", "What the agents did, told as a landscape whose light follows the hour.", "Someone comes back and wants to know what happened.", "They need to search or filter. Use Runs Screen.",
+    `<DayBrief
+  title="While you were away"
+  events={[
+    { id: "1", time: "23:40", agent: "Support", title: "Closed 14 tickets" },
+    { id: "2", time: "07:15", agent: "Publisher", title: "Wants to publish", status: "waiting", action: { label: "Review", onClick: review } },
+  ]}
+/>`,
+    ["Pass times in the reader's own time zone, on a 24-hour clock. They may cross midnight.", "Show only what matters: eight events at most."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}

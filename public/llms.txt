@@ -71,6 +71,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Agent Crew](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-crew.md): Live roster of agents working together, with state filters, spend and stop or retry controls.
 - [Change Summary](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/change-summary.md): Multi-file agent patch review with expandable diffs, per-file revert and batch accept.
 - [Connector Ring](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/connector-ring.md): The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.
+- [Day Brief](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/day-brief.md): What the agents did, told as a landscape whose light follows the hour.
 - [App Shell](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.
 
 ## Screens
