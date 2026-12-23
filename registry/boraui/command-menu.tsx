@@ -91,7 +91,7 @@ export function CommandMenu({ open, onOpenChange, commands, placeholder = "Searc
           event.preventDefault();
           onOpenChange(false);
         }}
-        onClose={() => open && onOpenChange(false)}
+        onClose={(event) => open && !event.currentTarget.open && onOpenChange(false)} // it may be open again by now
         onPointerDown={(event) => { pressedOutside.current = event.target === event.currentTarget; }}
         onClick={(event) => pressedOutside.current && event.target === event.currentTarget && onOpenChange(false)}
       >
