@@ -62,6 +62,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Data Table](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/data-table.md): Rows you can sort and select, with loading, empty and error built in.
 - [Key Figures](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/key-figures.md): The few numbers that answer the question, each with the breeze that brought it here.
 - [Commit Calendar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/commit-calendar.md): The calendar every developer knows, a year of days in one bar. A breeze fills it in, and the days near the pointer rise to meet it.
+- [Year Meadow](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/year-meadow.md): A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at.
 - [Tide Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tide-chart.md): A line against its past. Drag over the part you don’t understand and ask about it.
 - [Folder Nest](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/folder-nest.md): A folder that shows what it keeps. Come closer and the papers look out to see who it is.
 - [Bar Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bar-chart.md): Amounts over time or by category, readable with the keyboard.

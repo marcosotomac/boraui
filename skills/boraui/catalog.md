@@ -58,6 +58,7 @@ Read the reference of an item before using it.
 - [data-table](references/data-table.md): Rows you can sort and select, with loading, empty and error built in. **When:** People compare many things with the same fields.
 - [key-figures](references/key-figures.md): The few numbers that answer the question, each with the breeze that brought it here. **When:** Two to four numbers sum up an answer or a page.
 - [commit-calendar](references/commit-calendar.md): The calendar every developer knows, a year of days in one bar. A breeze fills it in, and the days near the pointer rise to meet it. **When:** Show when somebody works: commits, runs, posts.
+- [year-meadow](references/year-meadow.md): A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at. **When:** You want people to enjoy a year of activity: contributions, runs, workouts.
 - [tide-chart](references/tide-chart.md): A line against its past. Drag over the part you don’t understand and ask about it. **When:** Something changes over time, and people wonder why.
 - [folder-nest](references/folder-nest.md): A folder that shows what it keeps. Come closer and the papers look out to see who it is. **When:** People choose between a few folders.
 - [bar-chart](references/bar-chart.md): Amounts over time or by category, readable with the keyboard. **When:** Comparing one measure across periods or groups.

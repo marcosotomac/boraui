@@ -867,6 +867,25 @@
       ]
     },
     {
+      "name": "year-meadow",
+      "type": "registry:component",
+      "title": "Year Meadow",
+      "description": "A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/year-meadow.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/year-meadow.tsx"
+        }
+      ]
+    },
+    {
       "name": "tide-chart",
       "type": "registry:component",
       "title": "Tide Chart",

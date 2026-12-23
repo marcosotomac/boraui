@@ -1668,6 +1668,32 @@
         "note": "How one and several are called."
       }
     ],
+    "year-meadow": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What grew here: \"Contributions on GitHub\"."
+      },
+      {
+        "name": "days",
+        "optional": false,
+        "type": "MeadowDay[]",
+        "note": "One blade of grass for each day, oldest first."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "[one: string, many: string]",
+        "note": "How one and several are called."
+      },
+      {
+        "name": "walker",
+        "optional": true,
+        "type": "{ name: string; character?: AgentCharacter; hue?: AgentHue }",
+        "note": "Who walks to the day you point at."
+      }
+    ],
     "tide-chart": [
       {
         "name": "label",
@@ -4345,6 +4371,7 @@
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "key-figures": "import { KeyFigures } from \"@/components/boraui/key-figures\";",
     "commit-calendar": "import { CommitCalendar } from \"@/components/boraui/commit-calendar\";",
+    "year-meadow": "import { YearMeadow } from \"@/components/boraui/year-meadow\";",
     "tide-chart": "import { TideChart } from \"@/components/boraui/tide-chart\";",
     "folder-nest": "import { FolderNest } from \"@/components/boraui/folder-nest\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",

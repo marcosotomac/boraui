@@ -588,6 +588,19 @@
       ]
     },
     {
+      "name": "year-meadow",
+      "title": "Year Meadow",
+      "kind": "app",
+      "description": "A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at.",
+      "useWhen": "You want people to enjoy a year of activity: contributions, runs, workouts.",
+      "avoidWhen": "People compare exact amounts. Use Bar Chart.",
+      "files": [
+        "year-meadow",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "tide-chart",
       "title": "Tide Chart",
       "kind": "app",

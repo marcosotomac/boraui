@@ -365,6 +365,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   days={days.map((day) => ({ date: day.date, count: day.count }))}
 />`,
     ["Left and right move a week, up and down move a day, and each day is read aloud.", "Colors follow quartiles of the busy days, so one huge day doesn\u2019t fade the others.", "Pass every day, also those with zero."]),
+  doc("app", "year-meadow", "Year Meadow", "A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at.", "You want people to enjoy a year of activity: contributions, runs, workouts.", "People compare exact amounts. Use Bar Chart.",
+    `<YearMeadow
+  label="Contributions on GitHub"
+  days={days.map((day) => ({ date: day.date, count: day.count }))}
+  walker={{ name: "Pip", character: "sprout", hue: "pink" }}
+/>`,
+    ["Arrow keys walk one day, Page Up and Page Down walk a month, and each day is read aloud.", "Keep the array stable between renders, or the meadow grows again.", "Short pale grass means nothing happened that day."]),
   doc("app", "tide-chart", "Tide Chart", "A line against its past. Drag over the part you don’t understand and ask about it.", "Something changes over time, and people wonder why.", "You compare separate things. Use Bar Chart.",
     `<TideChart
   label="Weekly revenue"
