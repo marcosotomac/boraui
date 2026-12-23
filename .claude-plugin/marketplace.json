@@ -1,0 +1,12 @@
+{
+  "name": "boraui",
+  "description": "BoraUI for coding agents",
+  "owner": { "name": "BoraUI", "url": "https://github.com/marcosotomac" },
+  "plugins": [
+    {
+      "name": "boraui",
+      "source": "./",
+      "description": "Build and review interfaces for AI agents with BoraUI: a skill, and tools to search, see and read every component."
+    }
+  ]
+}
