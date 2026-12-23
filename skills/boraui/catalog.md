@@ -100,6 +100,7 @@ Read the reference of an item before using it.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
 - [story-page](references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it. **When:** A real customer has results you can measure.
 - [compare-page](references/compare-page.md): The same job done two ways against one clock that people can wind back and forth. **When:** People are choosing between you and what they do today.
+- [status-page](references/status-page.md): How every service is doing, as weather. A flat line is a calm day and a gust is a bad one. **When:** People need to know whether a problem is yours or theirs.
 - [not-found-page](references/not-found-page.md): A missing page, with somebody already looking for it. **When:** An address leads nowhere.
 
 ## Motion

@@ -1159,6 +1159,19 @@
       ]
     },
     {
+      "name": "status-page",
+      "title": "Status Page",
+      "kind": "pages",
+      "description": "How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.",
+      "useWhen": "People need to know whether a problem is yours or theirs.",
+      "avoidWhen": "You want to watch your own agents. Use Mission Screen.",
+      "files": [
+        "status-page",
+        "agent-mark",
+        "status-icon"
+      ]
+    },
+    {
       "name": "not-found-page",
       "title": "Not Found Page",
       "kind": "pages",

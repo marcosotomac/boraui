@@ -1582,6 +1582,25 @@
       ]
     },
     {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/status-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/status-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found-page",
       "type": "registry:block",
       "title": "Not Found Page",

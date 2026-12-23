@@ -2970,6 +2970,62 @@
         "note": ""
       }
     ],
+    "status-page": [
+      {
+        "name": "header",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A Site Header."
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "Defaults to how the services are."
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "services",
+        "optional": false,
+        "type": "StatusService[]",
+        "note": ""
+      },
+      {
+        "name": "today",
+        "optional": false,
+        "type": "string",
+        "note": "The last day of the record: \"2026-12-22\"."
+      },
+      {
+        "name": "incidents",
+        "optional": false,
+        "type": "StatusIncident[]",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A way to hear about the next problem."
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "string",
+        "note": "Set it explicitly so the server and the browser agree."
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
     "not-found-page": [
       {
         "name": "title",
@@ -3382,6 +3438,7 @@
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
+    "status-page": "import { StatusPage } from \"@/components/boraui/status-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

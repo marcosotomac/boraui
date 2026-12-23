@@ -636,6 +636,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   notFor={{ title: "When you’re better off without us", items: reasons }}
 />`,
     ["It contains the h1 of the page.", "The clock starts when it comes into view, and shows the end right away with reduced motion.", "Measure the times you show, and mark the rows where the other side wins."]),
+  doc("pages", "status-page", "Status Page", "How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.", "People need to know whether a problem is yours or theirs.", "You want to watch your own agents. Use Mission Screen.",
+    `<StatusPage
+  services={[{ name: "Agents", state: "calm", days: minutesOfTrouble }]}
+  today="2026-12-22"
+  incidents={incidents}
+/>`,
+    ["It contains the h1 of the page.", "One slider looks back over every service at once, and says in words what happened that day.", "Host it apart from your app, so it stays up when the app doesn’t."]),
   doc("pages", "not-found-page", "Not Found Page", "A missing page, with somebody already looking for it.", "An address leads nowhere.", "The page exists but failed to load. Say so, and offer to try again.",
     `<NotFoundPage action={<a href="/">Go home</a>} />`,
     ["It contains the h1 of the page."]),
