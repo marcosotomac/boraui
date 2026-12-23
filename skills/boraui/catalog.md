@@ -31,6 +31,7 @@ Read the reference of an item before using it.
 - [autonomy-dial](references/autonomy-dial.md): How far an agent may go alone, with the consequences in view. **When:** Someone decides how much an agent can do without asking.
 - [run-replay](references/run-replay.md): A finished run you can play again, moment by moment. **When:** Understanding how an agent got to a result, or where it went wrong.
 - [app-logo](references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more. **When:** Naming the app where an agent reads or acts.
+- [ai-logo](references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more. **When:** Saying which model or product does the work.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 
 ## App

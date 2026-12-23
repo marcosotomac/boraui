@@ -435,6 +435,22 @@
       ]
     },
     {
+      "name": "ai-logo",
+      "type": "registry:component",
+      "title": "AI Logo",
+      "description": "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ai-logo.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ai-logo.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",

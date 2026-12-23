@@ -804,6 +804,26 @@
         "note": "Defaults to the app's name. Pass null when the name is written beside it."
       }
     ],
+    "ai-logo": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "AiBrand",
+        "note": "The product or company."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Defaults to the brand's name. Pass null when the name is written beside it."
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -926,6 +946,7 @@
     "autonomy-dial": "import { AutonomyDial } from \"@/components/boraui/autonomy-dial\";",
     "run-replay": "import { RunReplay } from \"@/components/boraui/run-replay\";",
     "app-logo": "import { AppLogo } from \"@/components/boraui/app-logo\";",
+    "ai-logo": "import { AiLogo } from \"@/components/boraui/ai-logo\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
