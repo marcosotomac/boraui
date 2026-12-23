@@ -92,6 +92,7 @@
   .copilot text { font-size: 21px; } .copilot .k-leaf text { font-size: 17px; } .copilot .k-floor text { font-size: 21px; }
   .copilot__check li { font-size: 12.500px; }
 }
+@media (max-width: 380px) { .copilot__stage { min-height: 410px; aspect-ratio: auto; } }
 @keyframes copilot-look { 40% { background: var(--line3); color: #cfe0f2; } }
 @keyframes copilot-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes copilot-pop { from { opacity: 0; transform: scale(0.5); } }

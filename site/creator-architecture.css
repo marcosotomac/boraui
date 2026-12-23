@@ -3,7 +3,8 @@
 .arch-open:focus-visible, .arch:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 3px; }
 .arch-open svg { width: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; stroke-dasharray: 60; }
 .arch-open:hover svg { animation: arch-draw 900ms cubic-bezier(0.22, 1, 0.36, 1); }
-.story[data-wide] .arch-open { justify-self: start; grid-column: 2; }
+.story[data-wide] .arch-open { justify-self: start; }
+@media (min-width: 761px) { .story[data-wide] .arch-open { grid-column: 2; } }
 
 /* The paper is the same by day and by night, like a picture */
 .bora-dialog.arch-dialog { width: min(1500px, 100vw - 32px); max-height: calc(100dvh - 32px); background: #fff; color: #1b2430; --_ink: #1b2430; }

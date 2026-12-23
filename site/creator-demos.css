@@ -39,7 +39,7 @@
 .demo-tasks button { display: flex; align-items: center; height: 40px; padding: 0 11px; border: 0; border-radius: 14px 5px 14px 5px; background: color-mix(in srgb, var(--card) 55%, transparent); transition: background-color 400ms; }
 .demo-tasks button[aria-pressed="true"] { background: var(--card); }
 .demo-tasks button > span { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 700ms var(--glide); }
-.demo-tasks button > span > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+.demo-tasks button > span > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo-tasks button[aria-pressed="true"] > span { grid-template-columns: 1fr; }
 .demo-tasks button[aria-pressed="true"] > span > span { padding-left: 8px; }
 .demo-memory ul { margin: 0; padding: 0; list-style: none; }
@@ -155,7 +155,10 @@
   .demo-crew__node { flex-direction: column; gap: 4px; width: 27cqw; padding: 10px 4px; font-size: 13px; text-align: center; }
   .demo-crew__node[data-lead] { justify-items: center; width: 20cqw; }
   .demo-mixer__name small { white-space: nowrap; }
-  .demo-tasks button { padding: 0 9px; }
+  .demo-tasks { inset-inline: 12px; gap: 4px; }
+  .demo-tasks > svg { width: 20px; margin-right: 1px; }
+  .demo-tasks button { padding: 0 8px; }
+  .demo-tasks button[aria-pressed="true"] { flex: 0 1 auto; min-width: 0; }
   .demo-tasks button > span > span { font-size: 13px; }
   .demo-crew__node small { font-size: 11.500px; }
 }

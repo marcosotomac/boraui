@@ -90,6 +90,11 @@ button[aria-pressed="true"] > .tale-doors__way > :first-child { transform: none;
   .tale-papers li > svg { height: 118px; }
   .tale-papers li b { font-size: 13px; }
 }
+@container (max-width: 300px) {
+  .tale-doors__lead > p { width: 88px; font-size: 12px; }
+  .tale-doors__reply { right: 12px; width: fit-content; translate: none; font-size: 13px; }
+  .tale-doors__book { gap: 5px; }
+}
 @keyframes tale-pop { from { opacity: 0; transform: translateY(14px) scale(0.9); } }
 @keyframes tale-beam { from { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateY(142px); } }
 @media (prefers-reduced-motion: reduce) { .tale *, .tale *::before, .tale *::after { animation: none !important; transition: none !important; } }
