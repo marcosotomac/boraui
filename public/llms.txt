@@ -36,6 +36,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [App Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and seventeen more.
 - [AI Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
+- [Agent Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-icon.md): A set of original glyphs for orchestration, memory and inference.
 
 ## App
 

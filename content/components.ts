@@ -208,6 +208,9 @@ export const components: ComponentDoc[] = [
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),
+  doc("agents", "agent-icon", "Agent Icon", "A set of original glyphs for orchestration, memory and inference.", "An agent action needs a recognizable mark.", "A status needs a live indicator. Use Status Icon.",
+    `<AgentIcon name="handoff" label="Transfer to another agent" />`,
+    ["Icons inherit text color. Leave label out when text already names the action.", "Use agentIconNames to build a picker."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>

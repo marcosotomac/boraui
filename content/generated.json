@@ -838,6 +838,26 @@
         "note": "Read by screen readers. Pass null when the text beside it already says it."
       }
     ],
+    "agent-icon": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "AgentIconName",
+        "note": "The operation represented by the icon."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width and height in pixels. Defaults to 20."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Leave out for decorative icons or next to visible text."
+      }
+    ],
     "button": [
       {
         "name": "variant",
@@ -948,6 +968,7 @@
     "app-logo": "import { AppLogo } from \"@/components/boraui/app-logo\";",
     "ai-logo": "import { AiLogo } from \"@/components/boraui/ai-logo\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
+    "agent-icon": "import { AgentIcon } from \"@/components/boraui/agent-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

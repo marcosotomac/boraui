@@ -467,6 +467,22 @@
       ]
     },
     {
+      "name": "agent-icon",
+      "type": "registry:component",
+      "title": "Agent Icon",
+      "description": "A set of original glyphs for orchestration, memory and inference.",
+      "categories": [
+        "agents"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-icon.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
