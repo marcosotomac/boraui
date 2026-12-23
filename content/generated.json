@@ -2464,6 +2464,62 @@
         "note": ""
       }
     ],
+    "runs-screen": [
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": "Workspace or page label."
+      },
+      {
+        "name": "runs",
+        "optional": false,
+        "type": "RunRecord[]",
+        "note": "Runs ordered newest first."
+      },
+      {
+        "name": "runId",
+        "optional": true,
+        "type": "string",
+        "note": "Currently inspected run id."
+      },
+      {
+        "name": "onRunChange",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onNewRun",
+        "optional": true,
+        "type": "() => void",
+        "note": "Called to start a new run."
+      },
+      {
+        "name": "onStopRun",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called to stop an active run."
+      },
+      {
+        "name": "onRetryRun",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called to retry a failed run."
+      },
+      {
+        "name": "renderExtra",
+        "optional": true,
+        "type": "(run: RunRecord) => ReactNode",
+        "note": "Extra panels shown below the selected run, such as checkpoints or token flow."
+      },
+      {
+        "name": "currency",
+        "optional": true,
+        "type": "string",
+        "note": "ISO currency code. Defaults to USD."
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2685,6 +2741,7 @@
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
     "chat-screen": "import { ChatScreen } from \"@/components/boraui/chat-screen\";",
     "settings-screen": "import { SettingsScreen } from \"@/components/boraui/settings-screen\";",
+    "runs-screen": "import { RunsScreen } from \"@/components/boraui/runs-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

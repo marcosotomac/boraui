@@ -552,6 +552,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onDelete={remove}
 />`,
     ["A failed save keeps the changes on screen."]),
+  doc("screens", "runs-screen", "Runs Screen", "Master-detail workbench for searching, filtering and inspecting live and past agent runs.", "People supervise many runs across agents and inspect traces, plans and context.", "You are only showing one run inside another page. Use Agent Run.",
+    `<div style={{ height: "100dvh" }}>
+  <RunsScreen
+    runs={runs}
+    onStopRun={stopRun}
+    onRetryRun={retryRun}
+  />
+</div>`,
+    ["Collapses the run rail into a native modal drawer on narrow screens.", "Pass renderExtra to attach checkpoints or token flow below the selected run."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage

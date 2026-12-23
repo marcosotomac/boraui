@@ -1374,6 +1374,33 @@
       ]
     },
     {
+      "name": "runs-screen",
+      "type": "registry:block",
+      "title": "Runs Screen",
+      "description": "Master-detail workbench for searching, filtering and inspecting live and past agent runs.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/agent-run",
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/empty-state",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/runs-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/runs-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",
