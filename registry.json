@@ -717,6 +717,22 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Rows you can sort and select, with loading, empty and error built in.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/data-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

@@ -53,6 +53,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Command Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/command-menu.md): Search every action from the keyboard.
 - [Dialog](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dialog.md): A focused question or a short form above the page.
 - [Toast](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/toast.md): A short confirmation, with room for Undo.
+- [Data Table](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/data-table.md): Rows you can sort and select, with loading, empty and error built in.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks

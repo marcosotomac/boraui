@@ -303,6 +303,17 @@ export const components: ComponentDoc[] = [
 // anywhere
 toast({ title: "Project archived", action: { label: "Undo", onClick: restore } });`,
     ["Hover or focus stops the clock.", "Errors that block the task belong next to their cause, not here."]),
+  doc("app", "data-table", "Data Table", "Rows you can sort and select, with loading, empty and error built in.", "People compare many things with the same fields.", "There are thousands of rows. Page them on the server.",
+    `<DataTable
+  label="Runs"
+  rows={runs}
+  rowId={(run) => run.id}
+  columns={[
+    { key: "name", header: "Run", value: (run) => run.name, sortable: true },
+    { key: "cost", header: "Cost", value: (run) => run.cost, align: "end", sortable: true },
+  ]}
+/>`,
+    ["Sorting happens in the browser, on the rows you pass."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 

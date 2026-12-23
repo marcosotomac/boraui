@@ -1310,6 +1310,80 @@
         "note": "Milliseconds. Errors and toasts with an action stay longer by default."
       }
     ],
+    "data-table": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Accessible name of the table."
+      },
+      {
+        "name": "columns",
+        "optional": false,
+        "type": "Column<Row>[]",
+        "note": ""
+      },
+      {
+        "name": "rows",
+        "optional": false,
+        "type": "Row[]",
+        "note": ""
+      },
+      {
+        "name": "rowId",
+        "optional": false,
+        "type": "(row: Row) => string",
+        "note": ""
+      },
+      {
+        "name": "loading",
+        "optional": true,
+        "type": "boolean",
+        "note": "Shows placeholder rows on the first load. Rows already there stay visible."
+      },
+      {
+        "name": "error",
+        "optional": true,
+        "type": "string",
+        "note": "Replaces the rows with this message."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "empty",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Shown when there are no rows."
+      },
+      {
+        "name": "defaultSort",
+        "optional": true,
+        "type": "{ key: string; direction: \"asc\" | \"desc\" }",
+        "note": ""
+      },
+      {
+        "name": "selected",
+        "optional": true,
+        "type": "string[]",
+        "note": "Pass both to add checkboxes."
+      },
+      {
+        "name": "onSelectedChange",
+        "optional": true,
+        "type": "(ids: string[]) => void",
+        "note": ""
+      },
+      {
+        "name": "rowLabel",
+        "optional": true,
+        "type": "(row: Row) => string",
+        "note": "Names a row for its checkbox. The first column by default."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1422,6 +1496,7 @@
     "command-menu": "import { CommandMenu } from \"@/components/boraui/command-menu\";",
     "dialog": "import { Dialog } from \"@/components/boraui/dialog\";",
     "toast": "import { toast, Toaster } from \"@/components/boraui/toast\";",
+    "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
