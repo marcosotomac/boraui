@@ -2,5 +2,22 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "boraui",
   "homepage": "https://github.com/marcosotomac/boraui",
-  "items": []
+  "items": [
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "description": "A message box with attachments, stop and a draft that survives a failed send.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/composer.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/composer.tsx"
+        }
+      ]
+    }
+  ]
 }

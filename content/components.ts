@@ -29,4 +29,13 @@ export type ComponentDoc = {
 const doc = (kind: Kind, slug: string, name: string, description: string, useWhen: string, avoidWhen: string, usage: string, behavior: string[] = []): ComponentDoc => ({ kind, slug, name, description, useWhen, avoidWhen, usage, behavior });
 
 export const components: ComponentDoc[] = [
+  // Chat
+  doc("chat", "composer", "Composer", "A message box with attachments, stop and a draft that survives a failed send.", "People write to an assistant or to each other.", "It is a search or a single field in a form. Use Text Field.",
+    `<Composer
+  onSend={({ text, files }) => send(text, files)}
+  busy={status === "streaming"}
+  onStop={stop}
+  accept="image/*,.pdf"
+/>`,
+    ["Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn't send.", "The draft clears at once. A failed send restores it only if you have not started a new draft.", "accept is checked in the browser only. Validate files on the server too."]),
 ];

@@ -1,4 +1,63 @@
 {
-  "props": {},
-  "imports": {}
+  "props": {
+    "composer": [
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(message: { text: string; files: File[] }) => void | Promise<void>",
+        "note": "Return a promise that settles once the message is accepted. If it rejects, an untouched draft comes back."
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "An answer is being written: Send becomes Stop. Typing the next message still works."
+      },
+      {
+        "name": "onStop",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the text field."
+      },
+      {
+        "name": "accept",
+        "optional": true,
+        "type": "string",
+        "note": "Turns on attachments by button, paste and drop. Same syntax as an input: \"image/*,.pdf\"."
+      },
+      {
+        "name": "maxFiles",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "tools",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Controls on the left of the bar, for example a model menu."
+      },
+      {
+        "name": "autoFocus",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ]
+  },
+  "imports": {
+    "composer": "import { Composer } from \"@/components/boraui/composer\";"
+  }
 }
