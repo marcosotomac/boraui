@@ -483,6 +483,25 @@
       ]
     },
     {
+      "name": "source-dropzone",
+      "type": "registry:component",
+      "title": "Source Dropzone",
+      "description": "Choose local documents for an agent to read.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/source-dropzone.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/source-dropzone.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",

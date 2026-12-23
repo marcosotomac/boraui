@@ -211,6 +211,9 @@ export const components: ComponentDoc[] = [
   doc("agents", "agent-icon", "Agent Icon", "A set of original glyphs for orchestration, memory and inference.", "An agent action needs a recognizable mark.", "A status needs a live indicator. Use Status Icon.",
     `<AgentIcon name="handoff" label="Transfer to another agent" />`,
     ["Icons inherit text color. Leave label out when text already names the action.", "Use agentIconNames to build a picker."]),
+  doc("agents", "source-dropzone", "Source Dropzone", "Choose local documents for an agent to read.", "You need a file picker for retrieval sources.", "You need to review the entire batch. Use Source Import.",
+    `<SourceDropzone extensions={[".md", ".txt"]} onFiles={setFiles} />`,
+    ["Drop files or use the keyboard to browse. Verify authorization, content and file limits on the server."]),
   // App
   doc("app", "button", "Button", "A button that keeps its width and keyboard focus while it loads.", "Someone triggers an action.", "It goes to another page. Use a link.",
     `<Button loading={saving} onClick={save}>

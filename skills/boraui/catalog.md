@@ -34,6 +34,7 @@ Read the reference of an item before using it.
 - [ai-logo](references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more. **When:** Saying which model or product does the work.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 - [agent-icon](references/agent-icon.md): A set of original glyphs for orchestration, memory and inference. **When:** An agent action needs a recognizable mark.
+- [source-dropzone](references/source-dropzone.md): Choose local documents for an agent to read. **When:** You need a file picker for retrieval sources.
 
 ## App
 
