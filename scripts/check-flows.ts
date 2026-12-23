@@ -184,6 +184,48 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Escape");
     await words.waitFor({ state: "hidden" });
   },
+  async "contact lines: drag the plug to another line"(page) {
+    await page.goto(`${base}/pages/contact-lines-page`);
+    const [plug, socket] = [page.locator(".bora-lines__plug").first(), page.locator('[data-socket="call"]').first()];
+    await plug.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const [from, to] = [(await plug.boundingBox())!, (await socket.boundingBox())!];
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await page.getByRole("button", { name: "Pick an hour" }).waitFor();
+    assert.ok(await page.getByRole("radio", { name: /A call/ }).isChecked());
+    await page.waitForTimeout(1500);
+    const [tip, hole] = [(await plug.boundingBox())!, (await socket.boundingBox())!];
+    assert.ok(Math.abs(tip.x + tip.width / 2 - hole.x - hole.width / 2) < 3, "the plug rests in its socket");
+  },
+  async "contact letter: folds, flies and tells what is next"(page) {
+    await page.goto(`${base}/pages/contact-letter-page`);
+    const letter = page.locator(".bora-post").first();
+    await letter.getByLabel("Your name").fill("Rosa Pinto");
+    await letter.getByLabel("Your message").fill("The bread is ready");
+    await letter.getByLabel("Your email").fill("rosa@miga.pt");
+    assert.equal(await letter.evaluate((el) => el.closest(".desktop__frame")!.scrollLeft), 0, "the page does not slide away");
+    await letter.getByRole("button", { name: "Send the letter" }).click();
+    await letter.getByRole("heading", { name: "It’s on its way, Rosa." }).waitFor();
+    await letter.getByRole("button", { name: "Write another one" }).click();
+    assert.equal(await letter.getByLabel("Your message").inputValue(), "");
+  },
+  async "range slider: the ruler slides under the needle"(page) {
+    await page.goto(`${base}/components/range-slider`);
+    const ruler = page.locator('.bora-slider[data-variant="ruler"]').first();
+    await ruler.scrollIntoViewIfNeeded();
+    const input = ruler.getByRole("slider");
+    const before = Number(await input.inputValue());
+    const box = (await ruler.locator(".bora-slider__grip").boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 - 60, box.y + box.height / 2, { steps: 6 });
+    await page.mouse.up();
+    assert.ok(Number(await input.inputValue()) > before, "pulling left moves on");
+    await page.keyboard.press("ArrowLeft");
+  },
   async "agent tree: keyboard"(page) {
     await page.goto(`${base}/components/agent-tree`);
     await page.getByRole("treeitem", { name: /^Writer/ }).focus();
