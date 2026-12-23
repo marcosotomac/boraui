@@ -1014,6 +1014,26 @@
       ]
     },
     {
+      "name": "assistant-home",
+      "type": "registry:block",
+      "title": "Assistant Home",
+      "description": "A quiet start for a new conversation, with specialists, model selection and recent projects.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/assistant-page"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/assistant-home.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/assistant-home.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

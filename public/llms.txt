@@ -74,7 +74,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 
 ## Screens
 
-
+- [Assistant Home](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects.
 
 ## Pages
 

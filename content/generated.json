@@ -1872,6 +1872,20 @@
         "note": "Called when the person reverts a single file."
       }
     ],
+    "assistant-home": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "assistant",
+        "optional": false,
+        "type": "AssistantPageProps",
+        "note": ""
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2150,6 +2164,7 @@
     "sign-in": "import { SignIn } from \"@/components/boraui/sign-in\";",
     "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
     "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
+    "assistant-home": "import { AssistantHome } from \"@/components/boraui/assistant-home\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

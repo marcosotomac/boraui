@@ -71,7 +71,7 @@ Read the reference of an item before using it.
 
 ## Screens
 
-
+- [assistant-home](references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects. **When:** You need a home for several agents.
 
 ## Pages
 
