@@ -2362,6 +2362,38 @@
         "note": "Shown once the agent exists: a link to its first chat, for example."
       }
     ],
+    "memory-screen": [
+      {
+        "name": "agent",
+        "optional": false,
+        "type": "string",
+        "note": "The agent whose retrieval permissions are being edited."
+      },
+      {
+        "name": "sources",
+        "optional": false,
+        "type": "MemorySource[]",
+        "note": "Source ids must be unique within the agent."
+      },
+      {
+        "name": "onAccessChange",
+        "optional": true,
+        "type": "(id: string, enabled: boolean) => void",
+        "note": "Change retrieval access in the host app. Without it, the view is read-only."
+      },
+      {
+        "name": "onImport",
+        "optional": true,
+        "type": "SourceImportProps[\"onImport\"]",
+        "note": "Add accepted documents to sources in the host app."
+      },
+      {
+        "name": "extensions",
+        "optional": true,
+        "type": "SourceImportProps[\"extensions\"]",
+        "note": ""
+      }
+    ],
     "assistant-page": [
       {
         "name": "heading",
@@ -2580,6 +2612,7 @@
     "live-screen": "import { LiveScreen } from \"@/components/boraui/live-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
+    "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",

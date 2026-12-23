@@ -84,6 +84,7 @@ Read the reference of an item before using it.
 - [live-screen](references/live-screen.md): Watch an agent use a browser. Its creature is the pointer, and it steps aside when you take over. **When:** An agent works on websites and someone may need to step in.
 - [home-screen](references/home-screen.md): The first page of the day: what happened, what needs you, and room to ask for more. **When:** It is the landing page of an app where agents work for someone.
 - [create-agent-screen](references/create-agent-screen.md): Bringing an agent to life: it watches you while you decide who it is. **When:** Someone creates or personalizes an agent.
+- [memory-screen](references/memory-screen.md): Inspect the passage an agent retrieved and control which documents it can use next. **When:** An agent answers questions from a private collection.
 
 ## Pages
 

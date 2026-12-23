@@ -1308,6 +1308,30 @@
       ]
     },
     {
+      "name": "memory-screen",
+      "type": "registry:block",
+      "title": "Memory Screen",
+      "description": "Inspect the passage an agent retrieved and control which documents it can use next.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-icon",
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/smooth-height",
+        "marcosotomac/boraui/source-import",
+        "marcosotomac/boraui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/memory-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/memory-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "assistant-page",
       "type": "registry:block",
       "title": "Assistant Page",

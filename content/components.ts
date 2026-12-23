@@ -522,6 +522,14 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   next={(agent) => <a href="/chat">Say hello to {agent.name}</a>}
 />`,
     ["If onCreate rejects, everything typed stays."]),
+  doc("screens", "memory-screen", "Memory Screen", "Inspect the passage an agent retrieved and control which documents it can use next.", "An agent answers questions from a private collection.", "You only need to cite the answer. Use Sources.",
+    `<MemoryScreen
+  agent={agent.name}
+  sources={sources}
+  onAccessChange={setRetrievalAccess}
+  onImport={indexDocuments}
+/>`,
+    ["Each source carries id, name, enabled and an optional lastMatch with question and passage.", "Enforce permissions on the server. Only include excerpts this viewer may read.", "Key the screen by agent id when switching agents."]),
   // Pages
   doc("pages", "assistant-page", "Assistant Page", "Choose a specialist, switch models and start with a prompt or a connected app.", "Your product starts with an open question.", "Use Assistant Home if people also need project navigation.",
     `<AssistantPage
