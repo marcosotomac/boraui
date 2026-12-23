@@ -29,6 +29,7 @@ Read the reference of an item before using it.
 - [agent-presence](references/agent-presence.md): Who is working right now, with whoever needs you first. **When:** The header or sidebar of an app where agents work in the background.
 - [handoff-card](references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it. **When:** Work moves between agents, or from an agent to a person.
 - [autonomy-dial](references/autonomy-dial.md): How far an agent may go alone, with the consequences in view. **When:** Someone decides how much an agent can do without asking.
+- [run-replay](references/run-replay.md): A finished run you can play again, moment by moment. **When:** Understanding how an agent got to a result, or where it went wrong.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 
 ## App

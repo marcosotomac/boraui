@@ -399,6 +399,26 @@
       ]
     },
     {
+      "name": "run-replay",
+      "type": "registry:component",
+      "title": "Run Replay",
+      "description": "A finished run you can play again, moment by moment.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/status-icon"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/run-replay.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/run-replay.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:component",
       "title": "Status Icon",

@@ -189,6 +189,16 @@ export const components: ComponentDoc[] = [
   onChange={setLevel}
 />`,
     ["The dial is only the interface. Enforce the limits on the server."]),
+  doc("agents", "run-replay", "Run Replay", "A finished run you can play again, moment by moment.", "Understanding how an agent got to a result, or where it went wrong.", "The question is where the time went. Use Trace Waterfall.",
+    `<RunReplay
+  durationMs={18_400}
+  events={[
+    { id: "1", at: 0, agent: "Lead", title: "Planned the work" },
+    { id: "2", at: 5400, agent: "Researcher", title: "Couldn’t open the page", status: "error" },
+  ]}
+  onEvent={(event) => showStateAt(event.id)}
+/>`,
+    ["On the timeline, arrow keys jump from event to event."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
     `<StatusIcon status="running" />`,
     ["Pass label={null} when the text beside it already says the state."]),

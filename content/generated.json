@@ -758,6 +758,32 @@
         "note": ""
       }
     ],
+    "run-replay": [
+      {
+        "name": "events",
+        "optional": false,
+        "type": "ReplayEvent[]",
+        "note": "In order of time."
+      },
+      {
+        "name": "durationMs",
+        "optional": false,
+        "type": "number",
+        "note": "Length of the run in milliseconds."
+      },
+      {
+        "name": "onEvent",
+        "optional": true,
+        "type": "(event: ReplayEvent) => void",
+        "note": "Called when the replay reaches another event, to move the rest of the screen with it."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "status-icon": [
       {
         "name": "status",
@@ -878,6 +904,7 @@
     "agent-presence": "import { AgentPresence } from \"@/components/boraui/agent-presence\";",
     "handoff-card": "import { HandoffCard } from \"@/components/boraui/handoff-card\";",
     "autonomy-dial": "import { AutonomyDial } from \"@/components/boraui/autonomy-dial\";",
+    "run-replay": "import { RunReplay } from \"@/components/boraui/run-replay\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

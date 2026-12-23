@@ -32,6 +32,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Agent Presence](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-presence.md): Who is working right now, with whoever needs you first.
 - [Handoff Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/handoff-card.md): One agent gives its work to another, and you see exactly what goes with it.
 - [Autonomy Dial](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/autonomy-dial.md): How far an agent may go alone, with the consequences in view.
+- [Run Replay](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/run-replay.md): A finished run you can play again, moment by moment.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 
 ## App
