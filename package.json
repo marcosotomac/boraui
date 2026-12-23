@@ -1,0 +1,35 @@
+{
+  "name": "boraui",
+  "version": "0.1.0",
+  "description": "React components for AI agents.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build:site": "next build",
+    "start": "next start",
+    "generate": "node scripts/generate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "node scripts/check-browser.ts",
+    "test:flows": "node scripts/check-flows.ts",
+    "registry:validate": "shadcn registry validate"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
