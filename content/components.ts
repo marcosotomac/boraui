@@ -646,6 +646,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationApproval />`),
   doc("illustrations", "illustration-handoff", "Handoff Scene", "One agent passes its work to the next, and the last one finishes it.", "Explaining how agents work together.", "Showing a real run. Use Agent Tree.",
     `<IllustrationHandoff />`),
+  doc("illustrations", "illustration-search", "Search Scene", "A lens passes over documents and the right passage lights up.", "Explaining search or answers with sources.", "Showing real results.",
+    `<IllustrationSearch />`),
   doc("illustrations", "illustration", "Illustration", "The canvas the scenes share, to draw your own in the same style.", "You need a scene that isn't here.", "An icon is enough.",
     `<Illustration>
   <rect className="card" x="80" y="40" width="160" height="120" rx="20" />

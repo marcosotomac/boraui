@@ -124,4 +124,5 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Memory Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-memory.md): Passages from separate documents wind into a single memory.
 - [Approval Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-approval.md): A request arrives, someone presses the button, the check draws itself.
 - [Handoff Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-handoff.md): One agent passes its work to the next, and the last one finishes it.
+- [Search Scene](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-search.md): A lens passes over documents and the right passage lights up.
 - [Illustration](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration.md): The canvas the scenes share, to draw your own in the same style.

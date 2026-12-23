@@ -1833,6 +1833,25 @@
       ]
     },
     {
+      "name": "illustration-search",
+      "type": "registry:component",
+      "title": "Search Scene",
+      "description": "A lens passes over documents and the right passage lights up.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-search.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-search.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",
