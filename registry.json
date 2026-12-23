@@ -1755,6 +1755,25 @@
           "target": "components/boraui/illustration-windmill.tsx"
         }
       ]
+    },
+    {
+      "name": "illustration-jar",
+      "type": "registry:component",
+      "title": "Memory Jar",
+      "description": "What an agent remembers, kept as lights in a jar. Point at one to read it.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-jar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-jar.tsx"
+        }
+      ]
     }
   ]
 }

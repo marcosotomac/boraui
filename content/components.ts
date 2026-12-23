@@ -637,4 +637,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<IllustrationKites apps={["gmail", "slack", "notion"]} />`),
   doc("illustrations", "illustration-windmill", "Windmill", "A mill whose sails are the models you can choose.", "Saying that a product works with many models.", "People have to choose one. Use Model Picker.",
     `<IllustrationWindmill brands={["claude", "openai", "gemini", "deepseek", "kimi"]} />`),
+  doc("illustrations", "illustration-jar", "Memory Jar", "What an agent remembers, kept as lights in a jar. Point at one to read it.", "Explaining memory, or greeting someone who comes back.", "People need to edit what is remembered. Use Memory Screen.",
+    `<IllustrationJar memories={["Ana likes short emails", "Lamps ship on Tuesdays"]} />`),
 ];

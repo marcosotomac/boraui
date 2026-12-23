@@ -2931,6 +2931,20 @@
         "type": "string | null",
         "note": "Describes the picture. Pass null when the text beside it already does."
       }
+    ],
+    "illustration-jar": [
+      {
+        "name": "memories",
+        "optional": true,
+        "type": "string[]",
+        "note": "Three to six things the agent remembers, in a few words."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the group of lights."
+      }
     ]
   },
   "imports": {
@@ -3025,6 +3039,7 @@
     "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";",
     "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";",
     "illustration-kites": "import { IllustrationKites } from \"@/components/boraui/illustration-kites\";",
-    "illustration-windmill": "import { IllustrationWindmill } from \"@/components/boraui/illustration-windmill\";"
+    "illustration-windmill": "import { IllustrationWindmill } from \"@/components/boraui/illustration-windmill\";",
+    "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";"
   }
 }

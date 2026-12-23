@@ -120,3 +120,4 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Connection Garden](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-garden.md): Each app grows on its own stem. Select a flower to send a signal to the others.
 - [Kites](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-kites.md): An agent flying the apps it holds as kites, at the end of the day.
 - [Windmill](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-windmill.md): A mill whose sails are the models you can choose.
+- [Memory Jar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/illustration-jar.md): What an agent remembers, kept as lights in a jar. Point at one to read it.

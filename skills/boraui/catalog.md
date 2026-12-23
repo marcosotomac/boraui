@@ -117,3 +117,4 @@ Read the reference of an item before using it.
 - [illustration-garden](references/illustration-garden.md): Each app grows on its own stem. Select a flower to send a signal to the others. **When:** Introduce a handful of connections.
 - [illustration-kites](references/illustration-kites.md): An agent flying the apps it holds as kites, at the end of the day. **When:** Introducing integrations, or an empty list of apps.
 - [illustration-windmill](references/illustration-windmill.md): A mill whose sails are the models you can choose. **When:** Saying that a product works with many models.
+- [illustration-jar](references/illustration-jar.md): What an agent remembers, kept as lights in a jar. Point at one to read it. **When:** Explaining memory, or greeting someone who comes back.
