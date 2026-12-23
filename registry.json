@@ -874,6 +874,31 @@
       ]
     },
     {
+      "name": "agent-run",
+      "type": "registry:block",
+      "title": "Agent Run",
+      "description": "One run in full: plan, agents, timeline and context.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-tree",
+        "marcosotomac/boraui/badge",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/context-meter",
+        "marcosotomac/boraui/status-icon",
+        "marcosotomac/boraui/task-plan",
+        "marcosotomac/boraui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-run.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-run.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

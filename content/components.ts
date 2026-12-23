@@ -359,6 +359,17 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   renderText={(text) => <Markdown>{text}</Markdown>}
 />`,
     ["It holds no messages and calls no API: map your data to messages and parts.", "Give the parent a height."]),
+  doc("blocks", "agent-run", "Agent Run", "One run in full: plan, agents, timeline and context.", "People follow or debug the work of several agents.", "They only need the result. Show the result.",
+    `<AgentRun
+  title="Launch the pricing page"
+  status="running"
+  tasks={tasks}
+  agents={agents}
+  spans={spans}
+  context={{ limit: 200_000, parts }}
+  onStop={stop}
+/>`,
+    ["Use the same id for an agent and its span to select them together."]),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

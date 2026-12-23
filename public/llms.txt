@@ -64,6 +64,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Voice Session](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/voice-session.md): A voice agent that shows when it can hear you and lets you interrupt an answer.
 - [Source Import](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-import.md): Review the files an agent will be able to use before adding them to memory.
 - [Agent Chat](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu.
+- [Agent Run](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-run.md): One run in full: plan, agents, timeline and context.
 
 ## Screens
 

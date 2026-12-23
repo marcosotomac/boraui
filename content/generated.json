@@ -1626,6 +1626,62 @@
         "note": "Shown before the first message."
       }
     ],
+    "agent-run": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What the run was asked to do."
+      },
+      {
+        "name": "status",
+        "optional": false,
+        "type": "Status",
+        "note": ""
+      },
+      {
+        "name": "details",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Short facts under the title: who started it, when, total cost."
+      },
+      {
+        "name": "tasks",
+        "optional": false,
+        "type": "TaskPlanProps[\"tasks\"]",
+        "note": ""
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "AgentNode[]",
+        "note": ""
+      },
+      {
+        "name": "spans",
+        "optional": false,
+        "type": "TraceSpan[]",
+        "note": "Span ids that match an agent id are selected together with it."
+      },
+      {
+        "name": "context",
+        "optional": true,
+        "type": "{ parts: { label: string; tokens: number }[]; limit: number }",
+        "note": ""
+      },
+      {
+        "name": "onStop",
+        "optional": true,
+        "type": "() => void",
+        "note": "Shown while the run is active."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "() => void",
+        "note": "Shown when the run failed."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1766,6 +1822,7 @@
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",
     "agent-chat": "import { AgentChat } from \"@/components/boraui/agent-chat\";",
+    "agent-run": "import { AgentRun } from \"@/components/boraui/agent-run\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",

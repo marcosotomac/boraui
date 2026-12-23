@@ -61,6 +61,7 @@ Read the reference of an item before using it.
 - [voice-session](references/voice-session.md): A voice agent that shows when it can hear you and lets you interrupt an answer. **When:** You already have audio events and a transcript.
 - [source-import](references/source-import.md): Review the files an agent will be able to use before adding them to memory. **When:** People need to check a batch before indexing it.
 - [agent-chat](references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu. **When:** Adding an assistant to a product.
+- [agent-run](references/agent-run.md): One run in full: plan, agents, timeline and context. **When:** People follow or debug the work of several agents.
 
 ## Screens
 
