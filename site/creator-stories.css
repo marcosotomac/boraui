@@ -1,0 +1,125 @@
+.story > figure[data-full] { min-height: 0; padding: 0; background: none; }
+.story > figure[data-full] > .tale { height: 440px; border-radius: 48px 14px 48px 14px; }
+.story > figure > button { position: absolute; right: 12px; bottom: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 13px 5px 13px 5px; background: none; color: var(--text); cursor: pointer; }
+.story > figure > button:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
+.story > figure > button svg { width: 16px; fill: currentColor; }
+.story .tale p { color: var(--text); }
+.story[data-paused] .tale * { animation-play-state: paused !important; }
+.tale { --glide: cubic-bezier(0.22, 1, 0.36, 1); }
+
+.tale-query { --tint: #dae3ec; --hue: #1f4f82; --deep: #1f4f82; }
+.tale-query__ask { width: max-content; max-width: calc(100% - 32px); margin: 18px 18px 0 auto; padding: 11px 17px; border-radius: 22px 22px 7px 22px; background: var(--hue); font-size: 15px; font-weight: 500; }
+.story .tale-query .tale-query__ask { color: #fff; }
+.tale-query__say { display: flex; align-items: center; gap: 11px; width: fit-content; max-width: min(410px, 100% - 36px); min-height: 60px; margin: 8px 18px 0; padding: 9px 17px; border-radius: 22px 22px 22px 7px; background: var(--card); font-size: 15px; font-weight: 500; line-height: 1.35; }
+.tale-query__say > svg { flex: none; }
+.tale-query[data-at="1"] .tale-query__say { font: 12px/1.500 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.tale-query > svg { position: absolute; bottom: 58px; left: 0; width: 100%; overflow: visible; }
+.tale-query .demo-choices { position: absolute; inset: auto 60px 12px; }
+.q-sale, .q-other { fill: #8ea6bf; transition: transform 1100ms var(--glide), opacity 700ms, fill 500ms; }
+.dark .q-sale, .dark .q-other { fill: #566f8a; }
+[data-at="1"] .q-sale, [data-at="2"] .q-sale { fill: #1f5fb4; }
+.dark [data-at="1"] .q-sale, .dark [data-at="2"] .q-sale { fill: #a9cdf6; }
+[data-at="1"] .q-other { opacity: 0.35; }
+[data-at="2"] .q-other { opacity: 0; }
+[data-at="2"] .q-sale[data-best] { fill: #dd8a1f; }
+.q-scan { fill: none; stroke: #dd8a1f; stroke-linecap: round; stroke-width: 4; animation: tale-scan 1500ms cubic-bezier(0.45, 0, 0.4, 1) both; }
+.q-station { opacity: 0; transition: opacity 600ms; }
+[data-at="2"] .q-station { opacity: 1; }
+.q-roof { fill: #fff; } .q-post { fill: none; stroke: #fff; stroke-width: 5; } .q-pump { fill: #35506e; } .q-hose { fill: none; stroke: #35506e; stroke-linecap: round; stroke-width: 2.500; }
+.q-station[data-best] .q-roof { fill: #dd8a1f; }
+.q-ground { fill: none; stroke: #9fb3c8; stroke-linecap: round; stroke-width: 3; opacity: 0; transition: opacity 600ms; }
+[data-at="2"] .q-ground { opacity: 1; }
+.dark .q-pump { fill: #7f9ab8; } .dark .q-hose { stroke: #7f9ab8; } .dark .q-ground { stroke: #4a6480; }
+.q-before { fill: none; stroke: var(--text); stroke-dasharray: 5 5; stroke-linecap: round; stroke-width: 2.500; opacity: 0; }
+[data-at="2"] .q-before { opacity: 1; transition: opacity 500ms 1500ms; }
+
+.tale-doors { --tint: #e5e3dd; --hue: #26394f; --deep: #3b4148; }
+.story > figure[data-full] > .tale-doors { height: 548px; }
+.tale-doors__ask { position: absolute; top: 18px; left: 18px; display: flex; align-items: center; gap: 9px; max-width: calc(100% - 36px); padding: 9px 16px 9px 11px; border-radius: 20px 20px 20px 6px; background: var(--card); font-size: 15px; animation: tale-pop 600ms 150ms var(--glide) both; }
+.tale-doors__ask > svg { flex: none; }
+.tale-doors__ask b { font-weight: 500; }
+.tale-doors__lead { position: absolute; top: 74px; left: 50%; display: flex; align-items: center; translate: -33px 0; }
+.tale-doors__lead > span { position: relative; display: block; width: 66px; height: 66px; }
+.tale-doors__lead > span > svg { transform: rotate(calc((1 - var(--at)) * 9deg)); transform-origin: 50% 100%; transition: transform 700ms 500ms cubic-bezier(0.3, 1.500, 0.5, 1); }
+.tale-doors__lead > p { margin-left: 14px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tale-doors__lead small { color: var(--text); animation: tale-pop 600ms 900ms var(--glide) both; }
+.tale-doors__wires { position: absolute; top: 142px; left: 0; width: 100%; height: 56px; fill: none; stroke: color-mix(in srgb, var(--hue) 30%, transparent); stroke-linecap: round; stroke-width: 2.500; }
+.dark .tale-doors__wires { stroke: rgb(255 255 255 / 0.26); }
+.tale-doors__run { stroke: #1f5fb4; stroke-width: 6; stroke-dasharray: 0.26 2; stroke-dashoffset: 0.27; animation: demo-run 900ms 1000ms cubic-bezier(0.45, 0, 0.3, 1) both; }
+.dark .tale-doors__run { stroke: #ffd985; }
+.tale-doors__reply { position: absolute; bottom: 62px; left: calc(20.33% + var(--at) * 29.67%); display: flex; align-items: center; gap: 10px; width: max-content; padding: 9px 11px 9px 16px; border-radius: 6px 20px 20px 20px; background: var(--hue); font-size: 15px; font-weight: 500; translate: calc(-24px - var(--at) * 34%) 0; animation: tale-pop 600ms 2700ms var(--glide) both; }
+.story .tale-doors .tale-doors__reply { color: #fff; }
+.tale-doors__reply span { padding: 1px 8px; border-radius: 9px; background: rgb(255 255 255 / 0.2); font-size: 12px; white-space: nowrap; }
+.tale-doors__wall { position: absolute; inset: 200px 0 114px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; padding: 0 7cqw; border-bottom: 5px solid #a9a497; }
+.dark .tale-doors__wall { border-color: #5b6068; }
+.tale-doors__wall > button { position: relative; display: grid; align-content: end; justify-items: center; min-width: 0; padding: 0; border: 0; background: none; }
+.tale-doors__wall > button:focus-visible { border-radius: 16px; }
+.tale-doors__sign { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 9px; border-radius: 19px 7px 19px 7px; background: #fff; box-shadow: 0 12px 20px -14px rgb(30 35 45 / 0.7); transition: border-radius 500ms var(--glide), transform 600ms var(--glide); }
+button[aria-pressed="true"] > .tale-doors__sign { border-radius: 25px; transform: translateY(-3px); }
+.tale-doors__awning { z-index: 1; width: 100%; height: 34px; }
+.tale-doors__awning path { fill: #2c4f78; } .tale-doors__awning path:nth-child(2), .tale-doors__awning path:nth-child(4) { fill: #f6f4ee; }
+.tale-doors__wall > button:nth-child(2) .tale-doors__awning path:nth-child(odd) { fill: #7a4b2a; }
+.tale-doors__wall > button:nth-child(3) .tale-doors__awning path:nth-child(odd) { fill: #2f5d50; }
+.tale-doors__way { position: relative; display: grid; place-items: end center; width: 76%; height: 126px; margin-top: -12px; border: 5px solid #f6f4ee; border-bottom: 0; border-radius: 10px 10px 0 0; background: linear-gradient(#ffd98e, #ffeec7); perspective: 480px; }
+.dark .tale-doors__way { border-color: #c9c6bd; }
+.tale-doors__way > :first-child { transform: translateY(-4px) scale(0.8); transition: transform 700ms var(--glide); }
+.tale-doors__way > i { position: absolute; inset: 0; border-radius: 5px 5px 0 0; background: #2c4f78; transform-origin: 0 50%; transition: transform 900ms cubic-bezier(0.5, 0, 0.15, 1); }
+.tale-doors__wall > button:nth-child(2) i { background: #7a4b2a; } .tale-doors__wall > button:nth-child(3) i { background: #2f5d50; }
+.tale-doors__way > i::before { content: ""; position: absolute; inset: 12px 16px 52%; border-radius: 12px 4px 12px 4px; background: rgb(255 255 255 / 0.24); }
+.tale-doors__way > i::after { content: ""; position: absolute; top: 56%; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ffd98e; }
+.tale-doors__wall > button:hover i { transform: rotateY(-16deg); }
+button[aria-pressed="true"] > .tale-doors__way > i, .tale-doors__wall > button[aria-pressed="true"]:hover i { transform: rotateY(-104deg); transition-delay: 1700ms; }
+button[aria-pressed="true"] > .tale-doors__way > :first-child { transform: none; transition-delay: 2100ms; }
+.tale-doors__book { position: absolute; inset: auto 60px 16px 18px; display: flex; align-items: center; gap: 14px; height: 32px; }
+.tale-doors__book > span { display: grid; place-items: center; height: 32px; padding: 0 9px; border-radius: 12px 4px 12px 4px; background: #fff; }
+.tale-doors__book ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tale-doors__book li { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 8px; border-radius: 12px 4px 12px 4px; background: var(--card); font-size: 13px; font-weight: 500; opacity: 0; transform: translateY(-46px) scale(0.8); transition: opacity 300ms, transform 800ms var(--glide); }
+.tale-doors__book li[data-in] { opacity: 1; transform: none; }
+.tale-doors__book li[data-new] { transition-delay: 3700ms; }
+
+.tale-papers { --tint: #dbe2ea; --hue: #24507f; --deep: #24507f; }
+.tale-papers__answer { margin: 18px; padding: 16px 20px; border-radius: 26px 8px 26px 8px; background: var(--card); font-size: 17px; line-height: 1.75; letter-spacing: -0.01em; }
+.tale-papers__answer button { padding: 2px 7px; border: 0; border-radius: 9px 3px 9px 3px; background: color-mix(in srgb, var(--hue) 13%, var(--card)); letter-spacing: inherit; transition: background-color 400ms, color 400ms; }
+.tale-papers__answer button[aria-pressed="true"] { background: var(--hue); color: #fff; }
+.tale-papers__thread { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; fill: none; stroke: var(--hue); stroke-linecap: round; stroke-width: 2.500; pointer-events: none; }
+.dark .tale-papers__thread { stroke: #a9c6e6; }
+.tale-papers__thread path { stroke-dasharray: 1; animation: demo-draw 800ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.story > figure[data-full] > .tale-papers { height: 506px; }
+.tale-papers__places { position: absolute; inset: auto 18px 48px; display: grid; grid-template-columns: 1.900fr 1fr; gap: 10px; }
+.tale-papers section { min-width: 0; padding: 14px 12px 16px; border-radius: 30px 10px 30px 10px; background: color-mix(in srgb, var(--card) 38%, transparent); transition: background-color 600ms; }
+.tale-papers section[data-on] { background: color-mix(in srgb, var(--card) 78%, transparent); }
+.tale-papers h4 { display: flex; align-items: center; gap: 9px; height: 28px; margin: 0 0 14px 8px; font-size: 15px; font-weight: 500; }
+.tale-papers ul { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 8px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.tale-papers li > svg { display: block; width: 100%; height: 146px; margin-bottom: 8px; overflow: visible; transform: translateY(6px) scale(0.9); transition: transform 800ms var(--glide); }
+.tale-papers li[data-on] > svg { transform: none; }
+.tale-papers li b { font-weight: 500; }
+.t-paper, .t-scan { fill: #fff; filter: drop-shadow(0 12px 12px rgb(30 45 65 / 0.2)); } .t-scan { fill: #f1ead9; } .t-fold { fill: #c3d0de; }
+.t-lines { fill: none; stroke: #c6cfd9; stroke-linecap: round; stroke-width: 4; } .t-sign { fill: none; stroke: #2a4fa0; stroke-linecap: round; stroke-width: 2.500; }
+.tale-papers text { fill: #1b2a3a; font-size: 13px; font-weight: 500; }
+.t-mark { fill: none; stroke: #ffd35c; stroke-linecap: round; stroke-width: 18; stroke-dasharray: 1.100; stroke-dashoffset: 1.100; opacity: 0; }
+[data-on] .t-mark { opacity: 0.85; stroke-dashoffset: 0; transition: stroke-dashoffset 700ms 650ms cubic-bezier(0.4, 0, 0.2, 1), opacity 1ms 650ms; }
+.t-rack { fill: none; stroke: #5b7088; stroke-linecap: round; stroke-width: 4; }
+.t-box { fill: #aebdcc; transition: fill 300ms; } [data-on] .t-box { fill: #dd8a1f; } .dark .t-box { fill: #566b82; } .dark [data-on] .t-box { fill: #dd8a1f; }
+.t-beam { fill: none; stroke: #1f5fb4; stroke-linecap: round; stroke-width: 4; opacity: 0; }
+[data-on] .t-beam { animation: tale-beam 1500ms 500ms cubic-bezier(0.45, 0, 0.4, 1) 2 alternate both; }
+
+@container (max-width: 440px) {
+  .tale-query__say { font-size: 14px; }
+  .tale-query .demo-choices { inset-inline: 12px 52px; }
+  .tale-query .demo-choices button { padding: 0 10px; }
+  .tale-doors__ask, .tale-doors__reply { font-size: 14px; }
+  .tale-doors__reply { left: 12px; translate: calc(var(--at) * 5cqw) 0; }
+  .tale-doors__lead > p { margin-left: 9px; width: 116px; font-size: 13px; line-height: 1.2; white-space: normal; }
+  .tale-doors__book { right: 8px; left: 12px; gap: 8px; }
+  .tale-papers__answer { margin: 12px; padding: 12px 15px; font-size: 15px; }
+  .tale-papers__places { inset: auto 10px 48px; gap: 6px; }
+  .tale-papers section { padding: 12px 6px 14px; }
+  .tale-papers li > svg { height: 118px; }
+  .tale-papers li b { font-size: 13px; }
+}
+@keyframes tale-scan { from { opacity: 0; transform: translateX(10px); } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateX(530px); } }
+@keyframes tale-pop { from { opacity: 0; transform: translateY(14px) scale(0.9); } }
+@keyframes tale-beam { from { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateY(142px); } }
+@media (prefers-reduced-motion: reduce) { .tale *, .tale *::before, .tale *::after { animation: none !important; transition: none !important; } .q-scan { display: none; } }
+.tale-papers__thread circle { fill: var(--hue); stroke: none; animation: tale-pop 400ms 650ms both; }
+.dark .tale-papers__thread circle { fill: #a9c6e6; }

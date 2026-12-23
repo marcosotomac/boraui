@@ -559,19 +559,13 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("menuitem", { name: "It’s for Ana" }).click();
     await page.getByRole("listitem", { name: "Ana" }).getByText("The new password fails").waitFor();
   },
-  async "creator: grab the kite, walk the year and copy the address"(page) {
+  async "creator: try the work, walk the year and copy the address"(page) {
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(`${base}/creator`);
-    const kite = button(page, /on a kite/);
-    await page.waitForTimeout(700);
-    const before = (await kite.boundingBox())!;
-    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(before.x - 160, before.y + 40, { steps: 12 });
-    await page.waitForTimeout(400);
-    const held = (await kite.boundingBox())!;
-    assert.ok(held.x < before.x - 120, "the kite follows the hand");
-    await page.mouse.up();
+    await button(page, "Instagram sales").click();
+    await page.getByText("Of course. Is Thursday at 4 good?").waitFor();
+    await button(page, "42 pallets").click();
+    assert.equal(await page.getByRole("region", { name: "SAP" }).getAttribute("data-on"), "true", "the answer points at SAP");
     const year = page.getByRole("slider", { name: /Contributions/ });
     await year.focus();
     await page.keyboard.press("ArrowLeft");

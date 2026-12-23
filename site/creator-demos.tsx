@@ -1,43 +1,17 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useState, type ReactNode } from "react";
 import { projects } from "../content/creator";
 import { AiLogo, type AiBrand } from "../registry/boraui/ai-logo";
 import { AppLogo, type AppName } from "../registry/boraui/app-logo";
 import { TechLogo } from "../registry/boraui/tech-logo";
+import { Choices, Playing, PlayIcon, useBeat, usePlaying, vars } from "./creator-beat";
 import { Marks } from "./creator-work";
 import "./creator-demos.css";
 
-/** What each project does, in miniature. They play alone while you see them, and stop when you take over. */
-const Playing = createContext(true);
-const vars = (values: Record<string, string | number>) => values as CSSProperties;
-
-function useBeat(beats: number, ms: number, rest: number): [number, (beat: number) => void, RefObject<HTMLDivElement | null>] {
-  const playing = useContext(Playing);
-  const ref = useRef<HTMLDivElement>(null);
-  const [beat, setBeat] = useState(0);
-  const [seen, setSeen] = useState(false);
-  const [taken, setTaken] = useState(false);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setBeat(rest);
-    const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.45 });
-    watch.observe(ref.current!);
-    return () => watch.disconnect();
-  }, [rest]);
-  useEffect(() => {
-    if (!playing || !seen || taken) return;
-    const timer = setInterval(() => setBeat((now) => (now + 1) % beats), ms);
-    return () => clearInterval(timer);
-  }, [playing, seen, taken, beats, ms]);
-  return [beat, (next) => { setTaken(true); setBeat(next); }, ref];
-}
-
+/** What each project does, in miniature. */
 function Slide({ label, value, max = 100, text, onChange }: { label: string; value: number; max?: number; text: string; onChange: (value: number) => void }) {
   return <span className="demo-slide" style={vars({ "--at": value / max })}><i /><input type="range" min={0} max={max} value={value} aria-label={label} aria-valuetext={text} onChange={(event) => onChange(Number(event.target.value))} /></span>;
-}
-
-function Choices({ label, names, at, onPick }: { label: string; names: ReactNode[]; at: number; onPick: (at: number) => void }) {
-  return <div className="demo-choices" role="group" aria-label={label}>{names.map((name, i) => <button key={i} type="button" aria-pressed={i === at} onClick={() => onPick(i)}>{name}</button>)}</div>;
 }
 
 const notes = [["gotcha", "Stripe sends the same event twice"], ["rule", "Look for the event ID first"], ["rule", "Money is always in cents"], ["decision", "Taxes are added last"], ["decision", "Dates are stored in UTC"], ["pattern", "Format them in the browser"]];
@@ -83,11 +57,11 @@ function Mixer() {
   );
 }
 
-const shelf = ["#f2b84b", "#e98a6d", "#7fb5a0", "#8da2dd", "#d58fb4", "#a6b765"];
+const shelf = ["#f2b84b", "#a8643a", "#5c8f7c", "#5f82ad", "#6f7f90", "#a6b765"];
 const Page = () => (
   <div className="demo-page">
-    <div className="demo-page__hero"><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice"><circle cx="72" cy="20" r="9" fill="#fff2c4" /><path d="M0 44c18-16 30-12 46-2s34 0 54-12v30H0Z" fill="#7566c4" /><path d="M0 54c24-10 46-4 62-2s26-4 38-8v16H0Z" fill="#54469f" /></svg><b>Good light</b></div>
-    <div className="demo-page__shelf">{shelf.map((color) => <span key={color}><svg viewBox="0 0 40 40"><path d="M13 9h14l6 14H7Z" fill={color} /><path d="M20 23v9M14 33h12" stroke="#3a3558" strokeWidth="2" strokeLinecap="round" /></svg><i /></span>)}</div>
+    <div className="demo-page__hero"><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice"><circle cx="72" cy="20" r="9" fill="#fff2c4" /><path d="M0 44c18-16 30-12 46-2s34 0 54-12v30H0Z" fill="#4d6985" /><path d="M0 54c24-10 46-4 62-2s26-4 38-8v16H0Z" fill="#2d4660" /></svg><b>Good light</b></div>
+    <div className="demo-page__shelf">{shelf.map((color) => <span key={color}><svg viewBox="0 0 40 40"><path d="M13 9h14l6 14H7Z" fill={color} /><path d="M20 23v9M14 33h12" stroke="#26323f" strokeWidth="2" strokeLinecap="round" /></svg><i /></span>)}</div>
     <div className="demo-page__foot"><i /><i /></div>
   </div>
 );
@@ -177,11 +151,10 @@ function Voices() {
 const demos: Record<(typeof projects)[number]["id"], () => ReactNode> = { memory: Memory, mixer: Mixer, phones: Phones, cube: Cube, crew: Crew, voices: Voices };
 
 export function Demos() {
-  const [playing, setPlaying] = useState(true);
-  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); }, []);
+  const [playing, toggle] = usePlaying();
   return (
     <Playing value={playing}>
-      <header className="maker-demos__head"><div><h2 id="open-title">Open source</h2><p>Tools I needed for my own work, free to use. Try them here.</p></div><button type="button" onClick={() => setPlaying(!playing)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={playing ? "M4.500 3h2.500v10H4.500ZM9 3h2.500v10H9Z" : "M5 3v10l8-5Z"} /></svg>{playing ? "Pause" : "Play"}</button></header>
+      <header className="maker-demos__head"><div><h2 id="open-title">Open source</h2><p>Tools I needed for my own work, free to use. Try them here.</p></div><button type="button" onClick={toggle}><PlayIcon playing={playing} />{playing ? "Pause" : "Play"}</button></header>
       <ul className="maker-projects" data-paused={!playing || undefined}>
         {projects.map((project) => { const Demo = demos[project.id]; return <li key={project.id}><Demo /><a href={project.href}><span><b>{project.name}</b><Marks names={project.made} /></span><p>{project.text}</p></a></li>; })}
       </ul>
