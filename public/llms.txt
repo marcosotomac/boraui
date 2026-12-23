@@ -1,0 +1,38 @@
+# BoraUI
+
+> Open-source React components for AI agents and the apps around them. One .tsx file each, styles included, no runtime dependencies besides React 19.
+
+Install: `npx shadcn@latest add marcosotomac/boraui/<name>`. Files land in components/boraui.
+Agent skill: `npx skills add marcosotomac/boraui`
+
+## Chat
+
+
+
+## Agents
+
+
+
+## App
+
+
+
+## Blocks
+
+
+
+## Screens
+
+
+
+## Pages
+
+
+
+## Motion
+
+
+
+## Illustrations
+
+
