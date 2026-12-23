@@ -521,6 +521,44 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("radio", { name: "Everyone" }).check({ force: true });
     await page.getByText("notes.txt").waitFor();
   },
+  async "hatch-screen: an assistant is born, named and answers"(page) {
+    await page.goto(`${base}/screens/hatch-screen`);
+    const next = button(page, "Continue");
+    assert.ok(await next.isDisabled(), "nothing to learn from yet");
+    await page.getByLabel("Address of a site").fill("broken.com");
+    await page.keyboard.press("Enter");
+    await page.getByText(/broken\.com didn’t open/).waitFor();
+    await page.getByLabel("Address of a site").fill("acme.com");
+    await page.keyboard.press("Enter");
+    await page.getByText(/^\d+ pages$/).waitFor();
+    await next.click();
+    await page.getByRole("heading", { name: "How should it speak?" }).waitFor();
+    assert.match(String(await focused(page)), /How should it speak/, "the keyboard follows the step");
+    await page.getByText("Short and clear").click();
+    await next.click();
+    await page.getByLabel("Name", { exact: true }).fill("Nube");
+    await next.click();
+    await page.getByText(/I’m Nube/).first().waitFor();
+    await page.getByLabel("Your question").fill("Can I return a lamp?");
+    await page.keyboard.press("Enter");
+    await page.getByText(/on your returns page/).first().waitFor();
+    await button(page, "Let it work").click();
+    await page.getByText("Nube is on your site").waitFor();
+  },
+  async "agent-watch: says yes with one key"(page) {
+    await page.goto(`${base}/components/agent-watch`);
+    await button(page, /^Allow/).waitFor({ timeout: 9000 });
+    await page.getByRole("article", { name: /Publisher/ }).focus();
+    await page.keyboard.press("y");
+    await page.getByText("Publishing 3.2").waitFor();
+  },
+  async "agent-router: a letter changes desks"(page) {
+    await page.goto(`${base}/components/agent-router`);
+    await button(page, "Hold the mail").click();
+    await button(page, "Move The new password fails").click();
+    await page.getByRole("menuitem", { name: "It’s for Ana" }).click();
+    await page.getByRole("listitem", { name: "Ana" }).getByText("The new password fails").waitFor();
+  },
 };
 
 let failed = 0;
