@@ -1034,6 +1034,28 @@
       ]
     },
     {
+      "name": "agent-chat-screen",
+      "type": "registry:block",
+      "title": "Agent Chat",
+      "description": "Follow a team conversation while checking the sources and editing a draft beside it.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-chat",
+        "marcosotomac/boraui/agent-presence",
+        "marcosotomac/boraui/app-shell",
+        "marcosotomac/boraui/draft-review"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-chat-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-chat-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",

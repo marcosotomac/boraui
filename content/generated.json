@@ -1886,6 +1886,32 @@
         "note": ""
       }
     ],
+    "agent-chat-screen": [
+      {
+        "name": "shell",
+        "optional": false,
+        "type": "Omit<AppShellProps, \"children\" | \"panel\">",
+        "note": "Use the conversation id for shell.current to isolate unsent drafts."
+      },
+      {
+        "name": "chat",
+        "optional": false,
+        "type": "AgentChatProps",
+        "note": ""
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "PresentAgent[]",
+        "note": ""
+      },
+      {
+        "name": "draft",
+        "optional": true,
+        "type": "DraftReviewProps & { id: string }",
+        "note": "Change id for each new proposed message."
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -2165,6 +2191,7 @@
     "agent-crew": "import { AgentCrew } from \"@/components/boraui/agent-crew\";",
     "change-summary": "import { ChangeSummary } from \"@/components/boraui/change-summary\";",
     "assistant-home": "import { AssistantHome } from \"@/components/boraui/assistant-home\";",
+    "agent-chat-screen": "import { AgentChatScreen } from \"@/components/boraui/agent-chat-screen\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "assistant-page": "import { AssistantPage } from \"@/components/boraui/assistant-page\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",

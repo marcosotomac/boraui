@@ -413,6 +413,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   // Screens
   doc("screens", "assistant-home", "Assistant Home", "A quiet start for a new conversation, with specialists, model selection and recent projects.", "You need a home for several agents.", "Use Assistant Page for a standalone prompt.",
     `<AssistantHome shell={workspace} assistant={assistant} />`),
+  doc("screens", "agent-chat-screen", "Agent Chat", "Follow a team conversation while checking the sources and editing a draft beside it.", "A person works alongside an agent on a specific deliverable.", "Use Chat Screen for a single conversation without a review panel.",
+    `<AgentChatScreen shell={workspace} chat={chat} agents={agents} draft={draft} />`,
+    ["Change shell.current when changing threads. Each proposed reply needs a stable id."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
