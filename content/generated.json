@@ -1170,6 +1170,38 @@
         "note": ""
       }
     ],
+    "menu": [
+      {
+        "name": "trigger",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What the button shows."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name. Needed when the trigger is only an icon."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "MenuItem[]",
+        "note": ""
+      },
+      {
+        "name": "align",
+        "optional": true,
+        "type": "\"start\" | \"end\"",
+        "note": "Edge of the button the menu lines up with."
+      },
+      {
+        "name": "hideArrow",
+        "optional": true,
+        "type": "boolean",
+        "note": "Hides the small arrow of the button."
+      }
+    ],
     "badge": [
       {
         "name": "children",
@@ -1278,6 +1310,7 @@
     "text-field": "import { TextField } from \"@/components/boraui/text-field\";",
     "switch": "import { Switch } from \"@/components/boraui/switch\";",
     "segmented-control": "import { SegmentedControl } from \"@/components/boraui/segmented-control\";",
+    "menu": "import { Menu } from \"@/components/boraui/menu\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",

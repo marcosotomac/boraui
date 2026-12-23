@@ -49,6 +49,7 @@ Agent skill: `npx skills add marcosotomac/boraui`
 - [Text Field](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-field.md): A labeled input whose error unfolds without a jump.
 - [Switch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/switch.md): A setting that is on or off.
 - [Segmented Control](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/segmented-control.md): Two to five options with a pill that slides between them.
+- [Menu](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/menu.md): Actions or a single choice, opened from a button.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 
 ## Blocks

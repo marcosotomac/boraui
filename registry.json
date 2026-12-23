@@ -653,6 +653,22 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:component",
+      "title": "Menu",
+      "description": "Actions or a single choice, opened from a button.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/menu.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",

@@ -269,6 +269,16 @@ export const components: ComponentDoc[] = [
   value={period}
   onChange={setPeriod}
 />`),
+  doc("app", "menu", "Menu", "Actions or a single choice, opened from a button.", "There are several actions on one thing, or a choice like the model.", "There are more than about ten items. Use Command Menu.",
+    `<Menu
+  trigger="Sonnet"
+  label="Model"
+  items={[
+    { label: "Opus", description: "Hard problems", checked: false, onSelect: () => {} },
+    { label: "Sonnet", description: "Everyday work", checked: true, onSelect: () => {} },
+  ]}
+/>`,
+    ["Arrow keys, Home, End and typing a name all work.", "Uses the native popover, so nothing can cover or clip it."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
 
