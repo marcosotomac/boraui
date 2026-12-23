@@ -70,7 +70,7 @@ const shots: Record<string, { size: typeof wide; acts: Act[]; still?: number[] }
   },
   copilot: { size: wide, still: [8, 16.200], acts: [] },
   itbcp: { size: { width: 1600, height: 1080 }, still: [4.900], acts: [] },
-  meditech: { size: { width: 1550, height: 660 }, still: [4.900], acts: [] },
+  meditech: { size: { width: 1552, height: 660 }, still: [4.900], acts: [] },
   bsf: { size: { width: 1710, height: 620 }, still: [4.900], acts: [] },
   logos: { size: square, still: [4], acts: [[2, ({ to }) => to([600, 640], 0.01)], [2.300, ({ to }) => to([560, 380], 0.7)], [3.050, ({ down }) => down()], [3.100, ({ to }) => to([130, 385], 0.4)], [3.520, ({ up }) => up()], [4.800, ({ to }) => to([150, 510], 0.8)], [5.700, ({ down }) => down()], [5.750, ({ to }) => to([600, 505], 0.4)], [6.170, ({ up }) => up()]] },
 };
@@ -141,7 +141,7 @@ async function film(name: string) {
   const skip = Number(process.env.EVERY ?? 1);
   const clip = { x: 0, y: 0, ...size, scale: 1.5 };
   const camera = await context.newCDPSession(page);
-  const ffmpeg = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${60 / skip}`, "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-movflags", "+faststart", `${folder}/${name}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
+  const ffmpeg = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${60 / skip}`, "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709:out_range=tv", "-movflags", "+faststart", `${folder}/${name}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
   const saved = new Promise((done) => ffmpeg.on("close", done));
 
   let place: [number, number] = [size.width + 40, size.height + 40];
