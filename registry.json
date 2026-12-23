@@ -848,6 +848,32 @@
       ]
     },
     {
+      "name": "agent-chat",
+      "type": "registry:block",
+      "title": "Agent Chat",
+      "description": "A complete chat: answers, reasoning, tools, approvals, sources and a model menu.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/approval-card",
+        "marcosotomac/boraui/composer",
+        "marcosotomac/boraui/conversation",
+        "marcosotomac/boraui/menu",
+        "marcosotomac/boraui/message",
+        "marcosotomac/boraui/reasoning",
+        "marcosotomac/boraui/sources",
+        "marcosotomac/boraui/tool-call"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-chat.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-chat.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

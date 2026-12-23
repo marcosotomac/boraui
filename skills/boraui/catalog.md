@@ -60,6 +60,7 @@ Read the reference of an item before using it.
 - [draft-review](references/draft-review.md): Edit a proposed reply, read the evidence and seal the approved draft. **When:** A person checks agent-written messages before delivery.
 - [voice-session](references/voice-session.md): A voice agent that shows when it can hear you and lets you interrupt an answer. **When:** You already have audio events and a transcript.
 - [source-import](references/source-import.md): Review the files an agent will be able to use before adding them to memory. **When:** People need to check a batch before indexing it.
+- [agent-chat](references/agent-chat.md): A complete chat: answers, reasoning, tools, approvals, sources and a model menu. **When:** Adding an assistant to a product.
 
 ## Screens
 

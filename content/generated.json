@@ -1552,6 +1552,80 @@
         "note": ""
       }
     ],
+    "agent-chat": [
+      {
+        "name": "messages",
+        "optional": false,
+        "type": "ChatMessage[]",
+        "note": ""
+      },
+      {
+        "name": "busy",
+        "optional": true,
+        "type": "boolean",
+        "note": "The last answer is still arriving."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(message: { text: string; files: File[] }) => void | Promise<void>",
+        "note": "Resolve when the message is accepted, reject to give the draft back."
+      },
+      {
+        "name": "onStop",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onDecide",
+        "optional": true,
+        "type": "(approvalId: string, approved: boolean) => void | Promise<void>",
+        "note": "Answers an approval. Update the status of its part afterwards."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "(messageId: string) => void",
+        "note": ""
+      },
+      {
+        "name": "renderText",
+        "optional": true,
+        "type": "(text: string) => ReactNode",
+        "note": "Turns text into React. Use your Markdown renderer here. Plain paragraphs by default."
+      },
+      {
+        "name": "models",
+        "optional": true,
+        "type": "{ id: string; name: string; description?: string }[]",
+        "note": ""
+      },
+      {
+        "name": "model",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onModelChange",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "accept",
+        "optional": true,
+        "type": "string",
+        "note": "File types to accept. Leave it out to hide attachments."
+      },
+      {
+        "name": "empty",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Shown before the first message."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1691,6 +1765,7 @@
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",
+    "agent-chat": "import { AgentChat } from \"@/components/boraui/agent-chat\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
     "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
