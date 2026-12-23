@@ -150,10 +150,47 @@ export type ComposerProps = {
   /** Turns on attachments by button, paste and drop. Same syntax as an input: "image/*,.pdf". */
   accept?: string;
   maxFiles?: number;
-  /** Controls on the left of the bar, for example a model menu. */
+  /** More entries for the plus button, after files. */
+  actions?: MenuItem[];
+  /** How far the agent may go alone, from asking always to full freedom. Drawn as one, two or three gusts. */
+  autonomy?: { options: ComposerChoice[]; value: string; onChange: (id: string) => void };
+  /** Who answers. Give each model its real logo. */
+  models?: { options: ComposerChoice[]; value: string; onChange: (id: string) => void };
+  /** Starts your speech to text and returns how to stop it. Call `heard` with each result: partial words show in gray until one is final. */
+  onDictate?: (heard: (text: string, final: boolean) => void) => () => void;
+  /** Where the agent works, under the message. */
+  folders?: { options: ComposerChoice[]; value?: string; onChange: (id: string | undefined) => void; label?: string };
+  /** Logos of the connected apps, under the message. */
+  apps?: { logos: ReactNode[]; label?: string; onClick: () => void };
+  /** Your own controls on the left of the bar. */
   tools?: ReactNode;
   autoFocus?: boolean;
   className?: string;
+};
+
+// from "@/components/boraui/menu"
+export type MenuItem =
+  | "separator"
+  | {
+      label: string;
+      description?: string;
+      icon?: ReactNode;
+      /** Shown on the right. The menu doesn't listen for it. */
+      shortcut?: string;
+      /** Set it on every item of a single choice, such as a model picker. */
+      checked?: boolean;
+      danger?: boolean;
+      disabled?: boolean;
+      onSelect: () => void;
+    };
+
+// from "@/components/boraui/composer"
+export type ComposerChoice = {
+  id: string;
+  name: string;
+  description?: string;
+  /** A logo or an icon, 16 to 18 pixels wide. */
+  logo?: ReactNode;
 };
 
 // from "@/components/boraui/app-logo"

@@ -7,9 +7,12 @@
       "name": "composer",
       "type": "registry:component",
       "title": "Composer",
-      "description": "A message box with attachments, stop and a draft that survives a failed send.",
+      "description": "Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way.",
       "categories": [
         "chat"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/menu"
       ],
       "files": [
         {

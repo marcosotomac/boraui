@@ -4,7 +4,7 @@ Read the reference of an item before using it.
 
 ## Chat
 
-- [composer](references/composer.md): A message box with attachments, stop and a draft that survives a failed send. **When:** People write to an assistant or to each other.
+- [composer](references/composer.md): Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way. **When:** People write to an assistant or to each other.
 - [message](references/message.md): One chat message, with copy, retry and rating once the answer is complete. **When:** Showing what a person or an assistant wrote.
 - [conversation](references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read. **When:** Messages arrive while people read.
 - [reasoning](references/reasoning.md): What the model is thinking about, folded away under its time. **When:** The model spends time reasoning before it answers.

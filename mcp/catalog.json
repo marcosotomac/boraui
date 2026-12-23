@@ -6,11 +6,12 @@
       "name": "composer",
       "title": "Composer",
       "kind": "chat",
-      "description": "A message box with attachments, stop and a draft that survives a failed send.",
+      "description": "Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way.",
       "useWhen": "People write to an assistant or to each other.",
       "avoidWhen": "It is a search or a single field in a form. Use Text Field.",
       "files": [
-        "composer"
+        "composer",
+        "menu"
       ]
     },
     {
@@ -598,8 +599,8 @@
         "button",
         "smooth-height",
         "composer",
-        "conversation",
         "menu",
+        "conversation",
         "message",
         "reasoning",
         "shimmer-text",
@@ -728,6 +729,7 @@
         "text-swap",
         "app-logo",
         "composer",
+        "menu",
         "model-picker",
         "agent-icon",
         "ai-logo",
@@ -748,8 +750,8 @@
         "button",
         "smooth-height",
         "composer",
-        "conversation",
         "menu",
+        "conversation",
         "message",
         "reasoning",
         "shimmer-text",
@@ -925,6 +927,7 @@
         "status-icon",
         "agent-presence",
         "composer",
+        "menu",
         "day-brief",
         "button",
         "decision-deck"
@@ -980,8 +983,8 @@
         "button",
         "smooth-height",
         "composer",
-        "conversation",
         "menu",
+        "conversation",
         "message",
         "reasoning",
         "shimmer-text",
@@ -1069,6 +1072,7 @@
         "text-swap",
         "app-logo",
         "composer",
+        "menu",
         "model-picker",
         "agent-icon",
         "ai-logo",

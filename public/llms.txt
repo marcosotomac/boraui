@@ -8,7 +8,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 
 ## Chat
 
-- [Composer](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/composer.md): A message box with attachments, stop and a draft that survives a failed send.
+- [Composer](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/composer.md): Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way.
 - [Message](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/message.md): One chat message, with copy, retry and rating once the answer is complete.
 - [Conversation](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/conversation.md): A transcript that follows new text, and stops following when someone scrolls up to read.
 - [Reasoning](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reasoning.md): What the model is thinking about, folded away under its time.

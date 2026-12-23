@@ -44,10 +44,46 @@
         "note": ""
       },
       {
+        "name": "actions",
+        "optional": true,
+        "type": "MenuItem[]",
+        "note": "More entries for the plus button, after files."
+      },
+      {
+        "name": "autonomy",
+        "optional": true,
+        "type": "{ options: ComposerChoice[]; value: string; onChange: (id: string) => void }",
+        "note": "How far the agent may go alone, from asking always to full freedom. Drawn as one, two or three gusts."
+      },
+      {
+        "name": "models",
+        "optional": true,
+        "type": "{ options: ComposerChoice[]; value: string; onChange: (id: string) => void }",
+        "note": "Who answers. Give each model its real logo."
+      },
+      {
+        "name": "onDictate",
+        "optional": true,
+        "type": "(heard: (text: string, final: boolean) => void) => () => void",
+        "note": "Starts your speech to text and returns how to stop it. Call `heard` with each result: partial words show in gray until one is final."
+      },
+      {
+        "name": "folders",
+        "optional": true,
+        "type": "{ options: ComposerChoice[]; value?: string; onChange: (id: string | undefined) => void; label?: string }",
+        "note": "Where the agent works, under the message."
+      },
+      {
+        "name": "apps",
+        "optional": true,
+        "type": "{ logos: ReactNode[]; label?: string; onClick: () => void }",
+        "note": "Logos of the connected apps, under the message."
+      },
+      {
         "name": "tools",
         "optional": true,
         "type": "ReactNode",
-        "note": "Controls on the left of the bar, for example a model menu."
+        "note": "Your own controls on the left of the bar."
       },
       {
         "name": "autoFocus",

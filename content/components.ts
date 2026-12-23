@@ -30,14 +30,18 @@ const doc = (kind: Kind, slug: string, name: string, description: string, useWhe
 
 export const components: ComponentDoc[] = [
   // Chat
-  doc("chat", "composer", "Composer", "A message box with attachments, stop and a draft that survives a failed send.", "People write to an assistant or to each other.", "It is a search or a single field in a form. Use Text Field.",
+  doc("chat", "composer", "Composer", "Where people ask. It carries the model, the freedom of the agent, the voice, the folder and the apps without getting in the way.", "People write to an assistant or to each other.", "It is a search or a single field in a form. Use Text Field.",
     `<Composer
   onSend={({ text, files }) => send(text, files)}
   busy={status === "streaming"}
   onStop={stop}
   accept="image/*,.pdf"
+  autonomy={{ options: levels, value: level, onChange: setLevel }}
+  models={{ options: models, value: model, onChange: setModel }}
+  folders={{ options: folders, value: folder, onChange: setFolder }}
+  apps={{ logos: connected, onClick: openApps }}
 />`,
-    ["Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn't send.", "The draft clears at once. A failed send restores it only if you have not started a new draft.", "accept is checked in the browser only. Validate files on the server too."]),
+    ["Only onSend is required. Each part shows up when you pass its data.", "Enter sends, Shift Enter adds a line, and confirming a word in Japanese, Chinese or Korean doesn’t send.", "The draft clears at once. A failed send restores it if nobody typed in the meantime.", "onDictate never touches the microphone. Connect it to your own speech to text."]),
   doc("chat", "message", "Message", "One chat message, with copy, retry and rating once the answer is complete.", "Showing what a person or an assistant wrote.", "It is what the agent did. Use Tool Call.",
     `<Message from="assistant" streaming={streaming} copyText={text} onRetry={regenerate}>
   <Markdown>{text}</Markdown>
