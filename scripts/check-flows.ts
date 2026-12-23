@@ -100,6 +100,25 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await button(page, "Remove note.pdf").click();
     assert.equal(await page.getByText("note.pdf").count(), 0);
   },
+  async "composer: model, freedom, folder and dictation"(page) {
+    await page.goto(`${base}/components/composer`);
+    const stage = page.locator(".states .stage").first();
+    const field = stage.getByRole("textbox");
+    await stage.getByRole("button", { name: "Model: Auto" }).click();
+    await page.getByRole("menuitemradio", { name: /Kimi/ }).click();
+    await stage.getByRole("button", { name: "Model: Kimi" }).waitFor();
+    await stage.getByRole("button", { name: "Work in a folder" }).click();
+    await page.getByRole("menuitemradio", { name: "acme-web" }).click();
+    await stage.getByRole("button", { name: "Folder: acme-web" }).waitFor();
+    await field.fill("Please");
+    await stage.getByRole("button", { name: "Dictate" }).click();
+    await page.waitForFunction(() => (document.querySelector(".states textarea") as HTMLTextAreaElement).value.endsWith("jacket in blue."));
+    assert.match(await field.inputValue(), /^Please Tell Ana/, "adds to the draft");
+    await stage.getByRole("button", { name: "Stop dictating" }).click();
+    await stage.getByRole("button", { name: "Send" }).click();
+    assert.equal(await field.inputValue(), "");
+    await stage.getByRole("button", { name: "Stop" }).waitFor();
+  },
   async "conversation: follows, but not someone who reads"(page) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${base}/components/conversation`);
@@ -380,6 +399,64 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("radio", { name: "Fixed" }).press("Space");
     await page.getByRole("heading", { name: "More freedom, one step at a time" }).waitFor({ state: "hidden" });
     await page.getByText("Usage adds up the same on every page").waitFor();
+  },
+  async "drift-list: finish quickly and bring them back"(page) {
+    await page.goto(`${base}/motion/drift-list`);
+    const rows = page.getByRole("list", { name: "Queue" }).getByRole("listitem");
+    await page.getByRole("radio", { name: "Quickest" }).check({ force: true });
+    await rows.first().getByText("File the meeting notes").waitFor();
+    await button(page, "Finish: Refund three orders").click();
+    await button(page, "Finish: File the meeting notes").click();
+    await page.waitForTimeout(900);
+    assert.equal(await rows.count(), 2);
+    await button(page, "Bring them back").click();
+    await page.waitForTimeout(900);
+    assert.equal(await rows.count(), 4);
+    assert.ok(await rows.evaluateAll((all) => all.every((row, i) => i === 0 || row.getBoundingClientRect().top >= all[i - 1].getBoundingClientRect().bottom - 1)), "settles without overlaps");
+  },
+  async "rewrite-text: ends with the last version asked for"(page) {
+    await page.goto(`${base}/motion/rewrite-text`);
+    for (const tone of ["Shorter", "Warmer", "Shorter"]) await page.getByRole("radio", { name: tone }).check({ force: true });
+    await page.waitForTimeout(1500);
+    const text = (await page.locator(".states .stage").first().innerText()).replace(/\s+/g, " ");
+    assert.match(text, /Hi Ana, we have refunded \$48 to your card\. You can keep the jacket\.$/);
+  },
+  async "page-peel: pull it with the mouse and the keyboard"(page) {
+    await page.goto(`${base}/motion/page-peel`);
+    const slider = page.getByRole("slider").first();
+    await slider.scrollIntoViewIfNeeded();
+    const before = Number(await slider.inputValue());
+    await slider.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.notEqual(Number(await slider.inputValue()), before);
+  },
+  async "wind-tabs: arrows move the panel"(page) {
+    await page.goto(`${base}/motion/wind-tabs`);
+    await page.getByRole("tab", { name: /Steps/ }).focus();
+    await page.keyboard.press("ArrowRight");
+    await page.getByText("damaged-jacket.jpg").waitFor();
+    await page.keyboard.press("End");
+    await page.getByText("12,480").waitFor();
+    assert.equal(await page.getByRole("tabpanel").count(), 1);
+  },
+  async "fold-away: archive and undo halfway"(page) {
+    await page.goto(`${base}/motion/fold-away`);
+    const archive = page.getByRole("button", { name: /from Shipping/ });
+    await archive.click();
+    await page.waitForTimeout(150);
+    await button(page, "Undo").click();
+    await page.waitForTimeout(1200);
+    await archive.click();
+    await page.waitForTimeout(1200);
+    assert.equal(await archive.count(), 0, "out of reach once folded");
+  },
+  async "source-tether: a claim shows its source"(page) {
+    await page.goto(`${base}/motion/source-tether`);
+    const claim = page.getByRole("button", { name: "$18,400" });
+    await claim.click();
+    assert.equal(await claim.getAttribute("aria-pressed"), "true");
+    await claim.click();
+    assert.equal(await claim.getAttribute("aria-pressed"), "false");
   },
 };
 
