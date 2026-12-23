@@ -1,0 +1,57 @@
+.reel { position: fixed; inset: 0; z-index: 99; overflow: hidden; background: #fff; color: #18181b; cursor: none; }
+.reel-scene, .reel-shot { position: absolute; inset: 0; }
+.reel-scene[data-state="first"] { animation: reel-first 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reel-scene[data-state="in"] { z-index: 1; animation: reel-in 1100ms cubic-bezier(0.3, 0.9, 0.25, 1) both; }
+.reel-scene[data-state="out"] { animation: reel-out 1100ms cubic-bezier(0.3, 0.9, 0.25, 1) both; }
+.reel-shot { --sky: #d3dde8; --low: #eef0ee; --wind: #fff; background: linear-gradient(160deg, var(--sky), var(--low)); }
+.reel-shot[data-tint="peach"] { --sky: #e4ddd0; --low: #f3f1ea; }
+.reel-shot[data-tint="lilac"] { --sky: #ccd6e2; --low: #eceff3; }
+.reel-shot[data-tint="mint"] { --sky: #cbdad3; --low: #eef1ea; }
+.reel-shot[data-tint="sky"] { --sky: #c3d3e4; --low: #eff0ec; }
+.reel h1 { font-size: 68px; line-height: 1; letter-spacing: -0.055em; }
+.reel-wind { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--wind); stroke-width: 2; opacity: 0.75; }
+.reel-wind path { stroke-dasharray: 1; animation: reel-draw 2600ms calc(var(--i) * 45ms) cubic-bezier(0.3, 0.8, 0.3, 1) both, reel-drift 7s calc(var(--i) * -400ms) ease-in-out infinite alternate; vector-effect: non-scaling-stroke; }
+.reel-piece { position: relative; flex: none; animation: reel-rise 1000ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both; zoom: var(--scale); }
+.reel-piece > * { margin-inline: auto; }
+.reel-beside { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 84px; }
+.reel-beside h1 { position: relative; flex: 1; max-width: 440px; font-size: 76px; }
+.reel-below { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-block: 34px; text-align: center; }
+.reel-below h1 { position: relative; }
+.reel-below:has(.bora-router, .reel-year) { justify-content: flex-start; padding-top: 74px; }
+.reel[data-shot="watch"] .reel-below { justify-content: flex-start; padding-top: 104px; }
+/* A post shows its first frame before it plays: single shots start already dressed */
+.reel:not([data-shot="launch"]) :is(.reel-scene, .reel-piece, .reel h1, h1 *) { animation: none; opacity: 1; filter: none; }
+.reel-open { display: grid; align-content: center; justify-items: center; gap: 34px; }
+.reel-open h1 { position: relative; font-size: 108px; }
+.reel-cast { position: relative; display: flex; align-items: flex-end; gap: 16px; }
+.reel-cast > span { animation: reel-hop 1000ms calc(120ms + var(--i) * 110ms) cubic-bezier(0.3, 1.600, 0.5, 1) both; }
+.reel-full .bora-hatch { height: 100vh; }
+.reel-year { padding: 26px; border-radius: 44px 14px 44px 14px; background: #fff; box-shadow: 0 40px 80px -40px rgb(30 50 80 / 0.35); animation: reel-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reel-logos { display: grid; gap: 14px; }
+.reel-end.scene { position: absolute; inset: 0; height: 100%; min-height: 0; border-radius: 0; }
+.reel-end h1 { font-size: 120px; }
+.reel-end .scene__copy { padding: 0 0 0 84px; }
+.reel-end .maker-lead { max-width: 20em; margin-top: 20px; font-size: 24px; line-height: 1.35; }
+.reel-by { margin-top: 26px; font-size: 17px; font-weight: 500; }
+.reel-mark { width: 74px; margin: 0 0 12px -6px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6.500; }
+.reel-mark path { stroke-dasharray: 1; animation: reel-draw 1300ms 300ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.reel-mark path + path { animation-delay: 520ms; }
+.reel-gust { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-linecap: round; stroke-width: 5; pointer-events: none; }
+.reel-gust path { stroke-dasharray: 0.35 2; stroke-dashoffset: 0.4; opacity: 0.9; animation: reel-gust 1050ms calc(var(--i) * 90ms) cubic-bezier(0.45, 0.1, 0.4, 1) both; vector-effect: non-scaling-stroke; }
+.reel-cursor { position: absolute; top: -2px; left: -4px; z-index: 9; width: 32px; fill: #18181b; stroke: #fff; stroke-width: 2; pointer-events: none; filter: drop-shadow(0 6px 8px rgb(20 30 50 / 0.3)); }
+.reel-cursor path { transform-origin: 4px 3px; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reel-cursor[data-down] path { transform: scale(0.8); }
+@keyframes reel-first { from { opacity: 0; } }
+@keyframes reel-in { from { clip-path: inset(0 0 0 100% round 90px 0 0 90px); transform: translateX(90px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes reel-out { to { transform: translateX(-150px) scale(0.97); } }
+@keyframes reel-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes reel-drift { to { transform: translateY(16px); } }
+@keyframes reel-rise { from { opacity: 0; transform: translateY(56px); } }
+@keyframes reel-hop { from { opacity: 0; transform: translateY(90px) scale(0.7, 1.200); } }
+@keyframes reel-gust { from { stroke-dashoffset: 0.36; } to { stroke-dashoffset: -1.050; } }
+@media (max-width: 760px) {
+  .reel h1 { font-size: 52px; }
+  .reel-below { gap: 34px; }
+  .reel-end.scene { grid-template-columns: minmax(0, 1fr); }
+}
+.reel-end .scene__portrait { width: 640px; }
