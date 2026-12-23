@@ -1814,6 +1814,25 @@
       ]
     },
     {
+      "name": "illustration-handoff",
+      "type": "registry:component",
+      "title": "Handoff Scene",
+      "description": "One agent passes its work to the next, and the last one finishes it.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-handoff.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-handoff.tsx"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:component",
       "title": "Illustration",

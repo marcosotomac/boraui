@@ -2955,6 +2955,7 @@
       }
     ],
     "illustration-approval": [],
+    "illustration-handoff": [],
     "illustration": [
       {
         "name": "children",
@@ -3066,6 +3067,7 @@
     "illustration-jar": "import { IllustrationJar } from \"@/components/boraui/illustration-jar\";",
     "illustration-memory": "import { IllustrationMemory } from \"@/components/boraui/illustration-memory\";",
     "illustration-approval": "import { IllustrationApproval } from \"@/components/boraui/illustration-approval\";",
+    "illustration-handoff": "import { IllustrationHandoff } from \"@/components/boraui/illustration-handoff\";",
     "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
   }
 }

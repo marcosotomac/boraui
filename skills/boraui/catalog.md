@@ -120,4 +120,5 @@ Read the reference of an item before using it.
 - [illustration-jar](references/illustration-jar.md): What an agent remembers, kept as lights in a jar. Point at one to read it. **When:** Explaining memory, or greeting someone who comes back.
 - [illustration-memory](references/illustration-memory.md): Passages from separate documents wind into a single memory. **When:** Introduce a knowledge base or the first import.
 - [illustration-approval](references/illustration-approval.md): A request arrives, someone presses the button, the check draws itself. **When:** Explaining that people stay in control.
+- [illustration-handoff](references/illustration-handoff.md): One agent passes its work to the next, and the last one finishes it. **When:** Explaining how agents work together.
 - [illustration](references/illustration.md): The canvas the scenes share, to draw your own in the same style. **When:** You need a scene that isn't here.
