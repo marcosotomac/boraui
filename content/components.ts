@@ -353,6 +353,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     `<ReasoningBloom phase={session.phase} size={180} />`,
     ["Set --bora-bloom to keep your brand color in every pose. With reduced motion each state has its own silhouette."]),
 
+  doc("motion", "signal-trace", "Signal Trace", "Three streams of evidence converge on a single agent.", "Show retrieval or handoff activity without inventing progress.", "You know the exact number of steps. Use Task Plan.",
+    `<SignalTrace active={retrieving} label={retrieving ? "Reading sources" : "Ready"} />`),
 
   doc("motion", "shimmer-text", "Shimmer Text", "A soft light passes over the text while something happens.", "Work is in progress and you can say what it is.", "Nothing is happening.",
     `<ShimmerText active={running}>Reading 12 files</ShimmerText>`,

@@ -1578,6 +1578,20 @@
         "note": "Pass null to hide it alongside a live transcript."
       }
     ],
+    "signal-trace": [
+      {
+        "name": "active",
+        "optional": true,
+        "type": "boolean",
+        "note": "Set to false when the receiving agent acknowledges the handoff."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Give the signal a name only when there is no text describing it."
+      }
+    ],
     "shimmer-text": [
       {
         "name": "children",
@@ -1658,6 +1672,7 @@
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "reasoning-bloom": "import { ReasoningBloom } from \"@/components/boraui/reasoning-bloom\";",
+    "signal-trace": "import { SignalTrace } from \"@/components/boraui/signal-trace\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
     "smooth-height": "import { SmoothHeight } from \"@/components/boraui/smooth-height\";"
