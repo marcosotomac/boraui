@@ -330,6 +330,68 @@
         "note": ""
       }
     ],
+    "approval-card": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "The action as a question: \"Deploy to production?\""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What happens after approving, including what can't be undone."
+      },
+      {
+        "name": "details",
+        "optional": true,
+        "type": "{ label: string; value: ReactNode }[]",
+        "note": "Facts needed to decide: target, amount, recipient."
+      },
+      {
+        "name": "approveLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Name the action: \"Deploy\", \"Send email\"."
+      },
+      {
+        "name": "denyLabel",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "rememberLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Adds a checkbox. Its value reaches onApprove as remember."
+      },
+      {
+        "name": "destructive",
+        "optional": true,
+        "type": "boolean",
+        "note": "Red approve button, for actions that delete or can't be undone."
+      },
+      {
+        "name": "status",
+        "optional": true,
+        "type": "ApprovalStatus",
+        "note": "Controls the card from outside. Leave it out to let the card track the answer."
+      },
+      {
+        "name": "onApprove",
+        "optional": false,
+        "type": "(options: { remember: boolean }) => void | Promise<void>",
+        "note": "Return a promise: the card waits for it, and offers another try if it rejects."
+      },
+      {
+        "name": "onDeny",
+        "optional": false,
+        "type": "() => void | Promise<void>",
+        "note": ""
+      }
+    ],
     "agent-mark": [
       {
         "name": "name",
@@ -487,6 +549,7 @@
     "code-block": "import { CodeBlock } from \"@/components/boraui/code-block\";",
     "agent-fan": "import { AgentFan } from \"@/components/boraui/agent-fan\";",
     "tool-call": "import { ToolCall } from \"@/components/boraui/tool-call\";",
+    "approval-card": "import { ApprovalCard } from \"@/components/boraui/approval-card\";",
     "agent-mark": "import { AgentMark } from \"@/components/boraui/agent-mark\";",
     "status-icon": "import { StatusIcon } from \"@/components/boraui/status-icon\";",
     "button": "import { Button } from \"@/components/boraui/button\";",

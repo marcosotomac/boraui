@@ -163,6 +163,26 @@
       ]
     },
     {
+      "name": "approval-card",
+      "type": "registry:component",
+      "title": "Approval Card",
+      "description": "Asks a person before an agent acts, and recovers when the answer can't be saved.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/smooth-height"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/approval-card.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/approval-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-mark",
       "type": "registry:component",
       "title": "Agent Mark",

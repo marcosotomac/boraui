@@ -84,6 +84,16 @@ export const components: ComponentDoc[] = [
   output={results}
 />`,
     ["Closed details can't be focused, and the live timer is hidden from screen readers.", "Remove secrets from input and output before passing them: everything is shown and can be copied."]),
+  doc("agents", "approval-card", "Approval Card", "Asks a person before an agent acts, and recovers when the answer can't be saved.", "An agent is about to spend, send, publish, change or delete something.", "The action is harmless or easy to undo: do it, then offer Undo. For several at once use Approval Inbox or Decision Deck.",
+    `<ApprovalCard
+  title="Deploy to production?"
+  description="Visitors see the new version right away."
+  details={[{ label: "Branch", value: "main" }]}
+  approveLabel="Deploy"
+  onApprove={({ remember }) => approve(run.id, { remember })}
+  onDeny={() => deny(run.id)}
+/>`,
+    ["A double click sends one answer. If the promise rejects, the card offers another try.", "After an answer, focus moves to the result, which is announced.", "The card is only the interface. Enforce the permission on the server."]),
   doc("agents", "agent-mark", "Agent Mark", "Twelve hand-drawn wind creatures that give each agent a face and a mood.", "Several agents appear and people should tell them apart at a glance.", "It stands for a person. Use their photo or initials.",
     `<AgentMark name="Researcher" status="running" />`,
     ["A name always gets the same character and color, on every screen. Pass character and hue to choose them yourself.", "It looks around while running, looks up at you while waiting and sleeps while queued. Keep the state in words nearby."]),
