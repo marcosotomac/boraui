@@ -765,6 +765,22 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "What goes here, and how to start.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "focus-fan",
       "type": "registry:component",
       "title": "Focus Fan",

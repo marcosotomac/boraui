@@ -319,6 +319,8 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     ["The axis starts at zero. Negative values are not supported.", "A table with the same data is there for screen readers."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
+  doc("app", "empty-state", "Empty State", "What goes here, and how to start.", "A list, table or page has nothing to show.", "The content is still loading.",
+    `<EmptyState title="No projects yet" description="Projects keep chats and files together." action={<Button>Create a project</Button>} />`),
 
   // Motion
   doc("motion", "focus-fan", "Focus Fan", "A hand of cards that lifts your choice to the front.", "A handful of visual options deserve a closer look.", "The labels are long or the list is large. Use a menu.",

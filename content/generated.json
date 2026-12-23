@@ -1424,6 +1424,32 @@
         "note": "Color only supports the words. Never rely on it alone."
       }
     ],
+    "empty-state": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What is missing, in plain words: \"No invoices yet\"."
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What will show up here, or how to get results."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "One clear next step."
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A line icon, optional."
+      }
+    ],
     "focus-fan": [
       {
         "name": "label",
@@ -1525,6 +1551,7 @@
     "data-table": "import { DataTable } from \"@/components/boraui/data-table\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
+    "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "focus-fan": "import { FocusFan } from \"@/components/boraui/focus-fan\";",
     "shimmer-text": "import { ShimmerText } from \"@/components/boraui/shimmer-text\";",
     "text-swap": "import { TextSwap } from \"@/components/boraui/text-swap\";",
