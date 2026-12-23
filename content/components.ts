@@ -627,6 +627,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onUpload={upload}
 />`,
     ["Files can be dropped anywhere on the page.", "Pass a preview to show the real first page. Without it each kind of file draws its own."]),
+  doc("screens", "hatch-screen", "Hatch Screen", "Setting up an assistant feels like raising one. It hatches from what it reads, finds its voice and opens its eyes.", "Someone creates the assistant of their company for the first time.", "They already have agents and add another. Use Create Agent Screen.",
+    `<HatchScreen
+  brand="Acme"
+  onLearn={(site) => crawl(site)}
+  tones={[{ id: "warm", label: "Warm, like a neighbor", sample: "Of course! You have 30 days." }]}
+  onAsk={(question, agent) => answer(question, agent)}
+  onFinish={(agent) => save(agent)}
+/>`,
+    ["onLearn resolves with how many pages it read, and rejects when the site doesn’t open.", "Write every tone as the same answer said in another way, so people hear only the voice change.", "It contains the h1 of the page."]),
   doc("screens", "home-screen", "Home Screen", "The first page of the day: what happened, what needs you, and room to ask for more.", "It is the landing page of an app where agents work for someone.", "The product is a single chat. Use Chat Screen.",
     `<HomeScreen
   greeting="Good morning, Ana"

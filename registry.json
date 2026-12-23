@@ -1559,6 +1559,27 @@
       ]
     },
     {
+      "name": "hatch-screen",
+      "type": "registry:block",
+      "title": "Hatch Screen",
+      "description": "Setting up an assistant feels like raising one. It hatches from what it reads, finds its voice and opens its eyes.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/agent-mark",
+        "marcosotomac/boraui/button",
+        "marcosotomac/boraui/rewrite-text"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/hatch-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/hatch-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "home-screen",
       "type": "registry:block",
       "title": "Home Screen",

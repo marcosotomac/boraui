@@ -97,6 +97,7 @@ Read the reference of an item before using it.
 - [flow-screen](references/flow-screen.md): Build a flow with your hands: take a piece, let it go on the canvas and tie it to the next. **When:** People build and test automations themselves.
 - [analyst-screen](references/analyst-screen.md): Ask about the numbers and keep the answers worth showing. The report writes itself beside the chat. **When:** People explore data by asking and then have to tell someone.
 - [files-screen](references/files-screen.md): Everything people and agents have made, told by day and by who touched it last. **When:** Agents write files next to people.
+- [hatch-screen](references/hatch-screen.md): Setting up an assistant feels like raising one. It hatches from what it reads, finds its voice and opens its eyes. **When:** Someone creates the assistant of their company for the first time.
 - [home-screen](references/home-screen.md): The first page of the day: what happened, what needs you, and room to ask for more. **When:** It is the landing page of an app where agents work for someone.
 - [create-agent-screen](references/create-agent-screen.md): Bringing an agent to life: it watches you while you decide who it is. **When:** Someone creates or personalizes an agent.
 - [memory-screen](references/memory-screen.md): Inspect the passage an agent retrieved and control which documents it can use next. **When:** An agent answers questions from a private collection.

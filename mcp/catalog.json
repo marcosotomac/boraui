@@ -1133,6 +1133,21 @@
       ]
     },
     {
+      "name": "hatch-screen",
+      "title": "Hatch Screen",
+      "kind": "screens",
+      "description": "Setting up an assistant feels like raising one. It hatches from what it reads, finds its voice and opens its eyes.",
+      "useWhen": "Someone creates the assistant of their company for the first time.",
+      "avoidWhen": "They already have agents and add another. Use Create Agent Screen.",
+      "files": [
+        "hatch-screen",
+        "agent-mark",
+        "status-icon",
+        "button",
+        "rewrite-text"
+      ]
+    },
+    {
       "name": "home-screen",
       "title": "Home Screen",
       "kind": "screens",

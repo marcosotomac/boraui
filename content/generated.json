@@ -2928,6 +2928,44 @@
         "note": "Receives files dropped anywhere on the page, or chosen with the button."
       }
     ],
+    "hatch-screen": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "onLearn",
+        "optional": false,
+        "type": "(site: string) => Promise<number>",
+        "note": "Reads a site. Resolves with how many pages it learned from, rejects when it can't be read."
+      },
+      {
+        "name": "tones",
+        "optional": false,
+        "type": "{ id: string; label: string; sample: string }[]",
+        "note": "The ways it can speak, each with the same answer said that way."
+      },
+      {
+        "name": "characters",
+        "optional": true,
+        "type": "AgentCharacter[]",
+        "note": "The bodies to choose from. Four to six."
+      },
+      {
+        "name": "onAsk",
+        "optional": false,
+        "type": "(question: string, agent: HatchedAgent) => Promise<string>",
+        "note": "Answers a first question, to try it before finishing."
+      },
+      {
+        "name": "onFinish",
+        "optional": false,
+        "type": "(agent: HatchedAgent) => void | Promise<void>",
+        "note": "Called at the end. Reject to stay on the last step."
+      }
+    ],
     "home-screen": [
       {
         "name": "greeting",
@@ -4262,6 +4300,7 @@
     "flow-screen": "import { FlowScreen } from \"@/components/boraui/flow-screen\";",
     "analyst-screen": "import { AnalystScreen } from \"@/components/boraui/analyst-screen\";",
     "files-screen": "import { FilesScreen } from \"@/components/boraui/files-screen\";",
+    "hatch-screen": "import { HatchScreen } from \"@/components/boraui/hatch-screen\";",
     "home-screen": "import { HomeScreen } from \"@/components/boraui/home-screen\";",
     "create-agent-screen": "import { CreateAgentScreen } from \"@/components/boraui/create-agent-screen\";",
     "memory-screen": "import { MemoryScreen } from \"@/components/boraui/memory-screen\";",
