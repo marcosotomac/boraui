@@ -17,6 +17,15 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     assert.match(String(await focused(page)), /Approved/);
     await button(page, "Run again").waitFor();
   },
+  async "home: find a piece without the mouse"(page) {
+    await page.goto(base);
+    await page.waitForLoadState("networkidle");
+    await page.keyboard.press("/");
+    await page.keyboard.type("tide");
+    await page.getByRole("option", { name: /Tide Chart/ }).waitFor();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/components/tide-chart");
+  },
   async "menu: arrows, typing, choice and focus"(page) {
     await page.goto(`${base}/components/menu`);
     const trigger = button(page, "Model: Balanced");

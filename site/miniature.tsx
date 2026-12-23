@@ -6,8 +6,8 @@ import { detailPath, isWide } from "../content/sections";
 import { Preview } from "./previews";
 import type { GalleryItem } from "./tile";
 
-/** Scale the actual demo as a unit. Only the link, never its tiny controls, is interactive. */
-export function Miniature({ item }: { item: GalleryItem }) {
+/** Scale the actual demo as a unit. Only the link, never its tiny controls, is interactive; `still` leaves the link to whoever holds it. */
+export function Miniature({ item, still }: { item: GalleryItem; still?: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
   const paper = useRef<HTMLDivElement>(null);
   const [visible, show] = useState(false);
@@ -35,7 +35,7 @@ export function Miniature({ item }: { item: GalleryItem }) {
       {visible && <div ref={paper} className="miniature-sheet" data-wide={isWide(item.kind) || undefined} inert aria-hidden="true">
         <Preview slug={item.slug} />
       </div>}
-      <Link href={detailPath(item)} aria-label={`Open ${item.name} preview`} prefetch={false} />
+      {!still && <Link href={detailPath(item)} aria-label={`Open ${item.name} preview`} prefetch={false} />}
     </div>
   );
 }

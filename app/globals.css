@@ -100,7 +100,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .footer { display: flex; justify-content: space-between; padding-block: 28px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 
 @media (max-width: 860px) {
-  .hero, .split, .docs { grid-template-columns: minmax(0, 1fr); }
+  .docs { grid-template-columns: minmax(0, 1fr); }
   .index { display: none; }
   .props > div { grid-template-columns: minmax(0, 1fr); }
 }

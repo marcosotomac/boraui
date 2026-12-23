@@ -1,39 +1,52 @@
 import Link from "next/link";
 import { skillCommand } from "../content/agent-prompt";
 import { components } from "../content/components";
-import { sections } from "../content/sections";
-import { AgentMark } from "../registry/boraui/agent-mark";
+import { sectionOf, sections, type Section } from "../content/sections";
+import { AgentIcon, agentIconNames } from "../registry/boraui/agent-icon";
+import { AiLogo } from "../registry/boraui/ai-logo";
 import { TextReveal } from "../registry/boraui/text-reveal";
 import { AgentRunDemo } from "../site/agent-run-demo";
-import { CreatorScene } from "../site/creator-scene";
 import { CopyCommand } from "../site/copy-command";
-import { Tile } from "../site/tile";
+import { CreatorScene } from "../site/creator-scene";
+import { Finder } from "../site/finder";
+import { Miniature } from "../site/miniature";
+import "../site/landing.css";
 
-const showcase = [
-  ["components", ["agent-room", "soft-send", "autonomy-dial", "run-replay"]],
-  ["blocks", ["draft-review"]],
-  ["screens", ["agent-chat-screen"]],
-  ["pages", ["launch-page"]],
-  ["illustrations", ["illustration-courier", "illustration-garden"]],
-  ["motion", ["reasoning-bloom", "context-fold"]],
-] as const;
+const card = (slug: string) => {
+  const { name, kind, description } = components.find((item) => item.slug === slug)!;
+  return { slug, name, kind, description };
+};
+const library = components.map((item) => ({ ...card(item.slug), text: [item.name, item.slug, item.kind, sections[sectionOf(item.kind)].title, item.description, item.useWhen].join(" ").toLowerCase() }));
+const around = ["illustration-kites", "tide-chart", "approval-card", "agent-room", "commit-calendar", "voice-session"];
+
+/** The piece that stands at each door. */
+const doors: [Section, string?][] = [["screens", "mission-screen"], ["components", "decision-deck"], ["illustrations", "illustration-garden"], ["motion", "token-flow"], ["icons"], ["blocks", "agent-crew"], ["pages", "sign-in-page"]];
+const count = (part: Section) => part === "icons" ? agentIconNames.length : components.filter((item) => sectionOf(item.kind) === part).length;
 
 export default function Home() {
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <Link href="/components/agent-mark" className="cast" aria-label="Meet the agent characters">
-            <AgentMark follow name="Scout" character="crest" hue="teal" status="running" size={52} />
-            <AgentMark follow name="Echo" character="puff" hue="violet" size={60} />
-            <AgentMark follow name="Pip" character="sprout" hue="pink" size={52} />
-          </Link>
-          <h1><TextReveal>Interfaces for AI agents</TextReveal></h1>
-          <p className="lead">Open-source React components for following a run, handing off work and deciding what happens next.</p>
-          <div className="hero-links">
-            <Link href="/components">Explore components</Link>
-            <Link href="/screens">View screens</Link>
-          </div>
+      <Finder items={library} start={around}>
+        <h1><TextReveal>Interfaces for AI agents</TextReveal></h1>
+        <p className="lead">Open-source React pieces to follow a run, hand off work and decide what happens next.</p>
+      </Finder>
+
+      <section className="wrap doors" aria-labelledby="doors-title">
+        <h2 id="doors-title">{components.length} pieces, and every one is free</h2>
+        <div className="doors__grid">
+          {doors.map(([part, slug]) => (
+            <article key={part} className="door" data-part={part}>
+              {slug ? <Miniature item={card(slug)} still /> : <div className="door__icons" aria-hidden="true">{agentIconNames.slice(0, 20).map((name) => <AgentIcon key={name} name={name} size={30} />)}</div>}
+              <header><h3><Link href={`/${part}`}>{sections[part].title}</Link></h3><span>{count(part)}</span></header>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap step-in" aria-labelledby="step-title">
+        <div>
+          <h2 id="step-title">It works. You decide.</h2>
+          <p className="lead">The agent fixed the total and ran the tests. It won’t touch production until you say so. Go ahead, press Deploy.</p>
         </div>
         <div className="run-stage">
           <svg className="wind" viewBox="0 0 560 460" preserveAspectRatio="none" aria-hidden="true">
@@ -44,28 +57,16 @@ export default function Home() {
           <AgentRunDemo />
         </div>
       </section>
-      <div className="wrap showcase" id="components">
-        {showcase.map(([section, slugs]) => (
-          <section key={section} id={section === "components" ? "agents" : section} aria-labelledby={`${section}-title`}>
-            <div className="showcase-head">
-              <h2 id={`${section}-title`}>{sections[section].title}</h2>
-              <Link href={`/${section}`}>All {section}</Link>
-            </div>
-            <div className="grid" data-wide={slugs.length === 1 || undefined}>
-              {slugs.map((slug) => <Tile key={slug} item={components.find((c) => c.slug === slug)!} heading="h3" />)}
-            </div>
-          </section>
-        ))}
-      </div>
 
-      <section className="wrap section split" id="skill">
+      <section className="wrap teach" id="skill" aria-labelledby="skill-title">
         <div>
-          <h2>Teach your coding agent to use it well</h2>
-          <p className="lead">The skill tells Claude Code, Cursor and other agents which piece fits, how to connect it to real data, and what to check before they finish.</p>
+          <h2 id="skill-title">Your coding agent already knows how</h2>
+          <p className="lead">One command teaches it which piece fits, how to connect it to real data and what to check before it finishes.</p>
         </div>
         <div>
+          <ul className="teach__brands" aria-label="Works with">{(["claude-code", "codex", "cursor", "copilot", "gemini"] as const).map((brand) => <li key={brand}><AiLogo brand={brand} size={28} /></li>)}</ul>
           <CopyCommand command={skillCommand} />
-          <p className="note"><Link href="/agents">Set up your coding agent →</Link></p>
+          <Link className="teach__more" href="/agents">Set up your coding agent</Link>
         </div>
       </section>
       <CreatorScene className="maker-band">
