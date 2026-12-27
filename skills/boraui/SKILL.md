@@ -35,6 +35,10 @@ If the BoraUI tools are available, use them: `find_components` to choose, `see_c
 | Connect apps and show who uses them | [apps-screen](references/apps-screen.md), or [connector-ring](references/connector-ring.md) for one agent |
 | Watch an agent in a browser and take over | [live-screen](references/live-screen.md) |
 | Mail an agent sorted and answered | [mail-screen](references/mail-screen.md) |
+| A chart that follows its data | [line-chart](references/line-chart.md), [bar-chart](references/bar-chart.md), and the Charts part of [catalog.md](catalog.md) for the other sixteen |
+| What is left of each AI plan | [limit-notch](references/limit-notch.md) |
+| Show an app inside a real desktop | [mac-desktop](references/mac-desktop.md) |
+| Sound and touch for the whole app | [ui-sound](references/ui-sound.md), [touch-feel](references/touch-feel.md) |
 | Real logos of apps and models | [app-logo](references/app-logo.md), [ai-logo](references/ai-logo.md) |
 
 If nothing fits, say so and build it with the project's own components, following the rules below.

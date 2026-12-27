@@ -24,7 +24,10 @@ npx shadcn@latest add marcosotomac/boraui/tool-call
 | App | `button`, `text-field`, `menu`, `command-menu`, `dialog`, `data-table` |
 | Blocks | `app-shell`, `agent-run`, `decision-deck`, `connector-ring`, `day-brief` |
 | Screens and pages | `mission-screen`, `mail-screen`, `apps-screen`, `live-screen`, `launch-page`, `pricing-page`, `status-page` |
+| Charts | `line-chart`, `bar-chart`, `treemap`, `sankey-chart`, `heat-calendar`, `candlestick-chart` |
 | Motion and illustrations | `text-swap`, `smooth-height`, `illustration-handoff` |
+| Interactive | `mac-desktop`, `mac-keyboard`, `limit-notch`, `click-wheel`, `flap-board`, `record-deck` |
+| Sound and touch | `ui-sound`, `touch-feel` |
 
 See [the full catalog](skills/boraui/catalog.md), with when to use each one.
 
