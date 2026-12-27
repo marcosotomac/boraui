@@ -1476,6 +1476,65 @@
       ]
     },
     {
+      "name": "odds-card",
+      "type": "registry:block",
+      "title": "Odds Card",
+      "description": "What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/odds-card.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/odds-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "knockout-tree",
+      "type": "registry:block",
+      "title": "Knockout Tree",
+      "description": "Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/knockout-tree.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/knockout-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attach-tray",
+      "type": "registry:block",
+      "title": "Attach Tray",
+      "description": "Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/attach-tray.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/attach-tray.tsx"
+        }
+      ]
+    },
+    {
       "name": "decision-deck",
       "type": "registry:block",
       "title": "Decision Deck",
@@ -2482,6 +2541,25 @@
       ]
     },
     {
+      "name": "people-row",
+      "type": "registry:component",
+      "title": "People Row",
+      "description": "Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it.",
+      "categories": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/person-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/people-row.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/people-row.tsx"
+        }
+      ]
+    },
+    {
       "name": "preview-rail",
       "type": "registry:component",
       "title": "Preview Rail",
@@ -2956,6 +3034,26 @@
           "path": "registry/boraui/mac-mouse.tsx",
           "type": "registry:component",
           "target": "components/boraui/mac-mouse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-table",
+      "type": "registry:component",
+      "title": "Card Table",
+      "description": "Cards on a cloth. They fly from the deck, turn over in the air and fan out in your hand; throw one on the pile to play it.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/card-table.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/card-table.tsx"
         }
       ]
     },

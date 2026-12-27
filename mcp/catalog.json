@@ -1049,6 +1049,46 @@
       ]
     },
     {
+      "name": "odds-card",
+      "title": "Odds Card",
+      "kind": "blocks",
+      "description": "What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think.",
+      "useWhen": "A team or an audience guesses together: a release date, a game, a vote.",
+      "avoidWhen": "Real money is at stake and the law asks for more than a card.",
+      "files": [
+        "odds-card",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "knockout-tree",
+      "title": "Knockout Tree",
+      "kind": "blocks",
+      "description": "Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens.",
+      "useWhen": "A tournament, a contest between models or designs, anything where one of two goes on.",
+      "avoidWhen": "Everyone plays everyone. Use Data Table.",
+      "files": [
+        "knockout-tree",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "attach-tray",
+      "title": "Attach Tray",
+      "kind": "blocks",
+      "description": "Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there.",
+      "useWhen": "People add a few files to a message, a form or an agent.",
+      "avoidWhen": "Every file needs a review before it goes in. Use Source Import.",
+      "files": [
+        "attach-tray",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "decision-deck",
       "title": "Decision Deck",
       "kind": "blocks",
@@ -1803,6 +1843,18 @@
       ]
     },
     {
+      "name": "people-row",
+      "title": "People Row",
+      "kind": "motion",
+      "description": "Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it.",
+      "useWhen": "You show who is here: a team, the agents of a project, who liked something.",
+      "avoidWhen": "People need to choose someone from many. Use Mention Input.",
+      "files": [
+        "people-row",
+        "person-mark"
+      ]
+    },
+    {
       "name": "preview-rail",
       "title": "Preview Rail",
       "kind": "motion",
@@ -2121,6 +2173,19 @@
       "avoidWhen": "People need a real control. This one is for play.",
       "files": [
         "mac-mouse",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "card-table",
+      "title": "Card Table",
+      "kind": "interactive",
+      "description": "Cards on a cloth. They fly from the deck, turn over in the air and fan out in your hand; throw one on the pile to play it.",
+      "useWhen": "Choosing one thing from a handful should be a pleasure: agents, prompts, plans, prizes.",
+      "avoidWhen": "The order matters or there are more than a dozen. Use a list.",
+      "files": [
+        "card-table",
         "touch-feel",
         "ui-sound"
       ]

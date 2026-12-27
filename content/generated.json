@@ -2846,6 +2846,156 @@
         "note": "In order of time. They may cross midnight. Three to eight work best."
       }
     ],
+    "odds-card": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "when",
+        "optional": true,
+        "type": "string",
+        "note": "When it ends: \"Closes Friday\"."
+      },
+      {
+        "name": "live",
+        "optional": true,
+        "type": "boolean",
+        "note": "It is happening right now."
+      },
+      {
+        "name": "volume",
+        "optional": true,
+        "type": "string",
+        "note": "How much is on it: \"12.4k points\"."
+      },
+      {
+        "name": "odds",
+        "optional": false,
+        "type": "Odd[]",
+        "note": ""
+      },
+      {
+        "name": "stakes",
+        "optional": true,
+        "type": "number[]",
+        "note": "What people can put on it."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onPick",
+        "optional": true,
+        "type": "(id: string, stake: number) => void",
+        "note": "Called with the outcome and how much. Leave it out to only show the odds."
+      },
+      {
+        "name": "whenOf",
+        "optional": true,
+        "type": "(index: number, count: number) => string",
+        "note": "Says when each point of the past was."
+      }
+    ],
+    "knockout-tree": [
+      {
+        "name": "rounds",
+        "optional": false,
+        "type": "{ name: string; matches: KnockoutMatch[] }[]",
+        "note": "From the first round to the final. Each one has half the matches of the one before."
+      },
+      {
+        "name": "defaultRound",
+        "optional": true,
+        "type": "number",
+        "note": "The round it starts at, from 0."
+      },
+      {
+        "name": "unknown",
+        "optional": true,
+        "type": "string",
+        "note": "Shown instead of a name nobody has yet."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "attach-tray": [
+      {
+        "name": "defaultFiles",
+        "optional": true,
+        "type": "TrayFile[]",
+        "note": ""
+      },
+      {
+        "name": "onUpload",
+        "optional": false,
+        "type": "(file: File, progress: (done: number) => void) => Promise<void | { url?: string }>",
+        "note": "Sends one file. Call progress as it goes, and reject with a reason people understand."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "(id: string, progress: (done: number) => void) => Promise<void | { url?: string }>",
+        "note": "Tries again with a file that was already here when it failed."
+      },
+      {
+        "name": "onRemove",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(files: TrayFile[]) => void",
+        "note": "Called with every change, once it settles."
+      },
+      {
+        "name": "accept",
+        "optional": true,
+        "type": "string",
+        "note": "As the accept of an input: \"image/*,.pdf\"."
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "maxSize",
+        "optional": true,
+        "type": "number",
+        "note": "The biggest file, in megabytes."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "decision-deck": [
       {
         "name": "decisions",
@@ -5110,6 +5260,44 @@
         "note": "Turn it off to leave the text clean, and on again to draw."
       }
     ],
+    "people-row": [
+      {
+        "name": "people",
+        "optional": false,
+        "type": "RowPerson[]",
+        "note": ""
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": "How many you see before the rest fold into a number."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side of each one, in pixels."
+      },
+      {
+        "name": "onPick",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Turns each one into a button."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "preview-rail": [
       {
         "name": "items",
@@ -5919,6 +6107,62 @@
         "name": "finish",
         "optional": true,
         "type": "\"midnight\" | \"silver\"",
+        "note": ""
+      }
+    ],
+    "card-table": [
+      {
+        "name": "cards",
+        "optional": false,
+        "type": "TableCard[]",
+        "note": ""
+      },
+      {
+        "name": "deal",
+        "optional": true,
+        "type": "number",
+        "note": "How many come to your hand at the start."
+      },
+      {
+        "name": "hold",
+        "optional": true,
+        "type": "number",
+        "note": "The most you can hold."
+      },
+      {
+        "name": "onPlay",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when a card lands on the pile."
+      },
+      {
+        "name": "back",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What is printed on the back of all of them."
+      },
+      {
+        "name": "cloth",
+        "optional": true,
+        "type": "string",
+        "note": "The cloth of the table."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
         "note": ""
       }
     ],
@@ -7308,6 +7552,9 @@
     "voice-screen": "import { VoiceScreen } from \"@/components/boraui/voice-screen\";",
     "connector-ring": "import { ConnectorRing } from \"@/components/boraui/connector-ring\";",
     "day-brief": "import { DayBrief } from \"@/components/boraui/day-brief\";",
+    "odds-card": "import { OddsCard } from \"@/components/boraui/odds-card\";",
+    "knockout-tree": "import { KnockoutTree } from \"@/components/boraui/knockout-tree\";",
+    "attach-tray": "import { AttachTray } from \"@/components/boraui/attach-tray\";",
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
@@ -7360,6 +7607,7 @@
     "rewrite-text": "import { RewriteText } from \"@/components/boraui/rewrite-text\";",
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
+    "people-row": "import { PeopleRow } from \"@/components/boraui/people-row\";",
     "preview-rail": "import { PreviewRail } from \"@/components/boraui/preview-rail\";",
     "picture-blinds": "import { PictureBlinds } from \"@/components/boraui/picture-blinds\";",
     "kite-gallery": "import { KiteGallery } from \"@/components/boraui/kite-gallery\";",
@@ -7388,6 +7636,7 @@
     "gradient-shelf": "import { GradientShelf } from \"@/components/boraui/gradient-shelf\";",
     "mac-keyboard": "import { MacKeyboard } from \"@/components/boraui/mac-keyboard\";",
     "mac-mouse": "import { MacMouse } from \"@/components/boraui/mac-mouse\";",
+    "card-table": "import { CardTable } from \"@/components/boraui/card-table\";",
     "click-wheel": "import { ClickWheel } from \"@/components/boraui/click-wheel\";",
     "flap-board": "import { FlapBoard } from \"@/components/boraui/flap-board\";",
     "record-deck": "import { RecordDeck } from \"@/components/boraui/record-deck\";",

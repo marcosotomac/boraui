@@ -93,6 +93,9 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Change Summary](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/change-summary.md): Multi-file agent patch review with expandable diffs, per-file revert and batch accept.
 - [Connector Ring](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/connector-ring.md): The apps around an agent. Connecting one ties a thread of wind to it and pulls it closer.
 - [Day Brief](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/day-brief.md): What the agents did, told as a landscape whose light follows the hour.
+- [Odds Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/odds-card.md): What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think.
+- [Knockout Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/knockout-tree.md): Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens.
+- [Attach Tray](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/attach-tray.md): Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there.
 - [Decision Deck](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse.
 - [Margin Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word.
 - [Flow Canvas](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.
@@ -178,6 +181,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Rewrite Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rewrite-text.md): One version of a text becomes the next in front of you, word by word.
 - [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Marker Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke.
+- [People Row](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/people-row.md): Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it.
 - [Preview Rail](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/preview-rail.md): A row of small ticks. Move along it and each one shows you where it leads.
 - [Picture Blinds](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/picture-blinds.md): Pictures as the slats of a blind. The one you touch opens and the others make room.
 - [Kite Gallery](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/kite-gallery.md): A list of big names. The one you point at holds its picture by a string, like a kite.
@@ -209,6 +213,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Gradient Shelf](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/gradient-shelf.md): Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press.
 - [Mac Keyboard](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mac-keyboard.md): The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.
 - [Mac Mouse](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mac-mouse.md): The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.
+- [Card Table](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/card-table.md): Cards on a cloth. They fly from the deck, turn over in the air and fan out in your hand; throw one on the pile to play it.
 - [Click Wheel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/click-wheel.md): The player that fits in a pocket. Turn the wheel with your finger, press the middle to go in and Menu to come back.
 - [Flap Board](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/flap-board.md): The board of the old stations. Every letter is a pair of flaps that fall until they find the right one.
 - [Record Deck](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/record-deck.md): A run pressed on vinyl. Let it play, push the record back with your hand or put the needle where you want.

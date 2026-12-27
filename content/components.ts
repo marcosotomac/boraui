@@ -621,6 +621,28 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   ]}
 />`,
     ["Pass times in the reader's own time zone, on a 24-hour clock. They may cross midnight.", "Show only what matters: eight events at most."]),
+  doc("blocks", "odds-card", "Odds Card", "What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think.", "A team or an audience guesses together: a release date, a game, a vote.", "Real money is at stake and the law asks for more than a card.",
+    `<OddsCard
+  title="Will the release ship on Friday?"
+  odds={[{ id: "yes", label: "Yes", chance: 78, past: lastMonth }, { id: "no", label: "No", chance: 22 }]}
+  onPick={(id, points) => save(id, points)}
+/>`,
+    ["The past is optional. All of the lines need as many points.", "The arrows also go back in time.", "Use whenOf to say when each point was.", "Without onPick it only shows the odds."]),
+  doc("blocks", "knockout-tree", "Knockout Tree", "Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens.", "A tournament, a contest between models or designs, anything where one of two goes on.", "Everyone plays everyone. Use Data Table.",
+    `<KnockoutTree
+  rounds={[
+    { name: "Semi-finals", matches: [{ id: "s1", sides: [{ id: "a", name: "Ana", score: 3 }, { id: "b", name: "Leo", score: 1 }], winner: "a" }, …] },
+    { name: "Final", matches: [{ id: "f", when: "Sunday", sides: [{ id: "a", name: "Ana" }] }] },
+  ]}
+/>`,
+    ["It shows three rounds, two or one, as many as fit.", "Press a name to keep its path lit.", "Leave a side out while nobody knows who it is."]),
+  doc("blocks", "attach-tray", "Attach Tray", "Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there.", "People add a few files to a message, a form or an agent.", "Every file needs a review before it goes in. Use Source Import.",
+    `<AttachTray
+  accept="image/*,.pdf"
+  onUpload={async (file, progress) => ({ url: await upload(file, progress) })}
+  onChange={setFiles}
+/>`,
+    ["Reject with a reason people understand and the row offers to try again.", "Pictures open from their own icon, and sounds play in the row.", "What does not fit says why, by name."]),
   doc("blocks", "decision-deck", "Decision Deck", "Pending decisions as cards you can hold: push right to approve, left to refuse.", "Several small decisions wait and each takes a glance.", "A decision needs reading or comparing. Use Approval Inbox.",
     `<DecisionDeck
   decisions={[{ id: "1", agent: "Billing", title: "Refund $48.00 to Ana?", details: [{ label: "Order", value: "10482" }] }]}
@@ -1070,6 +1092,12 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {contract}
 </MarkerText>`,
     ["Strokes follow the words over several lines, one after another.", "Screen readers hear the note after the marked words."]),
+  doc("motion", "people-row", "People Row", "Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it.", "You show who is here: a team, the agents of a project, who liked something.", "People need to choose someone from many. Use Mention Input.",
+    `<PeopleRow
+  people={[{ id: "ana", name: "Ana Ríos", src: "/ana.jpg" }, { id: "claude", name: "Claude", note: "Writing", logo: <AiLogo brand="claude" /> }]}
+  max={5}
+/>`,
+    ["The rest fold into a number. Press it and they come out.", "Without a photo or a logo, you get their initials.", "With onPick each one is a button, and the name also follows the keyboard."]),
   doc("motion", "preview-rail", "Preview Rail", "A row of small ticks. Move along it and each one shows you where it leads.", "Many places to go and little room, such as the edge of a canvas.", "There are fewer than four. Use Wind Tabs.",
     `<PreviewRail
   label="Your workspace"
@@ -1215,6 +1243,13 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("interactive", "mac-mouse", "Mac Mouse", "The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.", "It goes next to Mac Keyboard, on a desk people can touch.", "People need a real control. This one is for play.",
     `<MacMouse onPress={(side) => say(side)} onStroke={(x, y) => pan(x, y)} />`,
     ["It also leans when people click anywhere else on the page. Turn that off with live.", "On phones it buzzes in small steps while you stroke it.", "It is a picture for screen readers.", "It takes the width of its place."]),
+  doc("interactive", "card-table", "Card Table", "Cards on a cloth. They fly from the deck, turn over in the air and fan out in your hand; throw one on the pile to play it.", "Choosing one thing from a handful should be a pleasure: agents, prompts, plans, prizes.", "The order matters or there are more than a dozen. Use a list.",
+    `<CardTable
+  cards={agents.map((agent) => ({ id: agent.id, label: agent.name, face: <AgentFace agent={agent} /> }))}
+  deal={5}
+  onPlay={start}
+/>`,
+    ["Drag a card up to throw it, or just press it. With the keyboard, Tab goes through your hand and Enter plays.", "The first hand waits until people can see the table.", "What you put in face fills a card of 104 by 148 pixels.", "With reduced motion, cards change place without the flight."]),
   doc("interactive", "click-wheel", "Click Wheel", "The player that fits in a pocket. Turn the wheel with your finger, press the middle to go in and Menu to come back.", "A short list deserves to be played with, such as agents, songs or places.", "The list is long or people are in a hurry. Use Command Menu.",
     `<ClickWheel
   title="Agents"
