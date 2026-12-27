@@ -1,8 +1,31 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A title and a search, and nothing else */
-.hello { display: grid; align-content: center; justify-items: center; min-height: clamp(620px, 100svh - 72px, 940px); padding: 0 20px 9svh; text-align: center; }
+.hello { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; min-height: clamp(620px, 100svh - 72px, 940px); padding: 0 20px 9svh; text-align: center; }
 .hello h1 { font-size: clamp(3.250rem, 8vw, 7.250rem); line-height: 0.94; letter-spacing: -0.06em; }
+.hello__by { display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 2.6vw, 32px); padding: 4px 16px 4px 4px; border-radius: 22px; color: var(--soft); font-size: 15px; text-decoration: none; }
+.hello__by img { border-radius: 50%; }
+.hello__by b { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; color: var(--text); font-weight: 500; }
+.hello__by:hover { background: var(--stage); }
+.hello__by:hover b { background-size: 100% 1px; }
+.hello-install { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; width: min(100%, 600px); margin-top: 26px; }
+.hello-install__ways { position: relative; display: flex; }
+.hello-install__ways > span { position: absolute; inset: 0 auto 0 0; width: 44px; border-radius: 15px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px rgb(16 28 44 / 0.3); }
+.hello-install__ways label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px; cursor: pointer; }
+.hello-install__ways input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hello-install__ways svg { opacity: 0.55; pointer-events: none; }
+.hello-install__ways label:is(:hover, :has(:checked)) svg { opacity: 1; }
+.hello-install__ways label:has(:focus-visible) { outline: 2px solid var(--focus, #0e7490); outline-offset: -2px; }
+.hello-install__command { display: flex; align-items: center; gap: 10px; box-sizing: border-box; max-width: 100%; height: 44px; padding: 0 8px 0 18px; border: 0; border-radius: 22px; background: none; color: var(--soft); font: inherit; cursor: copy; }
+.hello-install__command:hover, .hello-install__command[data-said] { background: var(--stage); color: var(--text); }
+.hello-install__command code { min-width: 0; overflow: hidden; font-size: 13.5px; text-overflow: ellipsis; user-select: text; white-space: nowrap; }
+.hello-install__command > span { display: grid; flex: none; place-items: center; width: 30px; height: 30px; }
+.hello-install__command path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.hello-install__check { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+[data-said="Copied"] .hello-install__check { stroke-dashoffset: 0; opacity: 1; }
+[data-said="Copied"] .hello-install__sheets { opacity: 0; }
+.hello:has(.finder[data-open]) .hello-install { opacity: 0; pointer-events: none; }
+.hello-install > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .finder { --glide: cubic-bezier(0.22, 1, 0.36, 1); position: relative; z-index: 2; width: min(100%, 600px); margin-top: clamp(36px, 5vw, 60px); text-align: left; }
 .finder__field { position: relative; z-index: 1; }
 .finder__field > svg { position: absolute; top: 23px; left: 25px; z-index: 1; color: var(--soft); pointer-events: none; }
@@ -28,7 +51,7 @@
 
 /* It makes room for the answers */
 @media (min-height: 560px) {
-  .hello:has(.finder[data-open]) :is(h1, .finder) { translate: 0 clamp(-150px, -13svh, -60px); }
+  .hello:has(.finder[data-open]) :is(h1, .finder, .hello__by) { translate: 0 clamp(-150px, -13svh, -60px); }
 }
 
 /* One door for each part of the library */
@@ -100,6 +123,18 @@
 @media (hover: none) { .finder__field kbd { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .finder { animation: settle 1.100s 260ms var(--glide) backwards; }
+  .hello__by { animation: settle 1.1s var(--glide, cubic-bezier(0.22, 1, 0.36, 1)) backwards; transition: background-color 300ms, translate 760ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .hello__by b { transition: background-size 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .hello__by img { transition: scale 520ms cubic-bezier(0.34, 1.5, 0.5, 1); }
+  .hello__by:hover img { scale: 1.12; }
+  .hello-install { animation: settle 1.1s 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: opacity 320ms; }
+  .hello-install__ways > span { transition: transform 520ms cubic-bezier(0.3, 1.3, 0.4, 1); }
+  .hello-install__ways svg { transition: opacity 260ms; }
+  .hello-install__command { transition: background-color 300ms, color 300ms; }
+  .hello-install__command code { animation: hello-command 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .hello-install__check { transition: stroke-dashoffset 420ms cubic-bezier(0.5, 0, 0.2, 1), opacity 100ms; }
+  .hello-install__sheets { transition: opacity 180ms; }
+  @keyframes hello-command { from { opacity: 0; clip-path: inset(0 100% 0 0); filter: blur(3px); } to { clip-path: inset(0); } }
   .finder__field input { transition: box-shadow 500ms var(--glide); }
   .finder__field > svg { transition: color 400ms, rotate 700ms var(--glide); }
   .finder[data-open] .finder__field > svg { color: var(--text); rotate: -12deg; }

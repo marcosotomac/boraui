@@ -10,6 +10,7 @@ import { AgentRunDemo } from "../site/agent-run-demo";
 import { CopyCommand } from "../site/copy-command";
 import { CreatorScene } from "../site/creator-scene";
 import { Finder } from "../site/finder";
+import { HelloInstall } from "../site/hello-install";
 import { Miniature } from "../site/miniature";
 import { SoundMeadow } from "../site/sound-meadow";
 import { homeData, meta, StructuredData } from "../site/seo";
@@ -37,8 +38,10 @@ export default function Home() {
     <>
       <StructuredData graph={homeData} />
       <section className="hello">
+        <Link href="/creator" className="hello__by"><img src="/creator/marco-small.jpg" alt="" width={30} height={30} /><span>Made by <b>Marco Soto Maceda</b></span></Link>
         <h1><TextReveal>Interfaces for AI agents</TextReveal></h1>
         <Finder items={library} start={start} />
+        <HelloInstall />
       </section>
 
       <section className="wrap doors" aria-labelledby="doors-title">
