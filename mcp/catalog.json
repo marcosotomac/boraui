@@ -2086,6 +2086,19 @@
       ]
     },
     {
+      "name": "mac-mouse",
+      "title": "Mac Mouse",
+      "kind": "interactive",
+      "description": "The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.",
+      "useWhen": "It goes next to Mac Keyboard, on a desk people can touch.",
+      "avoidWhen": "People need a real control. This one is for play.",
+      "files": [
+        "mac-mouse",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "touch-feel",
       "title": "Touch Feel",
       "kind": "interactive",
@@ -2233,7 +2246,7 @@
       "name": "ui-sound",
       "title": "UI Sound",
       "kind": "interactive",
-      "description": "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
+      "description": "More than sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
       "useWhen": "A sound confirms something people did or something that needs them.",
       "avoidWhen": "It would play often without anyone asking.",
       "files": [

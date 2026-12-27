@@ -5718,6 +5718,38 @@
         "note": "Light under the keys. It wakes up around the one you press."
       }
     ],
+    "mac-mouse": [
+      {
+        "name": "onPress",
+        "optional": true,
+        "type": "(side: \"left\" | \"right\") => void",
+        "note": "Called with a click on the left or the right half."
+      },
+      {
+        "name": "onStroke",
+        "optional": true,
+        "type": "(x: number, y: number) => void",
+        "note": "Called while a finger strokes it, with the pixels it moved."
+      },
+      {
+        "name": "live",
+        "optional": true,
+        "type": "boolean",
+        "note": "It also clicks when people click anywhere on the page."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "finish",
+        "optional": true,
+        "type": "\"midnight\" | \"silver\"",
+        "note": ""
+      }
+    ],
     "touch-feel": [
       {
         "name": "sound",
@@ -7067,6 +7099,7 @@
     "silk-gradient": "import { SilkGradient } from \"@/components/boraui/silk-gradient\";",
     "gradient-shelf": "import { GradientShelf } from \"@/components/boraui/gradient-shelf\";",
     "mac-keyboard": "import { MacKeyboard } from \"@/components/boraui/mac-keyboard\";",
+    "mac-mouse": "import { MacMouse } from \"@/components/boraui/mac-mouse\";",
     "touch-feel": "import { feel, TouchFeel } from \"@/components/boraui/touch-feel\";",
     "app-dock": "import { AppDock } from \"@/components/boraui/app-dock\";",
     "grain-logo": "import { GrainLogo } from \"@/components/boraui/grain-logo\";",

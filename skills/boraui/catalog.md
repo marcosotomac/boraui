@@ -202,6 +202,7 @@ Read the reference of an item before using it.
 - [silk-gradient](references/silk-gradient.md): Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later. **When:** A cover, a wallpaper or a card deserves light with character.
 - [gradient-shelf](references/gradient-shelf.md): Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press. **When:** Choosing or showing a palette: a brand page, a theme picker.
 - [mac-keyboard](references/mac-keyboard.md): The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one. **When:** Teaching shortcuts, a typing game, or a field that deserves a stage.
+- [mac-mouse](references/mac-mouse.md): The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke. **When:** It goes next to Mac Keyboard, on a desk people can touch.
 - [touch-feel](references/touch-feel.md): Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it. **When:** You want your whole app to feel solid under the finger.
 - [app-dock](references/app-dock.md): The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open. **When:** A few apps or places are always one press away.
 - [grain-logo](references/grain-logo.md): Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand. **When:** A few logos or words deserve a moment: an opening, a list of integrations.
@@ -215,7 +216,7 @@ Read the reference of an item before using it.
 - [metal-pass](references/metal-pass.md): A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it. **When:** A membership, a ticket or the plan of an account.
 - [plane-slide](references/plane-slide.md): Push the paper plane down the runway and it takes off with what you send. **When:** Something that can’t be taken back and deserves a gesture, such as a payment or a mass email.
 - [dust-away](references/dust-away.md): Deletes something by turning it into sand that the wind takes. Take it back and every grain returns. **When:** One item is deleted and people can undo it.
-- [ui-sound](references/ui-sound.md): Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load. **When:** A sound confirms something people did or something that needs them.
+- [ui-sound](references/ui-sound.md): More than sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load. **When:** A sound confirms something people did or something that needs them.
 
 ## Illustrations
 

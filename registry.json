@@ -2899,6 +2899,26 @@
       ]
     },
     {
+      "name": "mac-mouse",
+      "type": "registry:component",
+      "title": "Mac Mouse",
+      "description": "The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mac-mouse.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mac-mouse.tsx"
+        }
+      ]
+    },
+    {
       "name": "touch-feel",
       "type": "registry:component",
       "title": "Touch Feel",
@@ -3113,7 +3133,7 @@
       "name": "ui-sound",
       "type": "registry:component",
       "title": "UI Sound",
-      "description": "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
+      "description": "More than sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
       "categories": [
         "interactive"
       ],
