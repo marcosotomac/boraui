@@ -84,5 +84,5 @@ const css = `
 @media (hover: hover) { .bora-segmented label:hover { color: var(--_ink); } }
 @media (pointer: coarse) { .bora-segmented label { height: 40px; } }
 @media (forced-colors: active) { .bora-segmented label:has(:checked) { outline: 2px solid Highlight; } }
-@media (prefers-reduced-motion: reduce) { .bora-segmented__pill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bora-segmented__pill, .bora-segmented label { transition: none; } }
 `;
