@@ -1,8 +1,9 @@
 "use client";
 
-import { lazy, type ComponentType } from "react";
+import { lazy, useRef, type ComponentType, type ReactNode } from "react";
 import home from "./examples/index.json";
 import type { Examples } from "./examples/shared";
+import { ShareShot } from "./share-shot";
 import "./examples/peeks.css";
 import "./examples/screens.css";
 
@@ -32,7 +33,7 @@ const groups = {
   workspace: () => import("./examples/workspace").then((m) => m.workspaceExamples),
 } satisfies Record<string, () => Promise<Examples>>;
 
-type Show = ComponentType<{ slug: string; wide?: boolean }>;
+type Show = ComponentType<{ slug: string; name?: string; wide?: boolean }>;
 const each = (make: (load: () => Promise<Examples>) => () => Promise<{ default: Show }>) =>
   Object.fromEntries(Object.entries(groups).map(([name, load]) => [name, lazy(make(load))]));
 const groupOf = (slug: string) => home[slug as keyof typeof home];
@@ -41,17 +42,21 @@ const first = each((load) => async () => {
   const [examples, { peeks }] = await Promise.all([load(), import("./examples/peeks")]);
   return { default: ({ slug }) => peeks[slug] ?? examples[slug][0][1] };
 });
+function State({ slug, name, wide, label, node }: { slug: string; name?: string; wide?: boolean; label: string; node: ReactNode }) {
+  const stage = useRef<HTMLDivElement>(null);
+  return (
+    <figure>
+      <figcaption>{label}<ShareShot slug={slug} name={name ?? slug} of={() => stage.current} /></figcaption>
+      <div ref={stage} className={wide ? "stage stage--wide" : "stage"}>{node}</div>
+    </figure>
+  );
+}
 const every = each((load) => async () => {
   const examples = await load();
   return {
-    default: ({ slug, wide }) => (
+    default: ({ slug, name, wide }) => (
       <div className="states">
-        {examples[slug].map(([label, node]) => (
-          <figure key={label}>
-            <figcaption>{label}</figcaption>
-            <div className={wide ? "stage stage--wide" : "stage"}>{node}</div>
-          </figure>
-        ))}
+        {examples[slug].map(([label, node]) => <State key={label} {...{ slug, name, wide, label, node }} />)}
       </div>
     ),
   };
@@ -61,7 +66,7 @@ export function Preview({ slug }: { slug: string }) {
   const Group = first[groupOf(slug)];
   return <Group slug={slug} />;
 }
-export function States(props: { slug: string; wide: boolean }) {
+export function States(props: { slug: string; name: string; wide: boolean }) {
   const Group = every[groupOf(props.slug)];
   return <Group {...props} />;
 }

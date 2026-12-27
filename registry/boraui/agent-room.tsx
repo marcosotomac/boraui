@@ -238,7 +238,7 @@ void main() {
 }`;
 
 function liquid(view: HTMLCanvasElement) {
-  const gl = view.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+  const gl = view.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
   if (!gl) return;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {

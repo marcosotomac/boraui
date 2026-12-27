@@ -175,7 +175,7 @@ async function sample(node: HTMLElement, ink: string) {
 }
 
 function grains(view: HTMLCanvasElement) {
-  const gl = view.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+  const gl = view.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
   if (!gl) return;
   const program = gl.createProgram();
   for (const [type, source] of [

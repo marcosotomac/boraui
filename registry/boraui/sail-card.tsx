@@ -28,7 +28,7 @@ export function SailCard({ src, alt, ratio = 0.78, breeze = 0.5, className }: Sa
   useEffect(() => {
     const box = root.current, view = canvas.current;
     if (!box || !view || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const gl = view.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
+    const gl = view.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
     if (!gl) return;
     const cloth = weave(ratio);
     const printed = printer(gl, cloth);

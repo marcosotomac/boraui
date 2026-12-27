@@ -1,0 +1,31 @@
+.states figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; }
+.shot-button { display: inline-flex; flex: none; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 9px; border: 0; border-radius: 11px; background: none; color: var(--soft); font: inherit; font-size: 13.5px; cursor: pointer; }
+.shot-button:hover { background: var(--stage); color: var(--text); }
+.shot-button svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.5; }
+.shot-button[aria-busy] circle { fill: currentColor; }
+.shot-dialog.shot-dialog { width: min(720px, 100vw - 24px); max-width: none; }
+.shot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.shot__card { overflow: clip; border-radius: 18px; color: #fff; }
+.shot__card[data-pale] { color: #1a1613; }
+.shot__card > div { display: grid; justify-items: center; padding: 6.2% 6.2% 0; }
+.shot__card img { display: block; max-width: 100%; max-height: min(52vh, 480px); border-radius: 12px; box-shadow: 0 16px 34px -6px rgb(0 0 0 / 0.45); }
+.shot__card p { display: flex; justify-content: space-between; gap: 16px; width: 100%; margin: 0; padding: 14px 2px 16px; font-size: 13px; }
+.shot__card b { font-weight: 500; }
+.shot__card span { opacity: 0.72; }
+.shot__looks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.shot__looks label { position: relative; width: 38px; height: 38px; border-radius: 13px 5px 13px 5px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 0 0 1px var(--line); cursor: pointer; }
+.shot__looks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.shot__looks label:has(:checked) { outline: 2px solid var(--text); outline-offset: 3px; }
+.shot__looks label:has(:focus-visible) { outline: 2px solid #22b8d6; outline-offset: 3px; }
+.shot-post { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-right: auto; color: var(--soft); font-size: 14px; text-decoration: none; }
+.shot-post:hover { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .shot-button { transition: background-color 220ms, color 220ms, scale 420ms cubic-bezier(0.34, 1.7, 0.5, 1); }
+  .shot-button:active { scale: 0.95; }
+  .shot-button svg { transition: scale 420ms cubic-bezier(0.34, 1.7, 0.5, 1); }
+  .shot-button:hover svg { scale: 1.12; }
+  .shot__card img { animation: shot-in 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .shot__looks label { transition: scale 420ms cubic-bezier(0.34, 1.7, 0.5, 1); }
+  .shot__looks label:hover { scale: 1.1; }
+  @keyframes shot-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+}

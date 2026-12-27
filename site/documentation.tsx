@@ -43,7 +43,7 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
         </div>
 
         <h2>See it</h2>
-        <States slug={doc.slug} wide={wide} />
+        <States slug={doc.slug} name={doc.name} wide={wide} />
 
         <h2>Use it</h2>
         <CodeBlock title={`${doc.name} example`} code={code} />
