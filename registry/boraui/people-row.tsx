@@ -39,8 +39,10 @@ export function PeopleRow({ people, max = 5, size = 48, onPick, defaultOpen = fa
   const [last, setLast] = useState(0);
   const hand = useRef<number | undefined>(undefined);
   const wake = useRef<() => void>(() => {});
-  const extra = Math.max(0, people.length - max), step = size * 0.8;
-  const shown = open || !extra ? people.length : max;
+  const extra = Math.max(0, people.length - max);
+  const shown = open || !extra ? people.length : max, full = (shown - (extra ? 0 : 1)) * size * 0.8 + size;
+  // How far apart they stand. They close up when the place is narrow
+  const gap = useRef(size * 0.8);
 
   useEffect(() => {
     const box = root.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,10 +50,10 @@ export function PeopleRow({ people, max = 5, size = 48, onPick, defaultOpen = fa
     const bodies: Body[] = faces.map((el) => (el as HTMLElement & { body?: Body }).body ??= { x: 0, y: 0, s: 0.6, o: 0 });
     const end = row as HTMLElement & { end?: number; tag?: number };
     let frame = 0, before = 0;
-    const count = shown + (extra ? 1 : 0);
     const step_ = (now: number) => {
       const gone = Math.min(0.04, before ? (now - before) / 1000 : 0.016), soft = calm ? 1 : 1 - Math.exp(-gone * 11), quick = calm ? 1 : 1 - Math.exp(-gone * 17);
       before = now;
+      const step = gap.current;
       let rest = 0;
       const at = calm ? undefined : hand.current;
       // Everyone steps aside from the hand, a little less the further they are
@@ -72,13 +74,13 @@ export function PeopleRow({ people, max = 5, size = 48, onPick, defaultOpen = fa
       const spot = at === undefined ? end.tag ?? 0 : Math.max(0, Math.min(shown - 1, Math.round(at)));
       if (at !== undefined) end.tag = end.tag === undefined ? bodies[spot].x : ease(end.tag, bodies[spot].x, soft);
       tag.style.transform = `translateX(${((end.tag ?? 0) + size / 2).toFixed(2)}px)`;
-      row.style.width = `${(count - 1) * step + size}px`;
       frame = rest > 0.02 || at !== undefined ? requestAnimationFrame(step_) : 0;
     };
     wake.current = () => { if (!frame) { before = 0; frame = requestAnimationFrame(step_); } };
-    wake.current();
-    return () => { cancelAnimationFrame(frame); frame = 0; };
-  }, [people.length, shown, extra, size, step]);
+    const watch = new ResizeObserver(() => { gap.current = Math.min(size * 0.8, box.clientWidth >= full - 1 ? size * 0.8 : (box.clientWidth - size) / Math.max(1, shown - (extra ? 0 : 1))); wake.current(); });
+    watch.observe(box);
+    return () => { watch.disconnect(); cancelAnimationFrame(frame); frame = 0; };
+  }, [people.length, shown, extra, size, full]);
 
   function reach(at: number | undefined) {
     hand.current = at;
@@ -96,8 +98,8 @@ export function PeopleRow({ people, max = 5, size = 48, onPick, defaultOpen = fa
       <style href="bora-people-row" precedence="default">
         {css}
       </style>
-      <div ref={root} role="group" aria-label={label} className={className ? `bora-people ${className}` : "bora-people"} style={{ "--_size": `${size}px` } as CSSProperties}
-        onPointerMove={(event) => { if (event.pointerType === "touch") return; const box = event.currentTarget.getBoundingClientRect(); reach((event.clientX - box.left - size / 2) / step); }}
+      <div ref={root} role="group" aria-label={label} className={className ? `bora-people ${className}` : "bora-people"} style={{ width: full, "--_size": `${size}px` } as CSSProperties}
+        onPointerMove={(event) => { if (event.pointerType === "touch") return; const box = event.currentTarget.getBoundingClientRect(); reach((event.clientX - box.left - size / 2) / gap.current); }}
         onPointerLeave={() => reach(undefined)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) reach(undefined); }}>
         <ul>
           {people.map((person, i) => {
@@ -161,8 +163,8 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.5);
   --_shadow-float: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
-.bora-people { position: relative; width: fit-content; max-width: 100%; color: var(--_ink); font-size: 0.875rem; line-height: 1.35; }
-.bora-people > ul { position: relative; height: var(--_size); margin: 0; padding: 0; list-style: none; transition: width 520ms var(--_ease); }
+.bora-people { position: relative; max-width: 100%; transition: width 520ms var(--_ease); color: var(--_ink); font-size: 0.875rem; line-height: 1.35; }
+.bora-people > ul { position: relative; height: var(--_size); margin: 0; padding: 0; list-style: none; }
 .bora-people li { position: absolute; top: 0; left: 0; width: var(--_size); height: var(--_size); opacity: 0; transform-origin: 50% 70%; will-change: transform; }
 .bora-people li > * { position: relative; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--_surface); box-shadow: 0 0 0 2.5px var(--_surface), 0 6px 14px -6px rgb(0 0 0 / 0.24); color: inherit; }
 .bora-people li > button { cursor: pointer; }
