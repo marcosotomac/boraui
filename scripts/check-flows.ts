@@ -124,6 +124,42 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await watch.getByRole("button", { name: "Torch" }).click();
     await watch.getByRole("button", { name: "Turn the torch off" }).click();
   },
+  async "table: play a card, read the past, follow a name"(page) {
+    await page.goto(`${base}/interactive/card-table`);
+    const table = page.getByRole("region", { name: "Card table" });
+    await table.scrollIntoViewIfNeeded();
+    await table.getByText("5 in your hand").waitFor();
+    await table.getByRole("button", { name: "Play Gemini, queen" }).press("Enter");
+    await table.getByText("4 in your hand").waitFor();
+    await table.getByRole("button", { name: "Gather all" }).click();
+    await table.getByText("Your hand is empty, 13 in the deck").waitFor();
+    await page.goto(`${base}/blocks/odds-card`);
+    const odds = page.getByRole("article", { name: "Will the release ship on Friday?" });
+    await odds.getByRole("slider", { name: "Back in time" }).press("ArrowLeft");
+    await odds.getByText("Yesterday").waitFor({ state: "attached" });
+    await odds.getByRole("button", { name: /^Yes/ }).click();
+    await odds.getByRole("button", { name: /if you are right/ }).click();
+    await odds.getByText("50 points on Yes").waitFor();
+    await page.goto(`${base}/blocks/knockout-tree`);
+    const cup = page.getByRole("region", { name: "A friendly game of chess" });
+    await cup.getByRole("button", { name: "Claude, 3, goes on" }).click();
+    assert.equal(await cup.getByRole("button", { name: "Claude, 3, goes on" }).getAttribute("aria-pressed"), "true");
+    await page.goto(`${base}/motion/people-row`);
+    const row = page.getByRole("group", { name: "Who is working" });
+    await row.getByRole("button", { name: "Show 3 more" }).click();
+    await row.getByRole("img", { name: "Copilot, On call" }).waitFor();
+  },
+  async "tray: send a file, try again and take one out"(page) {
+    await page.goto(`${base}/blocks/attach-tray`);
+    const tray = page.getByRole("region", { name: "Attachments" });
+    await tray.getByRole("button", { name: "Play voice-note.wav" }).waitFor();
+    await tray.locator("input[type=file]").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
+    await tray.getByText("5 B", { exact: true }).waitFor();
+    await tray.getByRole("button", { name: "Send contract-final-v3.pdf again" }).click();
+    await tray.getByText("2.5 MB", { exact: true }).waitFor();
+    await tray.getByRole("button", { name: "Take out notes.txt" }).click();
+    await tray.getByText("notes.txt").waitFor({ state: "detached" });
+  },
   async "record deck: play it and push it back"(page) {
     await page.goto(`${base}/interactive/record-deck`);
     await page.waitForLoadState("networkidle");
