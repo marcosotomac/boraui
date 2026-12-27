@@ -1,6 +1,6 @@
 # AI Logo
 
-The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.
+The real logos of Claude, Codex, Antigravity, Kimi and fourteen more.
 
 - **Use it when:** Saying which model or product does the work.
 - **Not when:** It would suggest a partnership or an endorsement that doesn't exist.
@@ -24,7 +24,7 @@ import { AiLogo } from "@/components/boraui/ai-logo";
 ## Types
 
 ```ts
-export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
+export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "antigravity" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
 ```
 
 ## Good to know
