@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Badge } from "../../registry/boraui/badge";
-import { BarChart } from "../../registry/boraui/bar-chart";
 import { Button } from "../../registry/boraui/button";
 import { CommandMenu } from "../../registry/boraui/command-menu";
 import { DataTable } from "../../registry/boraui/data-table";
@@ -135,7 +134,6 @@ export const app: Examples = {
     ["Failed", <DataTable label="Failed runs" error="We couldn’t load the runs." onRetry={() => {}} rows={[]} rowId={(run: Run) => run.id} columns={columns} />],
     ["Empty", <DataTable label="No runs" empty={<EmptyState title="No runs yet" description="Start an agent to see its work here." />} rows={[]} rowId={(run: Run) => run.id} columns={columns} />],
   ],
-  "bar-chart": [["One week", <div className="panel"><BarChart label="Runs per day" data={week} /></div>], ["No data", <div className="panel"><BarChart label="Runs without data" data={[]} /></div>]],
   badge: [["Tones", <div className="row"><Badge>Draft</Badge><Badge tone="info">Running</Badge><Badge tone="success">Paid</Badge><Badge tone="warning">Due today</Badge><Badge tone="danger">Failed</Badge></div>]],
   "empty-state": [["First use", <EmptyState title="No projects yet" description="Projects keep chats and files together." action={<Button>Create a project</Button>} />]],
 };

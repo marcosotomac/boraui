@@ -14,6 +14,7 @@ const nouns: Record<Kind, string> = {
   blocks: "React block for AI agents",
   screens: "React screen for AI apps",
   pages: "React page template",
+  charts: "animated React chart",
   motion: "React animation",
   interactive: "interactive React component",
   illustrations: "animated React illustration",
@@ -22,6 +23,7 @@ const headings: Record<Section, string> = {
   components: "React components for AI agents",
   blocks: "React blocks for AI agent interfaces",
   screens: "React screens for AI apps",
+  charts: "Animated React charts",
   pages: "React page templates for AI products",
   illustrations: "Animated React illustrations for AI agents",
   motion: "React animations for AI interfaces",
@@ -59,7 +61,7 @@ export const cards: Record<string, { title: string; text: string; piece?: string
   ...Object.fromEntries((Object.keys(sections) as Section[]).map((section) => [`section-${section}`, {
     title: sections[section].title,
     text: sections[section].description,
-    piece: { components: "decision-deck", blocks: "agent-crew", screens: "mission-screen", pages: "sign-in-page", illustrations: "illustration-garden", motion: "token-flow", interactive: "sail-card", sounds: "ui-sound", icons: "agent-icon" }[section],
+    piece: { components: "decision-deck", blocks: "agent-crew", screens: "mission-screen", pages: "sign-in-page", charts: "sankey-chart", illustrations: "illustration-garden", motion: "token-flow", interactive: "sail-card", sounds: "ui-sound", icons: "agent-icon" }[section],
   }])),
   ...Object.fromEntries(components.map((doc) => [doc.slug, { title: doc.name, text: doc.description, piece: doc.slug }])),
 };

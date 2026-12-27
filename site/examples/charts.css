@@ -1,0 +1,12 @@
+.chart-card { box-sizing: border-box; width: 100%; padding: 22px 24px; border-radius: 26px 9px 26px 9px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 14px 34px -26px rgb(8 20 34 / 0.4); }
+.chart-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.chart-tools > button:last-child { margin-inline-start: auto; }
+.chart-tag { color: var(--soft); font-size: 12px; }
+.chart-row { display: flex; align-items: center; gap: 4px 12px; }
+.chart-sparks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.chart-sparks > div { display: grid; gap: 3px; min-width: 0; padding: 16px 18px; border-radius: 20px 7px 20px 7px; background: var(--card); box-shadow: 0 0 0 1px var(--line); font-size: 13px; }
+.chart-sparks strong { font-size: 22px; font-weight: 500; line-height: 30px; letter-spacing: -0.03em; }
+.chart-sparks > div > span:first-child { color: var(--soft); }
+.chart-sparks .bora-spark { margin-top: 9px; }
+.chart-stack { display: grid; gap: 26px; }
+@media (max-width: 620px) { .chart-card { padding: 18px 16px; } .chart-sparks { grid-template-columns: minmax(0, 1fr); } }
