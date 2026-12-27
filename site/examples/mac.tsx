@@ -15,6 +15,7 @@ import { SilkGradient, silkLooks, type SilkLook } from "../../registry/boraui/si
 import { Switch } from "../../registry/boraui/switch";
 import { feel, TouchFeel, type Feel } from "../../registry/boraui/touch-feel";
 import { playSound, type SoundName } from "../../registry/boraui/ui-sound";
+import { deskApps } from "../desk-apps";
 import { BoraIcon, SafariIcon } from "../mac-icons";
 import type { Examples } from "./shared";
 import "./mac.css";
@@ -37,15 +38,16 @@ const tree: TreeItem[] = [
 ];
 
 const windows: MacWindow[] = [
-  { id: "claude", app: "Claude", icon: ai("claude", 34), tile: "#f4f0e6", title: "Launch checklist", width: 620, height: 430, x: 90, y: 330, children: (
+  ...deskApps({ closed: ["helium", "tailscale"] }).map((win) => ({ ...win, ...(win.id === "rex" ? { x: 40, y: 60, width: 900, height: 560 } : win.id === "t3" ? { x: 400, y: 170, width: 980, height: 600 } : {}) })),
+  { id: "claude", app: "Claude", closed: true, icon: ai("claude", 34), tile: "#f4f0e6", title: "Launch checklist", width: 620, height: 430, x: 90, y: 330, children: (
     <div className="mac-chat">
       <p data-me>Is the new desktop ready to ship?</p>
       <div><AiLogo brand="claude" size={22} label={null} /><p>Almost. The windows move, fill and pour into the dock. I left two things for you:</p></div>
       <ol><li>Drag Safari by its bar. The page inside is real.</li><li>Press the yellow light, and watch the window go.</li></ol>
     </div>
   ) },
-  { id: "files", app: "Files", icon: <AppLogo app="google-drive" size={32} label={null} />, title: "boraui", width: 300, height: 330, x: 1080, y: 96, children: <div style={{ padding: 10 }}><FileTree items={tree} onOpen={() => {}} defaultOpen={["app", "ui"]} /></div> },
-  { id: "safari", app: "Safari", icon: <SafariIcon />, tile: "none", url: "boraui.pages.dev", src: "/", width: 1000, height: 620, x: 260, y: 78 },
+  { id: "files", app: "Files", closed: true, icon: <AppLogo app="google-drive" size={32} label={null} />, title: "boraui", width: 300, height: 330, x: 1080, y: 96, children: <div style={{ padding: 10 }}><FileTree items={tree} onOpen={() => {}} defaultOpen={["app", "ui"]} /></div> },
+  { id: "safari", app: "Safari", icon: <SafariIcon />, tile: "none", url: "boraui.pages.dev", src: "/", width: 1000, height: 620, x: 260, y: 78, closed: true },
 ];
 
 function Looks() {

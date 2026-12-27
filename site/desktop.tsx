@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppLogo } from "../registry/boraui/app-logo";
 import { MacDesktop } from "../registry/boraui/mac-desktop";
 import { REPO } from "../content/components";
+import { deskApps } from "./desk-apps";
 import { BoraIcon, SafariIcon } from "./mac-icons";
 
 const WIDTH = 1360;
@@ -29,7 +30,7 @@ export function Desktop({ children, height = 850, title = "Acme", url }: { child
       <div ref={frame} className="desktop__frame" style={place === "gallery" ? { height: height * scale } : place ? undefined : { minHeight: 480 }}>
         {place === "mac" ? (
           <MacDesktop label={`${title} on a Mac`} width={1560} height={1000} dock={[github]} windows={[
-            { id: "safari", app: url ? "BoraUI" : "Safari", icon: <SafariIcon />, tile: "none", url: "boraui.pages.dev", src: "/", width: 1080, height: 700, closed: true },
+            ...deskApps(),
             { id: "app", app: url ? "Safari" : title, title, icon: url ? <SafariIcon /> : <BoraIcon />, tile: "none", url, width: WIDTH, height: Math.min(height + 45, 868), children },
           ]} />
         ) : place && <div style={place === "gallery" ? { width: WIDTH, height, transform: `scale(${scale})` } : undefined}>{children}</div>}
