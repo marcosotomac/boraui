@@ -50,6 +50,8 @@ export type MacWindow = {
   /** Loads a page inside, in an iframe. Without it, the window shows its children. */
   src?: string;
   children?: ReactNode;
+  /** Leaves the top to your app: its lights float over what you put inside, and any part with data-drag moves the window. */
+  bare?: boolean;
   width?: number;
   height?: number;
   /** Where it opens. Centered if you leave them out. */
@@ -81,6 +83,7 @@ export type SilkLook = keyof typeof silkLooks;
 
 - Everything scales together, so your app looks as it does on a big screen.
 - A page only opens inside if its site allows iframes.
+- With bare, your app draws its own top. Mark what moves the window with data-drag.
 - On a phone the screen stands up and shows one window at a time.
 - Full screen, it takes the size of the real screen.
 - With reduced motion, windows appear and leave without the trip.

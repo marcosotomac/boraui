@@ -18,6 +18,8 @@ export type MacWindow = {
   /** Loads a page inside, in an iframe. Without it, the window shows its children. */
   src?: string;
   children?: ReactNode;
+  /** Leaves the top to your app: its lights float over what you put inside, and any part with data-drag moves the window. */
+  bare?: boolean;
   width?: number;
   height?: number;
   /** Where it opens. Centered if you leave them out. */
@@ -179,7 +181,7 @@ export function MacDesktop({ windows, dock = [], onOpen, width = 1440, height = 
   });
 
   function drag(event: Press<HTMLElement>, win: MacWindow, at: { left: number; top: number }) {
-    if (event.button || narrow || places[win.id].full || (event.target as Element).closest("button")) return;
+    if (event.button || narrow || places[win.id].full || (event.target as Element).closest("button, a, input")) return;
     const bar = event.currentTarget, scale = screen.current!.getBoundingClientRect().width / fit.w;
     const { clientX, clientY, pointerId } = event;
     bar.setPointerCapture(pointerId);
@@ -232,13 +234,13 @@ export function MacDesktop({ windows, dock = [], onOpen, width = 1440, height = 
               return (
                 <section key={win.id} className="bora-macos__window" data-window={win.id} data-front={isFront || undefined} data-moving={moving === win.id || undefined} data-full={place.full || narrow || undefined} aria-label={name}
                   inert={place.small} style={{ ...at, zIndex: order.indexOf(win.id) + 1, visibility: place.small ? "hidden" : undefined }} onPointerDownCapture={() => raise(win.id)} onFocusCapture={() => raise(win.id)}>
-                  <header data-web={win.url || win.src ? "" : undefined} onPointerDown={(event) => drag(event, win, at)} onDoubleClick={(event) => { if (!(event.target as Element).closest("button")) change(win.id, { full: !place.full }); }}>
+                  <header data-web={!win.bare && (win.url || win.src) ? "" : undefined} data-bare={win.bare || undefined} onPointerDown={(event) => drag(event, win, at)} onDoubleClick={(event) => { if (!(event.target as Element).closest("button")) change(win.id, { full: !place.full }); }}>
                     <span className="bora-macos__lights">
                       <button type="button" aria-label={`Close ${name}`} onClick={() => void close(win.id)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3.6 3.6 4.8 4.8m0-4.8L3.6 8.4" /></svg></button>
                       <button type="button" aria-label={`Minimize ${name}`} onClick={() => void shrink(win.id)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.8 6h6.4" /></svg></button>
                       <button type="button" aria-label={`Fill the screen with ${name}`} aria-pressed={!!place.full} onClick={() => change(win.id, { full: !place.full })}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 7V3.4L8.6 8.6H5M8.6 5v3.6" data-solid="" /></svg></button>
                     </span>
-                    {win.url || win.src ? <>
+                    {win.bare ? null : win.url || win.src ? <>
                       <svg className="bora-macos__tools" viewBox="0 0 92 20" width="92" height="20" aria-hidden="true" {...line}><rect x="1" y="3" width="18" height="14" rx="3.4" /><path d="M7.4 3v14M50 5l-5 5 5 5" /><path d="m73 5 5 5-5 5" opacity="0.4" /></svg>
                       <span className="bora-macos__address">
                         <svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" {...line} /><rect x="1.4" y="6" width="9.2" height="7" rx="1.8" fill="currentColor" /></svg>
@@ -248,7 +250,7 @@ export function MacDesktop({ windows, dock = [], onOpen, width = 1440, height = 
                       <svg className="bora-macos__tools" viewBox="0 0 92 20" width="92" height="20" aria-hidden="true" {...line}><path d="M17 8.5h-2v9h12v-9h-2M21 12V2m-3.4 3.2L21 1.8l3.4 3.4M50 4v12M44 10h12" /><rect x="74" y="6" width="11" height="11" rx="2.6" /><path d="M78 3h7.4A2.6 2.6 0 0 1 88 5.6V13" /></svg>
                     </> : <strong>{name}</strong>}
                   </header>
-                  <div className="bora-macos__body">
+                  <div className="bora-macos__body" onPointerDown={win.bare ? (event) => { if ((event.target as Element).closest("[data-drag]")) drag(event, win, at); } : undefined}>
                     {win.src ? <iframe key={pages[win.id] ?? 0} src={win.src} title={name} loading="lazy" style={{ pointerEvents: moving || !isFront ? "none" : undefined }} /> : win.children}
                   </div>
                 </section>
@@ -350,6 +352,10 @@ const css = `
 .bora-macos__window:not([data-front]) > header > * { opacity: 0.6; }
 .bora-macos__body { position: absolute; inset: 40px 0 0; overflow: auto; user-select: text; }
 header[data-web] + .bora-macos__body { top: 50px; }
+.bora-macos__window > header[data-bare] { z-index: 2; inset: 0 auto auto 0; display: flex; width: auto; height: 46px; padding: 0 0 0 18px; background: none; box-shadow: none; }
+header[data-bare] + .bora-macos__body { top: 0; overflow: hidden; }
+.bora-macos__body [data-drag] { touch-action: none; }
+:is(.bora-macos__window:not([data-front]), [data-moving]) .bora-macos__body iframe { pointer-events: none; }
 .bora-macos__body > iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--_surface); }
 .bora-macos__lights { display: flex; gap: 9px; }
 .bora-macos__lights > button { position: relative; box-sizing: border-box; width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; background: var(--_light, #ff5f57); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18); cursor: default; }

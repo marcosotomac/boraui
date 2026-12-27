@@ -1167,7 +1167,7 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     { id: "web", app: "Safari", icon: <SafariIcon />, src: "https://example.com", closed: true },
   ]}
 />`,
-    ["Everything scales together, so your app looks as it does on a big screen.", "A page only opens inside if its site allows iframes.", "On a phone the screen stands up and shows one window at a time.", "Full screen, it takes the size of the real screen.", "With reduced motion, windows appear and leave without the trip."]),
+    ["Everything scales together, so your app looks as it does on a big screen.", "A page only opens inside if its site allows iframes.", "With bare, your app draws its own top. Mark what moves the window with data-drag.", "On a phone the screen stands up and shows one window at a time.", "Full screen, it takes the size of the real screen.", "With reduced motion, windows appear and leave without the trip."]),
   doc("interactive", "limit-notch", "Limit Notch", "What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.", "People work with several AIs, each one with its own limits.", "There is only one limit. Use Context Meter or Usage Overview.",
     `<LimitNotch
   agents={[{
