@@ -38,7 +38,7 @@ export function WorkbenchScreen({ shell, chat, stage, stageLabel, stageNote, she
       </style>
       <div className="bora-bench" data-side={side} style={{ "--chat": `${width}px` } as CSSProperties}>
         <div className="bora-bench__sides"><SegmentedControl label="Show" value={side} onChange={setSide} options={[{ value: "chat", label: waiting && side !== "chat" ? "Chat, needs you" : "Chat" }, { value: "stage", label: stageLabel }]} /></div>
-        <section className="bora-bench__chat" aria-label="Chat"><AgentChat {...chat} /></section>
+        <section className="bora-bench__chat" aria-label={`Chat about ${stageLabel}`}><AgentChat {...chat} /></section>
         <div
           role="separator"
           tabIndex={0}
