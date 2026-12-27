@@ -78,6 +78,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Site Header](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit.
 - [File Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.
 - [Person Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one.
+- [Mega Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mega-nav.md): The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.
 
 ## Blocks
 
@@ -96,6 +97,8 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Odds Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/odds-card.md): What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think.
 - [Knockout Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/knockout-tree.md): Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens.
 - [Attach Tray](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/attach-tray.md): Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there.
+- [Swap Panel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/swap-panel.md): Money for money. Figures rise one by one as you type, the two sides trade places with a turn, and it tells you when it is too much.
+- [Sign In Sheet](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in-sheet.md): Signing in without leaving the page. One sheet that grows and shrinks with each step, takes the code as you type it, and goes away with a push.
 - [Decision Deck](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse.
 - [Margin Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word.
 - [Flow Canvas](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.
@@ -182,6 +185,9 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Drift List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave.
 - [Marker Text](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke.
 - [People Row](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/people-row.md): Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it.
+- [Gust Field](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/gust-field.md): Write one line and press Enter: the wind takes it, letter by letter. If something goes wrong, it brings it back.
+- [Loose Rows](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/loose-rows.md): Questions in one block. The one you open lets go of the rest, with a little bounce, and they close ranks when it is done.
+- [Scroll Ruler](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/scroll-ruler.md): The scrollbar as a ruler. Its lines swell where you are, a card says what part it is, and you can take it by the hand and go.
 - [Preview Rail](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/preview-rail.md): A row of small ticks. Move along it and each one shows you where it leads.
 - [Picture Blinds](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/picture-blinds.md): Pictures as the slats of a blind. The one you touch opens and the others make room.
 - [Kite Gallery](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/kite-gallery.md): A list of big names. The one you point at holds its picture by a string, like a kite.

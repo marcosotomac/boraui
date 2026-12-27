@@ -643,6 +643,29 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onChange={setFiles}
 />`,
     ["Reject with a reason people understand and the row offers to try again.", "Pictures open from their own icon, and sounds play in the row.", "What does not fit says why, by name."]),
+  doc("blocks", "swap-panel", "Swap Panel", "Money for money. Figures rise one by one as you type, the two sides trade places with a turn, and it tells you when it is too much.", "People change one thing for another: currencies, credits, points.", "Only one side changes. Use Text Field.",
+    `<SwapPanel
+  coins={[{ id: "usd", code: "USD", name: "US dollar", icon: <Dollar />, worth: 1, have: 1840 }, …]}
+  onSwap={async ({ from, to, amount }) => trade(from, to, amount)}
+/>`,
+    ["You bring the rates: worth is what one is worth, in the same money for all.", "It never sends more than people have.", "Reject in onSwap and nothing moves."]),
+  doc("blocks", "sign-in-sheet", "Sign In Sheet", "Signing in without leaving the page. One sheet that grows and shrinks with each step, takes the code as you type it, and goes away with a push.", "People can look around first and sign in when they need to.", "The app shows nothing without an account. Use Sign In Page.",
+    `<SignInSheet
+  open={open}
+  onOpenChange={setOpen}
+  providers={[{ id: "github", name: "GitHub", logo: <AppLogo app="github" label={null} /> }]}
+  onProvider={goTo}
+  onEmail={sendCode}
+  onCode={checkCode}
+/>`,
+    ["The code fills in from the message on phones that can, and from a paste anywhere.", "Reject in onCode with a reason and the figures shake and clear.", "Leave onPasskey out if you don’t have them."]),
+  doc("app", "mega-nav", "Mega Nav", "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.", "A public site with many places to go, in clear groups.", "There are fewer than eight links. Use Site Header.",
+    `<MegaNav
+  brand={<Logo />}
+  items={[{ label: "Boats", href: "/boats", groups: [{ title: "Explore", links: [{ label: "Coast 12", href: "/boats/coast-12" }] }] }]}
+  actions={<SearchButton />}
+/>`,
+    ["The first group is the big one, and it starts with a link to all of it.", "On narrow places it becomes a whole page, one level at a time.", "The arrow down goes into the sheet, and Escape comes back."]),
   doc("blocks", "decision-deck", "Decision Deck", "Pending decisions as cards you can hold: push right to approve, left to refuse.", "Several small decisions wait and each takes a glance.", "A decision needs reading or comparing. Use Approval Inbox.",
     `<DecisionDeck
   decisions={[{ id: "1", agent: "Billing", title: "Refund $48.00 to Ana?", details: [{ label: "Order", value: "10482" }] }]}
@@ -1098,6 +1121,27 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   max={5}
 />`,
     ["The rest fold into a number. Press it and they come out.", "Without a photo or a logo, you get their initials.", "With onPick each one is a button, and the name also follows the keyboard."]),
+  doc("motion", "gust-field", "Gust Field", "Write one line and press Enter: the wind takes it, letter by letter. If something goes wrong, it brings it back.", "One field deserves the whole stage: a waiting list, a newsletter, a wish.", "People fill several fields. Use Text Field.",
+    `<GustField
+  label="Your email"
+  type="email"
+  hints={["you@example.com", "ana@acme.com"]}
+  onSend={join}
+  done="Check your inbox"
+/>`,
+    ["The hints take turns while the field is empty.", "Reject in onSend and the words return, with your reason under them.", "With reduced motion the words leave at once."]),
+  doc("motion", "loose-rows", "Loose Rows", "Questions in one block. The one you open lets go of the rest, with a little bounce, and they close ranks when it is done.", "Questions and answers, settings by topic, details most people skip.", "Everyone needs to read all of it. Leave it open on the page.",
+    `<LooseRows
+  rows={[{ id: "free", title: "Is it really free?", icon: <CoinIcon />, content: <p>All of it.</p> }]}
+  defaultOpen="free"
+/>`,
+    ["One stays open at a time. Pass many to keep several.", "Icons are optional and fit in 36 pixels."]),
+  doc("motion", "scroll-ruler", "Scroll Ruler", "The scrollbar as a ruler. Its lines swell where you are, a card says what part it is, and you can take it by the hand and go.", "A long story, a launch page or a report with clear parts.", "The page has only one or two screens. Use nothing.",
+    `<ScrollRuler
+  stops={[{ id: "morning", title: "Morning", peek: <img src="/morning.jpg" alt="" /> }]}
+  within={box}
+/>`,
+    ["Each stop is the id of a part of the page.", "Without within it follows the whole page: put it in a fixed box with a height.", "The arrows go from part to part."]),
   doc("motion", "preview-rail", "Preview Rail", "A row of small ticks. Move along it and each one shows you where it leads.", "Many places to go and little room, such as the edge of a canvas.", "There are fewer than four. Use Wind Tabs.",
     `<PreviewRail
   label="Your workspace"

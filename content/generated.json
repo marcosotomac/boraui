@@ -2996,6 +2996,162 @@
         "note": ""
       }
     ],
+    "swap-panel": [
+      {
+        "name": "coins",
+        "optional": false,
+        "type": "SwapCoin[]",
+        "note": ""
+      },
+      {
+        "name": "defaultFrom",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultTo",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultAmount",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "sign",
+        "optional": true,
+        "type": "string",
+        "note": "What the worth is counted in."
+      },
+      {
+        "name": "onSwap",
+        "optional": false,
+        "type": "(swap: { from: string; to: string; amount: number; gets: number }) => void | Promise<void>",
+        "note": "Reject with a reason and it stays as it was."
+      },
+      {
+        "name": "action",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "sign-in-sheet": [
+      {
+        "name": "open",
+        "optional": false,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onOpenChange",
+        "optional": false,
+        "type": "(open: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "providers",
+        "optional": true,
+        "type": "{ id: string; name: string; logo: ReactNode }[]",
+        "note": "The accounts people already have. The first ones get more room."
+      },
+      {
+        "name": "onProvider",
+        "optional": true,
+        "type": "(id: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "onPasskey",
+        "optional": true,
+        "type": "() => void | Promise<void>",
+        "note": "Leave it out to hide the passkey."
+      },
+      {
+        "name": "onEmail",
+        "optional": false,
+        "type": "(email: string) => void | Promise<void>",
+        "note": "Sends the code."
+      },
+      {
+        "name": "onCode",
+        "optional": false,
+        "type": "(code: string, email: string) => void | Promise<void>",
+        "note": "Checks it. Reject with a reason to let them try again."
+      },
+      {
+        "name": "digits",
+        "optional": true,
+        "type": "number",
+        "note": "How many figures the code has."
+      },
+      {
+        "name": "terms",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "mega-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "MegaItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Search, bag, account: what goes at the end."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "decision-deck": [
       {
         "name": "decisions",
@@ -5298,6 +5454,96 @@
         "note": ""
       }
     ],
+    "gust-field": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "type",
+        "optional": true,
+        "type": "\"text\" | \"email\" | \"search\"",
+        "note": ""
+      },
+      {
+        "name": "hints",
+        "optional": true,
+        "type": "string[]",
+        "note": "They take turns while the field is empty."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(value: string) => void | Promise<void>",
+        "note": "Runs while the words fly. Reject with a reason and they come back."
+      },
+      {
+        "name": "done",
+        "optional": true,
+        "type": "string",
+        "note": "Shown once it is done."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "loose-rows": [
+      {
+        "name": "rows",
+        "optional": false,
+        "type": "LooseRow[]",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "many",
+        "optional": true,
+        "type": "boolean",
+        "note": "Lets several stay open."
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(open: string[]) => void",
+        "note": ""
+      }
+    ],
+    "scroll-ruler": [
+      {
+        "name": "stops",
+        "optional": false,
+        "type": "RulerStop[]",
+        "note": ""
+      },
+      {
+        "name": "within",
+        "optional": true,
+        "type": "RefObject<HTMLElement | null>",
+        "note": "What scrolls. The page if you leave it out."
+      },
+      {
+        "name": "side",
+        "optional": true,
+        "type": "\"left\" | \"right\"",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "preview-rail": [
       {
         "name": "items",
@@ -7555,6 +7801,9 @@
     "odds-card": "import { OddsCard } from \"@/components/boraui/odds-card\";",
     "knockout-tree": "import { KnockoutTree } from \"@/components/boraui/knockout-tree\";",
     "attach-tray": "import { AttachTray } from \"@/components/boraui/attach-tray\";",
+    "swap-panel": "import { SwapPanel } from \"@/components/boraui/swap-panel\";",
+    "sign-in-sheet": "import { SignInSheet } from \"@/components/boraui/sign-in-sheet\";",
+    "mega-nav": "import { MegaNav } from \"@/components/boraui/mega-nav\";",
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
@@ -7608,6 +7857,9 @@
     "drift-list": "import { DriftList } from \"@/components/boraui/drift-list\";",
     "marker-text": "import { MarkerText } from \"@/components/boraui/marker-text\";",
     "people-row": "import { PeopleRow } from \"@/components/boraui/people-row\";",
+    "gust-field": "import { GustField } from \"@/components/boraui/gust-field\";",
+    "loose-rows": "import { LooseRows } from \"@/components/boraui/loose-rows\";",
+    "scroll-ruler": "import { ScrollRuler } from \"@/components/boraui/scroll-ruler\";",
     "preview-rail": "import { PreviewRail } from \"@/components/boraui/preview-rail\";",
     "picture-blinds": "import { PictureBlinds } from \"@/components/boraui/picture-blinds\";",
     "kite-gallery": "import { KiteGallery } from \"@/components/boraui/kite-gallery\";",

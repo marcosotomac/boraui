@@ -1089,6 +1089,43 @@
       ]
     },
     {
+      "name": "swap-panel",
+      "title": "Swap Panel",
+      "kind": "blocks",
+      "description": "Money for money. Figures rise one by one as you type, the two sides trade places with a turn, and it tells you when it is too much.",
+      "useWhen": "People change one thing for another: currencies, credits, points.",
+      "avoidWhen": "Only one side changes. Use Text Field.",
+      "files": [
+        "swap-panel",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "sign-in-sheet",
+      "title": "Sign In Sheet",
+      "kind": "blocks",
+      "description": "Signing in without leaving the page. One sheet that grows and shrinks with each step, takes the code as you type it, and goes away with a push.",
+      "useWhen": "People can look around first and sign in when they need to.",
+      "avoidWhen": "The app shows nothing without an account. Use Sign In Page.",
+      "files": [
+        "sign-in-sheet",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "mega-nav",
+      "title": "Mega Nav",
+      "kind": "app",
+      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
+      "useWhen": "A public site with many places to go, in clear groups.",
+      "avoidWhen": "There are fewer than eight links. Use Site Header.",
+      "files": [
+        "mega-nav"
+      ]
+    },
+    {
       "name": "decision-deck",
       "title": "Decision Deck",
       "kind": "blocks",
@@ -1852,6 +1889,45 @@
       "files": [
         "people-row",
         "person-mark"
+      ]
+    },
+    {
+      "name": "gust-field",
+      "title": "Gust Field",
+      "kind": "motion",
+      "description": "Write one line and press Enter: the wind takes it, letter by letter. If something goes wrong, it brings it back.",
+      "useWhen": "One field deserves the whole stage: a waiting list, a newsletter, a wish.",
+      "avoidWhen": "People fill several fields. Use Text Field.",
+      "files": [
+        "gust-field",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "loose-rows",
+      "title": "Loose Rows",
+      "kind": "motion",
+      "description": "Questions in one block. The one you open lets go of the rest, with a little bounce, and they close ranks when it is done.",
+      "useWhen": "Questions and answers, settings by topic, details most people skip.",
+      "avoidWhen": "Everyone needs to read all of it. Leave it open on the page.",
+      "files": [
+        "loose-rows",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "scroll-ruler",
+      "title": "Scroll Ruler",
+      "kind": "motion",
+      "description": "The scrollbar as a ruler. Its lines swell where you are, a card says what part it is, and you can take it by the hand and go.",
+      "useWhen": "A long story, a launch page or a report with clear parts.",
+      "avoidWhen": "The page has only one or two screens. Use nothing.",
+      "files": [
+        "scroll-ruler",
+        "touch-feel",
+        "ui-sound"
       ]
     },
     {

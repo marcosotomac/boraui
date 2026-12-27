@@ -1535,6 +1535,62 @@
       ]
     },
     {
+      "name": "swap-panel",
+      "type": "registry:block",
+      "title": "Swap Panel",
+      "description": "Money for money. Figures rise one by one as you type, the two sides trade places with a turn, and it tells you when it is too much.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/swap-panel.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/swap-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-sheet",
+      "type": "registry:block",
+      "title": "Sign In Sheet",
+      "description": "Signing in without leaving the page. One sheet that grows and shrinks with each step, takes the code as you type it, and goes away with a push.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sign-in-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sign-in-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mega-nav",
+      "type": "registry:component",
+      "title": "Mega Nav",
+      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mega-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mega-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "decision-deck",
       "type": "registry:block",
       "title": "Decision Deck",
@@ -2556,6 +2612,64 @@
           "path": "registry/boraui/people-row.tsx",
           "type": "registry:component",
           "target": "components/boraui/people-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gust-field",
+      "type": "registry:component",
+      "title": "Gust Field",
+      "description": "Write one line and press Enter: the wind takes it, letter by letter. If something goes wrong, it brings it back.",
+      "categories": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/gust-field.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/gust-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loose-rows",
+      "type": "registry:component",
+      "title": "Loose Rows",
+      "description": "Questions in one block. The one you open lets go of the rest, with a little bounce, and they close ranks when it is done.",
+      "categories": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/loose-rows.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/loose-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-ruler",
+      "type": "registry:component",
+      "title": "Scroll Ruler",
+      "description": "The scrollbar as a ruler. Its lines swell where you are, a card says what part it is, and you can take it by the hand and go.",
+      "categories": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/scroll-ruler.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/scroll-ruler.tsx"
         }
       ]
     },

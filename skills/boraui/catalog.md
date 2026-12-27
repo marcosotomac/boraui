@@ -74,6 +74,7 @@ Read the reference of an item before using it.
 - [site-header](references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit. **When:** Pages people can visit without an account.
 - [file-tree](references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing. **When:** People move around a project, or watch an agent work in it.
 - [person-mark](references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one. **When:** A list of people has missing photos.
+- [mega-nav](references/mega-nav.md): The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another. **When:** A public site with many places to go, in clear groups.
 
 ## Blocks
 
@@ -92,6 +93,8 @@ Read the reference of an item before using it.
 - [odds-card](references/odds-card.md): What people think will happen. Pass over the line and every number goes back to that moment; press one to say what you think. **When:** A team or an audience guesses together: a release date, a game, a vote.
 - [knockout-tree](references/knockout-tree.md): Everyone’s way to the final. Pass over a name and its whole path lights up; go round by round and the tree folds and opens. **When:** A tournament, a contest between models or designs, anything where one of two goes on.
 - [attach-tray](references/attach-tray.md): Files that fall into a tray. Bring them over and it opens; each one goes up inside its own icon, and you can look at it or hear it right there. **When:** People add a few files to a message, a form or an agent.
+- [swap-panel](references/swap-panel.md): Money for money. Figures rise one by one as you type, the two sides trade places with a turn, and it tells you when it is too much. **When:** People change one thing for another: currencies, credits, points.
+- [sign-in-sheet](references/sign-in-sheet.md): Signing in without leaving the page. One sheet that grows and shrinks with each step, takes the code as you type it, and goes away with a push. **When:** People can look around first and sign in when they need to.
 - [decision-deck](references/decision-deck.md): Pending decisions as cards you can hold: push right to approve, left to refuse. **When:** Several small decisions wait and each takes a glance.
 - [margin-review](references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word. **When:** Agents suggest changes to something a person wrote.
 - [flow-canvas](references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs. **When:** Steps depend on each other, or several agents work at once.
@@ -178,6 +181,9 @@ Read the reference of an item before using it.
 - [drift-list](references/drift-list.md): Items lean into the wind as they change places, land when they arrive and blow away when they leave. **When:** A queue or a ranking changes while people look at it.
 - [marker-text](references/marker-text.md): An agent reads with a marker in its hand, stroke by stroke. **When:** Point at the exact words an agent found or doubts.
 - [people-row](references/people-row.md): Faces that make room for your hand. The row parts under the cursor like tall grass, and one name follows you along it. **When:** You show who is here: a team, the agents of a project, who liked something.
+- [gust-field](references/gust-field.md): Write one line and press Enter: the wind takes it, letter by letter. If something goes wrong, it brings it back. **When:** One field deserves the whole stage: a waiting list, a newsletter, a wish.
+- [loose-rows](references/loose-rows.md): Questions in one block. The one you open lets go of the rest, with a little bounce, and they close ranks when it is done. **When:** Questions and answers, settings by topic, details most people skip.
+- [scroll-ruler](references/scroll-ruler.md): The scrollbar as a ruler. Its lines swell where you are, a card says what part it is, and you can take it by the hand and go. **When:** A long story, a launch page or a report with clear parts.
 - [preview-rail](references/preview-rail.md): A row of small ticks. Move along it and each one shows you where it leads. **When:** Many places to go and little room, such as the edge of a canvas.
 - [picture-blinds](references/picture-blinds.md): Pictures as the slats of a blind. The one you touch opens and the others make room. **When:** Showing four to seven places or works with a picture each.
 - [kite-gallery](references/kite-gallery.md): A list of big names. The one you point at holds its picture by a string, like a kite. **When:** Showing works, places or people by their name first.
