@@ -348,7 +348,7 @@ const css = `
 .bora-macos__window > header[data-web] { grid-template-columns: 74px 92px minmax(0, 1fr) 92px; gap: 14px; height: 50px; }
 .bora-macos__window > header > strong { overflow: hidden; color: var(--_ink); font-size: 13.5px; font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .bora-macos__window:not([data-front]) > header > * { opacity: 0.6; }
-.bora-macos__body { position: absolute; inset: 40px 0 0; overflow: auto; user-select: text; overscroll-behavior: contain; }
+.bora-macos__body { position: absolute; inset: 40px 0 0; overflow: auto; user-select: text; }
 header[data-web] + .bora-macos__body { top: 50px; }
 .bora-macos__body > iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--_surface); }
 .bora-macos__lights { display: flex; gap: 9px; }
