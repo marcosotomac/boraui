@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AgentIcon } from "../../registry/boraui/agent-icon";
 import { AiLogo } from "../../registry/boraui/ai-logo";
-import { AppDock } from "../../registry/boraui/app-dock";
+import { AppDock, type DockItem } from "../../registry/boraui/app-dock";
 import { AppLogo, type AppName } from "../../registry/boraui/app-logo";
 import { DateRange, type DateRangeValue } from "../../registry/boraui/date-range";
 import { FileTree, type TreeItem } from "../../registry/boraui/file-tree";
@@ -102,10 +102,19 @@ const steps: WelcomeStep[] = [
   { id: "care", row: "Agent", title: "How much can it do alone?", options: [{ id: "ask", label: "Ask me always", note: "Nothing happens without your yes", short: "Asks", icon: <AgentIcon name="guard" size={24} /> }, { id: "small", label: "Small things alone", note: "It asks before it sends or pays", short: "Careful", icon: <AgentIcon name="approve" size={24} /> }, { id: "free", label: "Go ahead", note: "It tells you when it’s done", short: "Free", icon: <AgentIcon name="agent" size={24} /> }] },
 ];
 
-const dock: [AppName, string][] = [["gmail", "Gmail"], ["slack", "Slack"], ["notion", "Notion"], ["github", "GitHub"], ["figma", "Figma"], ["linear", "Linear"], ["stripe", "Stripe"], ["shopify", "Shopify"], ["whatsapp", "WhatsApp"]];
+const dock: DockItem[] = [
+  { id: "claude", label: "Claude", icon: <AiLogo brand="claude" label={null} />, tile: "#f4f0e6" },
+  { id: "gmail", label: "Gmail", icon: app("gmail") },
+  { id: "slack", label: "Slack", icon: app("slack") },
+  { id: "notion", label: "Notion", icon: app("notion") },
+  { id: "figma", label: "Figma", icon: app("figma"), tile: "linear-gradient(#3a3a38, #1b1b1a)" },
+  { id: "github", label: "GitHub", icon: <span style={{ color: "#fff" }}>{app("github")}</span>, tile: "linear-gradient(#3b3b39, #161615)" },
+  { id: "whatsapp", label: "WhatsApp", icon: app("whatsapp") },
+  { id: "google-drive", label: "Google Drive", icon: app("google-drive"), apart: true },
+];
 function Dock() {
-  const [on, setOn] = useState(["slack", "github"]);
-  return <div className="dock-stage"><AppDock size={44} items={dock.map(([id, label]) => ({ id, label, icon: app(id, 27), on: on.includes(id) }))} onOpen={(id) => setOn((now) => (now.includes(id) ? now.filter((item) => item !== id) : [...now, id]))} /></div>;
+  const [on, setOn] = useState(["claude", "slack", "github"]);
+  return <div className="dock-stage"><AppDock size={50} items={dock.map((item) => ({ ...item, on: on.includes(item.id) }))} onOpen={(id) => { if (!on.includes(id)) setTimeout(() => setOn((now) => [...now, id]), 1250); }} /></div>;
 }
 
 function Dates() {
