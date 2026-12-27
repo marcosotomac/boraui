@@ -28,7 +28,7 @@ Read the reference of an item before using it.
 - [trace-waterfall](references/trace-waterfall.md): Where the time of a run went, step by step on one timeline. **When:** Finding out why a run is slow or where it failed.
 - [context-meter](references/context-meter.md): How full the context window is, and what fills it. **When:** Long conversations can run out of room.
 - [file-diff](references/file-diff.md): What changed in a file, from a unified diff. **When:** An agent edited text or code.
-- [agent-room](references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward. **When:** People should feel that several agents are working together for them.
+- [agent-room](references/agent-room.md): The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front. **When:** People should feel that several agents are working together for them.
 - [hold-button](references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go. **When:** One deliberate action can't be undone, such as deleting or publishing.
 - [card-pocket](references/card-pocket.md): The card of an agent, in its own pocket. The stitches fill as it spends. **When:** An agent can pay on its own, with a limit.
 - [soft-send](references/soft-send.md): An agent's action drifts away slowly enough for you to catch it. **When:** An agent may act without asking, but a person should be able to stop it.
@@ -73,6 +73,8 @@ Read the reference of an item before using it.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 - [empty-state](references/empty-state.md): What goes here, and how to start. **When:** A list, table or page has nothing to show.
 - [site-header](references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit. **When:** Pages people can visit without an account.
+- [file-tree](references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing. **When:** People move around a project, or watch an agent work in it.
+- [person-mark](references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one. **When:** A list of people has missing photos.
 
 ## Blocks
 
@@ -92,6 +94,14 @@ Read the reference of an item before using it.
 - [margin-review](references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word. **When:** Agents suggest changes to something a person wrote.
 - [flow-canvas](references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs. **When:** Steps depend on each other, or several agents work at once.
 - [crew-sidebar](references/crew-sidebar.md): The side of an app where agents work all day. Put one to sleep with a switch, and read the day in the grass. **When:** People watch over a few agents that run by themselves.
+- [server-panel](references/server-panel.md): Every MCP server of an agent, what each tool may do and what it did last. **When:** People connect servers and need to decide what runs alone.
+- [model-compare](references/model-compare.md): One question answered by several models, side by side. Point at an idea and see who else had it. **When:** People choose a model or want a second opinion.
+- [person-record](references/person-record.md): All you know about a customer: who they are, how often you talk and what you promised. **When:** Sales or support open one person at a time.
+- [inbox-panes](references/inbox-panes.md): A mailbox in three sheets: the places, the messages and the one you are reading. **When:** People answer mail or tickets for a good part of the day.
+- [talk-rooms](references/talk-rooms.md): Messages between people and groups, with photos in a pile that opens like a hand of cards. **When:** People talk with each other in your app.
+- [welcome-steps](references/welcome-steps.md): The first questions of an app, on a departure board that turns its letters as people choose. **When:** A few answers change what people see first.
+- [date-range](references/date-range.md): Two dates in one gesture. Press a day and pull, and a ribbon unrolls week by week. **When:** People look at a period: reports, invoices, bookings.
+- [reading-rail](references/reading-rail.md): The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read. **When:** A page has four parts or more.
 - [logo-breeze](references/logo-breeze.md): Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer. **When:** You have more logos than fit in a row.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
 
@@ -134,6 +144,7 @@ Read the reference of an item before using it.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
 - [story-page](references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it. **When:** A real customer has results you can measure.
 - [compare-page](references/compare-page.md): The same job done two ways against one clock that people can wind back and forth. **When:** People are choosing between you and what they do today.
+- [waitlist-page](references/waitlist-page.md): Early access to a product. Everyone who waits is a lit window, and joining turns on yours. **When:** The product isn’t open yet and you want to write to people when it is.
 - [status-page](references/status-page.md): How every service is doing, as weather. A flat line is a calm day and a gust is a bad one. **When:** People need to know whether a problem is yours or theirs.
 - [not-found-page](references/not-found-page.md): A missing page, with somebody already looking for it. **When:** An address leads nowhere.
 
@@ -163,6 +174,22 @@ Read the reference of an item before using it.
 - [text-reveal](references/text-reveal.md): Words come into focus one by one, once. **When:** The headline of a page.
 - [token-stream](references/token-stream.md): Newly streamed text chunks settle softly into focus without disturbing earlier words. **When:** Live assistant prose arrives chunk by chunk.
 - [stagger-list](references/stagger-list.md): Calm staggered entrance for steps, search results or cards with a capped total cascade. **When:** A short list enters view and benefits from gentle pacing.
+
+## Interactive
+
+- [app-dock](references/app-dock.md): A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it. **When:** A few apps or places are always one press away.
+- [grain-logo](references/grain-logo.md): Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand. **When:** A few logos or words deserve a moment: an opening, a list of integrations.
+- [sail-card](references/sail-card.md): A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it. **When:** One picture deserves to be touched: a cover, a poster or a product.
+- [desk-lamp](references/desk-lamp.md): A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall. **When:** A short page or a section worth discovering, such as a night mode or an empty state.
+- [logo-globe](references/logo-globe.md): Everything you connect, on a globe you can throw. Press one and it comes to the front. **When:** Showing twelve to thirty integrations.
+- [loose-logos](references/loose-logos.md): Logos with weight. They fall, roll and pile up, and you can pick one up and throw it. **When:** The end of a page or a playful way to pick a few apps.
+- [xray-lens](references/xray-lens.md): A lens over your interface. Through it you see what is behind: the query, the code or the drawing. **When:** Showing where an answer came from, or how something is made.
+- [two-way-picture](references/two-way-picture.md): Two pictures under one ribbed lens, like the cards that change when you tilt them. **When:** A before and an after, or two sides of the same idea.
+- [vane-field](references/vane-field.md): A field of small weather vanes. The cursor is the wind, and a press sends a gust across. **When:** The background of a short message, a call to action or an empty state.
+- [metal-pass](references/metal-pass.md): A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it. **When:** A membership, a ticket or the plan of an account.
+- [plane-slide](references/plane-slide.md): Push the paper plane down the runway and it takes off with what you send. **When:** Something that can’t be taken back and deserves a gesture, such as a payment or a mass email.
+- [dust-away](references/dust-away.md): Deletes something by turning it into sand that the wind takes. Take it back and every grain returns. **When:** One item is deleted and people can undo it.
+- [ui-sound](references/ui-sound.md): Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load. **When:** A sound confirms something people did or something that needs them.
 
 ## Illustrations
 

@@ -381,12 +381,11 @@
       "name": "agent-room",
       "type": "registry:component",
       "title": "Agent Room",
-      "description": "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.",
+      "description": "The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.",
       "categories": [
         "agents"
       ],
       "registryDependencies": [
-        "marcosotomac/boraui/agent-mark",
         "marcosotomac/boraui/status-icon"
       ],
       "files": [
@@ -1125,6 +1124,38 @@
       ]
     },
     {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/file-tree.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-mark",
+      "type": "registry:component",
+      "title": "Person Mark",
+      "description": "The initials of people without a photo, each on its own paper. The same name always gets the same one.",
+      "categories": [
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/person-mark.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/person-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "draft-review",
       "type": "registry:block",
       "title": "Draft Review",
@@ -1537,6 +1568,146 @@
           "path": "registry/boraui/crew-sidebar.tsx",
           "type": "registry:component",
           "target": "components/boraui/crew-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "server-panel",
+      "type": "registry:block",
+      "title": "Server Panel",
+      "description": "Every MCP server of an agent, what each tool may do and what it did last.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/server-panel.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/server-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-compare",
+      "type": "registry:block",
+      "title": "Model Compare",
+      "description": "One question answered by several models, side by side. Point at an idea and see who else had it.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/model-compare.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/model-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-record",
+      "type": "registry:block",
+      "title": "Person Record",
+      "description": "All you know about a customer: who they are, how often you talk and what you promised.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/person-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/person-record.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/person-record.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox-panes",
+      "type": "registry:block",
+      "title": "Inbox Panes",
+      "description": "A mailbox in three sheets: the places, the messages and the one you are reading.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/person-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/inbox-panes.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/inbox-panes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "talk-rooms",
+      "type": "registry:block",
+      "title": "Talk Rooms",
+      "description": "Messages between people and groups, with photos in a pile that opens like a hand of cards.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/person-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/talk-rooms.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/talk-rooms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-steps",
+      "type": "registry:block",
+      "title": "Welcome Steps",
+      "description": "The first questions of an app, on a departure board that turns its letters as people choose.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/welcome-steps.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/welcome-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:block",
+      "title": "Date Range",
+      "description": "Two dates in one gesture. Press a day and pull, and a ribbon unrolls week by week.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/date-range.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/date-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-rail",
+      "type": "registry:block",
+      "title": "Reading Rail",
+      "description": "The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/reading-rail.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/reading-rail.tsx"
         }
       ]
     },
@@ -2209,6 +2380,22 @@
       ]
     },
     {
+      "name": "waitlist-page",
+      "type": "registry:block",
+      "title": "Waitlist Page",
+      "description": "Early access to a product. Everyone who waits is a lit window, and joining turns on yours.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/waitlist-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/waitlist-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-page",
       "type": "registry:block",
       "title": "Status Page",
@@ -2633,6 +2820,214 @@
           "path": "registry/boraui/stagger-list.tsx",
           "type": "registry:component",
           "target": "components/boraui/stagger-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-dock",
+      "type": "registry:component",
+      "title": "App Dock",
+      "description": "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/app-dock.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/app-dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grain-logo",
+      "type": "registry:component",
+      "title": "Grain Logo",
+      "description": "Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/grain-logo.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/grain-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sail-card",
+      "type": "registry:component",
+      "title": "Sail Card",
+      "description": "A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sail-card.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sail-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "desk-lamp",
+      "type": "registry:component",
+      "title": "Desk Lamp",
+      "description": "A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/desk-lamp.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/desk-lamp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-globe",
+      "type": "registry:component",
+      "title": "Logo Globe",
+      "description": "Everything you connect, on a globe you can throw. Press one and it comes to the front.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/logo-globe.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/logo-globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loose-logos",
+      "type": "registry:component",
+      "title": "Loose Logos",
+      "description": "Logos with weight. They fall, roll and pile up, and you can pick one up and throw it.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/loose-logos.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/loose-logos.tsx"
+        }
+      ]
+    },
+    {
+      "name": "xray-lens",
+      "type": "registry:component",
+      "title": "X-ray Lens",
+      "description": "A lens over your interface. Through it you see what is behind: the query, the code or the drawing.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/xray-lens.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/xray-lens.tsx"
+        }
+      ]
+    },
+    {
+      "name": "two-way-picture",
+      "type": "registry:component",
+      "title": "Two-way Picture",
+      "description": "Two pictures under one ribbed lens, like the cards that change when you tilt them.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/two-way-picture.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/two-way-picture.tsx"
+        }
+      ]
+    },
+    {
+      "name": "vane-field",
+      "type": "registry:component",
+      "title": "Vane Field",
+      "description": "A field of small weather vanes. The cursor is the wind, and a press sends a gust across.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/vane-field.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/vane-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metal-pass",
+      "type": "registry:component",
+      "title": "Metal Pass",
+      "description": "A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/metal-pass.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/metal-pass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plane-slide",
+      "type": "registry:component",
+      "title": "Plane Slide",
+      "description": "Push the paper plane down the runway and it takes off with what you send.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/plane-slide.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/plane-slide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dust-away",
+      "type": "registry:component",
+      "title": "Dust Away",
+      "description": "Deletes something by turning it into sand that the wind takes. Take it back and every grain returns.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/dust-away.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/dust-away.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-sound",
+      "type": "registry:component",
+      "title": "UI Sound",
+      "description": "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ui-sound.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ui-sound.tsx"
         }
       ]
     },

@@ -257,12 +257,11 @@
       "name": "agent-room",
       "title": "Agent Room",
       "kind": "agents",
-      "description": "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.",
+      "description": "The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.",
       "useWhen": "People should feel that several agents are working together for them.",
       "avoidWhen": "They need numbers or the full history. Use Agent Run.",
       "files": [
         "agent-room",
-        "agent-mark",
         "status-icon"
       ]
     },
@@ -765,6 +764,28 @@
       ]
     },
     {
+      "name": "file-tree",
+      "title": "File Tree",
+      "kind": "app",
+      "description": "Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.",
+      "useWhen": "People move around a project, or watch an agent work in it.",
+      "avoidWhen": "There is one level. Use a list.",
+      "files": [
+        "file-tree"
+      ]
+    },
+    {
+      "name": "person-mark",
+      "title": "Person Mark",
+      "kind": "app",
+      "description": "The initials of people without a photo, each on its own paper. The same name always gets the same one.",
+      "useWhen": "A list of people has missing photos.",
+      "avoidWhen": "You have the photo, or it is an agent. Use Agent Avatar for agents.",
+      "files": [
+        "person-mark"
+      ]
+    },
+    {
       "name": "draft-review",
       "title": "Draft Review",
       "kind": "blocks",
@@ -1090,6 +1111,98 @@
         "status-icon",
         "app-logo",
         "app-shell"
+      ]
+    },
+    {
+      "name": "server-panel",
+      "title": "Server Panel",
+      "kind": "blocks",
+      "description": "Every MCP server of an agent, what each tool may do and what it did last.",
+      "useWhen": "People connect servers and need to decide what runs alone.",
+      "avoidWhen": "They choose from a catalog of apps. Use Integrations Screen.",
+      "files": [
+        "server-panel",
+        "switch"
+      ]
+    },
+    {
+      "name": "model-compare",
+      "title": "Model Compare",
+      "kind": "blocks",
+      "description": "One question answered by several models, side by side. Point at an idea and see who else had it.",
+      "useWhen": "People choose a model or want a second opinion.",
+      "avoidWhen": "Only one answer matters. Use Agent Chat.",
+      "files": [
+        "model-compare"
+      ]
+    },
+    {
+      "name": "person-record",
+      "title": "Person Record",
+      "kind": "blocks",
+      "description": "All you know about a customer: who they are, how often you talk and what you promised.",
+      "useWhen": "Sales or support open one person at a time.",
+      "avoidWhen": "They compare many people. Use a table.",
+      "files": [
+        "person-record",
+        "person-mark"
+      ]
+    },
+    {
+      "name": "inbox-panes",
+      "title": "Inbox Panes",
+      "kind": "blocks",
+      "description": "A mailbox in three sheets: the places, the messages and the one you are reading.",
+      "useWhen": "People answer mail or tickets for a good part of the day.",
+      "avoidWhen": "Agents wait for a decision. Use Approval Inbox.",
+      "files": [
+        "inbox-panes",
+        "person-mark"
+      ]
+    },
+    {
+      "name": "talk-rooms",
+      "title": "Talk Rooms",
+      "kind": "blocks",
+      "description": "Messages between people and groups, with photos in a pile that opens like a hand of cards.",
+      "useWhen": "People talk with each other in your app.",
+      "avoidWhen": "They talk with an agent. Use Agent Chat.",
+      "files": [
+        "talk-rooms",
+        "person-mark"
+      ]
+    },
+    {
+      "name": "welcome-steps",
+      "title": "Welcome Steps",
+      "kind": "blocks",
+      "description": "The first questions of an app, on a departure board that turns its letters as people choose.",
+      "useWhen": "A few answers change what people see first.",
+      "avoidWhen": "You can guess the answers, or ask later.",
+      "files": [
+        "welcome-steps"
+      ]
+    },
+    {
+      "name": "date-range",
+      "title": "Date Range",
+      "kind": "blocks",
+      "description": "Two dates in one gesture. Press a day and pull, and a ribbon unrolls week by week.",
+      "useWhen": "People look at a period: reports, invoices, bookings.",
+      "avoidWhen": "They need one date. Use a native date input.",
+      "files": [
+        "date-range"
+      ]
+    },
+    {
+      "name": "reading-rail",
+      "title": "Reading Rail",
+      "kind": "blocks",
+      "description": "The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read.",
+      "useWhen": "A page has four parts or more.",
+      "avoidWhen": "Everything fits in one screen.",
+      "files": [
+        "reading-rail"
       ]
     },
     {
@@ -1620,6 +1733,17 @@
       ]
     },
     {
+      "name": "waitlist-page",
+      "title": "Waitlist Page",
+      "kind": "pages",
+      "description": "Early access to a product. Everyone who waits is a lit window, and joining turns on yours.",
+      "useWhen": "The product isn’t open yet and you want to write to people when it is.",
+      "avoidWhen": "They can already sign up. Use Launch Page.",
+      "files": [
+        "waitlist-page"
+      ]
+    },
+    {
       "name": "status-page",
       "title": "Status Page",
       "kind": "pages",
@@ -1910,6 +2034,149 @@
       "avoidWhen": "The list updates rapidly or has hundreds of rows.",
       "files": [
         "stagger-list"
+      ]
+    },
+    {
+      "name": "app-dock",
+      "title": "App Dock",
+      "kind": "interactive",
+      "description": "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.",
+      "useWhen": "A few apps or places are always one press away.",
+      "avoidWhen": "There are more than twelve. Use Command Menu.",
+      "files": [
+        "app-dock"
+      ]
+    },
+    {
+      "name": "grain-logo",
+      "title": "Grain Logo",
+      "kind": "interactive",
+      "description": "Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.",
+      "useWhen": "A few logos or words deserve a moment: an opening, a list of integrations.",
+      "avoidWhen": "People need to compare them. Show them all in a row.",
+      "files": [
+        "grain-logo"
+      ]
+    },
+    {
+      "name": "sail-card",
+      "title": "Sail Card",
+      "kind": "interactive",
+      "description": "A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it.",
+      "useWhen": "One picture deserves to be touched: a cover, a poster or a product.",
+      "avoidWhen": "People need to read it or compare it. Use a plain image.",
+      "files": [
+        "sail-card"
+      ]
+    },
+    {
+      "name": "desk-lamp",
+      "title": "Desk Lamp",
+      "kind": "interactive",
+      "description": "A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall.",
+      "useWhen": "A short page or a section worth discovering, such as a night mode or an empty state.",
+      "avoidWhen": "People come to read a lot of text.",
+      "files": [
+        "desk-lamp"
+      ]
+    },
+    {
+      "name": "logo-globe",
+      "title": "Logo Globe",
+      "kind": "interactive",
+      "description": "Everything you connect, on a globe you can throw. Press one and it comes to the front.",
+      "useWhen": "Showing twelve to thirty integrations.",
+      "avoidWhen": "People need to find one by name. Use a list with search.",
+      "files": [
+        "logo-globe"
+      ]
+    },
+    {
+      "name": "loose-logos",
+      "title": "Loose Logos",
+      "kind": "interactive",
+      "description": "Logos with weight. They fall, roll and pile up, and you can pick one up and throw it.",
+      "useWhen": "The end of a page or a playful way to pick a few apps.",
+      "avoidWhen": "The order matters.",
+      "files": [
+        "loose-logos"
+      ]
+    },
+    {
+      "name": "xray-lens",
+      "title": "X-ray Lens",
+      "kind": "interactive",
+      "description": "A lens over your interface. Through it you see what is behind: the query, the code or the drawing.",
+      "useWhen": "Showing where an answer came from, or how something is made.",
+      "avoidWhen": "People need to read all of what is behind. Use tabs.",
+      "files": [
+        "xray-lens"
+      ]
+    },
+    {
+      "name": "two-way-picture",
+      "title": "Two-way Picture",
+      "kind": "interactive",
+      "description": "Two pictures under one ribbed lens, like the cards that change when you tilt them.",
+      "useWhen": "A before and an after, or two sides of the same idea.",
+      "avoidWhen": "People need to compare details. Use Page Peel.",
+      "files": [
+        "two-way-picture"
+      ]
+    },
+    {
+      "name": "vane-field",
+      "title": "Vane Field",
+      "kind": "interactive",
+      "description": "A field of small weather vanes. The cursor is the wind, and a press sends a gust across.",
+      "useWhen": "The background of a short message, a call to action or an empty state.",
+      "avoidWhen": "There is a lot of content on top.",
+      "files": [
+        "vane-field"
+      ]
+    },
+    {
+      "name": "metal-pass",
+      "title": "Metal Pass",
+      "kind": "interactive",
+      "description": "A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it.",
+      "useWhen": "A membership, a ticket or the plan of an account.",
+      "avoidWhen": "It holds a payment card. Use Card Pocket.",
+      "files": [
+        "metal-pass"
+      ]
+    },
+    {
+      "name": "plane-slide",
+      "title": "Plane Slide",
+      "kind": "interactive",
+      "description": "Push the paper plane down the runway and it takes off with what you send.",
+      "useWhen": "Something that can’t be taken back and deserves a gesture, such as a payment or a mass email.",
+      "avoidWhen": "It happens many times a day. Use Button.",
+      "files": [
+        "plane-slide"
+      ]
+    },
+    {
+      "name": "dust-away",
+      "title": "Dust Away",
+      "kind": "interactive",
+      "description": "Deletes something by turning it into sand that the wind takes. Take it back and every grain returns.",
+      "useWhen": "One item is deleted and people can undo it.",
+      "avoidWhen": "Many items leave at once. Use Drift List.",
+      "files": [
+        "dust-away"
+      ]
+    },
+    {
+      "name": "ui-sound",
+      "title": "UI Sound",
+      "kind": "interactive",
+      "description": "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.",
+      "useWhen": "A sound confirms something people did or something that needs them.",
+      "avoidWhen": "It would play often without anyone asking.",
+      "files": [
+        "ui-sound"
       ]
     },
     {

@@ -10,6 +10,7 @@ export const kinds = {
   screens: "Screens",
   pages: "Pages",
   motion: "Motion",
+  interactive: "Interactive",
   illustrations: "Illustrations",
 } as const;
 
@@ -214,7 +215,7 @@ export const components: ComponentDoc[] = [
   doc("agents", "file-diff", "File Diff", "What changed in a file, from a unified diff.", "An agent edited text or code.", "Showing a whole file. Use Code Block.",
     `<FileDiff file="src/cart.ts" diff={patch} />`,
     ["Accepts the output of git diff for one file."]),
-  doc("agents", "agent-room", "Agent Room", "The whole team in one living scene, where work flies between agents and whoever needs you comes forward.", "People should feel that several agents are working together for them.", "They need numbers or the full history. Use Agent Run.",
+  doc("agents", "agent-room", "Agent Room", "The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.", "People should feel that several agents are working together for them.", "They need numbers or the full history. Use Agent Run.",
     `<AgentRoom
   agents={[
     { id: "lead", name: "Lead", status: "success" },
@@ -496,6 +497,18 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   action={<a href="/start">Start free</a>}
 />`),
 
+  doc("app", "file-tree", "File Tree", "Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.", "People move around a project, or watch an agent work in it.", "There is one level. Use a list.",
+    `<FileTree
+  items={[{ id: "app", name: "app", items: [{ id: "app/page.tsx", name: "page.tsx", icon: <TechLogo tech="react" size={17} label={null} />, added: 12 }] }]}
+  value={file}
+  onOpen={setFile}
+  defaultOpen={["app"]}
+/>`,
+    ["Arrows move and open folders, and typing a name goes to it.", "When the open file is inside a closed folder, the thread ends at the folder."]),
+  doc("app", "person-mark", "Person Mark", "The initials of people without a photo, each on its own paper. The same name always gets the same one.", "A list of people has missing photos.", "You have the photo, or it is an agent. Use Agent Avatar for agents.",
+    `<PersonMark name="Marta Quispe" size={40} />`,
+    ["It is made from the name, on the device. Nothing is requested.", "It guesses nothing about the person. Let them upload a photo."]),
+
   // Blocks
   doc("blocks", "draft-review", "Draft Review", "Edit a proposed reply, read the evidence and seal the approved draft.", "A person checks agent-written messages before delivery.", "A decision needs no editing. Use Approval Card.",
     `<DraftReview
@@ -646,6 +659,71 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   hours={hours}
 />`,
     ["Each blade of grass is one hour, and a red one had failures. Arrow keys read them."]),
+  doc("blocks", "server-panel", "Server Panel", "Every MCP server of an agent, what each tool may do and what it did last.", "People connect servers and need to decide what runs alone.", "They choose from a catalog of apps. Use Integrations Screen.",
+    `<ServerPanel
+  servers={servers}
+  onToggle={(id, on) => save(id, { on })}
+  onAccess={(id, tool, access) => setAccess(id, tool, access)}
+  onReconnect={signIn}
+  onAdd={addServer}
+/>`,
+    ["Every tool has three answers: go ahead, ask first or never. Enforce them on your server too.", "A server whose sign in ran out says so in its row, with the button that fixes it."]),
+  doc("blocks", "model-compare", "Model Compare", "One question answered by several models, side by side. Point at an idea and see who else had it.", "People choose a model or want a second opinion.", "Only one answer matters. Use Agent Chat.",
+    `<ModelCompare
+  question="Should we raise the price?"
+  answers={[{ id: "claude", name: "Claude", logo: <AiLogo brand="claude" size={18} label={null} />, points }]}
+  onContinue={openChat}
+  onAsk={askAll}
+/>`,
+    ["Points with the same topic light up together, with the pointer or the keyboard.", "“Only what differs” hides what they all agree on."]),
+  doc("blocks", "person-record", "Person Record", "All you know about a customer: who they are, how often you talk and what you promised.", "Sales or support open one person at a time.", "They compare many people. Use a table.",
+    `<PersonRecord
+  name="Marta Quispe"
+  role="Head of operations at Andina Café"
+  summary={summary}
+  facts={facts}
+  onEdit={saveFact}
+  contact={[{ month: "January", count: 4 }]}
+  events={events}
+  tasks={tasks}
+  onTask={finish}
+  notes={notes}
+  onNotes={setNotes}
+  onWrite={write}
+/>`,
+    ["Facts are corrected in their place: Enter saves and Escape leaves it as it was."]),
+  doc("blocks", "inbox-panes", "Inbox Panes", "A mailbox in three sheets: the places, the messages and the one you are reading.", "People answer mail or tickets for a good part of the day.", "Agents wait for a decision. Use Approval Inbox.",
+    `<InboxPanes
+  mails={mails}
+  labels={[{ id: "clients", name: "Clients", color: "#c4822a" }]}
+  onArchive={archive}
+  onStar={star}
+  onReply={send}
+/>`,
+    ["J and K move, E archives, S keeps with a star, R answers and / searches.", "On narrow screens it shows one sheet at a time."]),
+  doc("blocks", "talk-rooms", "Talk Rooms", "Messages between people and groups, with photos in a pile that opens like a hand of cards.", "People talk with each other in your app.", "They talk with an agent. Use Agent Chat.",
+    `<TalkRooms
+  rooms={rooms}
+  onSend={send}
+  onOpen={markAsRead}
+/>`,
+    ["Leave from out of a message to show it as yours.", "If onSend rejects, the text goes back to the field.", "On narrow screens the talk slides over the list."]),
+  doc("blocks", "welcome-steps", "Welcome Steps", "The first questions of an app, on a departure board that turns its letters as people choose.", "A few answers change what people see first.", "You can guess the answers, or ask later.",
+    `<WelcomeSteps
+  steps={[{ id: "role", row: "You are", title: "What do you do most days?", options: [{ id: "build", label: "I build things", short: "Builder" }] }]}
+  onDone={save}
+/>`,
+    ["The board is decoration. Screen readers get the questions and the answers.", "A word on the board has up to ten letters. Use short for longer ones.", "With reduced motion the letters change without turning."]),
+  doc("blocks", "date-range", "Date Range", "Two dates in one gesture. Press a day and pull, and a ribbon unrolls week by week.", "People look at a period: reports, invoices, bookings.", "They need one date. Use a native date input.",
+    `<DateRange
+  value={{ from: "2026-12-19", to: "2026-12-26" }}
+  today="2026-12-26"
+  onApply={setPeriod}
+/>`,
+    ["Pull, press twice or type the dates. Pull an end to change only that one.", "Arrows move by day and week, Page Up and Page Down by month, and Enter chooses.", "Dates are plain text, YYYY-MM-DD, so no time zone moves them.", "On narrow screens it shows one month."]),
+  doc("blocks", "reading-rail", "Reading Rail", "The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read.", "A page has four parts or more.", "Everything fits in one screen.",
+    `<ReadingRail sections={[{ id: "why", label: "Why we moved" }, { id: "cost", label: "What it cost" }]} />`,
+    ["Give each heading the id of its section.", "Names appear with the pointer or the keyboard. On touch screens they are always there.", "Pass within when something other than the window scrolls."]),
   doc("blocks", "logo-breeze", "Logo Breeze", "Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.", "You have more logos than fit in a row.", "There are fewer than eight. Put them in a row.",
     `<LogoBreeze label="Apps it works with" items={[{ name: "Slack", logo: <AppLogo app="slack" size={22} label={null} /> }]} />`,
     ["With reduced motion the logos stand still in rows, and all of them can be read.", "It stops while it is out of view."]),
@@ -950,6 +1028,15 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   notFor={{ title: "When you’re better off without us", items: reasons }}
 />`,
     ["It contains the h1 of the page.", "The clock starts when it comes into view, and shows the end right away with reduced motion.", "Measure the times you show, and mark the rows where the other side wins."]),
+  doc("pages", "waitlist-page", "Waitlist Page", "Early access to a product. Everyone who waits is a lit window, and joining turns on yours.", "The product isn’t open yet and you want to write to people when it is.", "They can already sign up. Use Launch Page.",
+    `<WaitlistPage
+  brand={<Logo />}
+  title="The night desk for small teams"
+  text="Faro answers your customers while you sleep."
+  count={1247}
+  onJoin={async (email) => (await join(email)).place}
+/>`,
+    ["It contains the h1 of the page.", "Return the place in the line from onJoin, or it uses the next number.", "Windows light up near the pointer. The city stands still with reduced motion."]),
   doc("pages", "status-page", "Status Page", "How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.", "People need to know whether a problem is yours or theirs.", "You want to watch your own agents. Use Mission Screen.",
     `<StatusPage
   services={[{ name: "Agents", state: "calm", days: minutesOfTrouble }]}
@@ -964,7 +1051,7 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   // Motion
   doc("motion", "portrait-kite", "Portrait Kite", "A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.", "You introduce one person: an author, a founder, a speaker.", "You show a team. Use Agent Fan or plain photos.",
     `<div style={{ height: 520 }}>
-  <PortraitKite src="/marco.jpg" alt="Marco" home={[0.55, 0.36]} hand={[0.2, 0.95]} />
+  <PortraitKite src="/ana.jpg" alt="Ana" home={[0.55, 0.36]} hand={[0.2, 0.95]} />
 </div>`,
     ["It fills its parent, so give the parent a height.", "Place whoever holds the string at the hand point.", "With reduced motion it hangs still in a natural pose. It stops while it is out of view."]),
   doc("motion", "rewrite-text", "Rewrite Text", "One version of a text becomes the next in front of you, word by word.", "An agent rewrites something people already read, so they can see what stayed.", "The text is new, or people must approve each change. Use Margin Review.",
@@ -1074,6 +1161,89 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {items.map((item) => <div key={item.id}>{item.label}</div>)}
 </StaggerList>`,
     ["Total cascade delay is capped at 420 ms so longer lists never drag."]),
+  // Interactive
+  doc("interactive", "app-dock", "App Dock", "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.", "A few apps or places are always one press away.", "There are more than twelve. Use Command Menu.",
+    `<AppDock
+  items={[{ id: "slack", label: "Slack", icon: <AppLogo app="slack" size={28} label={null} />, on: true }]}
+  onOpen={open}
+/>`,
+    ["With the keyboard, the hill follows the focus.", "It stops working when nothing moves, and stays flat with reduced motion."]),
+  doc("interactive", "grain-logo", "Grain Logo", "Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.", "A few logos or words deserve a moment: an opening, a list of integrations.", "People need to compare them. Show them all in a row.",
+    `<GrainLogo
+  every={4}
+  shapes={[
+    { id: "slack", label: "Slack", mark: <AppLogo app="slack" label={null} /> },
+    { id: "hello", label: "Hello", mark: "hello" },
+  ]}
+/>`,
+    ["Every logo keeps its own colors.", "It rests when nothing moves and when it is out of view.", "With reduced motion, the next one appears without the trip."]),
+  doc("interactive", "sail-card", "Sail Card", "A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it.", "One picture deserves to be touched: a cover, a poster or a product.", "People need to read it or compare it. Use a plain image.",
+    `<SailCard src="/poster.jpg" alt="Poster of the autumn concert" />`,
+    ["It is a real cloth, simulated point by point. It rests while it is off screen.", "Without WebGL, or with reduced motion, people see the plain picture.", "A picture from another site needs CORS to be printed."]),
+  doc("interactive", "desk-lamp", "Desk Lamp", "A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall.", "A short page or a section worth discovering, such as a night mode or an empty state.", "People come to read a lot of text.",
+    `<DeskLamp>
+  <h2>We’re open late</h2>
+  <p>Someone answers until midnight.</p>
+</DeskLamp>`,
+    ["The base is a real switch. With the light off, everything is easy to read.", "With the keyboard, the light goes to the control that has the focus."]),
+  doc("interactive", "logo-globe", "Logo Globe", "Everything you connect, on a globe you can throw. Press one and it comes to the front.", "Showing twelve to thirty integrations.", "People need to find one by name. Use a list with search.",
+    `<LogoGlobe
+  label="Integrations"
+  items={[{ id: "slack", name: "Slack", note: "Asks your team", logo: <AppLogo app="slack" size={26} label={null} /> }]}
+  onSelect={show}
+/>`,
+    ["The arrows go from one to the next and bring it to the front.", "Keep the items outside the component, or in useMemo, so the globe doesn’t start again."]),
+  doc("interactive", "loose-logos", "Loose Logos", "Logos with weight. They fall, roll and pile up, and you can pick one up and throw it.", "The end of a page or a playful way to pick a few apps.", "The order matters.",
+    `<LooseLogos
+  items={[{ id: "gmail", name: "Gmail", logo: <AppLogo app="gmail" size={28} label={null} /> }]}
+  onSelect={toggle}
+/>`,
+    ["They sleep when they stop, so they cost nothing.", "Dragging one doesn’t press it.", "With reduced motion they are already in their pile."]),
+  doc("interactive", "xray-lens", "X-ray Lens", "A lens over your interface. Through it you see what is behind: the query, the code or the drawing.", "Showing where an answer came from, or how something is made.", "People need to read all of what is behind. Use tabs.",
+    `<XrayLens under={<Query />}>
+  <Answer />
+</XrayLens>`,
+    ["Both layers share the same box, so place things in the same spots.", "What is on top keeps working. On touch screens people drag the lens.", "Screen readers skip what is behind, so offer it somewhere else too."]),
+  doc("interactive", "two-way-picture", "Two-way Picture", "Two pictures under one ribbed lens, like the cards that change when you tilt them.", "A before and an after, or two sides of the same idea.", "People need to compare details. Use Page Peel.",
+    `<TwoWayPicture
+  label="The office"
+  views={["By day", "By night"]}
+  front={<img src="/day.jpg" alt="" />}
+  back={<img src="/night.jpg" alt="" />}
+/>`,
+    ["It is a slider, so the arrows and touch turn it too.", "Any drawing works, not only photos."]),
+  doc("interactive", "vane-field", "Vane Field", "A field of small weather vanes. The cursor is the wind, and a press sends a gust across.", "The background of a short message, a call to action or an empty state.", "There is a lot of content on top.",
+    `<VaneField>
+  <h2>Start with one agent</h2>
+  <Button>Create it</Button>
+</VaneField>`,
+    ["It stops drawing when the wind stops.", "With reduced motion the vanes stay still."]),
+  doc("interactive", "metal-pass", "Metal Pass", "A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it.", "A membership, a ticket or the plan of an account.", "It holds a payment card. Use Card Pocket.",
+    `<MetalPass
+  title="Founders"
+  name="Ana Torres"
+  note="Since 2026"
+  number="No. 0142"
+  metal="navy"
+  back={<p>Bring a friend on Fridays.</p>}
+/>`,
+    ["Without a back it only follows the light.", "Three metals: navy, steel and brass."]),
+  doc("interactive", "plane-slide", "Plane Slide", "Push the paper plane down the runway and it takes off with what you send.", "Something that can’t be taken back and deserves a gesture, such as a payment or a mass email.", "It happens many times a day. Use Button.",
+    `<PlaneSlide label="Slide to send $240" doneLabel="On its way" onSend={pay} />`,
+    ["The arrows push it too, and End sends it.", "If onSend fails, the plane comes back and says so.", "Wait for the real answer in onSend, so Sent is always true."]),
+  doc("interactive", "dust-away", "Dust Away", "Deletes something by turning it into sand that the wind takes. Take it back and every grain returns.", "One item is deleted and people can undo it.", "Many items leave at once. Use Drift List.",
+    `<DustAway gone={deleted} onGone={forget}>
+  <FileRow file={file} />
+</DustAway>`,
+    ["The space closes once the sand is gone.", "While it is gone nothing inside can be reached.", "Large areas are heavy to blow away. Keep it to a row or a card."]),
+  doc("interactive", "ui-sound", "UI Sound", "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.", "A sound confirms something people did or something that needs them.", "It would play often without anyone asking.",
+    `<UiSound press="send">
+  <Button onClick={send}>Send</Button>
+</UiSound>
+
+// Or from your code
+playSound("agent-done", { volume: 0.5 });`,
+    ["Browsers stay silent until the first press on the page.", "Give people a switch with muteSounds. It remembers the choice.", "A sound is a companion. Always show the same thing on screen."]),
   // Illustrations
   doc("illustrations", "illustration-courier", "Night Courier", "A tiny pilot carries a paper plane across the valley. Tap to fly from dusk to dawn.", "A message has left the outbox.", "Use Draft Review if the message still needs approval.",
     `<IllustrationCourier initialSky="night" />`),

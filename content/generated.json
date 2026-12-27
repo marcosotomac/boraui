@@ -857,7 +857,7 @@
         "name": "pass",
         "optional": true,
         "type": "{ id: string; from: string; to: string; label: string }",
-        "note": "The latest piece of work that changed hands. A new id sends it flying once."
+        "note": "The latest piece of work that changed hands. A new id sends it across once."
       },
       {
         "name": "onSelect",
@@ -2292,6 +2292,58 @@
         "note": "One button."
       }
     ],
+    "file-tree": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "TreeItem[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string",
+        "note": "The file that is open."
+      },
+      {
+        "name": "onOpen",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string[]",
+        "note": "Folders that start open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "person-mark": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "The same name always gets the same paper."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | null",
+        "note": "Defaults to the name. Pass null when it is written beside it."
+      }
+    ],
     "draft-review": [
       {
         "name": "destination",
@@ -2987,6 +3039,358 @@
         "name": "account",
         "optional": true,
         "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "server-panel": [
+      {
+        "name": "servers",
+        "optional": false,
+        "type": "Server[]",
+        "note": ""
+      },
+      {
+        "name": "onToggle",
+        "optional": false,
+        "type": "(id: string, on: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "onAccess",
+        "optional": false,
+        "type": "(id: string, tool: string, access: ServerAccess) => void",
+        "note": ""
+      },
+      {
+        "name": "onReconnect",
+        "optional": false,
+        "type": "(id: string) => void | Promise<void>",
+        "note": "Starts the sign in again. Reject if it fails."
+      },
+      {
+        "name": "onAdd",
+        "optional": true,
+        "type": "(server: { name: string; address: string }) => void | Promise<void>",
+        "note": "Shows the button to add one. Reject to keep the form open."
+      },
+      {
+        "name": "onRemove",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts open."
+      },
+      {
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "model-compare": [
+      {
+        "name": "question",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "answers",
+        "optional": false,
+        "type": "ModelAnswer[]",
+        "note": "Two or three fit side by side."
+      },
+      {
+        "name": "onContinue",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": "Goes on with one of them."
+      },
+      {
+        "name": "onAsk",
+        "optional": true,
+        "type": "(text: string) => void | Promise<void>",
+        "note": "Asks all of them again. Reject to get the text back."
+      },
+      {
+        "name": "onRemove",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Lets people take one out while more than two are left."
+      }
+    ],
+    "person-record": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "role",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "photo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Instead of the initials."
+      },
+      {
+        "name": "position",
+        "optional": true,
+        "type": "string",
+        "note": "The place in the list, such as \"12 of 340\"."
+      },
+      {
+        "name": "onPrevious",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "onNext",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "summary",
+        "optional": false,
+        "type": "string",
+        "note": "One or two sentences on who they are and where things stand."
+      },
+      {
+        "name": "facts",
+        "optional": false,
+        "type": "PersonFact[]",
+        "note": ""
+      },
+      {
+        "name": "onEdit",
+        "optional": true,
+        "type": "(id: string, value: string) => void | Promise<void>",
+        "note": "Lets people correct a fact in its place. Reject to put the old one back."
+      },
+      {
+        "name": "contact",
+        "optional": false,
+        "type": "{ month: string; count: number }[]",
+        "note": "Contacts per month, oldest first."
+      },
+      {
+        "name": "events",
+        "optional": false,
+        "type": "PersonEvent[]",
+        "note": "Newest first."
+      },
+      {
+        "name": "tasks",
+        "optional": false,
+        "type": "PersonTask[]",
+        "note": ""
+      },
+      {
+        "name": "onTask",
+        "optional": false,
+        "type": "(id: string, done: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "notes",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onNotes",
+        "optional": false,
+        "type": "(text: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onWrite",
+        "optional": false,
+        "type": "() => void",
+        "note": ""
+      }
+    ],
+    "inbox-panes": [
+      {
+        "name": "mails",
+        "optional": false,
+        "type": "InboxMail[]",
+        "note": ""
+      },
+      {
+        "name": "labels",
+        "optional": true,
+        "type": "{ id: string; name: string; color: string }[]",
+        "note": "Colored flags people sort their mail with."
+      },
+      {
+        "name": "onArchive",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": "Takes a message out of the list. Offer a way back."
+      },
+      {
+        "name": "onStar",
+        "optional": false,
+        "type": "(id: string, starred: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "onRead",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when a message is opened for the first time."
+      },
+      {
+        "name": "onReply",
+        "optional": false,
+        "type": "(id: string, text: string) => void | Promise<void>",
+        "note": "Reject to keep the text."
+      }
+    ],
+    "talk-rooms": [
+      {
+        "name": "rooms",
+        "optional": false,
+        "type": "TalkRoom[]",
+        "note": ""
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(room: string, text: string) => void | Promise<void>",
+        "note": "Reject to give the text back."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(room: string) => void",
+        "note": "Called when a room is opened, to clear its count."
+      },
+      {
+        "name": "onNew",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "defaultRoom",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "welcome-steps": [
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "WelcomeStep[]",
+        "note": ""
+      },
+      {
+        "name": "onDone",
+        "optional": false,
+        "type": "(answers: Record<string, string[]>) => void | Promise<void>",
+        "note": "Every answer, by step."
+      },
+      {
+        "name": "skippable",
+        "optional": true,
+        "type": "boolean",
+        "note": "Lets people leave a question for later."
+      },
+      {
+        "name": "doneTitle",
+        "optional": true,
+        "type": "string",
+        "note": "Shown once it is over."
+      },
+      {
+        "name": "doneText",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "date-range": [
+      {
+        "name": "value",
+        "optional": false,
+        "type": "DateRangeValue | null",
+        "note": "Two days as YYYY-MM-DD, or null."
+      },
+      {
+        "name": "onApply",
+        "optional": false,
+        "type": "(value: DateRangeValue) => void",
+        "note": "Called with \"Apply\"."
+      },
+      {
+        "name": "onCancel",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "today",
+        "optional": false,
+        "type": "string",
+        "note": "The current day as YYYY-MM-DD, in the time zone of the person."
+      },
+      {
+        "name": "presets",
+        "optional": true,
+        "type": "{ label: string; from: string; to: string }[]",
+        "note": "Shortcuts. Defaults to the usual ones."
+      },
+      {
+        "name": "min",
+        "optional": true,
+        "type": "string",
+        "note": "First day that can be chosen."
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "string",
+        "note": "Last day that can be chosen."
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "string",
+        "note": "Language of the months and days."
+      }
+    ],
+    "reading-rail": [
+      {
+        "name": "sections",
+        "optional": false,
+        "type": "{ id: string; label: string }[]",
+        "note": "The id of each heading in the page, in order."
+      },
+      {
+        "name": "within",
+        "optional": true,
+        "type": "RefObject<HTMLElement | null>",
+        "note": "The element that scrolls, when it isn't the window."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
         "note": ""
       }
     ],
@@ -4526,6 +4930,44 @@
         "note": ""
       }
     ],
+    "waitlist-page": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The name and the logo of the product."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "text",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "count",
+        "optional": false,
+        "type": "number",
+        "note": "People already waiting."
+      },
+      {
+        "name": "onJoin",
+        "optional": false,
+        "type": "(email: string) => void | number | Promise<void | number>",
+        "note": "Saves the email and returns the place in the line, if you know it. Reject to let them try again."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Links in the corner."
+      }
+    ],
     "status-page": [
       {
         "name": "header",
@@ -5106,6 +5548,380 @@
         "note": "Space between items in pixels. Defaults to 8."
       }
     ],
+    "app-dock": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "{ id: string; label: string; icon: ReactNode; href?: string; /** Has something open. */ on?: boolean }[]",
+        "note": "Between four and twelve. Each one opens a page or runs something."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called with the one that was pressed."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Side of each app at rest, in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "grain-logo": [
+      {
+        "name": "shapes",
+        "optional": false,
+        "type": "{ id: string; label: string; mark: string | ReactNode }[]",
+        "note": "Words, or drawings such as an app logo. Between two and eight."
+      },
+      {
+        "name": "defaultShape",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts."
+      },
+      {
+        "name": "every",
+        "optional": true,
+        "type": "number",
+        "note": "Seconds before the next one comes. Zero waits for people."
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "sail-card": [
+      {
+        "name": "src",
+        "optional": false,
+        "type": "string",
+        "note": "The picture printed on the cloth. From another site, it needs CORS."
+      },
+      {
+        "name": "alt",
+        "optional": false,
+        "type": "string",
+        "note": "What the picture shows."
+      },
+      {
+        "name": "ratio",
+        "optional": true,
+        "type": "number",
+        "note": "Width divided by height."
+      },
+      {
+        "name": "breeze",
+        "optional": true,
+        "type": "number",
+        "note": "How much the air moves it on its own, from 0 to 1."
+      }
+    ],
+    "desk-lamp": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What is on the wall. It stays readable with the light off."
+      },
+      {
+        "name": "defaultOn",
+        "optional": true,
+        "type": "boolean",
+        "note": "Whether the lamp starts on."
+      },
+      {
+        "name": "spread",
+        "optional": true,
+        "type": "number",
+        "note": "Pixels around the point that the light reaches."
+      }
+    ],
+    "logo-globe": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "LogoGlobeItem[]",
+        "note": "Twelve to thirty look best."
+      },
+      {
+        "name": "defaultActive",
+        "optional": true,
+        "type": "string",
+        "note": "The one in front at first."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when someone brings one to the front."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the globe."
+      }
+    ],
+    "loose-logos": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "LooseLogosItem[]",
+        "note": "Eight to twenty fill the box well."
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Makes each one a button. Dragging it doesn't count as a press."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width of each piece in pixels."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Height of the box in pixels."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "Accessible name of the list."
+      }
+    ],
+    "xray-lens": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What everyone sees. It keeps working under the lens."
+      },
+      {
+        "name": "under",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What is behind it, in the same places. Decoration for screen readers."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width of the lens in pixels."
+      },
+      {
+        "name": "rest",
+        "optional": true,
+        "type": "[number, number]",
+        "note": "Where the lens waits, from 0 to 1 on each side."
+      }
+    ],
+    "two-way-picture": [
+      {
+        "name": "front",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What you see from the left. A picture or any drawing."
+      },
+      {
+        "name": "back",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What you see from the right."
+      },
+      {
+        "name": "views",
+        "optional": false,
+        "type": "[string, string]",
+        "note": "The names of both views, read aloud as you turn it."
+      },
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the picture is."
+      },
+      {
+        "name": "ribs",
+        "optional": true,
+        "type": "number",
+        "note": "Vertical lenses across the picture."
+      },
+      {
+        "name": "ratio",
+        "optional": true,
+        "type": "number",
+        "note": "Width divided by height."
+      }
+    ],
+    "vane-field": [
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What sits on the field, such as a title and a button."
+      },
+      {
+        "name": "gap",
+        "optional": true,
+        "type": "number",
+        "note": "Pixels between two vanes."
+      },
+      {
+        "name": "reach",
+        "optional": true,
+        "type": "number",
+        "note": "Pixels around the cursor that feel its wind."
+      }
+    ],
+    "metal-pass": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "Who carries it."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What it opens, such as a plan or an event."
+      },
+      {
+        "name": "note",
+        "optional": true,
+        "type": "string",
+        "note": "A short line under the name."
+      },
+      {
+        "name": "number",
+        "optional": true,
+        "type": "string",
+        "note": "Engraved in the corner."
+      },
+      {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A logo or a mark."
+      },
+      {
+        "name": "back",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What the back says. With it, a press turns the card."
+      },
+      {
+        "name": "metal",
+        "optional": true,
+        "type": "\"navy\" | \"steel\" | \"brass\"",
+        "note": "The metal."
+      }
+    ],
+    "plane-slide": [
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "What sliding does."
+      },
+      {
+        "name": "doneLabel",
+        "optional": true,
+        "type": "string",
+        "note": "Shown once it has left."
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "() => void | Promise<void>",
+        "note": "Runs when the plane reaches the end. A failed promise brings it back."
+      },
+      {
+        "name": "resetAfter",
+        "optional": true,
+        "type": "number",
+        "note": "Milliseconds until it can be used again. Without it, it stays sent."
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "dust-away": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What the wind takes."
+      },
+      {
+        "name": "gone",
+        "optional": false,
+        "type": "boolean",
+        "note": "Set it to blow it away, and take it back to undo."
+      },
+      {
+        "name": "onGone",
+        "optional": true,
+        "type": "() => void",
+        "note": "Called once nothing is left."
+      },
+      {
+        "name": "duration",
+        "optional": true,
+        "type": "number",
+        "note": "Milliseconds for the whole change."
+      }
+    ],
+    "ui-sound": [
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What makes the sound: a button, a card or a whole list."
+      },
+      {
+        "name": "press",
+        "optional": true,
+        "type": "SoundName",
+        "note": "Played when it is pressed, also with the keyboard."
+      },
+      {
+        "name": "hover",
+        "optional": true,
+        "type": "SoundName",
+        "note": "Played when the mouse comes in. Browsers only allow it after the first press on the page."
+      },
+      {
+        "name": "volume",
+        "optional": true,
+        "type": "number",
+        "note": "From 0 to 1."
+      }
+    ],
     "illustration-courier": [
       {
         "name": "initialSky",
@@ -5302,6 +6118,8 @@
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "site-header": "import { SiteHeader } from \"@/components/boraui/site-header\";",
+    "file-tree": "import { FileTree } from \"@/components/boraui/file-tree\";",
+    "person-mark": "import { PersonMark } from \"@/components/boraui/person-mark\";",
     "draft-review": "import { DraftReview } from \"@/components/boraui/draft-review\";",
     "voice-session": "import { VoiceSession } from \"@/components/boraui/voice-session\";",
     "source-import": "import { SourceImport } from \"@/components/boraui/source-import\";",
@@ -5321,6 +6139,14 @@
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
     "crew-sidebar": "import { CrewSidebar } from \"@/components/boraui/crew-sidebar\";",
+    "server-panel": "import { ServerPanel } from \"@/components/boraui/server-panel\";",
+    "model-compare": "import { ModelCompare } from \"@/components/boraui/model-compare\";",
+    "person-record": "import { PersonRecord } from \"@/components/boraui/person-record\";",
+    "inbox-panes": "import { InboxPanes } from \"@/components/boraui/inbox-panes\";",
+    "talk-rooms": "import { TalkRooms } from \"@/components/boraui/talk-rooms\";",
+    "welcome-steps": "import { WelcomeSteps } from \"@/components/boraui/welcome-steps\";",
+    "date-range": "import { DateRange } from \"@/components/boraui/date-range\";",
+    "reading-rail": "import { ReadingRail } from \"@/components/boraui/reading-rail\";",
     "logo-breeze": "import { LogoBreeze } from \"@/components/boraui/logo-breeze\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
@@ -5354,6 +6180,7 @@
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
+    "waitlist-page": "import { WaitlistPage } from \"@/components/boraui/waitlist-page\";",
     "status-page": "import { StatusPage } from \"@/components/boraui/status-page\";",
     "not-found-page": "import { NotFoundPage } from \"@/components/boraui/not-found-page\";",
     "portrait-kite": "import { PortraitKite } from \"@/components/boraui/portrait-kite\";",
@@ -5380,6 +6207,19 @@
     "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
+    "app-dock": "import { AppDock } from \"@/components/boraui/app-dock\";",
+    "grain-logo": "import { GrainLogo } from \"@/components/boraui/grain-logo\";",
+    "sail-card": "import { SailCard } from \"@/components/boraui/sail-card\";",
+    "desk-lamp": "import { DeskLamp } from \"@/components/boraui/desk-lamp\";",
+    "logo-globe": "import { LogoGlobe } from \"@/components/boraui/logo-globe\";",
+    "loose-logos": "import { LooseLogos } from \"@/components/boraui/loose-logos\";",
+    "xray-lens": "import { XrayLens } from \"@/components/boraui/xray-lens\";",
+    "two-way-picture": "import { TwoWayPicture } from \"@/components/boraui/two-way-picture\";",
+    "vane-field": "import { VaneField } from \"@/components/boraui/vane-field\";",
+    "metal-pass": "import { MetalPass } from \"@/components/boraui/metal-pass\";",
+    "plane-slide": "import { PlaneSlide } from \"@/components/boraui/plane-slide\";",
+    "dust-away": "import { DustAway } from \"@/components/boraui/dust-away\";",
+    "ui-sound": "import { UiSound, playSound } from \"@/components/boraui/ui-sound\";",
     "illustration-courier": "import { IllustrationCourier } from \"@/components/boraui/illustration-courier\";",
     "illustration-beacon": "import { IllustrationBeacon } from \"@/components/boraui/illustration-beacon\";",
     "illustration-garden": "import { IllustrationGarden } from \"@/components/boraui/illustration-garden\";",

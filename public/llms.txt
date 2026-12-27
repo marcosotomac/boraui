@@ -32,7 +32,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Trace Waterfall](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/trace-waterfall.md): Where the time of a run went, step by step on one timeline.
 - [Context Meter](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/context-meter.md): How full the context window is, and what fills it.
 - [File Diff](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-diff.md): What changed in a file, from a unified diff.
-- [Agent Room](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-room.md): The whole team in one living scene, where work flies between agents and whoever needs you comes forward.
+- [Agent Room](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-room.md): The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.
 - [Hold Button](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/hold-button.md): A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.
 - [Card Pocket](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/card-pocket.md): The card of an agent, in its own pocket. The stitches fill as it spends.
 - [Soft Send](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/soft-send.md): An agent's action drifts away slowly enough for you to catch it.
@@ -77,6 +77,8 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 - [Empty State](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/empty-state.md): What goes here, and how to start.
 - [Site Header](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit.
+- [File Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.
+- [Person Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one.
 
 ## Blocks
 
@@ -96,6 +98,14 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Margin Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/margin-review.md): Agents read along in the margin, and their ideas open inside the text, word by word.
 - [Flow Canvas](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/flow-canvas.md): Work drawn as kites on strings. The strings sway when a step moves, and carry the job along when it runs.
 - [Crew Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/crew-sidebar.md): The side of an app where agents work all day. Put one to sleep with a switch, and read the day in the grass.
+- [Server Panel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/server-panel.md): Every MCP server of an agent, what each tool may do and what it did last.
+- [Model Compare](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/model-compare.md): One question answered by several models, side by side. Point at an idea and see who else had it.
+- [Person Record](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/person-record.md): All you know about a customer: who they are, how often you talk and what you promised.
+- [Inbox Panes](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/inbox-panes.md): A mailbox in three sheets: the places, the messages and the one you are reading.
+- [Talk Rooms](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/talk-rooms.md): Messages between people and groups, with photos in a pile that opens like a hand of cards.
+- [Welcome Steps](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/welcome-steps.md): The first questions of an app, on a departure board that turns its letters as people choose.
+- [Date Range](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/date-range.md): Two dates in one gesture. Press a day and pull, and a ribbon unrolls week by week.
+- [Reading Rail](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reading-rail.md): The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read.
 - [Logo Breeze](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/logo-breeze.md): Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.
 - [App Shell](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.
 
@@ -138,6 +148,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Sign In Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password.
 - [Story Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it.
 - [Compare Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/compare-page.md): The same job done two ways against one clock that people can wind back and forth.
+- [Waitlist Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/waitlist-page.md): Early access to a product. Everyone who waits is a lit window, and joining turns on yours.
 - [Status Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-page.md): How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.
 - [Not Found Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/not-found-page.md): A missing page, with somebody already looking for it.
 
@@ -167,6 +178,22 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Text Reveal](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/text-reveal.md): Words come into focus one by one, once.
 - [Token Stream](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/token-stream.md): Newly streamed text chunks settle softly into focus without disturbing earlier words.
 - [Stagger List](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/stagger-list.md): Calm staggered entrance for steps, search results or cards with a capped total cascade.
+
+## Interactive
+
+- [App Dock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-dock.md): A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.
+- [Grain Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/grain-logo.md): Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.
+- [Sail Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sail-card.md): A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it.
+- [Desk Lamp](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/desk-lamp.md): A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall.
+- [Logo Globe](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/logo-globe.md): Everything you connect, on a globe you can throw. Press one and it comes to the front.
+- [Loose Logos](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/loose-logos.md): Logos with weight. They fall, roll and pile up, and you can pick one up and throw it.
+- [X-ray Lens](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/xray-lens.md): A lens over your interface. Through it you see what is behind: the query, the code or the drawing.
+- [Two-way Picture](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/two-way-picture.md): Two pictures under one ribbed lens, like the cards that change when you tilt them.
+- [Vane Field](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/vane-field.md): A field of small weather vanes. The cursor is the wind, and a press sends a gust across.
+- [Metal Pass](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/metal-pass.md): A pass cut from brushed metal. The light moves with your hand, and it turns over when you press it.
+- [Plane Slide](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/plane-slide.md): Push the paper plane down the runway and it takes off with what you send.
+- [Dust Away](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dust-away.md): Deletes something by turning it into sand that the wind takes. Take it back and every grain returns.
+- [UI Sound](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ui-sound.md): Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.
 
 ## Illustrations
 

@@ -13,7 +13,7 @@ npx shadcn@latest add marcosotomac/boraui/portrait-kite
 import { PortraitKite } from "@/components/boraui/portrait-kite";
 
 <div style={{ height: 520 }}>
-  <PortraitKite src="/marco.jpg" alt="Marco" home={[0.55, 0.36]} hand={[0.2, 0.95]} />
+  <PortraitKite src="/ana.jpg" alt="Ana" home={[0.55, 0.36]} hand={[0.2, 0.95]} />
 </div>
 ```
 
