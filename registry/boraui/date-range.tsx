@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 export type DateRangeValue = { from: string; to: string };
 export type DateRangeProps = {
@@ -51,6 +51,16 @@ export function DateRange({ value, onApply, onCancel, today, presets = usual(tod
   const [pin, setPin] = useState<string>();
   const [ghost, setGhost] = useState<DateRangeValue>();
   const [view, setView] = useState(month(value?.to ?? today, -1));
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const panel = root.current!;
+    const observer = new ResizeObserver(() => {
+      setCompact(getComputedStyle(panel.querySelector(".bora-dates__month")!).display === "none");
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
   const [way, setWay] = useState(1);
   const [focus, setFocus] = useState(value?.to ?? today);
   const pull = useRef<{ day: string; moved: boolean; second: boolean } | null>(null);
@@ -65,7 +75,8 @@ export function DateRange({ value, onApply, onCancel, today, presets = usual(tod
   }
   /** Brings a day into view when it isn't in either month. */
   function reveal(day: string) {
-    if (month(day) < view) look(month(day));
+    if (compact) look(month(day, -1));
+    else if (month(day) < view) look(month(day));
     else if (month(day) > month(view, 1)) look(month(day, -1));
   }
   function choose(day: string) {
@@ -104,8 +115,9 @@ export function DateRange({ value, onApply, onCancel, today, presets = usual(tod
       next = `${first.slice(0, 8)}${String(Math.min(last, Number(focus.slice(8)))).padStart(2, "0")}`;
     } else if (event.key === "Escape" && pin) { event.stopPropagation(); setPin(undefined); return; }
     else if (event.key === "Enter" || event.key === " ") { event.preventDefault(); choose(focus); return; }
-    if (!next || !open(next)) return;
+    if (!next) return;
     event.preventDefault();
+    if (!open(next)) return;
     setFocus(next);
     reveal(next);
     if (pin) setRange(order(pin, next));
@@ -116,10 +128,12 @@ export function DateRange({ value, onApply, onCancel, today, presets = usual(tod
     const next = { ...(range ?? { from: day, to: day }), [end]: day };
     setPin(undefined);
     setRange(next.from <= next.to ? next : { from: day, to: day });
+    setFocus(day);
     reveal(day);
   }
 
-  const first = focus >= view && focus < month(view, 2) ? focus : view;
+  const startDay = compact ? month(view, 1) : view;
+  const first = focus >= startDay && focus < month(view, 2) ? focus : startDay < min ? min : startDay;
   return (
     <>
       <style href="bora-date-range" precedence="default">
@@ -143,7 +157,8 @@ export function DateRange({ value, onApply, onCancel, today, presets = usual(tod
               <button type="button" aria-label="Next month" onClick={() => look(month(view, 1))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.500C9.5 7 11 8.5 13 10c-2 1.5-3.5 3-5 5.5" /></svg></button>
             </span>
           </div>
-          <div className="bora-dates__months" onPointerDown={down} onPointerMove={over} onPointerUp={up} onPointerCancel={up} onKeyDown={keys}>
+          <div className="bora-dates__months" onPointerDown={down} onPointerMove={over} onPointerUp={up} onPointerCancel={up} onKeyDown={keys}
+            onFocus={(event) => { const day = (event.target as HTMLElement).dataset.day; if (day) setFocus(day); }}>
             {[view, month(view, 1)].map((start) => (
               <div key={start} role="grid" aria-label={say(start, { month: "long", year: "numeric" })} className="bora-dates__month" data-way={way}>
                 <strong aria-hidden="true">{say(start, { month: "long" })} <span>{start.slice(0, 4)}</span></strong>
@@ -247,7 +262,7 @@ const css = `
 .bora-dates button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .bora-dates :is(button, input):focus-visible { outline: 2px solid var(--_focus); outline-offset: 1px; }
 .bora-dates__presets { display: flex; flex: none; flex-direction: column; gap: 2px; padding: 24px 0 24px 16px; }
-.bora-dates__presets button { padding: 9px 16px; border-radius: 14px; color: var(--_muted); text-align: start; white-space: nowrap; transition: background-color 320ms, color 320ms, translate 480ms var(--_ease); }
+.bora-dates__presets button { padding: 9px 16px; border-radius: 14px; color: var(--_muted); text-align: start; white-space: nowrap; transition: background-color 320ms, color 320ms, translate 350ms var(--_ease); }
 .bora-dates__presets button:hover { color: var(--_ink); translate: 3px 0; }
 .bora-dates__presets [aria-pressed="true"] { background: var(--_subtle); color: var(--_ink); font-weight: 500; }
 .bora-dates__main { flex: 1; min-width: 0; padding: 20px 26px 20px 24px; }
@@ -258,11 +273,11 @@ const css = `
 .bora-dates__top > span { display: flex; gap: 4px; margin-inline-start: auto; }
 .bora-dates__top span button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 14px; transition: background-color 320ms; }
 .bora-dates__top span button:hover { background: var(--_subtle); }
-.bora-dates__top svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: translate 420ms var(--_ease); }
+.bora-dates__top svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: translate 320ms var(--_ease); }
 .bora-dates__top button:first-child:hover svg { translate: -2px 0; }
 .bora-dates__top button:last-child:hover svg { translate: 2px 0; }
 .bora-dates__months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: 18px; touch-action: none; user-select: none; -webkit-user-select: none; }
-.bora-dates__month { min-width: 0; animation: bora-dates-next 520ms var(--_ease); }
+.bora-dates__month { min-width: 0; animation: bora-dates-next 360ms var(--_ease); }
 .bora-dates__month[data-way="-1"] { animation-name: bora-dates-back; }
 .bora-dates__month > strong { display: block; margin-bottom: 8px; padding-inline-start: 9px; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
 .bora-dates__month > strong span { color: var(--_muted); font-weight: 400; }
@@ -287,9 +302,9 @@ const css = `
 .bora-dates footer { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .bora-dates footer p { margin: 0 auto 0 9px; color: var(--_muted); }
 .bora-dates footer b { display: inline-block; min-width: 1ch; color: var(--_ink); font-size: 17px; font-weight: 550; font-variant-numeric: tabular-nums; animation: bora-dates-count 360ms var(--_ease); }
-.bora-dates footer button { height: 40px; padding: 0 17px; border-radius: 15px; font-weight: 500; transition: background-color 320ms, scale 420ms var(--_ease); }
+.bora-dates footer button { height: 40px; padding: 0 17px; border-radius: 15px; font-weight: 500; transition: background-color 320ms, scale 320ms var(--_ease); }
 .bora-dates footer button:hover { background: var(--_subtle); }
-.bora-dates footer button:active { scale: 0.96; }
+.bora-dates footer button:enabled:active { scale: 0.96; }
 .bora-dates footer button[data-main] { background: var(--_primary); color: var(--_on-primary); }
 .bora-dates footer button:disabled { opacity: 0.5; cursor: default; }
 @keyframes bora-dates-next { from { opacity: 0; transform: translateX(22px); } }
@@ -298,14 +313,23 @@ const css = `
 @keyframes bora-dates-count { from { opacity: 0; transform: translateY(7px); } }
 @container (max-width: 660px) {
   .bora-dates__sheet { flex-direction: column; }
-  .bora-dates__presets { flex-direction: row; overflow-x: auto; padding: 14px 14px 0; scrollbar-width: none; }
+  .bora-dates__presets { flex-direction: row; overflow-x: auto; padding: 14px 14px 3px; scroll-padding-inline: 14px; scrollbar-width: none; }
   .bora-dates__main { padding: 16px 16px 14px; }
   .bora-dates__top { gap: 8px; }
   .bora-dates__top > span { gap: 0; margin-inline-end: -8px; }
-  .bora-dates__top span button { width: 34px; }
+  .bora-dates__top span button { width: 40px; height: 40px; }
+  .bora-dates__presets button, .bora-dates [role="row"] { min-height: 40px; }
   .bora-dates__top input { width: 104px; font-size: 16px; letter-spacing: -0.035em; }
   .bora-dates__months { grid-template-columns: minmax(0, 1fr); }
   .bora-dates__month:first-child { display: none; }
+}
+@container (max-width: 335px) {
+  .bora-dates__top { position: relative; justify-content: space-between; }
+  .bora-dates__top > span { position: absolute; z-index: 1; inset-block-start: calc(100% + 7px); inset-inline-end: 0; }
+  .bora-dates__months { margin-top: 16px; }
+  .bora-dates__month > strong { margin-inline-end: 76px; margin-bottom: 12px; padding-inline-start: 0; overflow-wrap: anywhere; }
+  .bora-dates footer { flex-wrap: wrap; justify-content: end; }
+  .bora-dates footer p { margin-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bora-dates *, .bora-dates *::before { animation: none !important; transition: none !important; } }
 `;
