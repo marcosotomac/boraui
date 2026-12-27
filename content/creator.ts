@@ -12,17 +12,27 @@ export const creator = {
   cv: "https://marcosotomac-dev.vercel.app/marco-soto-cv.pdf",
 };
 
-const start = Date.parse(`${calendar.from}T00:00:00Z`);
-export const contributions = calendar.counts.map((count, i) => ({ date: new Date(start + i * 86_400_000).toISOString().slice(0, 10), count }));
-export const total = calendar.counts.reduce((sum, count) => sum + count, 0);
-export const active = calendar.counts.filter(Boolean).length;
-export const streak = calendar.counts.reduce(([best, now], count) => { const next = count ? now + 1 : 0; return [Math.max(best, next), next]; }, [0, 0])[0];
-export const { repos, commits } = calendar;
-const languages = calendar.languages as [name: string, count: number][];
-const counted = languages.reduce((sum, [, count]) => sum + count, 0);
-const rest = languages.slice(4).reduce((sum, [, count]) => sum + count, 0);
-/** Main language of each public repository, as a share of 100. */
-export const made = [...languages.slice(0, 4), ["Others", rest] as const].map(([name, count]) => ({ name, share: Math.round((count / counted) * 100) }));
+export type Calendar = { from: string; counts: number[]; repos: number; languages: [name: string, count: number][]; commits: { repo: string; language: string; sha: string; message: string; date: string; url: string }[] };
+/** GitHub leaves a fresh copy here every six hours. The one in the build is what people see until it arrives. */
+export const liveCalendar = "https://raw.githubusercontent.com/marcosotomac/boraui/data/contributions.json";
+
+export function readYear({ from, counts, repos, languages, commits }: Calendar) {
+  const start = Date.parse(`${from}T00:00:00Z`);
+  const counted = languages.reduce((sum, [, count]) => sum + count, 0);
+  const rest = languages.slice(4).reduce((sum, [, count]) => sum + count, 0);
+  return {
+    contributions: counts.map((count, i) => ({ date: new Date(start + i * 86_400_000).toISOString().slice(0, 10), count })),
+    total: counts.reduce((sum, count) => sum + count, 0),
+    active: counts.filter(Boolean).length,
+    streak: counts.reduce(([best, now], count) => { const next = count ? now + 1 : 0; return [Math.max(best, next), next]; }, [0, 0])[0],
+    repos,
+    commits,
+    /** Main language of each public repository, as a share of 100. */
+    made: [...languages.slice(0, 4), ["Others", rest] as const].map(([name, count]) => ({ name, share: Math.round((count / counted) * 100) })),
+  };
+}
+export const saved = calendar as unknown as Calendar;
+export const { contributions, total, active } = readYear(saved);
 
 const repo = (name: string) => `${creator.github}/${name}`;
 export const projects = [

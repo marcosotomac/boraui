@@ -1,10 +1,11 @@
-import { active, commits, contributions, creator, made, path, repos, streak, studies, total } from "../../content/creator";
+import { creator, path, studies } from "../../content/creator";
 import { TextReveal } from "../../registry/boraui/text-reveal";
 import { TechLogo } from "../../registry/boraui/tech-logo";
 import { Demos } from "../../site/creator-demos";
 import { creatorData, meta, StructuredData } from "../../site/seo";
+import { CreatorYear, YearTotal } from "../../site/creator-year";
 import { CreatorScene } from "../../site/creator-scene";
-import { CopyEmail, Links, Story, Marks, Place, Stack, Year } from "../../site/creator-work";
+import { CopyEmail, Links, Story, Marks, Place, Stack } from "../../site/creator-work";
 
 export const metadata = meta({
   title: "Marco Soto Maceda, AI Software Engineer",
@@ -13,8 +14,6 @@ export const metadata = meta({
   card: "creator",
 });
 
-const wrote = { "vista-movil": "javascript", "sound-dock": "swift", "pi-orchestrator": "typescript", "agent-mem": "rust", "unity-ai": "csharp", "t3code-themes": "python" } as const;
-const known = { TypeScript: "typescript", Python: "python", JavaScript: "javascript", "Jupyter Notebook": "jupyter" } as const;
 
 const links = [
   { app: "github", href: creator.github, name: "GitHub" },
@@ -35,7 +34,7 @@ export default function CreatorPage() {
           <a className="maker-button" data-quiet href="#work">See my work</a>
         </div>
         <Links links={[...links]} />
-        <p className="scene__key">The relief is my year on GitHub, {total} contributions</p>
+        <p className="scene__key">The relief is my year on GitHub, <YearTotal /> contributions</p>
       </CreatorScene>
 
       <div className="maker-facts">
@@ -65,28 +64,7 @@ export default function CreatorPage() {
 
       <section className="maker-section" aria-labelledby="year-title">
         <header><h2 id="year-title">A year of building</h2></header>
-        <div className="maker-panel">
-          <dl className="maker-numbers">
-            <div><dt>Contributions</dt><dd>{total}</dd></div>
-            <div><dt>Active days</dt><dd>{active}</dd></div>
-            <div><dt>Longest streak</dt><dd>{streak} days</dd></div>
-            <div><dt>Public repositories</dt><dd>{repos}</dd></div>
-          </dl>
-          <Year days={contributions} />
-        </div>
-        <div className="maker-git">
-          <div>
-            <h3>Latest commits</h3>
-            <ol className="maker-log">
-              {commits.map((commit) => <li key={commit.repo}><Marks names={[wrote[commit.repo as keyof typeof wrote] ?? "typescript"]} /><a href={commit.url}><b>{commit.message}</b><span>{commit.repo}<time dateTime={commit.date}>{new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(commit.date))}</time></span></a></li>)}
-            </ol>
-          </div>
-          <div>
-            <h3>Main language of each repository</h3>
-            <div className="maker-made" aria-hidden="true">{made.map((language) => <i key={language.name} style={{ flexGrow: language.share }} />)}</div>
-            <ul className="maker-languages">{made.map((language) => <li key={language.name}><i aria-hidden="true" />{language.name in known ? <TechLogo tech={known[language.name as keyof typeof known]} size={20} label={null} /> : null}{language.name}<span>{language.share}%</span></li>)}</ul>
-          </div>
-        </div>
+        <CreatorYear />
       </section>
 
       <section className="maker-section" aria-labelledby="open-title">

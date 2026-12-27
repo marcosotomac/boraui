@@ -1,0 +1,33 @@
+name: Creator data
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: creator-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: OUT="$RUNNER_TEMP/contributions.json" node scripts/contributions.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # One commit in its own branch, so the history of the library stays clean
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan data
+          git rm -rfq .
+          cp "$RUNNER_TEMP/contributions.json" contributions.json
+          git add contributions.json
+          git commit -qm "chore(creator): refresh the year on GitHub"
+          git push -qf origin data
