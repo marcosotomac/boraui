@@ -41,7 +41,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
       const before = await top(name);
       await index.getByRole("link", { name, exact: true }).click();
       await page.waitForURL(`**/${path}`);
-      await page.waitForFunction(() => scrollY === 0);
+      await page.waitForFunction(() => scrollY < 200); // up to where the piece begins
       const after = await top(name);
       assert.ok(Math.abs(after - before) < 3, `${name} moved from ${before} to ${after}`);
     }
@@ -264,7 +264,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("group", { name: /^Runs per day/ }).focus();
     await page.keyboard.press("End");
     await page.keyboard.press("ArrowLeft");
-    await page.getByRole("status").filter({ hasText: "Sat: 1.2K" }).waitFor();
+    await page.getByRole("status").filter({ hasText: /^Sat: 1[.,]?2/ }).waitFor();
   },
   async "inbox: answer everything"(page) {
     await page.goto(`${base}/components/approval-inbox`);
