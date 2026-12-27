@@ -87,20 +87,20 @@ export function FoldAway({ show, children, onGone, className }: FoldAwayProps) {
       <style href="bora-fold-away" precedence="default">
         {css}
       </style>
-      <div ref={box} className={className ? `bora-fold ${className}` : "bora-fold"} data-gone={!show || undefined}>
-        <div ref={sheet} className="bora-fold__sheet">{children}</div>
-        <div ref={paper} className="bora-fold__paper" aria-hidden="true" />
+      <div ref={box} className={className ? `bora-tuck ${className}` : "bora-tuck"} data-gone={!show || undefined}>
+        <div ref={sheet} className="bora-tuck__sheet">{children}</div>
+        <div ref={paper} className="bora-tuck__paper" aria-hidden="true" />
       </div>
     </>
   );
 }
 
 const css = `
-.bora-fold { position: relative; min-width: 0; }
-.bora-fold[data-gone]:not([data-folding]) { height: 0; overflow: clip; visibility: hidden; }
-.bora-fold__sheet { display: flow-root; }
-.bora-fold[data-folding] > .bora-fold__sheet { visibility: hidden; }
-.bora-fold__paper { position: absolute; inset: 0 0 auto; perspective: 900px; perspective-origin: 50% 0; pointer-events: none; }
-.bora-fold__paper > div { position: absolute; inset: 0 0 auto; overflow: clip; overflow-clip-margin: 0; transform-origin: 50% 0; backface-visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .bora-fold__paper { display: none; } }
+.bora-tuck { position: relative; min-width: 0; }
+.bora-tuck[data-gone]:not([data-folding]) { height: 0; overflow: clip; visibility: hidden; }
+.bora-tuck__sheet { display: flow-root; }
+.bora-tuck[data-folding] > .bora-tuck__sheet { visibility: hidden; }
+.bora-tuck__paper { position: absolute; inset: 0 0 auto; perspective: 900px; perspective-origin: 50% 0; pointer-events: none; }
+.bora-tuck__paper > div { position: absolute; inset: 0 0 auto; overflow: clip; overflow-clip-margin: 0; transform-origin: 50% 0; backface-visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .bora-tuck__paper { display: none; } }
 `;

@@ -94,8 +94,8 @@ test("a folded card can't be reached, and comes back with what people wrote", as
   await userEvent.type(screen.getByLabelText("Note"), "hello");
   rerender(card(false));
   expect(onGone).toHaveBeenCalledTimes(1);
-  expect((container.querySelector(".bora-fold") as HTMLElement).inert).toBe(true);
+  expect((container.querySelector(".bora-tuck") as HTMLElement).inert).toBe(true);
   rerender(card(true));
   expect((screen.getByLabelText("Note") as HTMLInputElement).value).toBe("hello");
-  expect((container.querySelector(".bora-fold") as HTMLElement).inert).toBe(false);
+  expect((container.querySelector(".bora-tuck") as HTMLElement).inert).toBe(false);
 });
