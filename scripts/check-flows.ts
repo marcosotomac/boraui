@@ -160,6 +160,67 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await tray.getByRole("button", { name: "Take out notes.txt" }).click();
     await tray.getByText("notes.txt").waitFor({ state: "detached" });
   },
+  async "door: a wrong code, then the right one"(page) {
+    await page.goto(`${base}/blocks/sign-in-sheet`);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "Good to see you" });
+    await sheet.getByRole("button", { name: "Go on with email" }).click();
+    await sheet.getByRole("textbox", { name: "Your email" }).fill("ana@acme.com");
+    await sheet.getByRole("button", { name: "Send me the code" }).click();
+    const code = sheet.getByRole("textbox", { name: "The code, 6 figures" });
+    await code.pressSequentially("000000");
+    await sheet.getByText("That is not the code. Look again.").waitFor();
+    await code.pressSequentially("482719");
+    await sheet.getByRole("heading", { name: "You are in" }).waitFor();
+    await sheet.waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "Sign in again" }).waitFor();
+  },
+  async "swap: too much, all of it and trade places"(page) {
+    await page.goto(`${base}/blocks/swap-panel`);
+    const swap = page.getByRole("group", { name: "Swap" });
+    const give = swap.getByRole("textbox", { name: "You give" });
+    await give.fill("9000");
+    assert(await swap.getByRole("button", { name: "Not enough USD" }).isDisabled());
+    await swap.getByRole("button", { name: "All of it" }).click();
+    assert.equal(await give.inputValue(), "1,840.5");
+    await swap.getByRole("button", { name: "Trade places" }).click();
+    await swap.getByRole("button", { name: "You give: Euro. Change it" }).waitFor();
+    await swap.getByRole("button", { name: "You get: US dollar. Change it" }).click();
+    await swap.getByRole("option", { name: /Peruvian sol/ }).click();
+    await swap.getByRole("button", { name: "You get: Peruvian sol. Change it" }).waitFor();
+  },
+  async "mega nav: down into the sheet and back, and on a phone"(page) {
+    await page.goto(`${base}/components/mega-nav`);
+    const wide = page.locator(".bora-mega").first();
+    await wide.getByRole("button", { name: "Boats" }).press("ArrowDown");
+    await wide.getByRole("link", { name: "Coast 12" }).waitFor();
+    await page.keyboard.press("Escape");
+    await wide.getByRole("link", { name: "Coast 12" }).waitFor({ state: "hidden" });
+    const phone = page.locator(".bora-mega").nth(1);
+    await phone.getByRole("button", { name: "Open the menu" }).click();
+    await phone.getByRole("button", { name: "Kites" }).click();
+    await phone.getByRole("link", { name: "Two lines" }).waitFor();
+    await phone.getByRole("button", { name: "Back" }).click();
+    await phone.getByRole("button", { name: "Weather" }).waitFor();
+  },
+  async "gust, rows and ruler: words that return, one open and a jump"(page) {
+    await page.goto(`${base}/motion/gust-field`);
+    const boat = page.getByRole("textbox", { name: "A name for the boat" });
+    await boat.fill("Alba");
+    await boat.press("Enter");
+    await page.getByText("There is already a boat called Alba.").waitFor();
+    assert.equal(await boat.inputValue(), "Alba");
+    await page.goto(`${base}/motion/loose-rows`);
+    const rows = page.locator(".bora-letgo").first();
+    const agent = rows.getByRole("button", { name: "Can my agent install them?" });
+    await agent.click();
+    assert.equal(await agent.getAttribute("aria-expanded"), "true");
+    assert.equal(await rows.locator('[aria-expanded="true"]').count(), 1);
+    await page.goto(`${base}/motion/scroll-ruler`);
+    const ruler = page.getByRole("scrollbar", { name: "Parts of the day" });
+    await ruler.press("End");
+    await page.locator('.bora-rule[aria-valuetext="Home"]').waitFor();
+  },
   async "record deck: play it and push it back"(page) {
     await page.goto(`${base}/interactive/record-deck`);
     await page.waitForLoadState("networkidle");
