@@ -1168,6 +1168,28 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   ]}
 />`,
     ["Everything scales together, so your app looks as it does on a big screen.", "A page only opens inside if its site allows iframes.", "With bare, your app draws its own top. Mark what moves the window with data-drag.", "On a phone the screen stands up and shows one window at a time.", "Full screen, it takes the size of the real screen.", "With reduced motion, windows appear and leave without the trip."]),
+  doc("interactive", "ipad-home", "iPad Home", "A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side.", "You want people to touch your app as they would on their sofa: a landing page, a demo, a portfolio.", "Your app only lives on a computer. Use Mac Desktop.",
+    `<IpadHome
+  apps={[
+    { id: "app", name: "Acme", icon: <Logo />, children: <YourApp />, dock: true },
+    { id: "web", name: "Safari", icon: <SafariIcon />, url: "example.com", src: "https://example.com" },
+  ]}
+  widgets={<Forecast />}
+/>`,
+    ["Push the bar up fast to go home. Go slower and stop, and you see all that is open.", "The three dots on top put another app beside the one you see.", "The time on the right opens the Control Center: the brightness is real, and one button turns the iPad.", "The button on its edge locks it. Pressing a note opens its app.", "A page only opens inside if its site allows iframes.", "With reduced motion, apps change without the trip."]),
+  doc("interactive", "apple-watch", "Apple Watch", "A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist.", "Showing what your product does when people are away from the desk: a quick yes, a number, a nudge.", "People need to read or write. Use iPad Home or Mac Desktop.",
+    `<AppleWatch
+  apps={[{ id: "runs", name: "Runs", icon: <RunsIcon />, children: <Runs /> }]}
+  gauges={[{ label: "Claude", value: 62, icon: <AiLogo brand="claude" size={23} /> }]}
+  alert={{
+    id: "push",
+    app: "Claude Code",
+    icon: <AiLogo brand="claude-code" size={34} />,
+    title: "Push to main?",
+    actions: [{ label: "Yes, go on", main: true, onPress: approve }],
+  }}
+/>`,
+    ["The crown takes the wheel, a drag or the arrow keys. In the hive it brings the apps closer until you fall into one.", "Nineteen apps fill the hive nicely. The ones with nothing inside only call onOpen.", "A new id in alert is a new tap on the wrist.", "Swipe the face or use the arrows to change it. The cards wait under it.", "On phones that can, it buzzes with each step of the crown."]),
   doc("interactive", "limit-notch", "Limit Notch", "What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.", "People work with several AIs, each one with its own limits.", "There is only one limit. Use Context Meter or Usage Overview.",
     `<LimitNotch
   agents={[{

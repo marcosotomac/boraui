@@ -99,6 +99,8 @@
   "context-fold": "kinetic",
   "voice-session": "kinetic",
   "mac-desktop": "mac",
+  "ipad-home": "mac",
+  "apple-watch": "mac",
   "limit-notch": "mac",
   "mac-keyboard": "mac",
   "mac-mouse": "mac",

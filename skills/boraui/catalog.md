@@ -198,6 +198,8 @@ Read the reference of an item before using it.
 ## Interactive
 
 - [mac-desktop](references/mac-desktop.md): A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages. **When:** You want to show your app where people use it: a landing page, a demo, a portfolio.
+- [ipad-home](references/ipad-home.md): A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side. **When:** You want people to touch your app as they would on their sofa: a landing page, a demo, a portfolio.
+- [apple-watch](references/apple-watch.md): A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist. **When:** Showing what your product does when people are away from the desk: a quick yes, a number, a nudge.
 - [limit-notch](references/limit-notch.md): What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones. **When:** People work with several AIs, each one with its own limits.
 - [silk-gradient](references/silk-gradient.md): Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later. **When:** A cover, a wallpaper or a card deserves light with character.
 - [gradient-shelf](references/gradient-shelf.md): Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press. **When:** Choosing or showing a palette: a brand page, a theme picker.

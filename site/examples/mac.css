@@ -1,5 +1,5 @@
-.stage:has(> .bora-macos, > div > .bora-macos[data-laptop], > .bora-shelf, > .silk-demo, > .notch-wall, > .typing) { padding: clamp(8px, 1.4vw, 16px); }
-.stage:has(> .bora-macos, > .bora-shelf, > .silk-demo, > .notch-wall, > .typing, > div > .bora-macos) > * { max-width: none; }
+.stage:has(> .bora-macos, > .bora-pad, > div > .bora-macos[data-laptop], > .bora-shelf, > .silk-demo, > .notch-wall, > .typing) { padding: clamp(8px, 1.4vw, 16px); }
+.stage:has(> .bora-macos, > .bora-pad, > .bora-shelf, > .silk-demo, > .notch-wall, > .typing, > div > .bora-macos) > * { max-width: none; }
 .mac-chat { display: grid; gap: 16px; padding: 24px 26px; font-size: 15.5px; line-height: 1.5; }
 .mac-chat p { margin: 0; }
 .mac-chat > p[data-me] { justify-self: end; padding: 9px 15px; border-radius: 18px 18px 5px 18px; background: var(--stage); }

@@ -2039,6 +2039,33 @@
       ]
     },
     {
+      "name": "ipad-home",
+      "title": "iPad Home",
+      "kind": "interactive",
+      "description": "A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side.",
+      "useWhen": "You want people to touch your app as they would on their sofa: a landing page, a demo, a portfolio.",
+      "avoidWhen": "Your app only lives on a computer. Use Mac Desktop.",
+      "files": [
+        "ipad-home",
+        "silk-gradient",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "apple-watch",
+      "title": "Apple Watch",
+      "kind": "interactive",
+      "description": "A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist.",
+      "useWhen": "Showing what your product does when people are away from the desk: a quick yes, a number, a nudge.",
+      "avoidWhen": "People need to read or write. Use iPad Home or Mac Desktop.",
+      "files": [
+        "apple-watch",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "limit-notch",
       "title": "Limit Notch",
       "kind": "interactive",

@@ -5584,6 +5584,178 @@
         "note": ""
       }
     ],
+    "ipad-home": [
+      {
+        "name": "apps",
+        "optional": false,
+        "type": "IpadApp[]",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The app that starts open."
+      },
+      {
+        "name": "widgets",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What sits over the icons. Put a few squares in, the grid gives them their place."
+      },
+      {
+        "name": "notes",
+        "optional": true,
+        "type": "IpadNote[]",
+        "note": "What waits on the lock screen. Pressing one opens its app."
+      },
+      {
+        "name": "locked",
+        "optional": true,
+        "type": "boolean",
+        "note": "Starts on the lock screen."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called with the apps that have nothing inside."
+      },
+      {
+        "name": "look",
+        "optional": true,
+        "type": "SilkLook",
+        "note": "The wallpaper, one of the looks of Silk Gradient."
+      },
+      {
+        "name": "wallpaper",
+        "optional": true,
+        "type": "string",
+        "note": "Any CSS background instead of a look."
+      },
+      {
+        "name": "finish",
+        "optional": true,
+        "type": "\"black\" | \"silver\"",
+        "note": "The metal around it."
+      },
+      {
+        "name": "time",
+        "optional": true,
+        "type": "string",
+        "note": "Fixes the clock, as in \"9:41\". It tells the real time if you leave it out."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "The sound of the lock."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "apple-watch": [
+      {
+        "name": "apps",
+        "optional": false,
+        "type": "WatchApp[]",
+        "note": "They live in a hive. The first one sits in the middle, and nineteen fill it nicely."
+      },
+      {
+        "name": "gauges",
+        "optional": true,
+        "type": "WatchGauge[]",
+        "note": "Three small ones for the faces, from 0 to 100."
+      },
+      {
+        "name": "now",
+        "optional": true,
+        "type": "{ icon?: ReactNode; title: string; text: string; progress?: number }",
+        "note": "What is going on right now, across the face."
+      },
+      {
+        "name": "cards",
+        "optional": true,
+        "type": "{ id: string; content: ReactNode }[]",
+        "note": "They come up from under the face when you turn the crown."
+      },
+      {
+        "name": "alert",
+        "optional": true,
+        "type": "WatchAlert | null",
+        "note": "Taps the wrist, shows who it is and then what they want."
+      },
+      {
+        "name": "onAlertEnd",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when the alert is gone, answered or not."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called with the apps that have nothing inside."
+      },
+      {
+        "name": "defaultFace",
+        "optional": true,
+        "type": "\"modular\" | \"contour\" | \"tall\"",
+        "note": ""
+      },
+      {
+        "name": "defaultView",
+        "optional": true,
+        "type": "\"face\" | \"apps\"",
+        "note": ""
+      },
+      {
+        "name": "accent",
+        "optional": true,
+        "type": "string",
+        "note": "The color of the faces."
+      },
+      {
+        "name": "finish",
+        "optional": true,
+        "type": "\"black\" | \"silver\" | \"natural\"",
+        "note": ""
+      },
+      {
+        "name": "band",
+        "optional": true,
+        "type": "string",
+        "note": "The color of the band."
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "number",
+        "note": "Width of the whole thing, band and crown too."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "time",
+        "optional": true,
+        "type": "string",
+        "note": "Fixes the clock, as in \"10:09\". It tells the real time if you leave it out."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
     "limit-notch": [
       {
         "name": "agents",
@@ -7209,6 +7381,8 @@
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
     "mac-desktop": "import { MacDesktop } from \"@/components/boraui/mac-desktop\";",
+    "ipad-home": "import { IpadHome } from \"@/components/boraui/ipad-home\";",
+    "apple-watch": "import { AppleWatch } from \"@/components/boraui/apple-watch\";",
     "limit-notch": "import { LimitNotch } from \"@/components/boraui/limit-notch\";",
     "silk-gradient": "import { SilkGradient } from \"@/components/boraui/silk-gradient\";",
     "gradient-shelf": "import { GradientShelf } from \"@/components/boraui/gradient-shelf\";",

@@ -6,6 +6,7 @@ import { AppLogo } from "../../registry/boraui/app-logo";
 import { Button } from "../../registry/boraui/button";
 import { FileTree, type TreeItem } from "../../registry/boraui/file-tree";
 import { GradientShelf } from "../../registry/boraui/gradient-shelf";
+import { IpadHome } from "../../registry/boraui/ipad-home";
 import { LimitNotch, type LimitAgent } from "../../registry/boraui/limit-notch";
 import { MacDesktop, type MacWindow } from "../../registry/boraui/mac-desktop";
 import { MacMouse } from "../../registry/boraui/mac-mouse";
@@ -17,6 +18,8 @@ import { feel, TouchFeel, type Feel } from "../../registry/boraui/touch-feel";
 import { playSound, type SoundName } from "../../registry/boraui/ui-sound";
 import { deskApps } from "../desk-apps";
 import { BoraIcon, SafariIcon } from "../mac-icons";
+import { Trio, Wrist } from "../watch-apps";
+import { openLink, padApps, padNotes, padWidgets } from "../pad-apps";
 import type { Examples } from "./shared";
 import "./mac.css";
 
@@ -100,6 +103,9 @@ function Feels() {
 export const mac: Examples = {
   "mac-desktop": [["Drag a window, press its lights, open the menus", <MacDesktop windows={windows} dock={[{ id: "github", label: "GitHub", icon: <span style={{ color: "#fff", display: "grid" }}><AppLogo app="github" size={32} label={null} /></span>, tile: "linear-gradient(#3b3b39, #161615)", href: "https://github.com/marcosotomac/boraui", apart: true }]} />],
     ["In a laptop", <div style={{ width: "88%", margin: "10px auto 34px" }}><MacDesktop laptop look="Fjord" windows={[{ id: "bora", app: "BoraUI", icon: <BoraIcon />, tile: "none", url: "boraui.pages.dev/charts", src: "/charts" }]} /></div>]],
+  "ipad-home": [["Open an app, then push the bar at the bottom", <IpadHome apps={padApps} widgets={padWidgets} notes={padNotes} onOpen={openLink} />],
+    ["Locked, in silver", <IpadHome apps={padApps} widgets={padWidgets} notes={padNotes} onOpen={openLink} locked look="Ember" finish="silver" />]],
+  "apple-watch": [["Turn the crown, press it, swipe the face", <Wrist />], ["The hive and two more faces", <Trio />]],
   "limit-notch": [["Go from one to the next", <SilkGradient look="Obsidian" seed={2} speed={0.6} className="notch-wall"><LimitNotch agents={agents} defaultOpen="codex" /></SilkGradient>], ["On the left", <SilkGradient look="Bone" speed={0.6} className="notch-wall"><LimitNotch agents={agents.slice(0, 3)} side="left" /></SilkGradient>]],
   "mac-keyboard": [["Type with yours, or press its keys", <Typing finish="midnight" />], ["In silver", <Typing finish="silver" />]],
   "mac-mouse": [["Press it, or stroke it", <Mouse />], ["In silver", <div style={{ width: 130, padding: 20 }}><MacMouse finish="silver" /></div>]],

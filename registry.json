@@ -2828,6 +2828,47 @@
       ]
     },
     {
+      "name": "ipad-home",
+      "type": "registry:component",
+      "title": "iPad Home",
+      "description": "A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/silk-gradient",
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ipad-home.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ipad-home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apple-watch",
+      "type": "registry:component",
+      "title": "Apple Watch",
+      "description": "A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/apple-watch.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/apple-watch.tsx"
+        }
+      ]
+    },
+    {
       "name": "limit-notch",
       "type": "registry:component",
       "title": "Limit Notch",
