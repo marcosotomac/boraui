@@ -26,6 +26,33 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Enter");
     await page.waitForURL("**/components/tide-chart");
   },
+  async "header: walk the sheet and search from any page"(page) {
+    await page.goto(`${base}/agents`);
+    await page.waitForLoadState("networkidle");
+    const nav = page.getByRole("navigation", { name: "Main" }), visuals = nav.getByRole("button", { name: "Visuals" });
+    await visuals.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.waitForFunction(() => document.activeElement?.textContent?.startsWith("Charts"));
+    await page.keyboard.press("Escape");
+    assert.equal(await visuals.evaluate((el) => el === document.activeElement), true, "gives the focus back");
+    await nav.getByRole("button", { name: "Interface" }).hover();
+    await page.getByRole("group", { name: "Interface" }).getByRole("link", { name: /^Screens/ }).click();
+    await page.waitForURL("**/screens");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.keyboard.type("mac mouse");
+    await page.getByRole("option", { name: "Mac Mouse" }).waitFor();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/interactive/mac-mouse");
+  },
+  async "share: take a picture and save it"(page) {
+    await page.goto(`${base}/charts/treemap`);
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: /^Share a picture/ }).first().click();
+    const dialog = page.getByRole("dialog", { name: "Share this" });
+    await dialog.getByRole("radio", { name: "Bone" }).check({ force: true });
+    const [file] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("button", { name: "Save PNG" }).click()]);
+    assert.equal(file.suggestedFilename(), "boraui-treemap.png");
+  },
   async "library: the list stays where you pressed"(page) {
     const index = page.getByRole("navigation", { name: "Library", exact: true });
     const top = async (name: string) => (await index.getByRole("link", { name, exact: true }).boundingBox())!.y;

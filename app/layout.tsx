@@ -2,13 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { REPO } from "../content/components.ts";
+import { components, REPO } from "../content/components.ts";
+import { catalogSections, sectionOf } from "../content/sections";
+import { agentIconNames } from "../registry/boraui/agent-icon";
 import { AppLogo } from "../registry/boraui/app-logo";
 import { Toaster } from "../registry/boraui/toast";
 import { Feel } from "../site/feel";
 import { ThemeToggle } from "../site/theme-toggle";
 import { SITE } from "../site/seo";
 import { LibraryNav } from "../site/library-nav";
+import { SearchMenu } from "../site/search-menu";
 import "./globals.css";
 import "./catalog.css";
 
@@ -26,6 +29,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#111113" },
   ],
 };
+
+const counts = { ...Object.fromEntries(catalogSections.map((part) => [part, components.filter((item) => sectionOf(item.kind) === part).length])), icons: agentIconNames.length };
 
 // Runs before paint, so the page never flashes the wrong theme
 const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
@@ -45,10 +50,9 @@ export default function Layout({ children }: { children: ReactNode }) {
             </svg>
             BoraUI
           </Link>
-          <LibraryNav />
+          <LibraryNav counts={counts} />
           <div className="header-actions">
-            <Link href="/agents">Agents</Link>
-            <Link href="/creator">Creator</Link>
+            <SearchMenu />
             <a href={`https://github.com/${REPO}`} aria-label="GitHub"><AppLogo app="github" size={19} label={null} /></a>
             <Feel />
             <ThemeToggle />
