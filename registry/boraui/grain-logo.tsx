@@ -247,13 +247,14 @@ const css = `
 .bora-grain > canvas { display: block; width: 100%; height: 320px; cursor: pointer; touch-action: pan-y; }
 .bora-grain[data-flat] > canvas { display: none; }
 .bora-grain__marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.bora-grain label { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 16px; opacity: 0.45; cursor: pointer; transition: opacity 320ms, background-color 320ms, scale 460ms var(--_ease); }
-.bora-grain label:hover { opacity: 1; scale: 1.08; }
-.bora-grain label:has(:checked) { background: var(--_subtle); opacity: 1; }
+.bora-grain label { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 16px; color: var(--_muted); cursor: pointer; transition: color 320ms, background-color 320ms, scale 460ms var(--_ease); }
+.bora-grain label:hover { color: var(--_ink); scale: 1.08; }
+.bora-grain label:has(:checked) { background: var(--_subtle); color: var(--_ink); }
 .bora-grain label:has(:focus-visible) { outline: 2px solid var(--_focus); }
 .bora-grain input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .bora-grain__marks span { display: grid; pointer-events: none; }
 .bora-grain__marks [data-word] { padding: 0 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
-.bora-grain__marks svg { width: 22px; height: 22px; }
+.bora-grain__marks svg { width: 22px; height: 22px; opacity: 0.55; transition: opacity 320ms; }
+.bora-grain label:is(:hover, :has(:checked)) svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .bora-grain label { transition: none; } }
 `;
