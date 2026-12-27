@@ -150,16 +150,17 @@ const moments: ReplayEvent[] = [
 
 function Room() {
   const [step] = useLoop([3400, 3800, 3800, 5200]);
-  const pass = [undefined, { id: "brief", from: "lead", to: "research", label: "Brief" }, { id: "notes", from: "research", to: "writer", label: "3 pages of notes" }, { id: "draft", from: "writer", to: "publisher", label: "Final draft" }][step];
+  const pass = [undefined, { id: "brief", from: "claude", to: "gemini", label: "The plan" }, { id: "notes", from: "gemini", to: "codex", label: "3 failing cases" }, { id: "patch", from: "codex", to: "antigravity", label: "The patch" }][step];
   const at = (index: number, activity: string): Pick<RoomAgent, "status" | "activity"> => (step === index ? { status: "running", activity } : { status: step > index ? "success" : "queued" });
   return (
     <AgentRoom
+      label="Four agents fixing the checkout"
       pass={pass}
       agents={[
-        { id: "lead", name: "Lead", ...at(0, "Planning the pricing page") },
-        { id: "research", name: "Researcher", ...at(1, "Reading three competitors") },
-        { id: "writer", name: "Writer", ...at(2, "Drafting the copy") },
-        { id: "publisher", name: "Publisher", status: step === 3 ? "waiting" : "queued", activity: step === 3 ? "Can I publish the page?" : undefined },
+        { id: "claude", name: "Claude", logo: <AiLogo brand="claude" label={null} />, ...at(0, "Planning the checkout fix") },
+        { id: "gemini", name: "Gemini", logo: <AiLogo brand="gemini" label={null} />, ...at(1, "Reading 40 pages of logs") },
+        { id: "codex", name: "Codex", logo: <AiLogo brand="codex" label={null} />, ...at(2, "Writing the patch") },
+        { id: "antigravity", name: "Antigravity", logo: <AiLogo brand="antigravity" label={null} />, status: step === 3 ? "waiting" : "queued", activity: step === 3 ? "It works in the browser. Ship it?" : undefined },
       ]}
     />
   );
@@ -176,7 +177,7 @@ export const agentExamples: Examples = {
   "ai-logo": [["All of them", <div className="marks">{aiBrands.map((brand) => <span key={brand}><AiLogo brand={brand} size={36} label={null} />{aiBrandName(brand)}</span>)}</div>]],
   "agent-room": [
     ["Work changes hands", <Room />],
-    ["Pick someone", <AgentRoom label="Quiet room" agents={[{ id: "a", name: "Support", status: "success", activity: "Closed 14 tickets" }, { id: "b", name: "Billing", status: "running", activity: "Checking two invoices" }, { id: "c", name: "Analyst", status: "error", activity: "Couldn’t read the report" }]} />],
+    ["Pick someone", <AgentRoom label="Quiet room" agents={[{ id: "a", name: "Support", logo: <AiLogo brand="openai" label={null} />, status: "success", activity: "Closed 14 tickets" }, { id: "b", name: "Billing", logo: <AiLogo brand="kimi" label={null} />, status: "running", activity: "Checking two invoices" }, { id: "c", name: "Analyst", logo: <AiLogo brand="deepseek" label={null} />, status: "error", activity: "Couldn’t read the report" }]} />],
   ],
   "hold-button": [
     ["Hold it", <Again>{(key) => <HoldButton key={key} tone="danger" doneLabel="Backups deleted" onConfirm={() => wait(900)}>Delete 3 backups</HoldButton>}</Again>],

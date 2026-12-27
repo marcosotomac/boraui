@@ -14,10 +14,10 @@ import { AgentRoom } from "@/components/boraui/agent-room";
 
 <AgentRoom
   agents={[
-    { id: "lead", name: "Lead", status: "success" },
-    { id: "writer", name: "Writer", status: "running", activity: "Drafting the copy" },
+    { id: "lead", name: "Claude", logo: <AiLogo brand="claude" label={null} />, status: "success" },
+    { id: "writer", name: "Codex", logo: <AiLogo brand="codex" label={null} />, status: "running", activity: "Writing the patch" },
   ]}
-  pass={{ id: "handoff-1", from: "lead", to: "writer", label: "Brief" }}
+  pass={{ id: "handoff-1", from: "lead", to: "writer", label: "The plan" }}
 />
 ```
 
@@ -37,6 +37,8 @@ export type RoomAgent = {
   status: Status;
   /** What it is doing, as a short phrase: "Drafting the copy". */
   activity?: string;
+  /** The AI it runs on, such as an AI Logo. It wears it on its body. */
+  logo?: ReactNode;
 };
 
 // from "@/components/boraui/status-icon"

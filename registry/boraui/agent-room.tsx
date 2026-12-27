@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Status } from "./status-icon";
 
 export type RoomAgent = {
@@ -9,6 +9,8 @@ export type RoomAgent = {
   status: Status;
   /** What it is doing, as a short phrase: "Drafting the copy". */
   activity?: string;
+  /** The AI it runs on, such as an AI Logo. It wears it on its body. */
+  logo?: ReactNode;
 };
 
 export type AgentRoomProps = {
@@ -172,7 +174,7 @@ export function AgentRoom({ agents, pass, onSelect, label = "Agents at work", cl
             aria-description={agent.activity ? STATE[agent.status] : undefined}
             onClick={() => { setPicked(agent.id); onSelect?.(agent); }}
           >
-            <i aria-hidden="true"><b /><b /></i>
+            <i aria-hidden="true" data-logo={agent.logo ? "" : undefined}><b /><b />{agent.logo && <em>{agent.logo}</em>}</i>
             <span><strong>{agent.name}</strong><small>{agent.activity ?? STATE[agent.status]}</small></span>
           </button>
         ))}
@@ -313,6 +315,9 @@ const css = `
 .bora-room[data-flat] > button > i { background: #20201f; }
 .dark .bora-room[data-flat] > button > i { background: #e7e3da; }
 .bora-room b { width: 7px; height: 15px; border-radius: 7px; background: var(--_on); transform: translate(calc(var(--lx) * 9px), calc(var(--ly) * 8px)); transition: height 420ms var(--_ease), width 420ms var(--_ease); animation: bora-room-blink 5.2s infinite; }
+.bora-room i[data-logo] b { margin-bottom: 25px; }
+.bora-room i em { position: absolute; bottom: 11px; left: 50%; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: #f7f4ec; color: #1b1b1a; translate: calc(-50% + var(--lx) * 4px) calc(var(--ly) * 3px); }
+.bora-room i em svg { width: 20px; height: 20px; }
 .bora-room > button:nth-of-type(2n) b { animation-delay: -1.7s; }
 .bora-room > button:nth-of-type(3n) b { animation-delay: -3.4s; }
 .bora-room > button:is([data-status="queued"], [data-status="skipped"]) b { width: 12px; height: 3px; animation: none; }
