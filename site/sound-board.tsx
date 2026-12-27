@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AgentIcon } from "../registry/boraui/agent-icon";
 import { Switch } from "../registry/boraui/switch";
+import { MacKeyboard } from "../registry/boraui/mac-keyboard";
 import { muteSounds, playSound, renderSound, soundInfo, soundNames, soundsMuted, type SoundName } from "../registry/boraui/ui-sound";
 import { CopyCommand } from "./copy-command";
 import { wav } from "./wav";
@@ -112,44 +113,19 @@ function SoundBar({ sound, passing, short }: { sound: Sound; passing: boolean; s
   );
 }
 
-const rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 /** The first thing people can touch: a keyboard where every key sounds a little different. */
 function Typewriter() {
   const [text, setText] = useState("");
-  const [down, setDown] = useState("");
-  const field = useRef<HTMLInputElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => { for (const name of ["type", "type-space", "type-enter", "send"] as const) void renderSound(name); return () => clearTimeout(timer.current); }, []);
-  function strike(key: string) {
-    clearTimeout(timer.current);
-    setDown(key);
-    timer.current = setTimeout(() => setDown(""), 130);
-    if (key === "enter") void playSound("send");
-    else void playSound(key === " " ? "type-space" : "type", { volume: 0.55, pitch: key === "back" ? 0.8 : 0.93 + ((key.charCodeAt(0) * 7) % 13) / 90 });
-  }
+  const send = () => { void playSound("send"); setText(""); };
   function press(key: string) {
-    strike(key);
-    if (key === "enter") setText("");
-    else setText((now) => (now + key).slice(0, 34));
-  }
-  function keys(event: KeyboardEvent) {
-    if (event.metaKey || event.ctrlKey || event.repeat) return;
-    if (event.key === "Enter") press("enter");
-    else if (event.key === "Backspace") strike("back");
-    else if (event.key.length === 1) strike(event.key.toLowerCase());
+    if (key === "Enter") send();
+    else if (key === "Backspace") setText((now) => now.slice(0, -1));
+    else if (key.length === 1) setText((now) => (now + key).slice(0, 34));
   }
   return (
     <section className="typer" aria-label="Try the keyboard">
-      <input ref={field} value={text} maxLength={34} placeholder="Type something" aria-label="Type something and listen" autoComplete="off" spellCheck={false} onKeyDown={keys} onChange={(event) => setText(event.target.value)} />
-      <div className="typer__keys" aria-hidden="true">
-        {rows.map((row, i) => (
-          <div key={row}>
-            {[...row].map((key) => <button key={key} type="button" tabIndex={-1} data-down={down === key || undefined} onPointerDown={(event) => { event.preventDefault(); press(key); }}>{key}</button>)}
-            {i === 2 && <button type="button" tabIndex={-1} data-key="send" data-down={down === "enter" || undefined} onPointerDown={(event) => { event.preventDefault(); press("enter"); }}>Send</button>}
-          </div>
-        ))}
-        <div><button type="button" tabIndex={-1} data-key="space" data-down={down === " " || undefined} onPointerDown={(event) => { event.preventDefault(); press(" "); }} /></div>
-      </div>
+      <input value={text} maxLength={34} placeholder="Type something" aria-label="Type something and listen" autoComplete="off" spellCheck={false} onKeyDown={(event) => { if (event.key === "Enter") send(); }} onChange={(event) => setText(event.target.value)} />
+      <MacKeyboard onKey={press} />
     </section>
   );
 }
