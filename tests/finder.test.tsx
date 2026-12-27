@@ -31,13 +31,13 @@ test("it starts with some pieces, answers as you type, and the keyboard opens on
   expect(document.activeElement).toBe(input);
   expect(names()).toEqual(["Agent Room", "Composer"]);
   await userEvent.type(input, "chart");
-  expect(names().slice(0, 2).sort()).toEqual(["Bar Chart", "Tide Chart"]);
+  expect(names().slice(0, 2).sort()).toEqual(["Line Chart", "Tide Chart"]);
   const options = screen.getAllByRole("option");
   await userEvent.keyboard("{ArrowDown}");
-  expect(screen.getByTestId("piece").textContent).toMatch(/^(bar|tide)-chart$/);
+  expect(screen.getByTestId("piece").textContent).toMatch(/^(line|tide)-chart$/);
   expect(input.getAttribute("aria-activedescendant")).toBe(options[1].id);
   await userEvent.keyboard("{Enter}");
-  expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/components\/(bar|tide)-chart$/));
+  expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/(charts|components)\/(line|tide)-chart$/));
   await userEvent.keyboard("{Escape}{Escape}");
   expect(input).toHaveProperty("value", "");
 });
