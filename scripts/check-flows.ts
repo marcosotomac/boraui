@@ -757,6 +757,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
   },
   async "interactive: a miniature opens its page"(page) {
     await page.goto(`${base}/interactive`);
+    await page.waitForLoadState("networkidle");
     await page.getByRole("radio", { name: "Grid" }).check({ force: true });
     await page.locator(".tile").filter({ hasText: "Vane Field" }).locator(".miniature").click();
     await page.waitForURL("**/interactive/vane-field");
