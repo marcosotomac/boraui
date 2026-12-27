@@ -673,6 +673,51 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByText("Address copied").waitFor();
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /@/);
   },
+  async "sounds: play a bar, find one and save it"(page) {
+    await page.goto(`${base}/sounds`);
+    await button(page, "Play Send").click();
+    await page.getByRole("searchbox", { name: "Search sounds" }).fill("coin");
+    await button(page, "Play Send").waitFor({ state: "detached" });
+    const saved = page.waitForEvent("download");
+    await page.getByRole("button", { name: /^Save .* as a file$/ }).first().click();
+    assert.match((await saved).suggestedFilename(), /^bora-.*\.wav$/);
+    await page.getByRole("textbox", { name: "Type something and listen" }).pressSequentially("hello");
+  },
+  async "interactive: a miniature opens its page"(page) {
+    await page.goto(`${base}/interactive`);
+    await page.getByRole("radio", { name: "Grid" }).check({ force: true });
+    await page.locator(".tile").filter({ hasText: "Vane Field" }).locator(".miniature").click();
+    await page.waitForURL("**/interactive/vane-field");
+  },
+  async "date range: pull across two months"(page) {
+    await page.goto(`${base}/blocks/date-range`);
+    const day = (id: string) => page.locator(`[data-day="${id}"]`).first();
+    await day("2026-11-19").scrollIntoViewIfNeeded();
+    await day("2026-11-19").dragTo(day("2026-12-16"));
+    await page.getByText("28 days", { exact: true }).waitFor();
+    await button(page, "Last month").click();
+    await page.getByText("30 days", { exact: true }).waitFor();
+  },
+  async "inbox panes: archive with the keyboard and bring it back"(page) {
+    await page.goto(`${base}/blocks/inbox-panes`);
+    await page.getByRole("button", { name: /^Marta Quispe/ }).click();
+    await page.keyboard.press("e");
+    await page.getByRole("button", { name: /^Marta Quispe/ }).waitFor({ state: "detached" });
+    await button(page, "Undo").click();
+    await page.getByRole("button", { name: /^Marta Quispe/ }).waitFor();
+  },
+  async "talk rooms: write and get an answer"(page) {
+    await page.goto(`${base}/blocks/talk-rooms`);
+    await page.getByRole("textbox", { name: "Write to Leo Vidal" }).fill("Sent");
+    await page.keyboard.press("Enter");
+    await page.getByRole("log").getByText("Perfect, I’m on it.").waitFor();
+  },
+  async "waitlist page: join and light a window"(page) {
+    await page.goto(`${base}/pages/waitlist-page`);
+    await page.getByRole("textbox", { name: "Your email" }).first().fill("ana@example.com");
+    await page.keyboard.press("Enter");
+    await page.getByText("You’re number 1,248").first().waitFor();
+  },
 };
 
 let failed = 0;
