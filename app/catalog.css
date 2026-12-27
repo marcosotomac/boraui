@@ -59,7 +59,7 @@
   .header-actions .bora-button { min-width: 40px; min-height: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .catalog, .doc { animation: catalog-enter 300ms cubic-bezier(.22,1,.36,1); }
+  .catalog, .docs:not([data-glide]) > .doc { animation: catalog-enter 300ms cubic-bezier(.22,1,.36,1); }
   @keyframes catalog-enter { from { opacity: 0; transform: translateY(5px); } }
 }
 @media (prefers-reduced-motion: reduce) {
