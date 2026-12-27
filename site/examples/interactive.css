@@ -1,4 +1,4 @@
-.behind { box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; width: 100%; min-height: 292px; padding: 26px 28px; border-radius: 34px 11px 34px 11px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 14px 34px -22px rgb(8 20 34 / 0.4); font-size: 14px; }
+.behind { box-sizing: border-box; display: grid; overflow: hidden; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 4px; width: 100%; min-height: 292px; padding: 26px 28px; border-radius: 34px 11px 34px 11px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 14px 34px -22px rgb(8 20 34 / 0.4); font-size: 14px; }
 .behind > span { color: var(--soft); }
 .behind > strong { font-size: 40px; font-weight: 500; line-height: 1.15; letter-spacing: -0.045em; }
 .behind > div { display: grid; align-content: center; gap: 13px; margin: 14px 0; }
@@ -28,7 +28,7 @@
 .pads button:active { scale: 0.95; transition-duration: 90ms; }
 @media (max-width: 380px) { .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.dock-stage { display: flex; align-items: end; justify-content: center; width: 100%; min-height: 176px; }
+.dock-stage { overflow-x: clip; display: flex; align-items: end; justify-content: center; width: 100%; min-height: 176px; }
 .rail-stage { width: 100%; height: 480px; overflow-y: auto; border-radius: 28px; background: var(--card); scrollbar-width: none; }
 .rail-stage > div { display: grid; grid-template-columns: 236px minmax(0, 520px); justify-content: center; gap: 34px; padding: 44px 30px 90px; }
 .rail-stage nav { position: sticky; top: 44px; align-self: start; }
