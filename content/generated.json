@@ -2200,32 +2200,6 @@
         "note": "The agent working inside right now."
       }
     ],
-    "bar-chart": [
-      {
-        "name": "label",
-        "optional": false,
-        "type": "string",
-        "note": "What the bars measure, for example \"Tokens per day\"."
-      },
-      {
-        "name": "data",
-        "optional": false,
-        "type": "{ label: string; value: number }[]",
-        "note": ""
-      },
-      {
-        "name": "format",
-        "optional": true,
-        "type": "(value: number) => string",
-        "note": "Formats values in the axis and the tooltip."
-      },
-      {
-        "name": "height",
-        "optional": true,
-        "type": "number",
-        "note": "Plot height in pixels."
-      }
-    ],
     "badge": [
       {
         "name": "children",
@@ -5548,12 +5522,222 @@
         "note": "Space between items in pixels. Defaults to 8."
       }
     ],
+    "mac-desktop": [
+      {
+        "name": "windows",
+        "optional": false,
+        "type": "MacWindow[]",
+        "note": "The last one opens in front."
+      },
+      {
+        "name": "dock",
+        "optional": true,
+        "type": "DockItem[]",
+        "note": "More apps for the dock, after the ones that have a window."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called with the apps of the dock that have no window."
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "number",
+        "note": "Size of the screen, in its own pixels. All of it scales to fit its place."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "laptop",
+        "optional": true,
+        "type": "boolean",
+        "note": "Puts the screen in a laptop."
+      },
+      {
+        "name": "look",
+        "optional": true,
+        "type": "SilkLook",
+        "note": "The wallpaper, one of the looks of Silk Gradient."
+      },
+      {
+        "name": "wallpaper",
+        "optional": true,
+        "type": "string",
+        "note": "Any CSS background instead of a look."
+      },
+      {
+        "name": "time",
+        "optional": true,
+        "type": "string",
+        "note": "Fixes the clock, for pictures. It tells the real time if you leave it out."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "limit-notch": [
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "LimitAgent[]",
+        "note": "Between one and six."
+      },
+      {
+        "name": "side",
+        "optional": true,
+        "type": "\"right\" | \"left\"",
+        "note": "The edge it grows from."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "silk-gradient": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "SilkLook",
+        "note": ""
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "string[]",
+        "note": "Your own five colors, from the ground to the brightest edge. Six digits each, like #b5452b."
+      },
+      {
+        "name": "shape",
+        "optional": true,
+        "type": "SilkShape",
+        "note": "Folds of cloth, the edge of a planet, or one stroke across."
+      },
+      {
+        "name": "grain",
+        "optional": true,
+        "type": "number",
+        "note": "How sandy it is, from 0 to 1."
+      },
+      {
+        "name": "speed",
+        "optional": true,
+        "type": "number",
+        "note": "How fast it moves. 0 keeps it still."
+      },
+      {
+        "name": "seed",
+        "optional": true,
+        "type": "number",
+        "note": "Another number, another composition."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What goes over it."
+      },
+      {
+        "name": "style",
+        "optional": true,
+        "type": "CSSProperties",
+        "note": ""
+      }
+    ],
+    "gradient-shelf": [
+      {
+        "name": "gradients",
+        "optional": true,
+        "type": "ShelfGradient[]",
+        "note": "Between three and eight. The looks of Silk Gradient if you leave it out."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The one that starts wide."
+      },
+      {
+        "name": "onCopy",
+        "optional": true,
+        "type": "(color: string) => void",
+        "note": "Called with the color that was copied."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "mac-keyboard": [
+      {
+        "name": "onKey",
+        "optional": true,
+        "type": "(key: string) => void",
+        "note": "Called with every key, like \"a\", \"A\", \"Enter\" or \"Backspace\"."
+      },
+      {
+        "name": "live",
+        "optional": true,
+        "type": "boolean",
+        "note": "The keys also go down with the real keyboard."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "Every key sounds a little different."
+      },
+      {
+        "name": "finish",
+        "optional": true,
+        "type": "\"midnight\" | \"silver\"",
+        "note": ""
+      },
+      {
+        "name": "backlit",
+        "optional": true,
+        "type": "boolean",
+        "note": "Light under the keys. It wakes up around the one you press."
+      }
+    ],
+    "touch-feel": [
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "Also plays a very soft sound. It’s the only feel a trackpad or a mouse can have."
+      },
+      {
+        "name": "skip",
+        "optional": true,
+        "type": "string",
+        "note": "Parts of the page that answer on their own, as a CSS selector."
+      }
+    ],
     "app-dock": [
       {
         "name": "items",
         "optional": false,
-        "type": "{ id: string; label: string; icon: ReactNode; href?: string; /** Has something open. */ on?: boolean }[]",
-        "note": "Between four and twelve. Each one opens a page or runs something."
+        "type": "DockItem[]",
+        "note": "Between four and fourteen. Each one opens a page or runs something."
       },
       {
         "name": "onOpen",
@@ -5566,6 +5750,12 @@
         "optional": true,
         "type": "number",
         "note": "Side of each app at rest, in pixels."
+      },
+      {
+        "name": "zoom",
+        "optional": true,
+        "type": "number",
+        "note": "How much the app under the pointer grows. 1 keeps them all the same."
       },
       {
         "name": "label",
@@ -6052,6 +6242,672 @@
         "type": "string",
         "note": "Describe it only when it says something the text around it doesn't."
       }
+    ],
+    "line-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it measures: \"Monthly revenue\"."
+      },
+      {
+        "name": "series",
+        "optional": false,
+        "type": "string[]",
+        "note": "The name of each line, in the order of the values. Up to six."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "{ label: string; values: number[] }[]",
+        "note": ""
+      },
+      {
+        "name": "area",
+        "optional": true,
+        "type": "boolean",
+        "note": "Fills the space under the lines."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": "Formats values in the axis and the note."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "bar-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the bars measure, for example \"Tokens per day\"."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "{ label: string; value?: number; values?: number[] }[]",
+        "note": "One value for each bar, or several values, one for each series."
+      },
+      {
+        "name": "series",
+        "optional": true,
+        "type": "string[]",
+        "note": "The name of each series, in the order of the values. Up to six."
+      },
+      {
+        "name": "stacked",
+        "optional": true,
+        "type": "boolean",
+        "note": "Puts the series on top of each other instead of side by side."
+      },
+      {
+        "name": "horizontal",
+        "optional": true,
+        "type": "boolean",
+        "note": "Bars from left to right. Better when the names are long."
+      },
+      {
+        "name": "sorted",
+        "optional": true,
+        "type": "boolean",
+        "note": "Longest first. The bars slide to their new place."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": "Formats values in the axis and the tooltip."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "sparkline": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it measures. Screen readers hear it with the first and last value."
+      },
+      {
+        "name": "values",
+        "optional": false,
+        "type": "number[]",
+        "note": "Oldest first. Add one and the line makes room for it."
+      },
+      {
+        "name": "tone",
+        "optional": true,
+        "type": "\"plain\" | \"up\" | \"down\"",
+        "note": "\"up\" and \"down\" are for changes that are good or bad news."
+      },
+      {
+        "name": "readable",
+        "optional": true,
+        "type": "boolean",
+        "note": "Lets people read each value with the pointer or the arrow keys."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Height in pixels. The width is the one of its container."
+      }
+    ],
+    "donut-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the whole is: \"Monthly revenue\"."
+      },
+      {
+        "name": "parts",
+        "optional": false,
+        "type": "{ name: string; value: number }[]",
+        "note": "Two to six parts. Group the rest as \"Other\"."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "Intl.NumberFormatOptions",
+        "note": "How to write the values, as Intl.NumberFormat options."
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string | null",
+        "note": "The part people chose, if choosing does something in your page."
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(name: string | null) => void",
+        "note": ""
+      }
+    ],
+    "composition-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it measures: \"Where visits come from\"."
+      },
+      {
+        "name": "series",
+        "optional": false,
+        "type": "string[]",
+        "note": "Two to six parts, in the order of the values."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "{ label: string; values: number[] }[]",
+        "note": ""
+      },
+      {
+        "name": "shape",
+        "optional": true,
+        "type": "\"bars\" | \"areas\"",
+        "note": "Bars for separate days, areas for something that flows."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "funnel-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What people go through: \"From first visit to first payment\"."
+      },
+      {
+        "name": "stages",
+        "optional": false,
+        "type": "{ name: string; value: number }[]",
+        "note": "Three to six stages, from the widest to the narrowest."
+      },
+      {
+        "name": "direction",
+        "optional": true,
+        "type": "\"down\" | \"across\"",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "treemap": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the whole is: \"Portfolio by company\"."
+      },
+      {
+        "name": "groups",
+        "optional": false,
+        "type": "TreemapGroup[]",
+        "note": "Up to six groups. Each keeps its color when the values change."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "sankey-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What moves: \"From sales to profit\"."
+      },
+      {
+        "name": "nodes",
+        "optional": false,
+        "type": "{ id: string; name: string; color?: 1 | 2 | 3 | 4 | 5 | 6 }[]",
+        "note": "Color goes from 1 to 6. Leave it out for the totals in the middle."
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "{ from: string; to: string; value: number }[]",
+        "note": "Always forward, never in a circle."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "bump-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the ranking is: \"Most used assistants\"."
+      },
+      {
+        "name": "moments",
+        "optional": false,
+        "type": "string[]",
+        "note": "The moments, oldest first."
+      },
+      {
+        "name": "series",
+        "optional": false,
+        "type": "{ name: string; ranks: number[]; mark?: ReactNode }[]",
+        "note": "Two to six lines. Ranks start at 1, one for each moment."
+      },
+      {
+        "name": "row",
+        "optional": true,
+        "type": "number",
+        "note": "Row height in pixels."
+      }
+    ],
+    "heat-calendar": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is counted: \"Runs per day\"."
+      },
+      {
+        "name": "days",
+        "optional": false,
+        "type": "{ date: string; value: number }[]",
+        "note": "One for each day, oldest first, without gaps. Dates as YYYY-MM-DD."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "[one: string, many: string]",
+        "note": "What one is called and what many are called: [\"run\", \"runs\"]."
+      },
+      {
+        "name": "onRange",
+        "optional": true,
+        "type": "(range: { from: string; to: string; total: number } | null) => void",
+        "note": "Called when people drag over a few days, and with null when they let go of them."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "dot-histogram": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What each dot is: \"Every day of the index\"."
+      },
+      {
+        "name": "points",
+        "optional": false,
+        "type": "{ value: number; group: string }[]",
+        "note": "One for each dot. The group is what they are split by, such as the year. Works well up to about 8,000."
+      },
+      {
+        "name": "step",
+        "optional": false,
+        "type": "number",
+        "note": "Size of each column, in the unit of the values."
+      },
+      {
+        "name": "groupName",
+        "optional": true,
+        "type": "string",
+        "note": "What the split is called: \"year\"."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "[one: string, many: string]",
+        "note": "What one is called and what many are called: [\"day\", \"days\"]."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "status-bar": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "The service: \"API\"."
+      },
+      {
+        "name": "periods",
+        "optional": false,
+        "type": "StatusPeriod[]",
+        "note": "Oldest first. The last one is now."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The logo of the service."
+      }
+    ],
+    "candlestick-chart": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is traded and how long each candle lasts: \"ETH / USD, 5 min\"."
+      },
+      {
+        "name": "candles",
+        "optional": false,
+        "type": "Candle[]",
+        "note": "Oldest first. Keep each id: the last candle moves in place, and a new one pushes the rest along."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The logo of what is traded."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons or a note at the end of the title: a range, \"Simulated\"."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(value: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels, volume included."
+      }
+    ],
+    "order-book": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is traded: \"SOL / USD\"."
+      },
+      {
+        "name": "asks",
+        "optional": false,
+        "type": "{ price: number; size: number }[]",
+        "note": "People who sell, the cheapest first."
+      },
+      {
+        "name": "bids",
+        "optional": false,
+        "type": "{ price: number; size: number }[]",
+        "note": "People who buy, the one who pays most first."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": "The unit of the size: \"SOL\"."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The logo of what is traded."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons or a note at the end of the title."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(price: number) => string",
+        "note": ""
+      },
+      {
+        "name": "onPick",
+        "optional": true,
+        "type": "(price: number) => void",
+        "note": "Called with the price of the row people press."
+      }
+    ],
+    "volume-profile": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is traded and when: \"BTC / USD, today\"."
+      },
+      {
+        "name": "levels",
+        "optional": false,
+        "type": "{ from: number; to: number; volume: number }[]",
+        "note": "Price bands of the same size, from low to high, with what was traded in each."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": "The unit of the volume: \"BTC\"."
+      },
+      {
+        "name": "area",
+        "optional": true,
+        "type": "number",
+        "note": "How much of the volume counts as the fair area, from 0 to 1."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(price: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "liquidity-heatmap": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What is traded: \"SOL / USD, orders that wait\"."
+      },
+      {
+        "name": "times",
+        "optional": false,
+        "type": "string[]",
+        "note": "The moments, oldest first."
+      },
+      {
+        "name": "prices",
+        "optional": false,
+        "type": "number[]",
+        "note": "The prices, from high to low."
+      },
+      {
+        "name": "depth",
+        "optional": false,
+        "type": "number[][]",
+        "note": "For each price, how much waits at each moment."
+      },
+      {
+        "name": "trace",
+        "optional": false,
+        "type": "number[]",
+        "note": "The price that was paid at each moment."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "(price: number) => string",
+        "note": ""
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "price-target-fan": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it is the price of: \"Apple\"."
+      },
+      {
+        "name": "history",
+        "optional": false,
+        "type": "{ label: string; price: number }[]",
+        "note": "Oldest first. The last one is now."
+      },
+      {
+        "name": "targets",
+        "optional": false,
+        "type": "{ low: number; mean: number; high: number }",
+        "note": "Where people who study it think it will go."
+      },
+      {
+        "name": "horizon",
+        "optional": false,
+        "type": "string",
+        "note": "When the targets are for: \"Dec 2027\"."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "Intl.NumberFormatOptions",
+        "note": "How to write the price, as Intl.NumberFormat options."
+      },
+      {
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "note": "Plot height in pixels."
+      }
+    ],
+    "returns-calendar": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "Whose returns: \"Apple, monthly returns\"."
+      },
+      {
+        "name": "years",
+        "optional": false,
+        "type": "{ year: number; months: (number | null)[] }[]",
+        "note": "Oldest first. Twelve months each, in percent, and null for the ones that haven't happened."
+      },
+      {
+        "name": "mark",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
     ]
   },
   "imports": {
@@ -6114,7 +6970,6 @@
     "year-meadow": "import { YearMeadow } from \"@/components/boraui/year-meadow\";",
     "tide-chart": "import { TideChart } from \"@/components/boraui/tide-chart\";",
     "folder-nest": "import { FolderNest } from \"@/components/boraui/folder-nest\";",
-    "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "badge": "import { Badge } from \"@/components/boraui/badge\";",
     "empty-state": "import { EmptyState } from \"@/components/boraui/empty-state\";",
     "site-header": "import { SiteHeader } from \"@/components/boraui/site-header\";",
@@ -6207,6 +7062,12 @@
     "text-reveal": "import { TextReveal } from \"@/components/boraui/text-reveal\";",
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
+    "mac-desktop": "import { MacDesktop } from \"@/components/boraui/mac-desktop\";",
+    "limit-notch": "import { LimitNotch } from \"@/components/boraui/limit-notch\";",
+    "silk-gradient": "import { SilkGradient } from \"@/components/boraui/silk-gradient\";",
+    "gradient-shelf": "import { GradientShelf } from \"@/components/boraui/gradient-shelf\";",
+    "mac-keyboard": "import { MacKeyboard } from \"@/components/boraui/mac-keyboard\";",
+    "touch-feel": "import { feel, TouchFeel } from \"@/components/boraui/touch-feel\";",
     "app-dock": "import { AppDock } from \"@/components/boraui/app-dock\";",
     "grain-logo": "import { GrainLogo } from \"@/components/boraui/grain-logo\";",
     "sail-card": "import { SailCard } from \"@/components/boraui/sail-card\";",
@@ -6232,6 +7093,24 @@
     "illustration-search": "import { IllustrationSearch } from \"@/components/boraui/illustration-search\";",
     "illustration-checkpoint": "import { IllustrationCheckpoint } from \"@/components/boraui/illustration-checkpoint\";",
     "illustration-consensus": "import { IllustrationConsensus } from \"@/components/boraui/illustration-consensus\";",
-    "illustration": "import { Illustration } from \"@/components/boraui/illustration\";"
+    "illustration": "import { Illustration } from \"@/components/boraui/illustration\";",
+    "line-chart": "import { LineChart } from \"@/components/boraui/line-chart\";",
+    "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
+    "sparkline": "import { Sparkline } from \"@/components/boraui/sparkline\";",
+    "donut-chart": "import { DonutChart } from \"@/components/boraui/donut-chart\";",
+    "composition-chart": "import { CompositionChart } from \"@/components/boraui/composition-chart\";",
+    "funnel-chart": "import { FunnelChart } from \"@/components/boraui/funnel-chart\";",
+    "treemap": "import { Treemap } from \"@/components/boraui/treemap\";",
+    "sankey-chart": "import { SankeyChart } from \"@/components/boraui/sankey-chart\";",
+    "bump-chart": "import { BumpChart } from \"@/components/boraui/bump-chart\";",
+    "heat-calendar": "import { HeatCalendar } from \"@/components/boraui/heat-calendar\";",
+    "dot-histogram": "import { DotHistogram } from \"@/components/boraui/dot-histogram\";",
+    "status-bar": "import { StatusBar } from \"@/components/boraui/status-bar\";",
+    "candlestick-chart": "import { CandlestickChart } from \"@/components/boraui/candlestick-chart\";",
+    "order-book": "import { OrderBook } from \"@/components/boraui/order-book\";",
+    "volume-profile": "import { VolumeProfile } from \"@/components/boraui/volume-profile\";",
+    "liquidity-heatmap": "import { LiquidityHeatmap } from \"@/components/boraui/liquidity-heatmap\";",
+    "price-target-fan": "import { PriceTargetFan } from \"@/components/boraui/price-target-fan\";",
+    "returns-calendar": "import { ReturnsCalendar } from \"@/components/boraui/returns-calendar\";"
   }
 }

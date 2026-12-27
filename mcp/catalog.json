@@ -448,7 +448,7 @@
       "name": "ai-logo",
       "title": "AI Logo",
       "kind": "agents",
-      "description": "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.",
+      "description": "The real logos of Claude, Codex, Antigravity, Kimi and fourteen more.",
       "useWhen": "Saying which model or product does the work.",
       "avoidWhen": "It would suggest a partnership or an endorsement that doesn't exist.",
       "files": [
@@ -717,17 +717,6 @@
         "folder-nest",
         "agent-mark",
         "status-icon"
-      ]
-    },
-    {
-      "name": "bar-chart",
-      "title": "Bar Chart",
-      "kind": "app",
-      "description": "Amounts over time or by category, readable with the keyboard.",
-      "useWhen": "Comparing one measure across periods or groups.",
-      "avoidWhen": "There is one number. Show the number.",
-      "files": [
-        "bar-chart"
       ]
     },
     {
@@ -2037,10 +2026,82 @@
       ]
     },
     {
+      "name": "mac-desktop",
+      "title": "Mac Desktop",
+      "kind": "interactive",
+      "description": "A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages.",
+      "useWhen": "You want to show your app where people use it: a landing page, a demo, a portfolio.",
+      "avoidWhen": "People need your app at its real size. Show the app itself.",
+      "files": [
+        "mac-desktop",
+        "app-dock",
+        "silk-gradient"
+      ]
+    },
+    {
+      "name": "limit-notch",
+      "title": "Limit Notch",
+      "kind": "interactive",
+      "description": "What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.",
+      "useWhen": "People work with several AIs, each one with its own limits.",
+      "avoidWhen": "There is only one limit. Use Context Meter or Usage Overview.",
+      "files": [
+        "limit-notch"
+      ]
+    },
+    {
+      "name": "silk-gradient",
+      "title": "Silk Gradient",
+      "kind": "interactive",
+      "description": "Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later.",
+      "useWhen": "A cover, a wallpaper or a card deserves light with character.",
+      "avoidWhen": "There is small text over it. Use a plain surface.",
+      "files": [
+        "silk-gradient"
+      ]
+    },
+    {
+      "name": "gradient-shelf",
+      "title": "Gradient Shelf",
+      "kind": "interactive",
+      "description": "Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press.",
+      "useWhen": "Choosing or showing a palette: a brand page, a theme picker.",
+      "avoidWhen": "You only need swatches. Use a row of buttons.",
+      "files": [
+        "gradient-shelf",
+        "silk-gradient"
+      ]
+    },
+    {
+      "name": "mac-keyboard",
+      "title": "Mac Keyboard",
+      "kind": "interactive",
+      "description": "The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.",
+      "useWhen": "Teaching shortcuts, a typing game, or a field that deserves a stage.",
+      "avoidWhen": "People need to type on a phone. They already have a keyboard.",
+      "files": [
+        "mac-keyboard",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "touch-feel",
+      "title": "Touch Feel",
+      "kind": "interactive",
+      "description": "Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.",
+      "useWhen": "You want your whole app to feel solid under the finger.",
+      "avoidWhen": "Only one button needs it. Call feel() from its handler.",
+      "files": [
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "app-dock",
       "title": "App Dock",
       "kind": "interactive",
-      "description": "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.",
+      "description": "The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open.",
       "useWhen": "A few apps or places are always one press away.",
       "avoidWhen": "There are more than twelve. Use Command Menu.",
       "files": [
@@ -2335,6 +2396,206 @@
       "avoidWhen": "An icon is enough.",
       "files": [
         "illustration"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "title": "Line Chart",
+      "kind": "charts",
+      "description": "Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point.",
+      "useWhen": "Up to six measures change over time.",
+      "avoidWhen": "People want to ask about a stretch. Use Tide Chart.",
+      "files": [
+        "line-chart"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar Chart",
+      "kind": "charts",
+      "description": "Bars that grow, stack, lie down and change places without ever jumping.",
+      "useWhen": "Comparing amounts across periods or groups.",
+      "avoidWhen": "There is one number. Show the number.",
+      "files": [
+        "bar-chart"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "kind": "charts",
+      "description": "A line the size of a word. It says where something is going and gets out of the way.",
+      "useWhen": "A number needs its recent past next to it: in a card, a table or a sentence.",
+      "avoidWhen": "People need the exact values. Use Line Chart.",
+      "files": [
+        "sparkline"
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "title": "Donut Chart",
+      "kind": "charts",
+      "description": "Parts of a whole as rounded arcs. Point at one and the middle tells you how much it is.",
+      "useWhen": "Two to six parts of one total.",
+      "avoidWhen": "Parts are almost equal, or there are many. Use Bar Chart.",
+      "files": [
+        "donut-chart",
+        "rolling-number"
+      ]
+    },
+    {
+      "name": "composition-chart",
+      "title": "Composition Chart",
+      "kind": "charts",
+      "description": "How the parts of a whole change over time. Leave one out and the rest take its place.",
+      "useWhen": "The mix matters more than the total: sources, plans, devices.",
+      "avoidWhen": "The total matters. Use stacked bars in Bar Chart.",
+      "files": [
+        "composition-chart"
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "title": "Funnel Chart",
+      "kind": "charts",
+      "description": "Where people leave. The curve between two stages is the loss, so the steep ones are where to look.",
+      "useWhen": "People go through steps in order: buying, signing up, hiring.",
+      "avoidWhen": "People come and go between steps. Use Sankey Chart.",
+      "files": [
+        "funnel-chart"
+      ]
+    },
+    {
+      "name": "treemap",
+      "title": "Treemap",
+      "kind": "charts",
+      "description": "Every part takes the room it deserves, next to its own kind. When the numbers change, the tiles move over.",
+      "useWhen": "Many parts in a few groups: budgets, portfolios, storage.",
+      "avoidWhen": "There are fewer than six parts. Use Donut Chart.",
+      "files": [
+        "treemap"
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "title": "Sankey Chart",
+      "kind": "charts",
+      "description": "Where an amount comes from and where it goes. Point at a place and only its currents stay lit.",
+      "useWhen": "Something splits and joins on its way: money, energy, visits.",
+      "avoidWhen": "It only gets smaller. Use Funnel Chart.",
+      "files": [
+        "sankey-chart"
+      ]
+    },
+    {
+      "name": "bump-chart",
+      "title": "Bump Chart",
+      "kind": "charts",
+      "description": "Who overtakes whom. Point at a line to follow it through the others, and press to keep it.",
+      "useWhen": "The order matters, not the distance: rankings, leagues, priorities.",
+      "avoidWhen": "The distance matters. Use Line Chart.",
+      "files": [
+        "bump-chart"
+      ]
+    },
+    {
+      "name": "heat-calendar",
+      "title": "Heat Calendar",
+      "kind": "charts",
+      "description": "A season of days at a glance. Drag over a stretch and it tells you what it adds up to.",
+      "useWhen": "Two to six months of something that happens daily.",
+      "avoidWhen": "You have a whole year. Use Commit Calendar.",
+      "files": [
+        "heat-calendar"
+      ]
+    },
+    {
+      "name": "dot-histogram",
+      "title": "Dot Histogram",
+      "kind": "charts",
+      "description": "A pile with one dot for everything that happened. Drag across it to keep a part, and split it to see when.",
+      "useWhen": "How something is spread, and each case counts: daily moves, answer times, ages.",
+      "avoidWhen": "There are more than about 8,000. Group them and use Bar Chart.",
+      "files": [
+        "dot-histogram"
+      ]
+    },
+    {
+      "name": "status-bar",
+      "title": "Status Bar",
+      "kind": "charts",
+      "description": "How a service has been, day by day. The bars rise under the pointer like grass, and the bad days are already marked.",
+      "useWhen": "People want to know if they can trust a service.",
+      "avoidWhen": "You need the whole page. Use Status Page.",
+      "files": [
+        "status-bar"
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "title": "Candlestick Chart",
+      "kind": "charts",
+      "description": "Prices that breathe. The last candle stretches as it trades, and the whole chart makes room when the price runs away.",
+      "useWhen": "People trade, or watch a price closely.",
+      "avoidWhen": "They only want to know if it went up. Use Sparkline.",
+      "files": [
+        "candlestick-chart"
+      ]
+    },
+    {
+      "name": "order-book",
+      "title": "Order Book",
+      "kind": "charts",
+      "description": "Who wants to buy and who wants to sell, at every price. The depth breathes behind the numbers, so they never move.",
+      "useWhen": "People place orders and need to see the other side.",
+      "avoidWhen": "They only need the price.",
+      "files": [
+        "order-book"
+      ]
+    },
+    {
+      "name": "volume-profile",
+      "title": "Volume Profile",
+      "kind": "charts",
+      "description": "At which prices people agreed. The longest bar is where most of it happened, and the lit ones hold most of the day.",
+      "useWhen": "The price where things traded matters more than when.",
+      "avoidWhen": "Time matters more. Use Candlestick Chart.",
+      "files": [
+        "volume-profile"
+      ]
+    },
+    {
+      "name": "liquidity-heatmap",
+      "title": "Liquidity Heatmap",
+      "kind": "charts",
+      "description": "Where the big orders wait. They glow like embers, and the price walks between them.",
+      "useWhen": "Showing an amount over price and time, or over any two scales.",
+      "avoidWhen": "One scale is enough. Use Volume Profile.",
+      "files": [
+        "liquidity-heatmap"
+      ]
+    },
+    {
+      "name": "price-target-fan",
+      "title": "Price Target Fan",
+      "kind": "charts",
+      "description": "What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger.",
+      "useWhen": "There is a history and a few opinions about the future.",
+      "avoidWhen": "The future is a range you calculated. Use Tide Chart.",
+      "files": [
+        "price-target-fan",
+        "rolling-number"
+      ]
+    },
+    {
+      "name": "returns-calendar",
+      "title": "Returns Calendar",
+      "kind": "charts",
+      "description": "Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does.",
+      "useWhen": "Monthly results over several years, good and bad.",
+      "avoidWhen": "You only have one year. Use Bar Chart.",
+      "files": [
+        "returns-calendar"
       ]
     }
   ]

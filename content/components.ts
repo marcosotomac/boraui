@@ -9,6 +9,7 @@ export const kinds = {
   blocks: "Blocks",
   screens: "Screens",
   pages: "Pages",
+  charts: "Charts",
   motion: "Motion",
   interactive: "Interactive",
   illustrations: "Illustrations",
@@ -218,10 +219,10 @@ export const components: ComponentDoc[] = [
   doc("agents", "agent-room", "Agent Room", "The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.", "People should feel that several agents are working together for them.", "They need numbers or the full history. Use Agent Run.",
     `<AgentRoom
   agents={[
-    { id: "lead", name: "Lead", status: "success" },
-    { id: "writer", name: "Writer", status: "running", activity: "Drafting the copy" },
+    { id: "lead", name: "Claude", logo: <AiLogo brand="claude" label={null} />, status: "success" },
+    { id: "writer", name: "Codex", logo: <AiLogo brand="codex" label={null} />, status: "running", activity: "Writing the patch" },
   ]}
-  pass={{ id: "handoff-1", from: "lead", to: "writer", label: "Brief" }}
+  pass={{ id: "handoff-1", from: "lead", to: "writer", label: "The plan" }}
 />`,
     ["Give each pass a new id: that is what makes it fly.", "An agent with status waiting always takes the front, and it is announced."]),
   doc("agents", "hold-button", "Hold Button", "A confirmation you feel: wind fills the button while you hold it, and leaves if you let go.", "One deliberate action can't be undone, such as deleting or publishing.", "The action is routine or can be undone. Use Button, or Soft Send.",
@@ -333,7 +334,7 @@ export const components: ComponentDoc[] = [
   doc("agents", "tech-logo", "Tech Logo", "The real logos of Python, React, Docker, LangGraph and twenty-six more.", "Saying what something is built with.", "It would suggest an endorsement that doesn't exist.",
     `<TechLogo tech="python" size={24} />`,
     ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "Black marks follow the text color. Put them on a light tile when all of them must look alike."]),
-  doc("agents", "ai-logo", "AI Logo", "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.", "Saying which model or product does the work.", "It would suggest a partnership or an endorsement that doesn't exist.",
+  doc("agents", "ai-logo", "AI Logo", "The real logos of Claude, Codex, Antigravity, Kimi and fourteen more.", "Saying which model or product does the work.", "It would suggest a partnership or an endorsement that doesn't exist.",
     `<AiLogo brand="claude" size={24} />`,
     ["The marks belong to their owners. Don't recolor, stretch or redraw them.", "The vector files come from Lobe Icons, under the MIT license."]),
   doc("agents", "status-icon", "Status Icon", "One icon per state, the same everywhere.", "Showing the state of agent work beside its name.", "It would be decoration.",
@@ -483,9 +484,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
     ["Arrow keys read each point, and Shift with the arrows chooses a stretch.", "Points with a range are drawn as a forecast with its likely limits.", "Screen readers get a table with every value."]),
   doc("app", "folder-nest", "Folder Nest", "A folder that shows what it keeps. Come closer and the papers look out to see who it is.", "People choose between a few folders.", "There are more than about twenty. Use Data Table.",
     `<FolderNest name="Winter launch" detail="12 files, shared" peek={[<AppLogo key="figma" app="figma" label={null} />]} onOpen={open} />`),
-  doc("app", "bar-chart", "Bar Chart", "Amounts over time or by category, readable with the keyboard.", "Comparing one measure across periods or groups.", "There is one number. Show the number.",
-    `<BarChart label="Runs per day" data={[{ label: "Mon", value: 42 }, { label: "Tue", value: 61 }]} />`,
-    ["The axis starts at zero. Negative values are not supported.", "A table with the same data is there for screen readers."]),
   doc("app", "badge", "Badge", "A word or two about the state of something.", "A state helps to scan a list.", "It is only there to add color.",
     `<Badge tone="success">Paid</Badge>`),
   doc("app", "empty-state", "Empty State", "What goes here, and how to start.", "A list, table or page has nothing to show.", "The content is still loading.",
@@ -1162,12 +1160,48 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
 </StaggerList>`,
     ["Total cascade delay is capped at 420 ms so longer lists never drag."]),
   // Interactive
-  doc("interactive", "app-dock", "App Dock", "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.", "A few apps or places are always one press away.", "There are more than twelve. Use Command Menu.",
+  doc("interactive", "mac-desktop", "Mac Desktop", "A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages.", "You want to show your app where people use it: a landing page, a demo, a portfolio.", "People need your app at its real size. Show the app itself.",
+    `<MacDesktop
+  windows={[
+    { id: "app", app: "Acme", icon: <Logo />, children: <YourApp /> },
+    { id: "web", app: "Safari", icon: <SafariIcon />, src: "https://example.com", closed: true },
+  ]}
+/>`,
+    ["Everything scales together, so your app looks as it does on a big screen.", "A page only opens inside if its site allows iframes.", "On a phone the screen stands up and shows one window at a time.", "Full screen, it takes the size of the real screen.", "With reduced motion, windows appear and leave without the trip."]),
+  doc("interactive", "limit-notch", "Limit Notch", "What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.", "People work with several AIs, each one with its own limits.", "There is only one limit. Use Context Meter or Usage Overview.",
+    `<LimitNotch
+  agents={[{
+    id: "claude",
+    name: "Claude Max",
+    logo: <AiLogo brand="claude" label={null} />,
+    limits: [{ label: "5h limit", used: 38, passed: 30, resets: "3h 31m" }],
+    days: tokensPerDay,
+  }]}
+/>`,
+    ["The tick is the time that has gone by. When you spend faster than it, the color changes and it says so.", "Pass over the days to read each one.", "A press keeps the card open. Escape or a press outside closes it.", "The place it lives in needs about 560 pixels of height."]),
+  doc("interactive", "silk-gradient", "Silk Gradient", "Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later.", "A cover, a wallpaper or a card deserves light with character.", "There is small text over it. Use a plain surface.",
+    `<SilkGradient look="Ember" style={{ height: 420 }}>
+  <h1>Good evening</h1>
+</SilkGradient>`,
+    ["All of them share one WebGL painter, so you can have many on a page.", "It rests out of view, and stays still with reduced motion.", "Without WebGL you still get the colors, as a plain gradient.", "Check the contrast of what you put over it."]),
+  doc("interactive", "gradient-shelf", "Gradient Shelf", "Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press.", "Choosing or showing a palette: a brand page, a theme picker.", "You only need swatches. Use a row of buttons.",
+    `<GradientShelf onCopy={(color) => toast({ title: color })} />`,
+    ["Pass your own gradients with five colors each.", "A press on a color copies it.", "It also opens with the keyboard, as the focus goes through."]),
+  doc("interactive", "mac-keyboard", "Mac Keyboard", "The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.", "Teaching shortcuts, a typing game, or a field that deserves a stage.", "People need to type on a phone. They already have a keyboard.",
+    `<MacKeyboard onKey={(key) => setText((now) => now + key)} />`,
+    ["It is a picture for screen readers: give people a real field to type in.", "It only sounds while someone types in a field or presses its keys.", "On narrow screens only the letters stay, at a size thumbs can hit.", "Caps Lock lights up when yours is on."]),
+  doc("interactive", "touch-feel", "Touch Feel", "Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.", "You want your whole app to feel solid under the finger.", "Only one button needs it. Call feel() from its handler.",
+    `<TouchFeel sound={soundsOn} />
+
+// Or by hand, for what matters
+feel("done");`,
+    ["Android vibrates. Safari on iPhone uses the click of its own switch, where the system allows it.", "Browsers can’t move the trackpad of a laptop. Use sound there, and let people choose it.", "Switches, sliders and buttons feel different.", "It also exports feel(), with tap, tick, on, off, done, wrong and key."]),
+  doc("interactive", "app-dock", "App Dock", "The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open.", "A few apps or places are always one press away.", "There are more than twelve. Use Command Menu.",
     `<AppDock
   items={[{ id: "slack", label: "Slack", icon: <AppLogo app="slack" size={28} label={null} />, on: true }]}
   onOpen={open}
 />`,
-    ["With the keyboard, the hill follows the focus.", "It stops working when nothing moves, and stays flat with reduced motion."]),
+    ["With the keyboard, the apps swell where the focus is.", "It gets smaller before it gets wider than its place.", "Set on when the app has opened. Until then it hops.", "Nothing swells or hops with reduced motion or on a touch screen."]),
   doc("interactive", "grain-logo", "Grain Logo", "Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.", "A few logos or words deserve a moment: an opening, a list of integrations.", "People need to compare them. Show them all in a row.",
     `<GrainLogo
   every={4}
@@ -1276,4 +1310,117 @@ playSound("agent-done", { volume: 0.5 });`,
   <rect className="bar" x="100" y="62" width="90" height="9" rx="4.5" />
 </Illustration>`,
     ["Classes: card, soft, bar, solid, accent, tint, line, mark. Add part and an animation name to move something.", "Scenes play once and again on hover, and rest on their last frame."]),
+  // Charts
+  doc("charts", "line-chart", "Line Chart", "Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point.", "Up to six measures change over time.", "People want to ask about a stretch. Use Tide Chart.",
+    `<LineChart
+  label="Revenue per month"
+  series={["This year", "Year before"]}
+  data={months.map((month) => ({ label: month.name, values: [month.now, month.before] }))}
+  area
+/>`,
+    ["Change the data and the lines travel to it, axis included.", "Up to six series. Group the rest."]),
+  doc("charts", "bar-chart", "Bar Chart", "Bars that grow, stack, lie down and change places without ever jumping.", "Comparing amounts across periods or groups.", "There is one number. Show the number.",
+    `<BarChart
+  label="Revenue by region"
+  series={["Plans", "Services"]}
+  data={[{ label: "Europe", values: [102, 61] }, { label: "Africa", values: [23, 18] }]}
+  stacked
+/>`,
+    ["The axis starts at zero. Negative values are not supported.", "For a single series, give each bar a value and leave out series."]),
+  doc("charts", "sparkline", "Sparkline", "A line the size of a word. It says where something is going and gets out of the way.", "A number needs its recent past next to it: in a card, a table or a sentence.", "People need the exact values. Use Line Chart.",
+    `<Sparkline label="Revenue" values={last30} tone="up" readable />`,
+    ["Without readable it is a picture with a description, so a table full of them stays easy to tab through."]),
+  doc("charts", "donut-chart", "Donut Chart", "Parts of a whole as rounded arcs. Point at one and the middle tells you how much it is.", "Two to six parts of one total.", "Parts are almost equal, or there are many. Use Bar Chart.",
+    `<DonutChart
+  label="Monthly revenue"
+  parts={[{ name: "Team", value: 42900 }, { name: "Starter", value: 18400 }]}
+  format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+  value={plan}
+  onChange={setPlan}
+/>`,
+    ["Pass onChange to let people filter by a part."]),
+  doc("charts", "composition-chart", "Composition Chart", "How the parts of a whole change over time. Leave one out and the rest take its place.", "The mix matters more than the total: sources, plans, devices.", "The total matters. Use stacked bars in Bar Chart.",
+    `<CompositionChart
+  label="Where visits come from"
+  series={["Search", "Direct", "Social"]}
+  data={days.map((day) => ({ label: day.name, values: day.visits }))}
+/>`,
+    ["Values can be amounts. It works out the shares.", "The last part can’t be left out."]),
+  doc("charts", "funnel-chart", "Funnel Chart", "Where people leave. The curve between two stages is the loss, so the steep ones are where to look.", "People go through steps in order: buying, signing up, hiring.", "People come and go between steps. Use Sankey Chart.",
+    `<FunnelChart
+  label="From first visit to first payment"
+  stages={[{ name: "Visited", value: 24000 }, { name: "Signed up", value: 15600 }, { name: "Paid", value: 4320 }]}
+/>`,
+    ["Each stage is also compared with the one before it."]),
+  doc("charts", "treemap", "Treemap", "Every part takes the room it deserves, next to its own kind. When the numbers change, the tiles move over.", "Many parts in a few groups: budgets, portfolios, storage.", "There are fewer than six parts. Use Donut Chart.",
+    `<Treemap
+  label="What our software costs"
+  groups={[{ name: "Cloud", items: [{ name: "AWS", value: 2100, mark: <TechLogo tech="aws" label={null} /> }] }]}
+/>`,
+    ["Small tiles hide their text. The note and the table keep it.", "Up to six groups."]),
+  doc("charts", "sankey-chart", "Sankey Chart", "Where an amount comes from and where it goes. Point at a place and only its currents stay lit.", "Something splits and joins on its way: money, energy, visits.", "It only gets smaller. Use Funnel Chart.",
+    `<SankeyChart
+  label="From sales to profit"
+  nodes={[{ id: "plans", name: "Plans", color: 1 }, { id: "revenue", name: "Revenue" }]}
+  links={[{ from: "plans", to: "revenue", value: 70 }]}
+/>`,
+    ["Places find their own column. Links can’t go in a circle."]),
+  doc("charts", "bump-chart", "Bump Chart", "Who overtakes whom. Point at a line to follow it through the others, and press to keep it.", "The order matters, not the distance: rankings, leagues, priorities.", "The distance matters. Use Line Chart.",
+    `<BumpChart
+  label="What the team opens first"
+  moments={["Apr", "May", "Jun"]}
+  series={[{ name: "Slack", ranks: [2, 1, 1], mark: <AppLogo app="slack" label={null} /> }]}
+/>`,
+    ["Give every line one rank for each moment, without ties."]),
+  doc("charts", "heat-calendar", "Heat Calendar", "A season of days at a glance. Drag over a stretch and it tells you what it adds up to.", "Two to six months of something that happens daily.", "You have a whole year. Use Commit Calendar.",
+    `<HeatCalendar
+  label="Runs per day"
+  days={[{ date: "2026-12-01", value: 12 }, { date: "2026-12-02", value: 4 }]}
+  unit={["run", "runs"]}
+  onRange={(range) => filter(range)}
+/>`,
+    ["With the keyboard, Shift and the arrows choose a stretch."]),
+  doc("charts", "dot-histogram", "Dot Histogram", "A pile with one dot for everything that happened. Drag across it to keep a part, and split it to see when.", "How something is spread, and each case counts: daily moves, answer times, ages.", "There are more than about 8,000. Group them and use Bar Chart.",
+    `<DotHistogram
+  label="Every day of an index"
+  points={days.map((day) => ({ value: day.change, group: day.year }))}
+  step={0.2}
+  groupName="year"
+  format={(value) => value + "%"}
+/>`,
+    ["Dots are drawn on a canvas, so thousands of them move at once.", "Keep the points outside the component or memoize them: a new list falls again."]),
+  doc("charts", "status-bar", "Status Bar", "How a service has been, day by day. The bars rise under the pointer like grass, and the bad days are already marked.", "People want to know if they can trust a service.", "You need the whole page. Use Status Page.",
+    `<StatusBar name="Payments" mark={<AppLogo app="stripe" label={null} />} periods={[{ label: "Dec 25", state: "up" }, { label: "Dec 26", state: "slow", note: "Pages took 4 seconds" }]} />`,
+    ["Bad days are also shorter, so color is never the only signal."]),
+  doc("charts", "candlestick-chart", "Candlestick Chart", "Prices that breathe. The last candle stretches as it trades, and the whole chart makes room when the price runs away.", "People trade, or watch a price closely.", "They only want to know if it went up. Use Sparkline.",
+    `<CandlestickChart
+  label="ETH / USD, 5 min"
+  candles={[{ id: 1, time: "14:05", open: 2360, high: 2372, low: 2351, close: 2369, volume: 278 }]}
+/>`,
+    ["Keep the id of each candle. To move on, drop the first and add one at the end."]),
+  doc("charts", "order-book", "Order Book", "Who wants to buy and who wants to sell, at every price. The depth breathes behind the numbers, so they never move.", "People place orders and need to see the other side.", "They only need the price.",
+    `<OrderBook
+  label="SOL / USD"
+  asks={[{ price: 246, size: 284 }]}
+  bids={[{ price: 245.7, size: 194 }]}
+  onPick={setPrice}
+/>`,
+    ["Both lists go from the best price to the worst.", "It is a real table, so screen readers read it row by row."]),
+  doc("charts", "volume-profile", "Volume Profile", "At which prices people agreed. The longest bar is where most of it happened, and the lit ones hold most of the day.", "The price where things traded matters more than when.", "Time matters more. Use Candlestick Chart.",
+    `<VolumeProfile label="BTC / USD, today" unit="BTC" levels={[{ from: 64000, to: 64100, volume: 18 }]} />`,
+    ["It finds the busiest price and the fair area by itself."]),
+  doc("charts", "liquidity-heatmap", "Liquidity Heatmap", "Where the big orders wait. They glow like embers, and the price walks between them.", "Showing an amount over price and time, or over any two scales.", "One scale is enough. Use Volume Profile.",
+    `<LiquidityHeatmap label="SOL / USD, orders that wait" times={times} prices={prices} depth={depth} trace={paid} unit="SOL" />`,
+    ["depth has one row for each price and one value for each moment.", "One color that gets brighter, so it also reads in gray."]),
+  doc("charts", "price-target-fan", "Price Target Fan", "What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger.", "There is a history and a few opinions about the future.", "The future is a range you calculated. Use Tide Chart.",
+    `<PriceTargetFan
+  label="Andina Coffee"
+  history={[{ label: "Nov 2026", price: 171 }, { label: "Dec 2026", price: 178 }]}
+  targets={{ low: 158, mean: 214, high: 246 }}
+  horizon="Dec 2027"
+/>`,
+    ["Dotted lines are opinions. The solid one happened."]),
+  doc("charts", "returns-calendar", "Returns Calendar", "Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does.", "Monthly results over several years, good and bad.", "You only have one year. Use Bar Chart.",
+    `<ReturnsCalendar label="Monthly returns" years={[{ year: 2026, months: [4.1, -2.3, 6, 1.2, 0.4, 3.8, null, null, null, null, null, null] }]} />`,
+    ["Totals are compounded, not summed.", "Use null for months that haven’t happened."]),
 ];

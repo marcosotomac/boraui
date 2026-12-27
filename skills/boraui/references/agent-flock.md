@@ -32,7 +32,7 @@ import { AgentFlock } from "@/components/boraui/agent-flock";
 
 ```ts
 // from "@/components/boraui/ai-logo"
-export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
+export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "antigravity" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
 
 export type FlockMember = {
   id: string;

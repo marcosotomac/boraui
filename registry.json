@@ -663,7 +663,7 @@
       "name": "ai-logo",
       "type": "registry:component",
       "title": "AI Logo",
-      "description": "The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.",
+      "description": "The real logos of Claude, Codex, Antigravity, Kimi and fourteen more.",
       "categories": [
         "agents"
       ],
@@ -1056,22 +1056,6 @@
           "path": "registry/boraui/folder-nest.tsx",
           "type": "registry:component",
           "target": "components/boraui/folder-nest.tsx"
-        }
-      ]
-    },
-    {
-      "name": "bar-chart",
-      "type": "registry:component",
-      "title": "Bar Chart",
-      "description": "Amounts over time or by category, readable with the keyboard.",
-      "categories": [
-        "app"
-      ],
-      "files": [
-        {
-          "path": "registry/boraui/bar-chart.tsx",
-          "type": "registry:component",
-          "target": "components/boraui/bar-chart.tsx"
         }
       ]
     },
@@ -2824,10 +2808,120 @@
       ]
     },
     {
+      "name": "mac-desktop",
+      "type": "registry:component",
+      "title": "Mac Desktop",
+      "description": "A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-dock",
+        "marcosotomac/boraui/silk-gradient"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mac-desktop.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mac-desktop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "limit-notch",
+      "type": "registry:component",
+      "title": "Limit Notch",
+      "description": "What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/limit-notch.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/limit-notch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "silk-gradient",
+      "type": "registry:component",
+      "title": "Silk Gradient",
+      "description": "Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later.",
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/silk-gradient.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/silk-gradient.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gradient-shelf",
+      "type": "registry:component",
+      "title": "Gradient Shelf",
+      "description": "Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/silk-gradient"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/gradient-shelf.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/gradient-shelf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mac-keyboard",
+      "type": "registry:component",
+      "title": "Mac Keyboard",
+      "description": "The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mac-keyboard.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mac-keyboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "touch-feel",
+      "type": "registry:component",
+      "title": "Touch Feel",
+      "description": "Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/touch-feel.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/touch-feel.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-dock",
       "type": "registry:component",
       "title": "App Dock",
-      "description": "A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.",
+      "description": "The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open.",
       "categories": [
         "interactive"
       ],
@@ -3268,6 +3362,300 @@
           "path": "registry/boraui/illustration.tsx",
           "type": "registry:component",
           "target": "components/boraui/illustration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:block",
+      "title": "Line Chart",
+      "description": "Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:block",
+      "title": "Bar Chart",
+      "description": "Bars that grow, stack, lie down and change places without ever jumping.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:block",
+      "title": "Sparkline",
+      "description": "A line the size of a word. It says where something is going and gets out of the way.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:block",
+      "title": "Donut Chart",
+      "description": "Parts of a whole as rounded arcs. Point at one and the middle tells you how much it is.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composition-chart",
+      "type": "registry:block",
+      "title": "Composition Chart",
+      "description": "How the parts of a whole change over time. Leave one out and the rest take its place.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/composition-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/composition-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:block",
+      "title": "Funnel Chart",
+      "description": "Where people leave. The curve between two stages is the loss, so the steep ones are where to look.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/funnel-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:block",
+      "title": "Treemap",
+      "description": "Every part takes the room it deserves, next to its own kind. When the numbers change, the tiles move over.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/treemap.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/treemap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:block",
+      "title": "Sankey Chart",
+      "description": "Where an amount comes from and where it goes. Point at a place and only its currents stay lit.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sankey-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sankey-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bump-chart",
+      "type": "registry:block",
+      "title": "Bump Chart",
+      "description": "Who overtakes whom. Point at a line to follow it through the others, and press to keep it.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/bump-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/bump-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heat-calendar",
+      "type": "registry:block",
+      "title": "Heat Calendar",
+      "description": "A season of days at a glance. Drag over a stretch and it tells you what it adds up to.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/heat-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/heat-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-histogram",
+      "type": "registry:block",
+      "title": "Dot Histogram",
+      "description": "A pile with one dot for everything that happened. Drag across it to keep a part, and split it to see when.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/dot-histogram.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/dot-histogram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-bar",
+      "type": "registry:block",
+      "title": "Status Bar",
+      "description": "How a service has been, day by day. The bars rise under the pointer like grass, and the bad days are already marked.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/status-bar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/status-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:block",
+      "title": "Candlestick Chart",
+      "description": "Prices that breathe. The last candle stretches as it trades, and the whole chart makes room when the price runs away.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/candlestick-chart.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/candlestick-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-book",
+      "type": "registry:block",
+      "title": "Order Book",
+      "description": "Who wants to buy and who wants to sell, at every price. The depth breathes behind the numbers, so they never move.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/order-book.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/order-book.tsx"
+        }
+      ]
+    },
+    {
+      "name": "volume-profile",
+      "type": "registry:block",
+      "title": "Volume Profile",
+      "description": "At which prices people agreed. The longest bar is where most of it happened, and the lit ones hold most of the day.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/volume-profile.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/volume-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquidity-heatmap",
+      "type": "registry:block",
+      "title": "Liquidity Heatmap",
+      "description": "Where the big orders wait. They glow like embers, and the price walks between them.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/liquidity-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/liquidity-heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-target-fan",
+      "type": "registry:block",
+      "title": "Price Target Fan",
+      "description": "What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/price-target-fan.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/price-target-fan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "returns-calendar",
+      "type": "registry:block",
+      "title": "Returns Calendar",
+      "description": "Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does.",
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/returns-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/returns-calendar.tsx"
         }
       ]
     }

@@ -59,7 +59,7 @@ export type CrewMember = {
 export type Status = "queued" | "running" | "waiting" | "success" | "error" | "skipped";
 
 // from "@/components/boraui/ai-logo"
-export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
+export type AiBrand = "claude" | "claude-code" | "openai" | "codex" | "gemini" | "antigravity" | "kimi" | "deepseek" | "qwen" | "grok" | "mistral" | "meta" | "perplexity" | "zai" | "minimax" | "cursor" | "copilot" | "ollama";
 
 // from "@/components/boraui/app-logo"
 export type AppName = "facebook" | "odoo" | "sap" | "instagram" | "tiktok" | "x" | "linkedin" | "gmail" | "outlook" | "google-calendar" | "google-drive" | "google-sheets" | "slack" | "teams" | "excel" | "onedrive" | "notion" | "github" | "linear" | "figma" | "stripe" | "salesforce" | "shopify" | "asana" | "zoom" | "dropbox" | "discord" | "whatsapp" | "trello";

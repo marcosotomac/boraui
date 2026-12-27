@@ -43,7 +43,7 @@ Read the reference of an item before using it.
 - [run-replay](references/run-replay.md): A finished run you can play again, moment by moment. **When:** Understanding how an agent got to a result, or where it went wrong.
 - [app-logo](references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more. **When:** Naming the app where an agent reads or acts.
 - [tech-logo](references/tech-logo.md): The real logos of Python, React, Docker, LangGraph and twenty-six more. **When:** Saying what something is built with.
-- [ai-logo](references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more. **When:** Saying which model or product does the work.
+- [ai-logo](references/ai-logo.md): The real logos of Claude, Codex, Antigravity, Kimi and fourteen more. **When:** Saying which model or product does the work.
 - [status-icon](references/status-icon.md): One icon per state, the same everywhere. **When:** Showing the state of agent work beside its name.
 - [agent-icon](references/agent-icon.md): A set of original glyphs for orchestration, memory and inference. **When:** An agent action needs a recognizable mark.
 - [source-dropzone](references/source-dropzone.md): Choose local documents for an agent to read. **When:** You need a file picker for retrieval sources.
@@ -69,7 +69,6 @@ Read the reference of an item before using it.
 - [year-meadow](references/year-meadow.md): A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at. **When:** You want people to enjoy a year of activity: contributions, runs, workouts.
 - [tide-chart](references/tide-chart.md): A line against its past. Drag over the part you don’t understand and ask about it. **When:** Something changes over time, and people wonder why.
 - [folder-nest](references/folder-nest.md): A folder that shows what it keeps. Come closer and the papers look out to see who it is. **When:** People choose between a few folders.
-- [bar-chart](references/bar-chart.md): Amounts over time or by category, readable with the keyboard. **When:** Comparing one measure across periods or groups.
 - [badge](references/badge.md): A word or two about the state of something. **When:** A state helps to scan a list.
 - [empty-state](references/empty-state.md): What goes here, and how to start. **When:** A list, table or page has nothing to show.
 - [site-header](references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit. **When:** Pages people can visit without an account.
@@ -148,6 +147,27 @@ Read the reference of an item before using it.
 - [status-page](references/status-page.md): How every service is doing, as weather. A flat line is a calm day and a gust is a bad one. **When:** People need to know whether a problem is yours or theirs.
 - [not-found-page](references/not-found-page.md): A missing page, with somebody already looking for it. **When:** An address leads nowhere.
 
+## Charts
+
+- [line-chart](references/line-chart.md): Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point. **When:** Up to six measures change over time.
+- [bar-chart](references/bar-chart.md): Bars that grow, stack, lie down and change places without ever jumping. **When:** Comparing amounts across periods or groups.
+- [sparkline](references/sparkline.md): A line the size of a word. It says where something is going and gets out of the way. **When:** A number needs its recent past next to it: in a card, a table or a sentence.
+- [donut-chart](references/donut-chart.md): Parts of a whole as rounded arcs. Point at one and the middle tells you how much it is. **When:** Two to six parts of one total.
+- [composition-chart](references/composition-chart.md): How the parts of a whole change over time. Leave one out and the rest take its place. **When:** The mix matters more than the total: sources, plans, devices.
+- [funnel-chart](references/funnel-chart.md): Where people leave. The curve between two stages is the loss, so the steep ones are where to look. **When:** People go through steps in order: buying, signing up, hiring.
+- [treemap](references/treemap.md): Every part takes the room it deserves, next to its own kind. When the numbers change, the tiles move over. **When:** Many parts in a few groups: budgets, portfolios, storage.
+- [sankey-chart](references/sankey-chart.md): Where an amount comes from and where it goes. Point at a place and only its currents stay lit. **When:** Something splits and joins on its way: money, energy, visits.
+- [bump-chart](references/bump-chart.md): Who overtakes whom. Point at a line to follow it through the others, and press to keep it. **When:** The order matters, not the distance: rankings, leagues, priorities.
+- [heat-calendar](references/heat-calendar.md): A season of days at a glance. Drag over a stretch and it tells you what it adds up to. **When:** Two to six months of something that happens daily.
+- [dot-histogram](references/dot-histogram.md): A pile with one dot for everything that happened. Drag across it to keep a part, and split it to see when. **When:** How something is spread, and each case counts: daily moves, answer times, ages.
+- [status-bar](references/status-bar.md): How a service has been, day by day. The bars rise under the pointer like grass, and the bad days are already marked. **When:** People want to know if they can trust a service.
+- [candlestick-chart](references/candlestick-chart.md): Prices that breathe. The last candle stretches as it trades, and the whole chart makes room when the price runs away. **When:** People trade, or watch a price closely.
+- [order-book](references/order-book.md): Who wants to buy and who wants to sell, at every price. The depth breathes behind the numbers, so they never move. **When:** People place orders and need to see the other side.
+- [volume-profile](references/volume-profile.md): At which prices people agreed. The longest bar is where most of it happened, and the lit ones hold most of the day. **When:** The price where things traded matters more than when.
+- [liquidity-heatmap](references/liquidity-heatmap.md): Where the big orders wait. They glow like embers, and the price walks between them. **When:** Showing an amount over price and time, or over any two scales.
+- [price-target-fan](references/price-target-fan.md): What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger. **When:** There is a history and a few opinions about the future.
+- [returns-calendar](references/returns-calendar.md): Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does. **When:** Monthly results over several years, good and bad.
+
 ## Motion
 
 - [portrait-kite](references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust. **When:** You introduce one person: an author, a founder, a speaker.
@@ -177,7 +197,13 @@ Read the reference of an item before using it.
 
 ## Interactive
 
-- [app-dock](references/app-dock.md): A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it. **When:** A few apps or places are always one press away.
+- [mac-desktop](references/mac-desktop.md): A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages. **When:** You want to show your app where people use it: a landing page, a demo, a portfolio.
+- [limit-notch](references/limit-notch.md): What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones. **When:** People work with several AIs, each one with its own limits.
+- [silk-gradient](references/silk-gradient.md): Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later. **When:** A cover, a wallpaper or a card deserves light with character.
+- [gradient-shelf](references/gradient-shelf.md): Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press. **When:** Choosing or showing a palette: a brand page, a theme picker.
+- [mac-keyboard](references/mac-keyboard.md): The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one. **When:** Teaching shortcuts, a typing game, or a field that deserves a stage.
+- [touch-feel](references/touch-feel.md): Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it. **When:** You want your whole app to feel solid under the finger.
+- [app-dock](references/app-dock.md): The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open. **When:** A few apps or places are always one press away.
 - [grain-logo](references/grain-logo.md): Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand. **When:** A few logos or words deserve a moment: an opening, a list of integrations.
 - [sail-card](references/sail-card.md): A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it. **When:** One picture deserves to be touched: a cover, a poster or a product.
 - [desk-lamp](references/desk-lamp.md): A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall. **When:** A short page or a section worth discovering, such as a night mode or an empty state.

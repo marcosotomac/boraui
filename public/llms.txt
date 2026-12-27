@@ -47,7 +47,7 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Run Replay](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/run-replay.md): A finished run you can play again, moment by moment.
 - [App Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-logo.md): The real logos of Gmail, Outlook, Slack, Notion, GitHub and twenty-one more.
 - [Tech Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tech-logo.md): The real logos of Python, React, Docker, LangGraph and twenty-six more.
-- [AI Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ai-logo.md): The real logos of Claude, Codex, Kimi, DeepSeek and thirteen more.
+- [AI Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ai-logo.md): The real logos of Claude, Codex, Antigravity, Kimi and fourteen more.
 - [Status Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-icon.md): One icon per state, the same everywhere.
 - [Agent Icon](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-icon.md): A set of original glyphs for orchestration, memory and inference.
 - [Source Dropzone](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/source-dropzone.md): Choose local documents for an agent to read.
@@ -73,7 +73,6 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Year Meadow](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/year-meadow.md): A year of work as a meadow. Every day is a blade of grass, the best ones bloom, and a small creature walks you to the day you point at.
 - [Tide Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tide-chart.md): A line against its past. Drag over the part you don’t understand and ask about it.
 - [Folder Nest](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/folder-nest.md): A folder that shows what it keeps. Come closer and the papers look out to see who it is.
-- [Bar Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bar-chart.md): Amounts over time or by category, readable with the keyboard.
 - [Badge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/badge.md): A word or two about the state of something.
 - [Empty State](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/empty-state.md): What goes here, and how to start.
 - [Site Header](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit.
@@ -152,6 +151,27 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Status Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-page.md): How every service is doing, as weather. A flat line is a calm day and a gust is a bad one.
 - [Not Found Page](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/not-found-page.md): A missing page, with somebody already looking for it.
 
+## Charts
+
+- [Line Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/line-chart.md): Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point.
+- [Bar Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bar-chart.md): Bars that grow, stack, lie down and change places without ever jumping.
+- [Sparkline](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sparkline.md): A line the size of a word. It says where something is going and gets out of the way.
+- [Donut Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/donut-chart.md): Parts of a whole as rounded arcs. Point at one and the middle tells you how much it is.
+- [Composition Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/composition-chart.md): How the parts of a whole change over time. Leave one out and the rest take its place.
+- [Funnel Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/funnel-chart.md): Where people leave. The curve between two stages is the loss, so the steep ones are where to look.
+- [Treemap](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/treemap.md): Every part takes the room it deserves, next to its own kind. When the numbers change, the tiles move over.
+- [Sankey Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sankey-chart.md): Where an amount comes from and where it goes. Point at a place and only its currents stay lit.
+- [Bump Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/bump-chart.md): Who overtakes whom. Point at a line to follow it through the others, and press to keep it.
+- [Heat Calendar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/heat-calendar.md): A season of days at a glance. Drag over a stretch and it tells you what it adds up to.
+- [Dot Histogram](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/dot-histogram.md): A pile with one dot for everything that happened. Drag across it to keep a part, and split it to see when.
+- [Status Bar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/status-bar.md): How a service has been, day by day. The bars rise under the pointer like grass, and the bad days are already marked.
+- [Candlestick Chart](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/candlestick-chart.md): Prices that breathe. The last candle stretches as it trades, and the whole chart makes room when the price runs away.
+- [Order Book](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/order-book.md): Who wants to buy and who wants to sell, at every price. The depth breathes behind the numbers, so they never move.
+- [Volume Profile](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/volume-profile.md): At which prices people agreed. The longest bar is where most of it happened, and the lit ones hold most of the day.
+- [Liquidity Heatmap](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/liquidity-heatmap.md): Where the big orders wait. They glow like embers, and the price walks between them.
+- [Price Target Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/price-target-fan.md): What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger.
+- [Returns Calendar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/returns-calendar.md): Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does.
+
 ## Motion
 
 - [Portrait Kite](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.
@@ -181,7 +201,13 @@ MCP server: `npx -y github:marcosotomac/boraui`
 
 ## Interactive
 
-- [App Dock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-dock.md): A dock on soft ground. It rises into a hill where the pointer walks, and the apps ride it.
+- [Mac Desktop](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mac-desktop.md): A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages.
+- [Limit Notch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/limit-notch.md): What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.
+- [Silk Gradient](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/silk-gradient.md): Light on cloth, on the edge of a planet, or in one long stroke, with real grain. It moves so slowly that you notice it later.
+- [Gradient Shelf](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/gradient-shelf.md): Tall strips of light on a shelf. One opens wide, the rest make room, and every color comes off with a press.
+- [Mac Keyboard](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mac-keyboard.md): The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.
+- [Touch Feel](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/touch-feel.md): Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.
+- [App Dock](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-dock.md): The dock you already know how to use. Apps swell under the pointer, the glass stretches with them, and they hop when they open.
 - [Grain Logo](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/grain-logo.md): Logos and words made of grains. A gust takes one apart and leaves the next, and your hand goes through them like through sand.
 - [Sail Card](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sail-card.md): A picture printed on a sail that hangs from two rings. The cursor is the wind, and you can pull it.
 - [Desk Lamp](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/desk-lamp.md): A desk lamp that looks where you look. Its light follows the cursor over whatever you put on the wall.
