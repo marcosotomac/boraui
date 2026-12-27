@@ -89,6 +89,41 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.waitForTimeout(2200);
     assert.equal(await seen(), "LA 2005CUSCO DELAYED");
   },
+  async "ipad: open an app, put another beside it and go home"(page) {
+    await page.goto(`${base}/interactive/ipad-home`);
+    await page.waitForLoadState("networkidle");
+    const pad = page.getByRole("group", { name: "iPad", exact: true }).first();
+    await pad.getByRole("button", { name: /^Claude/ }).click();
+    await pad.getByRole("button", { name: "Draft the release note" }).click();
+    await pad.getByText("Want it shorter?").waitFor();
+    await pad.getByRole("button", { name: "Share the screen" }).click();
+    await pad.getByRole("menuitem", { name: "Sketch" }).click();
+    await pad.getByRole("separator", { name: "Claude beside Sketch" }).press("ArrowRight");
+    assert.equal(await pad.getByRole("separator").getAttribute("aria-valuenow"), "67");
+    await pad.getByRole("button", { name: "Go home" }).click();
+    await pad.getByRole("button", { name: "Show open apps" }).press("Enter");
+    await pad.getByRole("button", { name: "Close Sketch" }).click();
+    await pad.getByRole("button", { name: "Go to Claude" }).press("Enter");
+    await pad.getByRole("button", { name: "Lock it" }).click();
+    await pad.getByRole("button", { name: "Wake it up" }).click();
+    await pad.getByRole("button", { name: /Swipe up/ }).press("Enter");
+    await pad.getByRole("button", { name: "Share the screen" }).waitFor();
+  },
+  async "watch: open an app from the hive and answer a tap"(page) {
+    await page.goto(`${base}/interactive/apple-watch`);
+    await page.waitForLoadState("networkidle");
+    const watch = page.getByRole("group", { name: "Apple Watch", exact: true });
+    await watch.getByRole("button", { name: "Show the apps" }).click();
+    await watch.getByRole("button", { name: "Runs", exact: true }).click();
+    await watch.getByText("Read the contracts").waitFor();
+    await page.getByRole("button", { name: "Tap my wrist" }).click();
+    await watch.getByRole("button", { name: "Yes, go on" }).click();
+    await page.getByText("You said yes to Claude Code.").waitFor();
+    await watch.getByRole("alertdialog").waitFor({ state: "detached" });
+    await watch.getByRole("button", { name: "Control Center" }).click();
+    await watch.getByRole("button", { name: "Torch" }).click();
+    await watch.getByRole("button", { name: "Turn the torch off" }).click();
+  },
   async "record deck: play it and push it back"(page) {
     await page.goto(`${base}/interactive/record-deck`);
     await page.waitForLoadState("networkidle");
