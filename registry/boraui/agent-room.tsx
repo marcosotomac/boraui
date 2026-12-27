@@ -302,7 +302,7 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.5);
   --_shadow-float: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
-.bora-room { --_on: #f4f0e6; position: relative; box-sizing: border-box; width: 100%; height: 400px; color: var(--_ink); font-size: 14px; line-height: 18px; }
+.bora-room { --_on: #f4f0e6; position: relative; container-type: inline-size; box-sizing: border-box; width: 100%; height: 400px; color: var(--_ink); font-size: 14px; line-height: 18px; }
 :where(.dark, [data-theme="dark"]) .bora-room { --_on: #1b1b1a; }
 .bora-room > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .bora-room > button { --r: 30; --lx: 0; --ly: 0; position: absolute; top: 0; left: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
@@ -324,6 +324,7 @@ const css = `
 .bora-room > button > span { position: absolute; top: 0; left: -90px; display: grid; justify-items: center; width: 180px; transform: translateY(calc(var(--r) * 1px + 13px)); pointer-events: none; }
 /* The threads leave from below, so the others carry their name on top */
 .bora-room > button:not([data-front]) > span { transform: translateY(calc(var(--r) * -1px - 31px)); }
+@container (max-width: 340px) { .bora-room > button:not([data-front]) > span { left: -21cqw; width: 42cqw; } }
 .bora-room strong { font-weight: 500; letter-spacing: -0.01em; }
 .bora-room > button[data-front] strong { font-size: 19px; line-height: 24px; letter-spacing: -0.03em; }
 .bora-room small { max-width: 100%; color: var(--_muted); font-size: 14px; opacity: 0; transform: translateY(-5px); transition: opacity 380ms, transform 620ms var(--_ease); text-wrap: balance; }
