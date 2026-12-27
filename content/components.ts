@@ -1190,6 +1190,9 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("interactive", "mac-keyboard", "Mac Keyboard", "The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one.", "Teaching shortcuts, a typing game, or a field that deserves a stage.", "People need to type on a phone. They already have a keyboard.",
     `<MacKeyboard onKey={(key) => setText((now) => now + key)} />`,
     ["It is a picture for screen readers: give people a real field to type in.", "It only sounds while someone types in a field or presses its keys.", "On narrow screens only the letters stay, at a size thumbs can hit.", "Caps Lock lights up when yours is on."]),
+  doc("interactive", "mac-mouse", "Mac Mouse", "The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.", "It goes next to Mac Keyboard, on a desk people can touch.", "People need a real control. This one is for play.",
+    `<MacMouse onPress={(side) => say(side)} onStroke={(x, y) => pan(x, y)} />`,
+    ["It also leans when people click anywhere else on the page. Turn that off with live.", "On phones it buzzes in small steps while you stroke it.", "It is a picture for screen readers.", "It takes the width of its place."]),
   doc("interactive", "touch-feel", "Touch Feel", "Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.", "You want your whole app to feel solid under the finger.", "Only one button needs it. Call feel() from its handler.",
     `<TouchFeel sound={soundsOn} />
 
@@ -1270,7 +1273,7 @@ feel("done");`,
   <FileRow file={file} />
 </DustAway>`,
     ["The space closes once the sand is gone.", "While it is gone nothing inside can be reached.", "Large areas are heavy to blow away. Keep it to a row or a card."]),
-  doc("interactive", "ui-sound", "UI Sound", "Sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.", "A sound confirms something people did or something that needs them.", "It would play often without anyone asking.",
+  doc("interactive", "ui-sound", "UI Sound", "More than sixty small sounds for what happens on screen. They are made in the browser, so there are no files to load.", "A sound confirms something people did or something that needs them.", "It would play often without anyone asking.",
     `<UiSound press="send">
   <Button onClick={send}>Send</Button>
 </UiSound>

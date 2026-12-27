@@ -8,6 +8,7 @@ import { FileTree, type TreeItem } from "../../registry/boraui/file-tree";
 import { GradientShelf } from "../../registry/boraui/gradient-shelf";
 import { LimitNotch, type LimitAgent } from "../../registry/boraui/limit-notch";
 import { MacDesktop, type MacWindow } from "../../registry/boraui/mac-desktop";
+import { MacMouse } from "../../registry/boraui/mac-mouse";
 import { MacKeyboard } from "../../registry/boraui/mac-keyboard";
 import { SegmentedControl } from "../../registry/boraui/segmented-control";
 import { SilkGradient, silkLooks, type SilkLook } from "../../registry/boraui/silk-gradient";
@@ -72,6 +73,16 @@ function Typing({ finish }: { finish: "midnight" | "silver" }) {
     </div>
   );
 }
+function Mouse() {
+  const [said, say] = useState("Press it, or stroke it");
+  const [at, setAt] = useState({ x: 0, y: 0 });
+  return (
+    <div className="mouse-demo">
+      <div aria-hidden="true"><i style={{ transform: `translate(${at.x}px, ${at.y}px)` }}><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14.5 8.2-6.6 1.700-3.400 6.100z" fill="#e2a043" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg></i><span>{said}</span></div>
+      <MacMouse onPress={(side) => say(side === "left" ? "Left click" : "Right click")} onStroke={(x, y) => { say("Stroking"); setAt((now) => ({ x: Math.max(-110, Math.min(110, now.x + x * 1.6)), y: Math.max(-80, Math.min(80, now.y + y * 1.6)) })); }} />
+    </div>
+  );
+}
 const feels: [Feel, string, SoundName][] = [["tap", "Tap", "tap-soft"], ["tick", "Tick", "tick"], ["on", "On", "switch-on"], ["off", "Off", "switch-off"], ["done", "Done", "success"], ["wrong", "Wrong", "limit"]];
 function Feels() {
   const [sound, setSound] = useState(true);
@@ -89,6 +100,7 @@ export const mac: Examples = {
     ["In a laptop", <div style={{ width: "88%", margin: "10px auto 34px" }}><MacDesktop laptop look="Fjord" windows={[{ id: "bora", app: "BoraUI", icon: <BoraIcon />, tile: "none", url: "boraui.pages.dev/charts", src: "/charts" }]} /></div>]],
   "limit-notch": [["Go from one to the next", <SilkGradient look="Obsidian" seed={2} speed={0.6} className="notch-wall"><LimitNotch agents={agents} defaultOpen="codex" /></SilkGradient>], ["On the left", <SilkGradient look="Bone" speed={0.6} className="notch-wall"><LimitNotch agents={agents.slice(0, 3)} side="left" /></SilkGradient>]],
   "mac-keyboard": [["Type with yours, or press its keys", <Typing finish="midnight" />], ["In silver", <Typing finish="silver" />]],
+  "mac-mouse": [["Press it, or stroke it", <Mouse />], ["In silver", <div style={{ width: 130, padding: 20 }}><MacMouse finish="silver" /></div>]],
   "touch-feel": [["Press them on a phone", <Feels />]],
   "silk-gradient": [["Eight looks", <Looks />], ["Your five colors", <Seeds />]],
   "gradient-shelf": [["Pass over them, then press a color", <GradientShelf defaultOpen="Copper" />]],

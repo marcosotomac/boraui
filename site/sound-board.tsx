@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AgentIcon } from "../registry/boraui/agent-icon";
 import { Switch } from "../registry/boraui/switch";
 import { MacKeyboard } from "../registry/boraui/mac-keyboard";
+import { MacMouse } from "../registry/boraui/mac-mouse";
 import { muteSounds, playSound, renderSound, soundInfo, soundNames, soundsMuted, type SoundName } from "../registry/boraui/ui-sound";
 import { CopyCommand } from "./copy-command";
 import { wav } from "./wav";
@@ -125,7 +126,7 @@ function Typewriter() {
   return (
     <section className="typer" aria-label="Try the keyboard">
       <input value={text} maxLength={34} placeholder="Type something" aria-label="Type something and listen" autoComplete="off" spellCheck={false} onKeyDown={(event) => { if (event.key === "Enter") send(); }} onChange={(event) => setText(event.target.value)} />
-      <MacKeyboard onKey={press} />
+      <div className="typer__desk"><MacKeyboard onKey={press} /><MacMouse /></div>
     </section>
   );
 }
