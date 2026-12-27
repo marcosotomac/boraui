@@ -40,6 +40,15 @@ const rows: Key[][] = [
 ];
 const arrows: [string, string][] = [["ArrowUp", "M8 6 11 10H5Z"], ["ArrowLeft", "M6 8l4-3v6Z"], ["ArrowDown", "M8 10 5 6h6Z"], ["ArrowRight", "M10 8 6 5v6Z"]];
 
+/** The wide keys sound a little lower. */
+const wide = new Set(["Backspace", "Tab", "CapsLock", "ShiftLeft", "ShiftRight"]);
+/** Where each key is, from the left (-1) to the right (1), to hear it from there. */
+const places = new Map(rows.flatMap((row, i) => {
+  const wide = row.reduce((sum, one) => sum + (one.w ?? 1), 0) + (i === 5 ? 3 : 0);
+  let at = 0;
+  return row.map((one) => { const w = one.w ?? 1; at += w; return [one.code, ((at - w / 2) / wide) * 2 - 1] as const; });
+}));
+
 /** The keyboard of a laptop, key by key. It goes down with yours, lights up under your fingers and sounds like one. */
 export function MacKeyboard({ onKey, live = true, sound = true, finish = "midnight", backlit = true, className }: MacKeyboardProps) {
   const [down, setDown] = useState<string[]>([]);
@@ -47,22 +56,30 @@ export function MacKeyboard({ onKey, live = true, sound = true, finish = "midnig
   const [shift, setShift] = useState(false);
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
-  const knock = (code: string) => {
+  // Each key has its own voice, and no finger falls twice the same way
+  const knock = (code: string, up = false) => {
     if (!sound) return;
-    const name = code === "Space" ? "type-space" : code === "Enter" ? "type-enter" : "type";
-    void playSound(name, { volume: 0.55, pitch: code === "Backspace" ? 0.82 : 0.93 + ((code.charCodeAt(code.length - 1) * 7) % 13) / 90 });
+    const big = code === "Space" || code === "Enter", own = big ? 1 : wide.has(code) ? 0.9 : 0.96 + ((code.charCodeAt(code.length - 1) * 7) % 13) / 130;
+    void playSound(up ? "key-up" : code === "Space" ? "key-space" : code === "Enter" ? "key-return" : "key-down", {
+      volume: (up ? 0.17 : 0.5) * (0.86 + Math.random() * 0.28),
+      pitch: own * (up && big ? 0.84 : 1) * (0.985 + Math.random() * 0.03),
+      side: (places.get(code) ?? 0.8) * 0.4,
+    });
   };
+  const heard = useRef(new Set<string>());
+  const hit = (code: string) => { heard.current.add(code); knock(code); };
+  const free = (code: string) => { if (heard.current.delete(code)) knock(code, true); };
   const sink = (code: string) => { clearTimeout(timers.current[code]); setDown((all) => (all.includes(code) ? all : [...all, code])); };
   // A quick press still goes all the way down
   const rise = (code: string) => { clearTimeout(timers.current[code]); timers.current[code] = setTimeout(() => setDown((all) => all.filter((one) => one !== code)), 70); };
 
   useEffect(() => {
     const all = timers.current;
-    if (sound) for (const name of ["type", "type-space", "type-enter"] as const) void renderSound(name);
+    if (sound) for (const name of ["key-down", "key-up", "key-space", "key-return"] as const) void renderSound(name);
     return () => Object.values(all).forEach(clearTimeout);
   }, [sound]);
-  const strike = useRef(knock);
-  useEffect(() => { strike.current = knock; });
+  const latest = useRef({ hit, free });
+  useEffect(() => { latest.current = { hit, free }; });
   useEffect(() => {
     if (!live) return;
     const press = (event: KeyboardEvent) => {
@@ -71,10 +88,11 @@ export function MacKeyboard({ onKey, live = true, sound = true, finish = "midnig
       sink(event.code);
       if (event.code === "CapsLock") rise(event.code);
       const typing = (event.target as Element | null)?.closest?.("input, textarea, [contenteditable]");
-      if (typing && !event.repeat && !event.metaKey && !event.ctrlKey) strike.current(event.code);
+      if (typing && !event.repeat && !event.metaKey && !event.ctrlKey) latest.current.hit(event.code);
     };
-    const lift = (event: KeyboardEvent) => { rise(event.code); if (event.key === "Meta") setDown([]); };
-    const clear = () => setDown([]);
+    const lift = (event: KeyboardEvent) => { rise(event.code); latest.current.free(event.code); if (event.key === "Meta") setDown([]); };
+    const silent = heard.current;
+    const clear = () => { setDown([]); silent.clear(); };
     addEventListener("keydown", press);
     addEventListener("keyup", lift);
     addEventListener("blur", clear);
@@ -83,7 +101,7 @@ export function MacKeyboard({ onKey, live = true, sound = true, finish = "midnig
 
   function touch(one: Key) {
     sink(one.code);
-    knock(one.code);
+    hit(one.code);
     feel("key");
     if (one.code === "CapsLock") setCaps(!caps);
     else if (one.code.startsWith("Shift")) setShift(!shift);
@@ -92,7 +110,7 @@ export function MacKeyboard({ onKey, live = true, sound = true, finish = "midnig
   const cap = (one: Key) => (
     <button key={one.code} type="button" tabIndex={-1} data-letter={one.letter || undefined} data-at={one.at} data-code={one.code} data-two={one.top ? "" : undefined}
       data-down={down.includes(one.code) || (shift && one.code.startsWith("Shift")) || undefined} data-lit={(one.code === "CapsLock" && caps) || undefined} style={{ "--w": one.w ?? 1 } as CSSProperties}
-      onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); touch(one); }} onPointerUp={() => rise(one.code)} onPointerCancel={() => rise(one.code)}>
+      onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); touch(one); }} onPointerUp={() => { rise(one.code); free(one.code); }} onPointerCancel={() => { rise(one.code); free(one.code); }}>
       {one.top && <span>{one.top}</span>}<span>{one.main}</span>
     </button>
   );
