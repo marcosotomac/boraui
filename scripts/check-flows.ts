@@ -264,7 +264,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("group", { name: /^Runs per day/ }).focus();
     await page.keyboard.press("End");
     await page.keyboard.press("ArrowLeft");
-    await page.getByRole("status").filter({ hasText: /^Sat: 1[.,]?2/ }).waitFor();
+    await page.getByRole("status").filter({ hasText: "Sat: 18" }).waitFor();
   },
   async "inbox: answer everything"(page) {
     await page.goto(`${base}/components/approval-inbox`);
