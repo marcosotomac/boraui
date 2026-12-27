@@ -58,7 +58,7 @@ export function Gallery({ section, items }: { section: Section; items: GalleryIt
       <aside className="collection-index">
         <label className="catalog-search">
           <AgentIcon name="retrieve" />
-          <input type="search" aria-label={`Search ${section}`} placeholder={`Search ${section}`} value={query} onChange={(e) => search(e.target.value)} />
+          <input type="search" aria-label={`Search ${section}`} placeholder="Search" value={query} onChange={(e) => search(e.target.value)} />
         </label>
         <button className="saved-toggle" aria-pressed={onlySaved} onClick={() => showSaved(!onlySaved)}>
           <AgentIcon name="checkpoint" size={18} />Saved<span>{items.filter((item) => saved.has(item.slug)).length}</span>

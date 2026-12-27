@@ -17,10 +17,10 @@
 .catalog-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; color: var(--soft); font-size: 14px; }
 .catalog-tools [role=group] { display: flex; gap: 2px; padding: 4px; background: var(--stage); border-radius: 14px; }
 .catalog-tools button, .catalog-empty button, .icon-grid button { cursor: pointer; font: inherit; color: inherit; background: transparent; border: 0; }
-.catalog-tools button { padding: 6px clamp(8px, 2vw, 16px); border-radius: 11px; transition: background-color 220ms, color 220ms, box-shadow 220ms; }
+.catalog-tools button { padding: 6px clamp(8px, 2vw, 16px); border-radius: 10px; transition: background-color 220ms, color 220ms, box-shadow 220ms; }
 .catalog-tools button:hover { color: var(--text); }
 .catalog-tools button[aria-pressed=true] { color: var(--text); background: var(--card); box-shadow: 0 1px 6px rgb(0 0 0 / 0.08); }
-.catalog-tools div + span { margin-left: auto; }
+.catalog-tools div + span { margin-left: auto; font-variant-numeric: tabular-nums; }
 .catalog-empty { text-align: center; padding: 72px 16px; }
 .catalog-empty button { text-decoration: underline; text-underline-offset: 4px; padding: 10px; }
 .icon-picker { width: 100%; min-width: 0; }
@@ -33,11 +33,14 @@
 .icon-picker[data-compact] .command { margin: 12px auto 0; background: var(--card); }
 .catalog > .icon-picker { margin: 40px 0 16px; }
 .catalog > .icon-picker .command { margin-inline: auto; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 8px 28px -8px rgb(0 0 0 / 0.16); }
+@media (1040px < width < 1120px) {
+  .header nav a { padding-inline: clamp(8px, 5vw - 44px, 12px); }
+}
 @media (max-width: 1040px) {
   .icon-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
   .header { display: grid; grid-template-columns: 1fr auto; height: auto; padding-block: 12px; gap: 8px; }
   .header nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; margin-inline: -8px; }
-  .header nav a { padding-inline: 8px; }
+  .header nav a { padding-inline: 8px; min-height: 40px; }
 }
 @media (max-width: 720px) {
   .icon-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -46,10 +49,14 @@
 }
 @media (max-width: 520px) {
   .icon-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .header nav { flex-wrap: nowrap; gap: 0; margin-inline: -20px; padding-inline: 12px 28px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 36px), transparent); }
+}
+@media (max-width: 680px) {
+  .header nav { flex-wrap: nowrap; gap: 0; margin-inline: -20px; padding-inline: 12px 28px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px 36px; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 36px), transparent); }
   .header nav::-webkit-scrollbar { display: none; }
   .header nav a { flex: none; min-height: 44px; padding-inline: 10px; outline-offset: -3px; }
-  .header-actions { gap: 12px; }
+  .header-actions { gap: 8px; }
+  .header-actions a { justify-content: center; min-width: 40px; }
+  .header-actions .bora-button { min-width: 40px; min-height: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .catalog, .doc { animation: catalog-enter 300ms cubic-bezier(.22,1,.36,1); }
@@ -58,7 +65,7 @@
 @media (prefers-reduced-motion: reduce) {
   .header nav a, .catalog-tools button, .icon-grid button { transition: none; }
 }
-.nav-pill { position: absolute; inset: 0 auto auto 0; z-index: -1; border-radius: 13px; background: var(--stage); opacity: 0; pointer-events: none; }
+.nav-pill { position: absolute; inset: 0 auto auto 0; z-index: -1; border-radius: 12px; background: var(--stage); opacity: 0; pointer-events: none; }
 .theme-glyph { width: 21px; height: 21px; }
 .dark .theme-glyph { transform: rotate(180deg); }
 
@@ -108,6 +115,7 @@
 .collection { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: clamp(24px,3.5vw,56px); width: min(100% - 64px,1500px); margin: 36px auto 104px; }
 .collection-index { position: sticky; top: 20px; display: flex; flex-direction: column; align-self: start; gap: 10px; max-height: calc(100dvh - 40px); font-size: 14px; }
 .collection-index nav { overflow: auto; scrollbar-width: thin; padding-block: 2px; mask-image: linear-gradient(#000 calc(100% - 16px), transparent); padding-bottom: 24px; }
+.collection-index nav a:focus-visible { outline-offset: -2px; }
 .collection-index .catalog-search { width: 100%; }
 .collection-index nav strong { display: block; font-weight: 550; padding: 16px 10px 6px; }
 .collection-index nav a, .saved-toggle { display: flex; gap: 7px; align-items: center; text-decoration: none; border-radius: 10px; color: var(--soft); padding: 7px 10px; line-height: 1.4; }
@@ -121,7 +129,7 @@
 .collection .catalog-tools { margin-block: 19px 14px; }
 .collection .grid { margin-top: 0; }
 .contact-sheet { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(285px,100%),1fr)); gap: 20px 16px; }
-.contact-sheet > .tile { border: 1px solid var(--line); border-radius: 22px; padding: 6px; background: var(--card); box-shadow: 0 6px 20px -16px #10152622; }
+.contact-sheet > .tile { border: 1px solid var(--line); border-radius: 23px; padding: 6px; background: var(--card); box-shadow: 0 6px 20px -16px #10152622; }
 .miniature { flex: none; min-height: 0; width: 100%; aspect-ratio: 4/3; position: relative; display: grid; place-content: center; border-radius: 16px; background: var(--stage); overflow: clip; isolation: isolate; contain: strict; }
 .miniature > a { position: absolute; inset: 0; border-radius: inherit; }
 .miniature > a:focus-visible { outline-offset: -3px; }
@@ -129,7 +137,7 @@
 .miniature-sheet[data-wide] { width: 880px; }
 /* Awake under the mouse: the piece answers and the rest of the paper still opens it */
 .miniature[data-awake] .miniature-sheet { pointer-events: auto; cursor: pointer; }
-.miniature-open { position: absolute; top: 9px; right: 9px; z-index: 2; width: 30px; height: 30px; padding: 6px; border-radius: 12px 4px 12px 4px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(8 20 34 / .4); fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; translate: -5px 5px; pointer-events: none; transition: opacity 260ms, translate 460ms cubic-bezier(.22,1,.36,1); }
+.miniature-open { position: absolute; top: 9px; right: 9px; z-index: 2; width: 30px; height: 30px; padding: 6px; border-radius: 12px 4px 12px 4px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(8 20 34 / .4); fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; translate: -5px 5px; pointer-events: none; transition: opacity 260ms, translate 360ms cubic-bezier(.22,1,.36,1); }
 .miniature[data-awake] .miniature-open { opacity: 1; translate: none; }
 /* The page looks at the window to pick its columns, and here the window is a phone */
 .miniature-sheet .bora-door { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: minmax(0, 1fr); }
@@ -152,13 +160,16 @@
 }
 @media (max-width: 540px) {
   .collection-heading h1 { font-size: 29px; }
+  .catalog-tools button, .tile-title :is(.tile-action, .command__copy) { min-width: 40px; min-height: 40px; }
+  .tile-title a { display: flex; align-items: center; min-height: 40px; }
+  .contact-sheet .tile > p { white-space: normal; overflow-wrap: anywhere; }
   .collection-heading .bora-segmented { width: 116px; }
   .collection-intro { font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .collection-body { animation: catalog-enter 320ms cubic-bezier(.22,1,.36,1); }
   .tile-action, .collection-index nav a, .saved-toggle { transition: color 220ms, background 220ms; }
-  .miniature-sheet { transition: opacity 280ms, scale 420ms cubic-bezier(.22,1,.36,1); }
+  .miniature-sheet { transition: opacity 280ms, scale 360ms cubic-bezier(.22,1,.36,1); }
   .miniature:hover .miniature-sheet { scale: 1.035; }
 }
 
@@ -174,3 +185,6 @@
 .agent-links { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 16px; font-size: 13px; color: var(--soft); }
 .agent-links a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .agent-links a:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .miniature-open { transition: none; }
+}
