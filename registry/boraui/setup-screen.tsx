@@ -60,7 +60,7 @@ export function SetupScreen({ title, steps, at, onMove, guide = { name: "Guide",
           <ol aria-label="Steps">
             {steps.map((item, i) => (
               <li key={item.id} data-done={i < at || undefined} style={{ left: `${spot(i)}%`, top: `${ridge(spot(i))}%` }}>
-                <button type="button" aria-current={i === at ? "step" : undefined} disabled={i > at} onClick={() => onMove(i)}><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M4 25V3" /><path d="M4 3.500c4-3 7 2 13-.5v8.500c-6 2.500-9-2.500-13 .5Z" /></svg><span>{item.label}</span></button>
+                <button type="button" aria-label={item.label} aria-current={i === at ? "step" : undefined} disabled={i > at} onClick={() => onMove(i)}><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M4 25V3" /><path d="M4 3.500c4-3 7 2 13-.5v8.500c-6 2.500-9-2.500-13 .5Z" /></svg><span>{item.label}</span></button>
               </li>
             ))}
           </ol>
