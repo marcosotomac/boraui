@@ -20,7 +20,8 @@ import { Switch } from "../../registry/boraui/switch";
 import { TextField } from "../../registry/boraui/text-field";
 import { toast } from "../../registry/boraui/toast";
 import { YearMeadow } from "../../registry/boraui/year-meadow";
-import { contributions, creator } from "../../content/creator";
+import { contributions } from "../../content/creator";
+import { kitePrint } from "./interactive";
 import { Desktop } from "../desktop";
 import { AcmeLogo } from "./acme";
 import { wait, type Examples } from "./shared";
@@ -224,7 +225,7 @@ function Setup() {
 
 const Kite = () => (
   <div style={{ position: "relative", width: "100%", height: 520 }}>
-    <PortraitKite src={creator.photo} alt={creator.name} home={[0.56, 0.36]} hand={[0.22, 0.93]} />
+    <PortraitKite src={kitePrint} alt="A red cloth with a low sun" home={[0.56, 0.36]} hand={[0.22, 0.93]} />
     <span style={{ position: "absolute", left: "22%", top: "93%", translate: "-50% -22%" }}><AgentMark name="Bora" character="crest" hue="teal" size={58} label={null} follow /></span>
   </div>
 );
