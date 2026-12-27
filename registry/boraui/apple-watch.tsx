@@ -334,7 +334,7 @@ export function AppleWatch({ apps, gauges = [], now, cards = [], alert, onAlertE
                     {clock && <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><path d={`M104 5H156A47 47 0 0 1 203 52V196A47 47 0 0 1 156 243H52A47 47 0 0 1 5 196V52A47 47 0 0 1 52 5Z`} pathLength="100" /><path d={`M104 5H156A47 47 0 0 1 203 52V196A47 47 0 0 1 156 243H52A47 47 0 0 1 5 196V52A47 47 0 0 1 52 5Z`} pathLength="100" style={spin(60)} /></svg>}
                   </section>
                 </div>
-                <div ref={stack} className="bora-wrist__stack" tabIndex={cards.length ? 0 : -1} role="region" aria-label="Face and cards" onPointerDown={swipe}
+                <div ref={stack} className="bora-wrist__stack" tabIndex={cards.length ? 0 : -1} role="region" aria-label={`${label}, face and cards`} onPointerDown={swipe}
                   onKeyDown={(event) => { const by = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0; if (by) { event.preventDefault(); goFace(by); } }}
                   onScroll={(event) => { const p = clamp(event.currentTarget.scrollTop / 130); strip.current!.style.setProperty("--away", String(p)); }}>
                   <i />{cards.map((card) => <div key={card.id}>{card.content}</div>)}

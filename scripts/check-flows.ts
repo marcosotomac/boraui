@@ -142,8 +142,8 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await odds.getByText("50 points on Yes").waitFor();
     await page.goto(`${base}/blocks/knockout-tree`);
     const cup = page.getByRole("region", { name: "A friendly game of chess" });
-    await cup.getByRole("button", { name: "Claude, 3, goes on" }).click();
-    assert.equal(await cup.getByRole("button", { name: "Claude, 3, goes on" }).getAttribute("aria-pressed"), "true");
+    await cup.getByRole("button", { name: "Claude 3, goes on" }).click();
+    assert.equal(await cup.getByRole("button", { name: "Claude 3, goes on" }).getAttribute("aria-pressed"), "true");
     await page.goto(`${base}/motion/people-row`);
     const row = page.getByRole("group", { name: "Who is working" });
     await row.getByRole("button", { name: "Show 3 more" }).click();
@@ -184,10 +184,10 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await swap.getByRole("button", { name: "All of it" }).click();
     assert.equal(await give.inputValue(), "1,840.5");
     await swap.getByRole("button", { name: "Trade places" }).click();
-    await swap.getByRole("button", { name: "You give: Euro. Change it" }).waitFor();
-    await swap.getByRole("button", { name: "You get: US dollar. Change it" }).click();
+    await swap.getByRole("button", { name: "You give: EUR, Euro. Change it" }).waitFor();
+    await swap.getByRole("button", { name: "You get: USD, US dollar. Change it" }).click();
     await swap.getByRole("option", { name: /Peruvian sol/ }).click();
-    await swap.getByRole("button", { name: "You get: Peruvian sol. Change it" }).waitFor();
+    await swap.getByRole("button", { name: "You get: PEN, Peruvian sol. Change it" }).waitFor();
   },
   async "mega nav: down into the sheet and back, and on a phone"(page) {
     await page.goto(`${base}/components/mega-nav`);

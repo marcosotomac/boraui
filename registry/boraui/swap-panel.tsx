@@ -92,7 +92,7 @@ export function SwapPanel({ coins, defaultFrom = coins[0].id, defaultTo = coins[
   }
   const picker = (side: "from" | "to", coin: SwapCoin) => (
     <div className="bora-trade__pick" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(undefined); } }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen((now) => (now === side ? undefined : now)); }}>
-      <button type="button" aria-haspopup="listbox" aria-expanded={open === side} aria-label={`${side === "from" ? "You give" : "You get"}: ${coin.name}. Change it`} onClick={() => setOpen(open === side ? undefined : side)}><span key={coin.id} aria-hidden="true">{coin.icon}</span><b>{coin.code}</b><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button>
+      <button type="button" aria-haspopup="listbox" aria-expanded={open === side} aria-label={`${side === "from" ? "You give" : "You get"}: ${coin.code}, ${coin.name}. Change it`} onClick={() => setOpen(open === side ? undefined : side)}><span key={coin.id} aria-hidden="true">{coin.icon}</span><b>{coin.code}</b><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button>
       {open === side && <ul role="listbox" aria-label="Choose" data-up={side === "to" || undefined}>{coins.map((one) => <li key={one.id} role="none"><button type="button" role="option" aria-selected={one.id === coin.id} onClick={() => choose(side, one.id)}><span aria-hidden="true">{one.icon}</span><b>{one.name}</b><small>{read(one.have, one.decimals)}</small></button></li>)}</ul>}
     </div>
   );

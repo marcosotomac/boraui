@@ -74,7 +74,7 @@ export function KnockoutTree({ rounds, defaultRound = 0, unknown = "To be known"
                       if (!side) return <span key={s} className="bora-cup__none">{unknown}</span>;
                       const won = match.winner === side.id;
                       return (
-                        <button key={s} type="button" aria-pressed={kept === side.id} aria-label={`${side.name}${side.score !== undefined ? `, ${side.score}` : ""}${won ? ", goes on" : ""}`} data-won={won || undefined} data-lost={(!!match.winner && !won) || undefined} data-lit={lit === side.id || undefined}
+                        <button key={s} type="button" aria-pressed={kept === side.id} aria-label={`${side.name}${side.score !== undefined ? ` ${side.score}` : ""}${won ? ", goes on" : ""}`} data-won={won || undefined} data-lost={(!!match.winner && !won) || undefined} data-lit={lit === side.id || undefined}
                           onPointerEnter={(event) => { if (event.pointerType !== "touch") setOver(side.id); }} onClick={() => { feel("tap"); setKept(kept === side.id ? undefined : side.id); }}>
                           <span aria-hidden="true">{side.logo ?? side.name[0]}</span><strong>{side.name}</strong><b>{side.score}</b>
                         </button>
