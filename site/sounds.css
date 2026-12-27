@@ -9,7 +9,8 @@
 .typer input:focus { outline: none; }
 .typer:has(input:focus-visible) { box-shadow: 0 0 0 3px color-mix(in srgb, #e2a043 70%, transparent); }
 
-.typer > .bora-keys { max-width: 900px; }
+.typer__desk { display: grid; grid-template-columns: minmax(0, 860px) clamp(76px, 11%, 124px); align-items: center; justify-content: center; gap: clamp(20px, 3.4vw, 44px); width: 100%; }
+@media (max-width: 700px) { .typer__desk { grid-template-columns: minmax(0, 1fr); justify-items: center; } .typer__desk > .bora-mouse { width: 92px; } }
 
 .sound-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 44px; font-size: 14px; }
 .sound-tools .catalog-search { margin-inline-end: auto; }
@@ -26,6 +27,7 @@
 .marimba[data-family="Paper"] { --wood: #7a6b4d; }
 .marimba[data-family="Movement"] { --wood: #363633; }
 .marimba[data-family="Money"] { --wood: #566331; }
+.marimba[data-family="Desk"] { --wood: #3d4046; }
 .marimba h2 { font-size: 25px; font-weight: 500; letter-spacing: -0.04em; }
 .marimba > div { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(var(--bars), minmax(0, 148px)); align-items: center; gap: 7px; width: fit-content; min-width: calc(var(--bars) * 110px); max-width: 100%; margin-top: 16px; }
 .marimba > div::before, .marimba > div::after { content: ""; position: absolute; left: -14px; right: -14px; z-index: -1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text) 26%, transparent); }

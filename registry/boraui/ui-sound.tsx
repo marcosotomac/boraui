@@ -46,11 +46,11 @@ export function muteSounds(muted: boolean) {
   try { localStorage.setItem(MUTED, muted ? "1" : "0"); } catch { /* Private windows forget it */ }
 }
 
-/** Plays a sound now. Returns how long it lasts in seconds, or 0 if it can't be heard. */
-export function playSound(name: SoundName, { volume = 0.6, pitch = 1 }: { volume?: number; pitch?: number } = {}): Promise<number> {
-  return sound(name, volume, pitch);
+/** Plays a sound now, from the left (side -1) to the right (side 1). Returns how long it lasts in seconds, or 0 if it can't be heard. */
+export function playSound(name: SoundName, { volume = 0.6, pitch = 1, side = 0 }: { volume?: number; pitch?: number; side?: number } = {}): Promise<number> {
+  return sound(name, volume, pitch, side);
 }
-async function sound(name: SoundName, volume: number, pitch: number) {
+async function sound(name: SoundName, volume: number, pitch: number, side: number) {
   if (typeof AudioContext === "undefined" || soundsMuted()) return 0;
   // Without a press on the page the browser would hold it and play it late
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return 0;
@@ -61,7 +61,11 @@ async function sound(name: SoundName, volume: number, pitch: number) {
   source.buffer = buffer;
   source.playbackRate.value = pitch;
   level.gain.value = Math.min(1, Math.max(0, volume));
-  source.connect(level).connect(speaker.destination);
+  if (side && speaker.createStereoPanner) {
+    const place = speaker.createStereoPanner();
+    place.pan.value = Math.min(1, Math.max(-1, side));
+    source.connect(level).connect(place).connect(speaker.destination);
+  } else source.connect(level).connect(speaker.destination);
   source.start();
   return buffer.duration / pitch;
 }
@@ -73,14 +77,15 @@ export function renderSound(name: SoundName): Promise<AudioBuffer> {
   return made;
 }
 
-async function compose({ long, play }: Sound) {
+async function compose({ long, play, close }: Sound) {
   const room = new OfflineAudioContext(1, Math.ceil(RATE * long), RATE);
   const out = room.createGain(), air = room.createConvolver(), wet = room.createGain();
   // A small wooden room, so nothing sounds like it was born inside a chip
   const echo = room.createBuffer(1, RATE * 0.34, RATE), drops = echo.getChannelData(0), chance = dice(9);
   for (let i = 0; i < drops.length; i++) drops[i] = (chance() * 2 - 1) * (1 - i / drops.length) ** 4 * 0.5;
   air.buffer = echo;
-  wet.gain.value = 0.16;
+  // What is under your hand is heard from so near that the room barely answers
+  wet.gain.value = close ? 0.03 : 0.16;
   out.connect(room.destination);
   out.connect(air).connect(wet).connect(room.destination);
   play(instruments(room, out));
@@ -98,7 +103,7 @@ function dice(seed: number) {
 }
 
 type Kit = ReturnType<typeof instruments>;
-type Sound = { family: string; use: string; long: number; play: (kit: Kit) => void };
+type Sound = { family: string; use: string; long: number; close?: boolean; play: (kit: Kit) => void };
 
 function instruments(room: OfflineAudioContext, out: AudioNode) {
   const hiss = room.createBuffer(1, RATE * 2, RATE), grains = hiss.getChannelData(0), chance = dice(42);
@@ -154,6 +159,27 @@ function instruments(room: OfflineAudioContext, out: AudioNode) {
     tone(note, at, 0.034, loud * 0.6, { to: note * 0.6, soft: 0.001 });
     air(note * 5.2, at + 0.052, 0.009, loud * 0.4, { tight: 1.2, swell: 0.05 });
   }
+  /**
+   * Two hard things that touch. Each part of what they are made of answers with
+   * its own voice: how high, how many milliseconds it lasts, how loud and how rough.
+   */
+  function strike(at: number, loud: number, parts: [number, number, number, number][], seed = 1) {
+    const order = dice(seed * 7919), made = room.createBuffer(1, Math.ceil(RATE * 0.12), RATE), data = made.getChannelData(0);
+    for (const [high, last, share, rough] of parts) {
+      const turn = order() * Math.PI * 2, pull = Math.min(1, (high * 1.6) / RATE);
+      let grit = 0;
+      for (let i = 0; i < data.length; i++) {
+        const now = i / RATE;
+        grit += (order() * 2 - 1 - grit) * pull;
+        const voice = Math.sin(2 * Math.PI * high * now + turn) * (1 - rough) + Math.sin(2 * Math.PI * high * now) * grit * rough * 6;
+        data[i] += voice * share * loud * Math.exp((-now * 1000) / last) * Math.min(1, now / 0.00025);
+      }
+    }
+    const source = room.createBufferSource();
+    source.buffer = made;
+    source.connect(out);
+    source.start(at);
+  }
   /** Fibres that bend one after another. */
   function paper(at: number, long: number, loud: number, bright = 3600) {
     const order = dice(Math.round(bright + long * 1000));
@@ -162,7 +188,7 @@ function instruments(room: OfflineAudioContext, out: AudioNode) {
   }
   /** A bubble that pops: the smaller, the higher. */
   const drop = (note: number, at = 0, loud = 0.5, long = 0.09) => tone(note, at, long, loud, { to: note * 2.1, soft: 0.004 });
-  return { tone, air, marimba, glass, bell, string, steel, wood, key, paper, drop };
+  return { tone, air, marimba, glass, bell, string, steel, wood, key, strike, paper, drop };
 }
 
 // Notes in hertz
@@ -204,6 +230,13 @@ const sounds = {
   "mention": { family: "Messages", use: "Someone names you", long: 0.8, play: ({ glass, marimba }) => { marimba(G5, 0, 0.4, 0.6); glass(D6, 0.09, 0.3, 0.6); } },
   "voice-open": { family: "Messages", use: "It starts to listen", long: 0.5, play: ({ tone, drop }) => { drop(420, 0, 0.4, 0.1); tone(840, 0.09, 0.2, 0.3, { soft: 0.012 }); } },
   "voice-close": { family: "Messages", use: "It stops listening", long: 0.5, play: ({ tone }) => { tone(840, 0, 0.1, 0.32, { soft: 0.008 }); tone(620, 0.09, 0.18, 0.34, { to: 400, soft: 0.01 }); } },
+  // Desk. The finger lands first, then the cap meets the metal
+  "key-down": { family: "Desk", use: "A laptop key goes down", long: 0.13, close: true, play: ({ strike }) => { strike(0, 0.16, [[2300, 1.6, 0.7, 0.9], [900, 3, 0.5, 0.7]], 3); strike(0.006, 0.6, [[215, 11, 0.2, 0.25], [390, 8, 0.3, 0.35], [760, 6, 0.36, 0.5], [1240, 4.6, 0.52, 0.55], [2150, 3, 0.62, 0.6], [3600, 2, 0.6, 0.7], [6200, 1.1, 0.44, 0.8]], 5); } },
+  "key-up": { family: "Desk", use: "The key comes back", long: 0.1, close: true, play: ({ strike }) => { strike(0, 0.6, [[520, 5, 0.3, 0.4], [1080, 4, 0.42, 0.5], [1850, 3, 0.55, 0.6], [3050, 2, 0.5, 0.8], [4900, 1.2, 0.36, 0.95]], 11); strike(0.0045, 0.2, [[1500, 2.4, 0.6, 0.7], [2700, 1.5, 0.5, 0.8]], 12); } },
+  "key-space": { family: "Desk", use: "The space bar", long: 0.17, close: true, play: ({ strike }) => { strike(0, 0.14, [[1900, 1.8, 0.7, 0.9]], 21); strike(0.006, 0.6, [[165, 15, 0.3, 0.2], [295, 11, 0.42, 0.3], [560, 8, 0.44, 0.45], [980, 6, 0.5, 0.5], [1700, 3.8, 0.54, 0.6], [2900, 2.3, 0.5, 0.7]], 22); strike(0.0105, 0.26, [[340, 8, 0.4, 0.3], [1150, 4.5, 0.5, 0.6], [2300, 2.2, 0.36, 0.8]], 23); } },
+  "key-return": { family: "Desk", use: "The return key", long: 0.15, close: true, play: ({ strike }) => { strike(0, 0.15, [[2100, 1.7, 0.7, 0.9]], 31); strike(0.006, 0.6, [[185, 13, 0.24, 0.2], [335, 9, 0.36, 0.3], [650, 7, 0.42, 0.45], [1090, 5, 0.52, 0.5], [1900, 3.2, 0.58, 0.6], [3200, 2, 0.54, 0.7]], 32); strike(0.0085, 0.16, [[900, 4, 0.6, 0.6], [2500, 2, 0.4, 0.8]], 33); } },
+  "mouse-down": { family: "Desk", use: "A glass mouse clicks", long: 0.13, close: true, play: ({ strike }) => { strike(0, 0.6, [[240, 11, 0.34, 0.2], [640, 6, 0.36, 0.35], [1580, 5, 0.52, 0.3], [2650, 3.4, 0.6, 0.45], [3850, 2.4, 0.66, 0.5], [6400, 1.1, 0.42, 0.85]], 41); strike(0.0026, 0.24, [[1720, 4, 0.5, 0.4], [4300, 1.6, 0.6, 0.7]], 42); } },
+  "mouse-up": { family: "Desk", use: "The mouse lets go", long: 0.11, close: true, play: ({ strike }) => { strike(0, 0.6, [[330, 7, 0.2, 0.25], [820, 4.5, 0.28, 0.4], [1950, 4, 0.5, 0.35], [3150, 2.8, 0.62, 0.45], [4650, 1.9, 0.62, 0.55], [7300, 0.9, 0.36, 0.9]], 51); strike(0.002, 0.18, [[2300, 2.6, 0.5, 0.5]], 52); } },
   // Notices
   "notice": { family: "Notices", use: "Something new, no hurry", long: 1.2, play: ({ glass }) => { glass(A5, 0, 0.36, 0.8); glass(E6, 0.1, 0.24, 0.9); } },
   "bell": { family: "Notices", use: "Something worth looking at", long: 2, play: ({ bell }) => bell(E5, 0, 0.5) },
