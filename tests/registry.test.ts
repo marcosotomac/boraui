@@ -24,7 +24,7 @@ test("every themed component carries the same tokens, and only uses those that e
   expect(new Set(tokens).size).toBe(1);
   for (const { slug } of components) {
     const text = source(slug);
-    const defined = new Set([...text.matchAll(/(--_[\w-]+):/g)].map((m) => m[1]));
+    const defined = new Set([...text.matchAll(/(--_[\w-]+)"?:/g)].map((m) => m[1]));
     const used = [...text.matchAll(/var\((--_[\w-]+)\)/g)].map((m) => m[1]);
     if (!slug.startsWith("illustration-")) expect(used.filter((name) => !defined.has(name)), slug).toEqual([]);
   }
