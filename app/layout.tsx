@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { REPO } from "../content/components.ts";
 import { AppLogo } from "../registry/boraui/app-logo";
 import { Toaster } from "../registry/boraui/toast";
+import { Feel } from "../site/feel";
 import { ThemeToggle } from "../site/theme-toggle";
 import { SITE } from "../site/seo";
 import { LibraryNav } from "../site/library-nav";
@@ -49,6 +50,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link href="/agents">Agents</Link>
             <Link href="/creator">Creator</Link>
             <a href={`https://github.com/${REPO}`} aria-label="GitHub"><AppLogo app="github" size={19} label={null} /></a>
+            <Feel />
             <ThemeToggle />
           </div>
         </header>
