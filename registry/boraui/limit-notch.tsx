@@ -107,7 +107,7 @@ export function LimitNotch({ agents, side = "right", defaultOpen, label = "AI li
 
   useEffect(() => {
     if (!open) return;
-    const outside = (event: PointerEvent) => { if (!root.current!.contains(event.target as Node)) shut(); };
+    const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) shut(); };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
