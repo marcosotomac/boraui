@@ -84,20 +84,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .index a:hover { color: var(--text); }
 .index a[aria-current] { z-index: 0; color: var(--text); }
 .index a[aria-current]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--stage); }
-/* From one piece to the next: the old one breathes out, the new one settles in three layers. The list never moves */
-::view-transition { pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
-::view-transition-group(.piece) { animation: none; }
-::view-transition-image-pair(.piece) { isolation: auto; }
-::view-transition-old(.piece), ::view-transition-new(.piece) { mix-blend-mode: normal; }
-::view-transition-old(.piece) { animation: piece-gone 240ms cubic-bezier(0.4, 0, 0.6, 1) both; }
-::view-transition-new(.piece) { animation: piece-fade 480ms cubic-bezier(0.33, 0, 0.3, 1) both, piece-settle 860ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 130ms; }
-::view-transition-new(.piece-2) { animation-delay: 190ms; }
-::view-transition-new(.piece-3) { animation-delay: 250ms; }
-@keyframes piece-gone { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes piece-fade { from { opacity: 0; } }
-@keyframes piece-settle { from { transform: translateY(20px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* From one piece to the next: the old one breathes out as you press, the new one settles from the title down. The list never moves */
+@media (prefers-reduced-motion: no-preference) {
+  .docs[data-glide] > .doc > * { animation: piece-settle 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards, piece-fade 420ms ease-out backwards; }
+  .docs[data-glide] > .doc > :is(.lead, .install-actions, .agent-links) { animation-delay: 45ms; }
+  .docs[data-glide] > .doc > h2, .docs[data-glide] > .doc > .states { animation-delay: 90ms; }
+  .docs[data-glide] > .doc > .states ~ * { animation-delay: 135ms; }
+  @keyframes piece-fade { from { opacity: 0; } }
+  @keyframes piece-settle { from { transform: translateY(16px); } }
+}
 .doc { min-width: 0; max-width: 820px; padding-top: 16px; }
 .doc h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
 .doc > h2 { margin: 64px 0 16px; font-size: 1.5rem; }

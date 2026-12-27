@@ -1,6 +1,5 @@
 import { agentPrompt, installCommand, referenceUrl } from "../content/agent-prompt";
 import { readFile } from "node:fs/promises";
-import { ViewTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { components, kinds, REPO, type ComponentDoc, type Kind } from "../content/components";
 import { detailPath, isWide, sectionOf, sections } from "../content/sections";
@@ -10,11 +9,6 @@ import { CodeBlock } from "../registry/boraui/code-block";
 import { CopyCommand } from "./copy-command";
 import { LibraryIndex } from "./library-index";
 import { States } from "./previews";
-
-/** One layer of the page. The name pairs it with the same layer of the next piece: they leave together and settle one after another. */
-function Layer({ order, children }: { order: 1 | 2 | 3; children: ReactNode }) {
-  return <ViewTransition name={`piece-${order}`} share={`piece piece-${order}`} default="none">{children}</ViewTransition>;
-}
 
 export async function Documentation({ doc }: { doc: ComponentDoc }) {
   const item = registry.items.find((item) => item.name === doc.slug)!;
@@ -36,7 +30,6 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
         ))}
       </LibraryIndex>
       <div className="doc">
-        <Layer order={1}>
         <Link className="breadcrumb" href={`/${sectionOf(doc.kind)}`}>← {sections[sectionOf(doc.kind)].title}</Link>
         <h1>{doc.name}</h1>
         <p className="lead">{doc.description}</p>
@@ -49,13 +42,9 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
           <a href={referenceUrl(doc.slug)}>Markdown reference</a>
         </div>
 
-        </Layer>
-        <Layer order={2}>
         <h2>See it</h2>
         <States slug={doc.slug} wide={wide} />
 
-        </Layer>
-        <Layer order={3}>
         <h2>Use it</h2>
         <CodeBlock title={`${doc.name} example`} code={code} />
         <details className="source-panel">
@@ -90,7 +79,6 @@ export async function Documentation({ doc }: { doc: ComponentDoc }) {
             <ul>{doc.behavior.map((b) => <li key={b}>{b}</li>)}</ul>
           </>
         )}
-        </Layer>
       </div>
     </div>
   );
