@@ -30,6 +30,23 @@ test("every themed component carries the same tokens, and only uses those that e
   }
 });
 
+// Styles stay on the page after client navigation, so a shared class name breaks the next piece you open
+test("no two pieces own the same class or keyframes", () => {
+  const slugs = components.map((c) => c.slug);
+  const text = Object.fromEntries(slugs.map((slug) => [slug, source(slug)]));
+  const uses = (slug: string): string[] => [...text[slug].matchAll(/from "\.\/([\w-]+)"/g)].flatMap(([, dep]) => [dep, ...uses(dep)]);
+  const owners: Record<string, string[]> = {};
+  for (const slug of slugs) {
+    const names = [...text[slug].matchAll(/^\s*\.(bora-[\w-]+) \{/gm)].map((m) => `.${m[1]}`);
+    const frames = [...text[slug].matchAll(/@keyframes ([\w-]+)/g)].map((m) => `@${m[1]}`);
+    for (const name of new Set([...names, ...frames])) (owners[name] ??= []).push(slug);
+  }
+  const clashes = Object.entries(owners)
+    .map(([name, all]) => [name, all.filter((slug) => !uses(slug).some((dep) => all.includes(dep)))] as const)
+    .filter(([, all]) => all.length > 1);
+  expect(clashes).toEqual([]);
+});
+
 test("motion can always be turned off", () => {
   for (const { slug } of components) {
     const text = source(slug);
