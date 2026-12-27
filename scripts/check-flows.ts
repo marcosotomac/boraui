@@ -91,12 +91,14 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
   },
   async "record deck: play it and push it back"(page) {
     await page.goto(`${base}/interactive/record-deck`);
+    await page.waitForLoadState("networkidle");
     const record = page.getByRole("slider", { name: "Checkout fix" }), at = async () => Number(await record.getAttribute("aria-valuenow"));
     await page.getByRole("button", { name: "Play", exact: true }).first().click();
     await page.waitForTimeout(1500);
     await page.getByRole("button", { name: "Pause", exact: true }).first().click();
     assert.ok(await at() > 4, "it moves");
     await page.waitForTimeout(1600);
+    await record.scrollIntoViewIfNeeded();
     const box = (await record.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2, before = await at();
     await page.mouse.move(x + 90, y);
     await page.mouse.down();
