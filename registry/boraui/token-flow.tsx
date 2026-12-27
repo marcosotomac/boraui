@@ -65,37 +65,37 @@ export function TokenFlow({
       <style href="bora-token-flow" precedence="default">
         {css}
       </style>
-      <div role="group" className={className ? `bora-flow ${className}` : "bora-flow"} data-streaming={streaming || undefined} aria-label={label}>
-        <div className="bora-flow__head">
-          <span className="bora-flow__title">
+      <div role="group" className={className ? `bora-tokens ${className}` : "bora-tokens"} data-streaming={streaming || undefined} aria-label={label}>
+        <div className="bora-tokens__head">
+          <span className="bora-tokens__title">
             <AgentIcon name={streaming ? "stream" : "tokens"} size={16} />
             <span>{label}</span>
           </span>
-          <span className="bora-flow__total">{compact(total)} total</span>
+          <span className="bora-tokens__total">{compact(total)} total</span>
         </div>
 
         {/* Architectural flow conduit: left (prompt + cache) -> core -> right (reasoning + output) */}
-        <svg className="bora-flow__conduit" viewBox="0 0 320 68" fill="none" aria-hidden="true">
-          <path d="M12 18 C72 18 96 34 152 34" className="bora-flow__ribbon" data-part="input" data-empty={safe.input === 0 || undefined} strokeWidth={weight(safe.input)} />
-          <path d="M12 50 C72 50 96 34 152 34" className="bora-flow__ribbon" data-part="cached" data-empty={safe.cached === 0 || undefined} strokeWidth={weight(safe.cached)} />
-          <path d="M168 34 C224 34 248 18 308 18" className="bora-flow__ribbon" data-part="reasoning" data-empty={safe.reasoning === 0 || undefined} strokeWidth={weight(safe.reasoning)} />
-          <path d="M168 34 C224 34 248 50 308 50" className="bora-flow__ribbon" data-part="output" data-empty={safe.output === 0 || undefined} strokeWidth={weight(safe.output)} />
+        <svg className="bora-tokens__conduit" viewBox="0 0 320 68" fill="none" aria-hidden="true">
+          <path d="M12 18 C72 18 96 34 152 34" className="bora-tokens__ribbon" data-part="input" data-empty={safe.input === 0 || undefined} strokeWidth={weight(safe.input)} />
+          <path d="M12 50 C72 50 96 34 152 34" className="bora-tokens__ribbon" data-part="cached" data-empty={safe.cached === 0 || undefined} strokeWidth={weight(safe.cached)} />
+          <path d="M168 34 C224 34 248 18 308 18" className="bora-tokens__ribbon" data-part="reasoning" data-empty={safe.reasoning === 0 || undefined} strokeWidth={weight(safe.reasoning)} />
+          <path d="M168 34 C224 34 248 50 308 50" className="bora-tokens__ribbon" data-part="output" data-empty={safe.output === 0 || undefined} strokeWidth={weight(safe.output)} />
 
           {streaming && (
             <>
-              <path d="M12 18 C72 18 96 34 152 34 C224 34 248 50 308 50" pathLength="100" className="bora-flow__pulse" />
+              <path d="M12 18 C72 18 96 34 152 34 C224 34 248 50 308 50" pathLength="100" className="bora-tokens__pulse" />
               {safe.reasoning > 0 && (
-                <path d="M12 50 C72 50 96 34 152 34 C224 34 248 18 308 18" pathLength="100" className="bora-flow__pulse bora-flow__pulse--alt" />
+                <path d="M12 50 C72 50 96 34 152 34 C224 34 248 18 308 18" pathLength="100" className="bora-tokens__pulse bora-tokens__pulse--alt" />
               )}
             </>
           )}
 
           {/* Soft sail-core hub */}
-          <rect x="148" y="22" width="24" height="24" rx="8" className="bora-flow__core" />
-          <path d="M155 34c2.5-2.6 5.5 2.6 8 0" className="bora-flow__core-gust" />
+          <rect x="148" y="22" width="24" height="24" rx="8" className="bora-tokens__core" />
+          <path d="M155 34c2.5-2.6 5.5 2.6 8 0" className="bora-tokens__core-gust" />
         </svg>
 
-        <div className="bora-flow__bar" aria-hidden="true">
+        <div className="bora-tokens__bar" aria-hidden="true">
           {total > 0 ? (
             segments.map((segment) => (
               <i key={segment.key} data-part={segment.key} title={`${segment.label}: ${exact(segment.tokens)}`} style={{ width: `${(segment.tokens / total) * 100}%` }} />
@@ -105,9 +105,9 @@ export function TokenFlow({
           )}
         </div>
 
-        <ul className="bora-flow__legend">
+        <ul className="bora-tokens__legend">
           {segments.length === 0 ? (
-            <li className="bora-flow__none">No tokens recorded yet.</li>
+            <li className="bora-tokens__none">No tokens recorded yet.</li>
           ) : (
             segments.map((segment) => (
               <li key={segment.key}>
@@ -120,7 +120,7 @@ export function TokenFlow({
         </ul>
 
         {(tokensPerSec !== undefined || ttftMs !== undefined || cacheRate !== null || money !== null) && (
-          <dl className="bora-flow__metrics">
+          <dl className="bora-tokens__metrics">
             {tokensPerSec !== undefined && (
               <div>
                 <dt>Speed</dt>
@@ -156,7 +156,7 @@ const compact = (value: number) => new Intl.NumberFormat("en-US", { notation: "c
 const exact = (value: number) => new Intl.NumberFormat("en-US").format(value);
 
 const css = `
-.bora-flow {
+.bora-tokens {
   /* bora tokens: set the --bora-* variables once to theme every component */
   --_ink: var(--bora-ink, #18181b);
   --_muted: var(--bora-muted, #68686f);
@@ -178,7 +178,7 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), 0 1px 2px rgb(0 0 0 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.1);
   --_shadow-float: 0 0 0 1px var(--_edge), 0 4px 12px -2px rgb(0 0 0 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.18);
 }
-:where(.dark, [data-theme="dark"]) .bora-flow {
+:where(.dark, [data-theme="dark"]) .bora-tokens {
   --_ink: var(--bora-ink, #f1f1f3);
   --_muted: var(--bora-muted, #a0a0a8);
   --_surface: var(--bora-surface, #1b1b1e);
@@ -196,44 +196,44 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.5);
   --_shadow-float: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
-.bora-flow { --_c-input: var(--_chart); --_c-cached: var(--_success); --_c-reasoning: #7c5fd3; --_c-output: var(--_primary); box-sizing: border-box; width: 100%; min-width: 0; padding: 14px 16px; border-radius: var(--_radius-card); background: var(--_surface); color: var(--_ink); box-shadow: var(--_shadow); font-size: 13px; line-height: 20px; container-type: inline-size; }
-:where(.dark, [data-theme="dark"]) .bora-flow { --_c-reasoning: #ab96f0; }
-.bora-flow__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.bora-flow__title { display: inline-flex; align-items: center; gap: 7px; font-weight: 550; }
-.bora-flow__title svg { color: var(--_muted); }
-.bora-flow[data-streaming] .bora-flow__title svg { color: var(--_info); }
-.bora-flow__total { color: var(--_muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.bora-flow__conduit { display: block; width: 100%; height: 64px; margin: 10px 0 8px; overflow: visible; }
-.bora-flow__ribbon { stroke-linecap: round; opacity: 0.26; transition: stroke-width 420ms var(--_ease), opacity 300ms var(--_ease); }
-.bora-flow__ribbon[data-part="input"] { stroke: var(--_c-input); }
-.bora-flow__ribbon[data-part="cached"] { stroke: var(--_c-cached); }
-.bora-flow__ribbon[data-part="reasoning"] { stroke: var(--_c-reasoning); }
-.bora-flow__ribbon[data-part="output"] { stroke: var(--_c-output); }
-.bora-flow__ribbon[data-empty] { opacity: 0.08; }
-.bora-flow__pulse { stroke: var(--_ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 12 100; animation: bora-flow-packet 2.1s cubic-bezier(0.42, 0, 0.2, 1) infinite; }
-.bora-flow__pulse--alt { stroke: var(--_c-reasoning); animation-delay: -1.05s; }
-.bora-flow__core { fill: var(--_surface); stroke: var(--_edge); stroke-width: 1.5; filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.09)); transition: stroke 320ms var(--_ease); }
-.bora-flow[data-streaming] .bora-flow__core { stroke: color-mix(in srgb, var(--_chart) 48%, var(--_edge)); }
-.bora-flow__core-gust { stroke: var(--_ink); stroke-width: 1.8; stroke-linecap: round; }
-.bora-flow__bar { position: relative; display: flex; gap: 2px; height: 6px; margin: 0 0 10px; overflow: hidden; border-radius: 99px; background: var(--_subtle); }
-.bora-flow__bar i { flex: none; min-width: 3px; border-radius: 2px; transition: width 420ms var(--_ease); }
-.bora-flow [data-part="input"]:not(.bora-flow__ribbon) { background: var(--_c-input); }
-.bora-flow [data-part="cached"]:not(.bora-flow__ribbon) { background: var(--_c-cached); }
-.bora-flow [data-part="reasoning"]:not(.bora-flow__ribbon) { background: var(--_c-reasoning); }
-.bora-flow [data-part="output"]:not(.bora-flow__ribbon) { background: var(--_c-output); }
-.bora-flow [data-part="empty"] { background: var(--_subtle); }
-.bora-flow__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
-.bora-flow__legend li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
-.bora-flow__legend i { width: 8px; height: 8px; border-radius: 3px; }
-.bora-flow__legend span { color: var(--_muted); }
-.bora-flow__legend strong { font-weight: 550; font-variant-numeric: tabular-nums; }
-.bora-flow__none { color: var(--_muted); }
-.bora-flow__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px 14px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--_edge); }
-.bora-flow__metrics dt { color: var(--_muted); font-size: 11px; line-height: 15px; }
-.bora-flow__metrics dd { margin: 2px 0 0; font-weight: 550; font-variant-numeric: tabular-nums; }
-@keyframes bora-flow-packet { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -100; } }
+.bora-tokens { --_c-input: var(--_chart); --_c-cached: var(--_success); --_c-reasoning: #7c5fd3; --_c-output: var(--_primary); box-sizing: border-box; width: 100%; min-width: 0; padding: 14px 16px; border-radius: var(--_radius-card); background: var(--_surface); color: var(--_ink); box-shadow: var(--_shadow); font-size: 13px; line-height: 20px; container-type: inline-size; }
+:where(.dark, [data-theme="dark"]) .bora-tokens { --_c-reasoning: #ab96f0; }
+.bora-tokens__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bora-tokens__title { display: inline-flex; align-items: center; gap: 7px; font-weight: 550; }
+.bora-tokens__title svg { color: var(--_muted); }
+.bora-tokens[data-streaming] .bora-tokens__title svg { color: var(--_info); }
+.bora-tokens__total { color: var(--_muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.bora-tokens__conduit { display: block; width: 100%; height: 64px; margin: 10px 0 8px; overflow: visible; }
+.bora-tokens__ribbon { stroke-linecap: round; opacity: 0.26; transition: stroke-width 420ms var(--_ease), opacity 300ms var(--_ease); }
+.bora-tokens__ribbon[data-part="input"] { stroke: var(--_c-input); }
+.bora-tokens__ribbon[data-part="cached"] { stroke: var(--_c-cached); }
+.bora-tokens__ribbon[data-part="reasoning"] { stroke: var(--_c-reasoning); }
+.bora-tokens__ribbon[data-part="output"] { stroke: var(--_c-output); }
+.bora-tokens__ribbon[data-empty] { opacity: 0.08; }
+.bora-tokens__pulse { stroke: var(--_ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 12 100; animation: bora-tokens-packet 2.1s cubic-bezier(0.42, 0, 0.2, 1) infinite; }
+.bora-tokens__pulse--alt { stroke: var(--_c-reasoning); animation-delay: -1.05s; }
+.bora-tokens__core { fill: var(--_surface); stroke: var(--_edge); stroke-width: 1.5; filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.09)); transition: stroke 320ms var(--_ease); }
+.bora-tokens[data-streaming] .bora-tokens__core { stroke: color-mix(in srgb, var(--_chart) 48%, var(--_edge)); }
+.bora-tokens__core-gust { stroke: var(--_ink); stroke-width: 1.8; stroke-linecap: round; }
+.bora-tokens__bar { position: relative; display: flex; gap: 2px; height: 6px; margin: 0 0 10px; overflow: hidden; border-radius: 99px; background: var(--_subtle); }
+.bora-tokens__bar i { flex: none; min-width: 3px; border-radius: 2px; transition: width 420ms var(--_ease); }
+.bora-tokens [data-part="input"]:not(.bora-tokens__ribbon) { background: var(--_c-input); }
+.bora-tokens [data-part="cached"]:not(.bora-tokens__ribbon) { background: var(--_c-cached); }
+.bora-tokens [data-part="reasoning"]:not(.bora-tokens__ribbon) { background: var(--_c-reasoning); }
+.bora-tokens [data-part="output"]:not(.bora-tokens__ribbon) { background: var(--_c-output); }
+.bora-tokens [data-part="empty"] { background: var(--_subtle); }
+.bora-tokens__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+.bora-tokens__legend li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.bora-tokens__legend i { width: 8px; height: 8px; border-radius: 3px; }
+.bora-tokens__legend span { color: var(--_muted); }
+.bora-tokens__legend strong { font-weight: 550; font-variant-numeric: tabular-nums; }
+.bora-tokens__none { color: var(--_muted); }
+.bora-tokens__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px 14px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--_edge); }
+.bora-tokens__metrics dt { color: var(--_muted); font-size: 11px; line-height: 15px; }
+.bora-tokens__metrics dd { margin: 2px 0 0; font-weight: 550; font-variant-numeric: tabular-nums; }
+@keyframes bora-tokens-packet { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -100; } }
 @media (prefers-reduced-motion: reduce) {
-  .bora-flow__bar i, .bora-flow__ribbon { transition: none; }
-  .bora-flow__pulse { display: none; }
+  .bora-tokens__bar i, .bora-tokens__ribbon { transition: none; }
+  .bora-tokens__pulse { display: none; }
 }
 `;
