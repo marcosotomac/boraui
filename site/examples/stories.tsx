@@ -101,7 +101,7 @@ const team: PresentAgent[] = [
   { name: "Support", status: "success" },
 ];
 
-const page = (node: ReactNode) => <Desktop height={900}><div tabIndex={0} role="group" aria-label="Page preview" style={{ height: "100%", overflow: "hidden auto" }}>{node}</div></Desktop>;
+const page = (node: ReactNode) => <Desktop height={900} url="acme.com"><div tabIndex={0} role="group" aria-label="Page preview" style={{ height: "100%", overflow: "hidden auto" }}>{node}</div></Desktop>;
 function InShell({ title, children }: { title: string; children: ReactNode }) {
   const shell = useAcme(title === "Today" ? "today" : "");
   return <Desktop><AppShell {...shell} title={title}>{children}</AppShell></Desktop>;

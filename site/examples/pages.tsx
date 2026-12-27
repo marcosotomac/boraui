@@ -30,7 +30,7 @@ import { wait, type Examples } from "./shared";
 const say = (title: string) => () => void toast({ title });
 const logo = (app: AppName, size = 20) => <AppLogo key={app} app={app} size={size} />;
 const ai = (brand: AiBrand) => <AiLogo key={brand} brand={brand} size={28} />;
-const page = (node: ReactNode) => <Desktop height={900}><div tabIndex={0} role="group" aria-label="Page preview" style={{ height: "100%", overflow: "hidden auto" }}>{node}</div></Desktop>;
+const page = (node: ReactNode) => <Desktop height={900} url="acme.com"><div tabIndex={0} role="group" aria-label="Page preview" style={{ height: "100%", overflow: "hidden auto" }}>{node}</div></Desktop>;
 
 const links = [{ label: "Agents", href: "#agents" }, { label: "Pricing", href: "#pricing" }, { label: "Customers", href: "#customers" }, { label: "Changelog", href: "#changelog" }];
 const header = (current?: string) => <SiteHeader brand="Acme" links={links} current={current} action={<Button size="sm" onClick={say("Welcome to Acme")}>Start free</Button>} />;
@@ -199,8 +199,8 @@ export const pages: Examples = {
   "contact-lines-page": [["Drag the plug, or press a line", page(<ContactLinesPage header={header()} title="Pick a line. Someone is on the other end." description="Six ways to reach us, and the name of who picks up." lines={lines} defaultLine="email" footer={footer} />)]],
   "contact-hours-page": [["Move the sun", page(<ContactHoursPage header={header()} title="Find an hour when we are both awake" description="Move the sun. Whoever opens their eyes can talk with you." visitor={{ city: "Mexico City", utcOffset: -6 }} day="Tuesday, January 12" people={team} onBook={() => wait(900)} footer={footer} />)]],
   "sign-in-page": [
-    ["Type an email, then a password", <Desktop key="page" height={820}><SignInPage brand="Acme" title="They kept your seat warm" description="Your agents finished 14 things since yesterday." signIn={{ ...signIn, onSubmit: async () => { await wait(1100); toast({ title: "Welcome back", tone: "success" }); } }} /></Desktop>],
-    ["Wrong password", <Desktop key="wrong" height={820}><SignInPage brand="Acme" title="They kept your seat warm" signIn={{ ...signIn, title: "Try again", onSubmit: async () => { await wait(700); return "That email and password don’t match. Check them and try again."; } }} /></Desktop>],
+    ["Type an email, then a password", <Desktop key="page" height={820} url="acme.com/sign-in"><SignInPage brand="Acme" title="They kept your seat warm" description="Your agents finished 14 things since yesterday." signIn={{ ...signIn, onSubmit: async () => { await wait(1100); toast({ title: "Welcome back", tone: "success" }); } }} /></Desktop>],
+    ["Wrong password", <Desktop key="wrong" height={820} url="acme.com/sign-in"><SignInPage brand="Acme" title="They kept your seat warm" signIn={{ ...signIn, title: "Try again", onSubmit: async () => { await wait(700); return "That email and password don’t match. Check them and try again."; } }} /></Desktop>],
   ],
   "story-page": [["A night at a bakery", page(
     <StoryPage

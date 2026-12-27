@@ -1,33 +1,40 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AppLogo } from "../registry/boraui/app-logo";
+import { MacDesktop } from "../registry/boraui/mac-desktop";
+import { REPO } from "../content/components";
+import { BoraIcon, SafariIcon } from "./mac-icons";
 
 const WIDTH = 1360;
+const github = { id: "github", label: "GitHub", icon: <span style={{ color: "#fff", display: "grid" }}><AppLogo app="github" size={32} label={null} /></span>, tile: "linear-gradient(#3b3b39, #161615)", href: `https://github.com/${REPO}`, apart: true };
 
-/** Shows a whole app at desktop size, scaled to fit. On phones it keeps its natural size. */
-export function Desktop({ children, height = 850 }: { children: ReactNode; height?: number }) {
+/** Shows a whole app in a window of a Mac, scaled to fit. On phones it keeps its natural size, and in the gallery it goes without the Mac. */
+export function Desktop({ children, height = 850, title = "Acme", url }: { children: ReactNode; height?: number; title?: string; url?: string }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<{ w: number; h: number; scale: number }>();
+  const [place, setPlace] = useState<"mac" | "phone" | "gallery">();
+  const [scale, setScale] = useState(1);
   useEffect(() => {
     const el = frame.current!;
     const fit = () => {
-      const w = el.clientWidth;
-      if (document.fullscreenElement === el) setSize({ w, h: innerHeight, scale: 1 });
-      else if (w < 620) setSize({ w, h: 0, scale: 1 });
-      else setSize({ w: WIDTH, h: height, scale: w / WIDTH });
+      setPlace(el.closest(".miniature, .tile") ? "gallery" : el.clientWidth < 620 ? "phone" : "mac");
+      setScale(el.clientWidth / WIDTH);
     };
     const observer = new ResizeObserver(fit);
     observer.observe(el);
-    document.addEventListener("fullscreenchange", fit);
-    return () => { observer.disconnect(); document.removeEventListener("fullscreenchange", fit); };
-  }, [height]);
-  const natural = size?.h === 0;
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="desktop">
-      <div ref={frame} className="desktop__frame" style={size && !natural ? { height: size.h * size.scale } : { minHeight: 480 }}>
-        <div style={size ? { width: size.w, height: natural ? "auto" : size.h, transform: size.scale === 1 ? undefined : `scale(${size.scale})` } : { opacity: 0 }}>{children}</div>
+    <div className="desktop" data-place={place}>
+      <div ref={frame} className="desktop__frame" style={place === "gallery" ? { height: height * scale } : place ? undefined : { minHeight: 480 }}>
+        {place === "mac" ? (
+          <MacDesktop label={`${title} on a Mac`} width={1560} height={1000} dock={[github]} windows={[
+            { id: "safari", app: url ? "BoraUI" : "Safari", icon: <SafariIcon />, tile: "none", url: "boraui.pages.dev", src: "/", width: 1080, height: 700, closed: true },
+            { id: "app", app: url ? "Safari" : title, title, icon: url ? <SafariIcon /> : <BoraIcon />, tile: "none", url, width: WIDTH, height: Math.min(height + 45, 868), children },
+          ]} />
+        ) : place && <div style={place === "gallery" ? { width: WIDTH, height, transform: `scale(${scale})` } : undefined}>{children}</div>}
       </div>
-      {size && !natural && <button type="button" onClick={() => frame.current?.requestFullscreen?.()}>See it full size</button>}
+      {place === "mac" && <button type="button" onClick={() => frame.current?.requestFullscreen?.()}>See it full size</button>}
     </div>
   );
 }
