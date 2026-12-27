@@ -151,9 +151,9 @@ export function FileTree({ items, value, onOpen, defaultOpen = [], label = "File
             {item.items
               ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17V7.500c0-1.7.9-2.5 2.5-2.500h3.200c2 0 2.2 2.4 4.2 2.400H18c1.7 0 2.5.9 2.5 2.500V17c0 1.7-.9 2.5-2.5 2.500H6c-1.6 0-2.5-.8-2.5-2.500Z" /><path data-lid="" d="M3.5 17V11c0-1 .7-1.6 1.7-1.600h13.600c1 0 1.7.6 1.7 1.600v6c0 1.7-.9 2.5-2.5 2.500H6c-1.6 0-2.5-.8-2.5-2.500Z" /></svg>
               : <span aria-hidden="true">{item.icon}</span>}
-            <b>{item.name}</b>
-            {item.agent && <em><i /><i /><i />{item.agent}</em>}
-            {(item.added || item.removed) && <small>{item.added ? <span>+{item.added}</span> : null}{item.removed ? <span data-out="">−{item.removed}</span> : null}</small>}
+            <b>{item.name}</b>{" "}
+            {item.agent && <em><i /><i /><i />{item.agent}</em>}{" "}
+            {(item.added || item.removed) && <small>{item.added ? <span>+{item.added}</span> : null}{" "}{item.removed ? <span data-out="">−{item.removed}</span> : null}</small>}
           </div>
         ))}
         <svg className="bora-tree__thread" aria-hidden="true"><path /></svg>
