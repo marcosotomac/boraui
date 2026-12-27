@@ -2919,6 +2919,65 @@
       ]
     },
     {
+      "name": "click-wheel",
+      "type": "registry:component",
+      "title": "Click Wheel",
+      "description": "The player that fits in a pocket. Turn the wheel with your finger, press the middle to go in and Menu to come back.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/click-wheel.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/click-wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flap-board",
+      "type": "registry:component",
+      "title": "Flap Board",
+      "description": "The board of the old stations. Every letter is a pair of flaps that fall until they find the right one.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/flap-board.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/flap-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "record-deck",
+      "type": "registry:component",
+      "title": "Record Deck",
+      "description": "A run pressed on vinyl. Let it play, push the record back with your hand or put the needle where you want.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/record-deck.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/record-deck.tsx"
+        }
+      ]
+    },
+    {
       "name": "touch-feel",
       "type": "registry:component",
       "title": "Touch Feel",

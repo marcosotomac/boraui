@@ -44,6 +44,51 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Enter");
     await page.waitForURL("**/interactive/mac-mouse");
   },
+  async "click wheel: turn it, go in and come back"(page) {
+    await page.goto(`${base}/interactive/click-wheel`);
+    const pod = page.locator(".bora-pod").first(), wheel = pod.locator(".bora-pod__wheel"), chosen = pod.getByRole("option", { selected: true });
+    await wheel.scrollIntoViewIfNeeded();
+    const box = (await wheel.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2, reach = box.width * 0.38;
+    await page.mouse.move(x + reach, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 20; i++) await page.mouse.move(x + reach * Math.cos(i / 20), y + reach * Math.sin(i / 20));
+    await page.mouse.up();
+    assert.match((await chosen.textContent())!, /^Cursor/);
+    await page.mouse.click(x, y);
+    await pod.getByText("Rename the billing module").waitFor();
+    await page.mouse.click(x, y - reach);
+    await pod.getByText("Rename the billing module").waitFor({ state: "detached" });
+    await pod.getByRole("listbox").press("ArrowDown");
+    assert.match((await chosen.textContent())!, /^Gemini/);
+  },
+  async "flap board: only the letters that change turn"(page) {
+    await page.goto(`${base}/interactive/flap-board`);
+    const board = page.locator(".bora-flap").nth(1), row = board.getByRole("row").nth(1);
+    const seen = () => row.locator(".bora-flap__word i > span:first-child").evaluateAll((all) => all.map((one) => one.textContent).join("").replace(/\s+/g, " ").trim());
+    await board.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2200);
+    assert.equal(await seen(), "LA 2005CUSCO 08:40");
+    await board.getByRole("button", { name: "LA 2005" }).press("Enter");
+    await page.waitForTimeout(2200);
+    assert.equal(await seen(), "LA 2005CUSCO DELAYED");
+  },
+  async "record deck: play it and push it back"(page) {
+    await page.goto(`${base}/interactive/record-deck`);
+    const record = page.getByRole("slider", { name: "Checkout fix" }), at = async () => Number(await record.getAttribute("aria-valuenow"));
+    await page.getByRole("button", { name: "Play", exact: true }).first().click();
+    await page.waitForTimeout(1500);
+    await page.getByRole("button", { name: "Pause", exact: true }).first().click();
+    assert.ok(await at() > 4, "it moves");
+    await page.waitForTimeout(1600);
+    const box = (await record.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2, before = await at();
+    await page.mouse.move(x + 90, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 20; i++) await page.mouse.move(x + 90 * Math.cos(-i / 10), y + 90 * Math.sin(-i / 10));
+    assert.ok(await at() < before, "it goes back with the hand");
+    await page.mouse.up();
+    await record.press("End");
+    assert.equal(await at(), 312);
+  },
   async "share: take a picture and save it"(page) {
     await page.goto(`${base}/charts/treemap`);
     await page.waitForLoadState("networkidle");

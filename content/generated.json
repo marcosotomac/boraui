@@ -5750,6 +5750,120 @@
         "note": ""
       }
     ],
+    "click-wheel": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "Shown on top of the list."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "WheelItem[]",
+        "note": ""
+      },
+      {
+        "name": "onSelect",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "Clicks as it turns."
+      },
+      {
+        "name": "finish",
+        "optional": true,
+        "type": "\"graphite\" | \"silver\"",
+        "note": ""
+      }
+    ],
+    "flap-board": [
+      {
+        "name": "columns",
+        "optional": false,
+        "type": "{ label: string; size: number; /** Leaves when the board is narrow. */ optional?: boolean }[]",
+        "note": "The name of each column and how many letters fit in it."
+      },
+      {
+        "name": "rows",
+        "optional": false,
+        "type": "FlapRow[]",
+        "note": "Change them and only the letters that are different turn."
+      },
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What the board is about, for screen readers."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "Clacks while the letters turn."
+      },
+      {
+        "name": "onPress",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": "Called when someone presses a row."
+      }
+    ],
+    "record-deck": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What is on the record."
+      },
+      {
+        "name": "length",
+        "optional": false,
+        "type": "number",
+        "note": "How long it lasts, in seconds."
+      },
+      {
+        "name": "marks",
+        "optional": false,
+        "type": "RecordMark[]",
+        "note": "The moments that matter, in order. Each one leaves a wider groove."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Printed in the middle, such as a logo."
+      },
+      {
+        "name": "paper",
+        "optional": true,
+        "type": "string",
+        "note": "Color of the paper in the middle, such as #b5452b."
+      },
+      {
+        "name": "speed",
+        "optional": true,
+        "type": "number",
+        "note": "Seconds that pass in each second of play."
+      },
+      {
+        "name": "onMove",
+        "optional": true,
+        "type": "(second: number) => void",
+        "note": "Called while it moves, with the second under the needle."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": "The rub of the needle when you move the record by hand."
+      }
+    ],
     "touch-feel": [
       {
         "name": "sound",
@@ -7100,6 +7214,9 @@
     "gradient-shelf": "import { GradientShelf } from \"@/components/boraui/gradient-shelf\";",
     "mac-keyboard": "import { MacKeyboard } from \"@/components/boraui/mac-keyboard\";",
     "mac-mouse": "import { MacMouse } from \"@/components/boraui/mac-mouse\";",
+    "click-wheel": "import { ClickWheel } from \"@/components/boraui/click-wheel\";",
+    "flap-board": "import { FlapBoard } from \"@/components/boraui/flap-board\";",
+    "record-deck": "import { RecordDeck } from \"@/components/boraui/record-deck\";",
     "touch-feel": "import { feel, TouchFeel } from \"@/components/boraui/touch-feel\";",
     "app-dock": "import { AppDock } from \"@/components/boraui/app-dock\";",
     "grain-logo": "import { GrainLogo } from \"@/components/boraui/grain-logo\";",

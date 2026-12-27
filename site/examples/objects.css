@@ -1,0 +1,5 @@
+.pocket-run { display: grid; align-content: center; justify-items: center; height: 100%; padding: 0 14px; text-align: center; }
+.pocket-run svg { margin-bottom: 12px; }
+.pocket-run span { color: #6b6862; font-size: 12.5px; }
+.stage:has(> .bora-flap) { padding: clamp(8px, 1.4vw, 16px); }
+.stage:has(> .bora-flap) > * { max-width: none; }

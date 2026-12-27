@@ -2099,6 +2099,44 @@
       ]
     },
     {
+      "name": "click-wheel",
+      "title": "Click Wheel",
+      "kind": "interactive",
+      "description": "The player that fits in a pocket. Turn the wheel with your finger, press the middle to go in and Menu to come back.",
+      "useWhen": "A short list deserves to be played with, such as agents, songs or places.",
+      "avoidWhen": "The list is long or people are in a hurry. Use Command Menu.",
+      "files": [
+        "click-wheel",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "flap-board",
+      "title": "Flap Board",
+      "kind": "interactive",
+      "description": "The board of the old stations. Every letter is a pair of flaps that fall until they find the right one.",
+      "useWhen": "A few lines that change now and then and people watch from far, such as runs, orders or arrivals.",
+      "avoidWhen": "The text is long or changes every second. Use Data Table.",
+      "files": [
+        "flap-board",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "record-deck",
+      "title": "Record Deck",
+      "kind": "interactive",
+      "description": "A run pressed on vinyl. Let it play, push the record back with your hand or put the needle where you want.",
+      "useWhen": "Going back over something that took time, such as a run, a call or a song.",
+      "avoidWhen": "People need an exact moment. Use Run Replay.",
+      "files": [
+        "record-deck",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "touch-feel",
       "title": "Touch Feel",
       "kind": "interactive",

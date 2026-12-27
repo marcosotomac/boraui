@@ -20,6 +20,7 @@ const groups = {
   interactive: () => import("./examples/interactive").then((m) => m.interactive),
   kinetic: () => import("./examples/kinetic").then((m) => m.kinetic),
   mac: () => import("./examples/mac").then((m) => m.mac),
+  objects: () => import("./examples/objects").then((m) => m.objects),
   memory: () => import("./examples/memory").then((m) => m.memory),
   motion: () => import("./examples/motion").then((m) => m.motion),
   office: () => import("./examples/office").then((m) => m.office),

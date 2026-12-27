@@ -1193,6 +1193,30 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("interactive", "mac-mouse", "Mac Mouse", "The mouse that is all glass. It leans under your finger, clicks on both sides, and light runs under it when you stroke.", "It goes next to Mac Keyboard, on a desk people can touch.", "People need a real control. This one is for play.",
     `<MacMouse onPress={(side) => say(side)} onStroke={(x, y) => pan(x, y)} />`,
     ["It also leans when people click anywhere else on the page. Turn that off with live.", "On phones it buzzes in small steps while you stroke it.", "It is a picture for screen readers.", "It takes the width of its place."]),
+  doc("interactive", "click-wheel", "Click Wheel", "The player that fits in a pocket. Turn the wheel with your finger, press the middle to go in and Menu to come back.", "A short list deserves to be played with, such as agents, songs or places.", "The list is long or people are in a hurry. Use Command Menu.",
+    `<ClickWheel
+  title="Agents"
+  items={[{ id: "claude", label: "Claude Code", icon: <AiLogo brand="claude-code" size={15} />, note: "3m", view: <Run /> }]}
+  onSelect={open}
+/>`,
+    ["The list is a real one: the arrows move, Enter goes in and Escape comes back.", "Each step ticks, and buzzes on phones that can.", "Without a view, pressing the middle only calls onSelect."]),
+  doc("interactive", "flap-board", "Flap Board", "The board of the old stations. Every letter is a pair of flaps that fall until they find the right one.", "A few lines that change now and then and people watch from far, such as runs, orders or arrivals.", "The text is long or changes every second. Use Data Table.",
+    `<FlapBoard
+  label="What every agent is doing"
+  columns={[{ label: "Agent", size: 11 }, { label: "Status", size: 9 }]}
+  rows={runs.map((run) => ({ id: run.id, icon: <AiLogo brand={run.brand} />, cells: [run.name, run.status] }))}
+/>`,
+    ["Only the letters that change turn.", "It shows capitals, numbers and a few signs. Screen readers get your text as you wrote it.", "The size of each column is in letters, and what doesn’t fit is cut.", "With reduced motion the letters just change."]),
+  doc("interactive", "record-deck", "Record Deck", "A run pressed on vinyl. Let it play, push the record back with your hand or put the needle where you want.", "Going back over something that took time, such as a run, a call or a song.", "People need an exact moment. Use Run Replay.",
+    `<RecordDeck
+  title="Checkout fix"
+  length={312}
+  marks={[{ at: 0, label: "Read the issue" }, { at: 46, label: "Found the bug", note: "tax.ts, line 88" }]}
+  onMove={(second) => seek(second)}
+>
+  <AiLogo brand="claude-code" size={26} />
+</RecordDeck>`,
+    ["It doesn’t play audio. Connect yours with onMove.", "The record is a slider: the arrows move a second, Page Up and Page Down a tenth, and space plays.", "The rub of the needle is made in the browser, and only while a hand moves it."]),
   doc("interactive", "touch-feel", "Touch Feel", "Put it once in your layout, and everything people press answers: a buzz on phones, and a soft click if you want it.", "You want your whole app to feel solid under the finger.", "Only one button needs it. Call feel() from its handler.",
     `<TouchFeel sound={soundsOn} />
 
