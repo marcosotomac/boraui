@@ -150,7 +150,7 @@ test("the file tree opens with the arrows and finds a file by its name", async (
   act(() => screen.getByRole("treeitem", { name: "app" }).focus());
   await userEvent.keyboard("{ArrowRight}{ArrowDown}{Enter}");
   expect(open).toHaveBeenLastCalledWith("app/page.tsx");
-  expect(screen.getByRole("treeitem", { name: "page.tsx, 3 removed" }).getAttribute("aria-level")).toBe("2");
+  expect(screen.getByRole("treeitem", { name: "page.tsx −3" }).getAttribute("aria-level")).toBe("2");
   await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
   expect(screen.queryByRole("treeitem", { name: /page/ })).toBeNull();
   await userEvent.keyboard("b{Enter}");

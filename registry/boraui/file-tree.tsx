@@ -146,7 +146,7 @@ export function FileTree({ items, value, onOpen, defaultOpen = [], label = "File
         <span className="bora-tree__mark" aria-hidden="true" />
         {rows.map(({ item, depth, place, total }) => (
           <div key={item.id} role="treeitem" data-id={item.id} data-open={item.id === value || undefined} tabIndex={item.id === tab ? 0 : -1} aria-level={depth + 1} aria-posinset={place} aria-setsize={total}
-            aria-expanded={item.items ? open.has(item.id) : undefined} aria-selected={item.id === value} aria-label={[item.name, item.added && `${item.added} added`, item.removed && `${item.removed} removed`, item.agent && `${item.agent} is writing`].filter(Boolean).join(", ")}
+            aria-expanded={item.items ? open.has(item.id) : undefined} aria-selected={item.id === value} aria-label={[item.name, item.agent, item.added && `+${item.added}`, item.removed && `−${item.removed}`].filter(Boolean).join(" ") + (item.agent ? ", being written" : "")}
             style={{ paddingInlineStart: depth * STEP + 17 }} onFocus={() => setFocus(item.id)} onClick={() => press(item)}>
             {item.items
               ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17V7.500c0-1.7.9-2.5 2.5-2.500h3.200c2 0 2.2 2.4 4.2 2.400H18c1.7 0 2.5.9 2.5 2.500V17c0 1.7-.9 2.5-2.5 2.500H6c-1.6 0-2.5-.8-2.5-2.500Z" /><path data-lid="" d="M3.5 17V11c0-1 .7-1.6 1.7-1.600h13.600c1 0 1.7.6 1.7 1.600v6c0 1.7-.9 2.5-2.5 2.500H6c-1.6 0-2.5-.8-2.5-2.500Z" /></svg>
