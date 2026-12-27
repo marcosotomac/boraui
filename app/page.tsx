@@ -4,12 +4,14 @@ import { components } from "../content/components";
 import { sectionOf, sections, type Section } from "../content/sections";
 import { AgentIcon, agentIconNames } from "../registry/boraui/agent-icon";
 import { AiLogo } from "../registry/boraui/ai-logo";
+import { SoundCount } from "../site/sound-count";
 import { TextReveal } from "../registry/boraui/text-reveal";
 import { AgentRunDemo } from "../site/agent-run-demo";
 import { CopyCommand } from "../site/copy-command";
 import { CreatorScene } from "../site/creator-scene";
 import { Finder } from "../site/finder";
 import { Miniature } from "../site/miniature";
+import { SoundMeadow } from "../site/sound-meadow";
 import { homeData, meta, StructuredData } from "../site/seo";
 import "../site/landing.css";
 
@@ -27,8 +29,8 @@ const library = components.map((item) => ({ ...card(item.slug), text: [item.name
 const start = ["approval-card", "tide-chart", "agent-room", "composer", "illustration-kites", "voice-session"];
 
 /** The piece that stands at each door. */
-const doors: [Section, string?][] = [["screens", "mission-screen"], ["components", "decision-deck"], ["illustrations", "illustration-garden"], ["motion", "token-flow"], ["icons"], ["blocks", "agent-crew"], ["pages", "sign-in-page"]];
-const count = (part: Section) => part === "icons" ? agentIconNames.length : components.filter((item) => sectionOf(item.kind) === part).length;
+const doors: [Section, string?][] = [["screens", "mission-screen"], ["components", "decision-deck"], ["sounds"], ["interactive", "desk-lamp"], ["illustrations", "illustration-garden"], ["motion", "token-flow"], ["icons"], ["blocks", "agent-crew"], ["pages", "sign-in-page"]];
+const count = (part: Section) => part === "icons" ? agentIconNames.length : part === "sounds" ? <SoundCount /> : components.filter((item) => sectionOf(item.kind) === part).length;
 
 export default function Home() {
   return (
@@ -44,7 +46,7 @@ export default function Home() {
         <div className="doors__grid">
           {doors.map(([part, slug]) => (
             <article key={part} className="door" data-part={part}>
-              {slug ? <Miniature item={card(slug)} still /> : <div className="door__icons" aria-hidden="true">{agentIconNames.slice(0, 20).map((name) => <AgentIcon key={name} name={name} size={30} />)}</div>}
+              {slug ? <Miniature item={card(slug)} still={part !== "interactive"} /> : part === "sounds" ? <SoundMeadow /> : <div className="door__icons" aria-hidden="true">{agentIconNames.slice(0, 20).map((name) => <AgentIcon key={name} name={name} size={30} />)}</div>}
               <header><h3><Link href={`/${part}`}>{sections[part].title}</Link></h3><span>{count(part)}</span></header>
             </article>
           ))}

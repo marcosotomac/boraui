@@ -127,6 +127,10 @@
 .miniature > a:focus-visible { outline-offset: -3px; }
 .miniature-sheet { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; width: 404px; grid-template-columns: minmax(0,1fr); justify-items: center; opacity: 0; pointer-events: none; }
 .miniature-sheet[data-wide] { width: 880px; }
+/* Awake under the mouse: the piece answers and the rest of the paper still opens it */
+.miniature[data-awake] .miniature-sheet { pointer-events: auto; cursor: pointer; }
+.miniature-open { position: absolute; top: 9px; right: 9px; z-index: 2; width: 30px; height: 30px; padding: 6px; border-radius: 12px 4px 12px 4px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(8 20 34 / .4); fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; translate: -5px 5px; pointer-events: none; transition: opacity 260ms, translate 460ms cubic-bezier(.22,1,.36,1); }
+.miniature[data-awake] .miniature-open { opacity: 1; translate: none; }
 /* The page looks at the window to pick its columns, and here the window is a phone */
 .miniature-sheet .bora-door { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: minmax(0, 1fr); }
 .miniature-sheet > * { max-width: 100%; }
