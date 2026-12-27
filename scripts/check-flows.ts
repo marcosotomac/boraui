@@ -44,6 +44,23 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Enter");
     await page.waitForURL("**/interactive/mac-mouse");
   },
+  async "mac apps: type in Rex and ask T3 Code"(page) {
+    await page.goto(`${base}/interactive/mac-desktop`);
+    const mac = page.locator(".bora-macos").first(), ask = mac.getByRole("textbox", { name: "Ask T3 Code" });
+    await ask.fill("Add a clock");
+    await ask.press("Enter");
+    await mac.getByText("Working 1s").waitFor();
+    await mac.getByRole("button", { name: "Stop" }).click();
+    await mac.getByText("Stopped. Nothing was changed.").waitFor();
+    await mac.locator(".bora-mac").getByRole("button", { name: /^Rex/ }).click();
+    const shell = mac.getByRole("textbox", { name: "Rex, type a command" }).first();
+    await shell.fill("bora add flap-board");
+    await shell.press("Enter");
+    await mac.getByText("components/boraui/flap-board.tsx").waitFor();
+    await mac.locator(".bora-mac").getByRole("button", { name: /^Tailscale/ }).click();
+    await mac.getByRole("switch", { name: "Tailscale" }).click();
+    await mac.getByText("Not connected").waitFor();
+  },
   async "click wheel: turn it, go in and come back"(page) {
     await page.goto(`${base}/interactive/click-wheel`);
     const pod = page.locator(".bora-pod").first(), wheel = pod.locator(".bora-pod__wheel"), chosen = pod.getByRole("option", { selected: true });
