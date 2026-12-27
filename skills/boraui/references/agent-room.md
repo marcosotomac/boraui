@@ -1,6 +1,6 @@
 # Agent Room
 
-The whole team in one living scene, where work flies between agents and whoever needs you comes forward.
+The team as one liquid. Work stretches out of an agent and melts into the next, and whoever needs you swells up in front.
 
 - **Use it when:** People should feel that several agents are working together for them.
 - **Not when:** They need numbers or the full history. Use Agent Run.
@@ -24,7 +24,7 @@ import { AgentRoom } from "@/components/boraui/agent-room";
 ## Props
 
 - `agents: RoomAgent[]` The first one leads. Up to seven fit comfortably.
-- `pass?: { id: string; from: string; to: string; label: string }` The latest piece of work that changed hands. A new id sends it flying once.
+- `pass?: { id: string; from: string; to: string; label: string }` The latest piece of work that changed hands. A new id sends it across once.
 - `onSelect?: (agent: RoomAgent) => void` Called with the agent someone picks.
 - `label?: string` Accessible name of the room.
 
