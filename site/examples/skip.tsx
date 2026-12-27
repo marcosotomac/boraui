@@ -61,7 +61,7 @@ const shop: MegaItem[] = [
 ];
 const Look = () => <button type="button" className="k-look" aria-label="Search"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.8 3.8" /></svg></button>;
 const Shop = ({ width }: { width?: number }) => (
-  <div className="k-shop" style={{ maxWidth: width }}><MegaNav brand={<svg viewBox="0 0 28 28" width="25" height="25" role="img" aria-label="Alisio"><path d="M12.5 3v17L3 17.5Z" /><path d="M15 6.5v13.5l9-1.5Z" opacity="0.55" /><path d="M3 22.5h22" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>} home="#mega" items={shop} actions={<Look />} />
+  <div className="k-shop" style={{ maxWidth: width }}><MegaNav label={width ? "Shop on a phone" : "Shop"} brand={<svg viewBox="0 0 28 28" width="25" height="25" role="img" aria-label="Alisio"><path d="M12.5 3v17L3 17.5Z" /><path d="M15 6.5v13.5l9-1.5Z" opacity="0.55" /><path d="M3 22.5h22" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>} home="#mega" items={shop} actions={<Look />} />
     <div><h3>Coast 12</h3><p>It finds the wind on its own.</p></div></div>
 );
 
