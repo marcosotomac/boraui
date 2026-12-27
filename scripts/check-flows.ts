@@ -260,7 +260,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     assert.match(String(await focused(page)), /A trial/);
   },
   async "bar chart: arrow keys"(page) {
-    await page.goto(`${base}/components/bar-chart`);
+    await page.goto(`${base}/charts/bar-chart`);
     await page.getByRole("group", { name: /^Runs per day/ }).focus();
     await page.keyboard.press("End");
     await page.keyboard.press("ArrowLeft");
@@ -494,8 +494,8 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     const rows = page.getByRole("list", { name: "Queue" }).getByRole("listitem");
     await page.getByRole("radio", { name: "Quickest" }).check({ force: true });
     await rows.first().getByText("File the meeting notes").waitFor();
-    await button(page, "Finish: Refund three orders").click();
-    await button(page, "Finish: File the meeting notes").click();
+    await button(page, "Done: Refund three orders").click();
+    await button(page, "Done: File the meeting notes").click();
     await page.waitForTimeout(900);
     assert.equal(await rows.count(), 2);
     await button(page, "Bring them back").click();

@@ -51,7 +51,7 @@ function Queue() {
             <AgentMark name={run.agent} size={30} label={null} />
             <span style={{ flex: 1, minWidth: 0 }}>{run.title}<br /><span style={{ color: "var(--soft)" }}>{run.agent}, {run.minutes} min</span></span>
             {logo(run.app)}
-            <Button size="sm" variant="ghost" aria-label={`Finish: ${run.title}`} onClick={() => setFinished([...finished, run.id])}>Done</Button>
+            <Button size="sm" variant="ghost" aria-label={`Done: ${run.title}`} onClick={() => setFinished([...finished, run.id])}>Done</Button>
           </div>
         ))}
       </DriftList>
