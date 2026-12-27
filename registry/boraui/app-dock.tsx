@@ -198,9 +198,9 @@ const css = `
   --_shadow: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 28px -14px rgb(0 0 0 / 0.5);
   --_shadow-float: 0 0 0 1px var(--_edge), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
-.bora-mac { --_glass: rgb(250 249 246 / 0.52); --_rim: rgb(255 255 255 / 0.6); --_bubble: rgb(250 249 246 / 0.86); width: 100%; user-select: none; -webkit-user-select: none; }
+.bora-mac { --_glass: rgb(250 249 246 / 0.52); --_rim: rgb(255 255 255 / 0.6); --_bubble: rgb(250 249 246 / 0.86); display: flex; justify-content: center; width: 100%; user-select: none; -webkit-user-select: none; }
 :where(.dark, [data-theme="dark"]) .bora-mac { --_glass: rgb(46 46 44 / 0.52); --_rim: rgb(255 255 255 / 0.18); --_bubble: rgb(52 52 50 / 0.88); }
-.bora-mac > div { position: relative; height: 100%; margin-inline: auto; }
+.bora-mac > div { position: relative; flex: none; height: 100%; }
 .bora-mac__glass { position: absolute; inset-block: 0; box-sizing: border-box; border-radius: calc(var(--size) * 0.34); background: var(--_glass); box-shadow: inset 0 0 0 1px var(--_rim), 0 0 0 0.5px rgb(0 0 0 / 0.22), 0 12px 34px -10px rgb(0 0 0 / 0.34); backdrop-filter: blur(26px) saturate(1.7); -webkit-backdrop-filter: blur(26px) saturate(1.7); }
 .bora-mac ul { position: absolute; inset: auto 0 11px; height: var(--size); margin: 0; padding: 0; list-style: none; }
 .bora-mac li { --scale: 1; position: absolute; bottom: 0; left: 0; width: calc(var(--size) * var(--scale)); height: calc(var(--size) * var(--scale)); margin: 0; }
