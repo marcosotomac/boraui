@@ -61,7 +61,9 @@ export function Miniature({ item, still }: { item: GalleryItem; still?: boolean 
   return (
     <div className="miniature" ref={frame} data-awake={awake || undefined}
       onPointerMove={still ? undefined : (event) => { if (event.pointerType === "mouse" && !event.buttons && !awake) wake(true); }}
-      onPointerLeave={still ? undefined : sleep}>
+      onPointerLeave={still ? undefined : sleep}
+      // It can wake up in the middle of a press. Then the press belongs to neither the link nor the piece
+      onClick={still ? undefined : (event) => { if (event.target === event.currentTarget) router.push(detailPath(item)); }}>
       {!still && <Link href={detailPath(item)} aria-label={`Open ${item.name} preview`} prefetch={false} />}
       {visible && <div ref={paper} className="miniature-sheet" data-wide={isWide(item.kind) || undefined} inert={!awake} aria-hidden={!awake || undefined}
         onPointerDownCapture={(event) => { pressed.current = { x: event.clientX, y: event.clientY }; }} onClickCapture={press}
