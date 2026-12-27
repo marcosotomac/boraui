@@ -89,6 +89,8 @@ export function RecordDeck({ title, length, marks, children, paper = "#b5452b", 
   }
   function go(time: number) {
     const it = now.current;
+    // What the hand left spinning does not move it from here
+    if (!it.playing) it.pace = 0;
     it.time = Math.min(length, Math.max(0, time));
     paint();
   }
