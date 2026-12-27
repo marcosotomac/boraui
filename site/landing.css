@@ -2,12 +2,31 @@
 
 /* A title and a search, and nothing else */
 .hello { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; min-height: clamp(620px, 100svh - 72px, 940px); padding: 0 20px 9svh; text-align: center; }
+/* Who made it: the places roll out of the capsule and the name turns into each handle */
+.by { position: relative; display: inline-flex; align-items: center; margin-bottom: clamp(20px, 2.6vw, 32px); padding: 4px; border-radius: 24px; color: var(--soft); font-size: 15px; }
+.by__who { display: flex; align-items: center; gap: 10px; min-height: 36px; padding-right: 12px; border-radius: 20px; text-decoration: none; }
+.by__who img { flex: none; border-radius: 50%; }
+.by__lines { display: grid; overflow: hidden; height: 26px; line-height: 26px; text-align: left; white-space: nowrap; }
+.by__lines > span { grid-area: 1 / 1; }
+.by__lines > span[data-app] { transform: translateY(110%); opacity: 0; }
+.by b { color: var(--text); font-weight: 500; }
+.by__places { display: flex; margin: 0; padding: 0; list-style: none; }
+.by__places a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--text); }
+.by__places a:is(:hover, :focus-visible) { background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 8px 18px -6px rgb(0 0 0 / 0.22); }
+.by__places a:focus-visible { border-radius: 50%; outline-offset: 1px; }
+.by:is(:hover, :focus-within) { background: var(--stage); }
+@media (hover: hover) {
+  .by__places { width: 0; }
+  .by__places li { opacity: 0; transform: translateX(calc(-22px - var(--i) * 30px)) rotate(-100deg) scale(0.4); }
+  .by:is(:hover, :focus-within) .by__places { width: 112px; }
+  .by:is(:hover, :focus-within) .by__places li { opacity: 1; transform: none; }
+  .by:has(.by__places [data-app="x"]:is(:hover, :focus-visible)) .by__lines [data-app="x"],
+  .by:has(.by__places [data-app="github"]:is(:hover, :focus-visible)) .by__lines [data-app="github"],
+  .by:has(.by__places [data-app="linkedin"]:is(:hover, :focus-visible)) .by__lines [data-app="linkedin"] { transform: none; opacity: 1; }
+  .by:has(.by__places a:is(:hover, :focus-visible)) .by__lines > span:first-child { transform: translateY(-110%); opacity: 0; }
+}
+
 .hello h1 { font-size: clamp(3.250rem, 8vw, 7.250rem); line-height: 0.94; letter-spacing: -0.06em; }
-.hello__by { display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 2.6vw, 32px); padding: 4px 16px 4px 4px; border-radius: 22px; color: var(--soft); font-size: 15px; text-decoration: none; }
-.hello__by img { border-radius: 50%; }
-.hello__by b { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; color: var(--text); font-weight: 500; }
-.hello__by:hover { background: var(--stage); }
-.hello__by:hover b { background-size: 100% 1px; }
 .hello-install { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; width: min(100%, 600px); margin-top: 26px; }
 .hello-install__ways { position: relative; display: flex; }
 .hello-install__ways > span { position: absolute; inset: 0 auto 0 0; width: 44px; border-radius: 15px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px rgb(16 28 44 / 0.3); }
@@ -51,7 +70,7 @@
 
 /* It makes room for the answers */
 @media (min-height: 560px) {
-  .hello:has(.finder[data-open]) :is(h1, .finder, .hello__by) { translate: 0 clamp(-150px, -13svh, -60px); }
+  .hello:has(.finder[data-open]) :is(h1, .finder, .by) { translate: 0 clamp(-150px, -13svh, -60px); }
 }
 
 /* One door for each part of the library */
@@ -122,11 +141,17 @@
 }
 @media (hover: none) { .finder__field kbd { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
+  .by { animation: settle 1.1s var(--glide, cubic-bezier(0.22, 1, 0.36, 1)) backwards; transition: background-color 420ms, translate 760ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .by__who img { transition: scale 620ms cubic-bezier(0.34, 1.5, 0.5, 1), rotate 620ms cubic-bezier(0.34, 1.5, 0.5, 1); }
+  .by:hover .by__who img { scale: 1.1; rotate: -6deg; }
+  .by__lines > span { transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms; }
+  .by__places { transition: width 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .by__places li { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms; }
+  .by:is(:hover, :focus-within) .by__places li { transition: transform 760ms cubic-bezier(0.3, 1.45, 0.4, 1) calc(var(--i) * 55ms), opacity 260ms calc(var(--i) * 55ms); }
+  .by__places a { transition: background-color 260ms, box-shadow 260ms, scale 460ms cubic-bezier(0.34, 1.7, 0.5, 1); }
+  .by__places a:hover { scale: 1.12; }
+  .by__places a:active { scale: 0.94; }
   .finder { animation: settle 1.100s 260ms var(--glide) backwards; }
-  .hello__by { animation: settle 1.1s var(--glide, cubic-bezier(0.22, 1, 0.36, 1)) backwards; transition: background-color 300ms, translate 760ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .hello__by b { transition: background-size 520ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .hello__by img { transition: scale 520ms cubic-bezier(0.34, 1.5, 0.5, 1); }
-  .hello__by:hover img { scale: 1.12; }
   .hello-install { animation: settle 1.1s 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: opacity 320ms; }
   .hello-install__ways > span { transition: transform 520ms cubic-bezier(0.3, 1.3, 0.4, 1); }
   .hello-install__ways svg { transition: opacity 260ms; }

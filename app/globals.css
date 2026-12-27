@@ -37,7 +37,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .skip { position: absolute; left: 12px; top: -60px; z-index: 1; padding: 8px 12px; background: var(--text); color: var(--page); border-radius: 8px; }
 .skip:focus { top: 12px; }
 
-.header { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 550; letter-spacing: -0.02em; text-decoration: none; }
 .brand svg { width: 20px; height: 20px; }
 
@@ -145,7 +144,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   .feel-glyph__near, .feel-glyph__far { transition: opacity 400ms, scale 520ms cubic-bezier(0.34, 1.6, 0.5, 1); }
   .feel-glyph__far { transition-delay: 60ms; }
   .feel-toggle:active :is(.feel-glyph__near, .feel-glyph__far) { scale: 0.8; }
-  .header a, .index a, .breadcrumb, .agent-links a, .door header a, .hello__by { transition-property: background-color, color, scale, translate; transition-duration: 220ms, 220ms, 420ms, 760ms; transition-timing-function: ease, ease, cubic-bezier(0.34, 1.7, 0.5, 1), cubic-bezier(0.22, 1, 0.36, 1); }
-  :is(.header a, .index a, .breadcrumb, .agent-links a, .door header a, .hello__by):active { scale: 0.96; transition-duration: 60ms; }
+  .header a, .index a, .breadcrumb, .agent-links a, .door header a { transition-property: background-color, color, scale, translate; transition-duration: 220ms, 220ms, 420ms, 760ms; transition-timing-function: ease, ease, cubic-bezier(0.34, 1.7, 0.5, 1), cubic-bezier(0.22, 1, 0.36, 1); }
+  :is(.header a, .index a, .breadcrumb, .agent-links a, .door header a):active { scale: 0.96; transition-duration: 60ms; }
 }
 @media (max-width: 560px) { .feel-toggle.feel-toggle { display: none; } }
