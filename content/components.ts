@@ -785,6 +785,12 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <Inbox />
 </AppShell>`,
     ["The sidebar becomes a drawer on narrow screens, and the panel moves under the page.", "Its layout depends on the space it gets, not on the window."]),
+  doc("blocks", "feature-mosaic", "Feature Mosaic", "What a product does in six tiles, and each tile holds a scene you can touch instead of an icon.", "Your landing page explains several features at once.", "One feature carries the page. Give it the whole width.",
+    `<FeatureMosaic
+  title="Every paper of a shipment, in one drawer"
+  cells={[{ title: "Find", text: "Write the port and its folder comes up.", art: <IllustrationDrawer title="Shipments" folders={folders} /> }]}
+/>`,
+    ["The wide tile changes sides on every row, and on a phone they become one column.", "The art can be any piece, not only an illustration."]),
   doc("blocks", "desk-frame", "Desk Frame", "The frame of a dense app: places on the left, one clear sheet for the work, and a single color.", "Your app has many places and each one is full of data.", "It is a conversation. Use App Shell.",
     `<DeskFrame
   brand={{ name: "Heron", logo: <Logo /> }}
@@ -1576,6 +1582,43 @@ playSound("agent-done", { volume: 0.5 });`,
   <rect className="bar" x="100" y="62" width="90" height="9" rx="4.5" />
 </Illustration>`,
     ["Classes: card, soft, bar, solid, accent, tint, line, mark. Add part and an animation name to move something.", "Scenes play once and again on hover, and rest on their last frame."]),
+  doc("illustrations", "illustration-drawer", "Drawer Scene", "A wooden drawer of folders. Write a name and the right folder comes up, or pull one out by hand.", "Explaining that everything is kept in one place and can be found.", "People have to find real files. Use File Tree.",
+    `<IllustrationDrawer
+  title="Shipments"
+  folders={[{ id: "osaka", name: "Osaka", lines: ["Ceramics, 214 boxes", "Closed 3 November"] }]}
+/>`,
+    ["The search looks at names first, then at the lines written on each folder.", "Every folder is a button, so the keyboard can pull them out too."]),
+  doc("illustrations", "illustration-wires", "Wires Scene", "Papers come down the wires from the apps where they live, with their real logos. Press an app and its paper arrives.", "Explaining an import, or what your product connects to.", "People are connecting a real account.",
+    `<IllustrationWires
+  title="Shipment to Osaka"
+  sources={[{ app: "gmail", file: "Commercial invoice.pdf" }, { app: "google-drive", file: "Packing list.pdf" }]}
+/>`,
+    ["The pulse runs down the wire first, and the paper lands when it gets there.", "Press an app again to take its paper back."]),
+  doc("illustrations", "illustration-reader", "Reader Scene", "A paper read line by line under an amber ruler. Drag it down and it circles what is wrong, and says why.", "Explaining a review, a check or an audit.", "You have real findings to show.",
+    `<IllustrationReader
+  title="Commercial invoice"
+  lines={[{ label: "Net weight", value: "3,180 kg", issue: "The packing list says 3,810 kg" }]}
+/>`,
+    ["The ruler is a slider: arrows move it one line, Home and End go to the edges."]),
+  doc("illustrations", "illustration-stamps", "Stamps Scene", "A paper that has to go past every desk. Press a rubber stamp and it comes down and leaves its ink.", "Explaining an approval with several people.", "Somebody is approving something for real. Use Approval Card.",
+    `<IllustrationStamps
+  title="Release of cargo"
+  desks={[{ desk: "Accounts", mark: "Paid", date: "13 Nov" }, { desk: "Customs", mark: "Cleared", date: "15 Nov" }]}
+/>`,
+    ["The ink is drawn with a grain, so no mark looks printed.", "Press a stamp again to clean its mark."]),
+  doc("illustrations", "illustration-versions", "Versions Scene", "Two versions of a paper, one over the other. Slide the edge and what changed shows itself.", "Explaining versions, quotes or a comparison.", "People review real changes. Use File Diff.",
+    `<IllustrationVersions
+  title="Quote"
+  before={{ name: "Monday", lines: { Freight: "$2,450" } }}
+  after={{ name: "Thursday", lines: { Freight: "$2,690" } }}
+/>`,
+    ["It finds the changed lines by itself.", "The edge is a range input: drag anywhere on the paper or use the arrows."]),
+  doc("illustrations", "illustration-watch", "Watch Scene", "A list that keeps an eye on what has to be there. Turn it on and it goes down the rows, one by one.", "Explaining alerts, checks or missing requirements.", "It is a real checklist somebody works on.",
+    `<IllustrationWatch
+  title="Watch this shipment"
+  items={[{ name: "Packing list" }, { name: "Insurance", missing: true }]}
+/>`,
+    ["The eye closes when the watch is off, and nothing can be asked for until it opens."]),
   // Charts
   doc("charts", "line-chart", "Line Chart", "Lines and areas that flow into their next shape when the data changes, with a crosshair that glides from point to point.", "Up to six measures change over time.", "People want to ask about a stretch. Use Tide Chart.",
     `<LineChart
