@@ -5672,6 +5672,86 @@
         "note": ""
       }
     ],
+    "loom-page": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "{ name: string; logo: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "{ label: string; href: string }[]",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "[strong: string, soft: string]",
+        "note": "What it says in cream, and what it says in green."
+      },
+      {
+        "name": "text",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "box",
+        "optional": false,
+        "type": "{ label: string; value: string; action: string; done: string }",
+        "note": "The box in the hero. What people write is knitted into the hill behind it."
+      },
+      {
+        "name": "onWeave",
+        "optional": true,
+        "type": "(text: string) => void",
+        "note": ""
+      },
+      {
+        "name": "apps",
+        "optional": false,
+        "type": "AppName[]",
+        "note": ""
+      },
+      {
+        "name": "week",
+        "optional": false,
+        "type": "{ title: [string, string]; text: string; name: string; days: string[]; threads: LoomThread[] }",
+        "note": ""
+      },
+      {
+        "name": "tools",
+        "optional": false,
+        "type": "LoomTools",
+        "note": ""
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "{ title: [string, string]; items: { title: string; text: string }[] }",
+        "note": "From loose ends to one cloth."
+      },
+      {
+        "name": "story",
+        "optional": false,
+        "type": "{ quote: [string, string]; name: string; role: string; label: string; total: number; now: number; after: string }",
+        "note": ""
+      },
+      {
+        "name": "pricing",
+        "optional": false,
+        "type": "{ title: [string, string]; text: string; seats: number; most: number; plans: [LoomPlan, LoomPlan, LoomPlan] }",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": false,
+        "type": "{ text: string; links: { label: string; href: string }[] }",
+        "note": ""
+      }
+    ],
     "story-page": [
       {
         "name": "header",
@@ -9092,6 +9172,7 @@
     "contact-hours-page": "import { ContactHoursPage } from \"@/components/boraui/contact-hours-page\";",
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
     "ember-page": "import { EmberPage } from \"@/components/boraui/ember-page\";",
+    "loom-page": "import { LoomPage } from \"@/components/boraui/loom-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
     "waitlist-page": "import { WaitlistPage } from \"@/components/boraui/waitlist-page\";",

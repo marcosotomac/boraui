@@ -1168,6 +1168,16 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   {...rest}
 />`,
     ["It contains the h1 of the page.", "The month in the hero closes line by line, and waits when it reaches one with a question. It only runs while it is on screen.", "With reduced motion nothing moves: the month goes straight to its question.", "The figure in proof is the sum of its parts. Keep it that way."]),
+  doc("pages", "loom-page", "Loom Page", "The page of a product for scattered work. A hill of real knitting grows behind what people write, and the same wool runs through the whole page.", "Launching something that brings loose work together, for teams.", "You need to explain an API or a price. Use Compare Page or Pricing Page.",
+    `<LoomPage
+  brand={{ name: "Heddle", logo: <Logo /> }}
+  title={["Loose threads,", "one finished week."]}
+  text="Write what you are working on."
+  box={{ label: "What is on your plate?", value: "", action: "Weave the week", done: "Your week is ready" }}
+  week={week}
+  {...rest}
+/>`,
+    ["It contains the h1 of the page.", "Every stitch is drawn on a canvas once, and only again when the pattern changes or the pointer pulls the cloth.", "People finish a thread by pressing it. Pass onWeave to make the real plan from what they wrote.", "Set --bora-serif to use your own serif in the headings.", "With reduced motion the cloth is already knitted."]),
   doc("pages", "story-page", "Story Page", "A customer’s story, with one piece of their work carried along by the agents who did it.", "A real customer has results you can measure.", "You have a quote and nothing else. Put it on the launch page.",
     `<StoryPage
   customer="Miga, a bakery in Lisbon"

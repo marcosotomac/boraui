@@ -2681,6 +2681,28 @@
       ]
     },
     {
+      "name": "loom-page",
+      "type": "registry:block",
+      "title": "Loom Page",
+      "description": "The page of a product for scattered work. A hill of real knitting grows behind what people write, and the same wool runs through the whole page.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/person-mark",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/loom-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/loom-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "story-page",
       "type": "registry:block",
       "title": "Story Page",

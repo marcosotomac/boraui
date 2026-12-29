@@ -158,6 +158,7 @@ Read the reference of an item before using it.
 - [contact-hours-page](references/contact-hours-page.md): Contact as a day. Move the sun and see who is awake to talk with you. **When:** Your team lives in different cities and people book a call.
 - [sign-in-page](references/sign-in-page.md): The team at the door. They read the email along with you and close their eyes for the password. **When:** People sign in on a page of their own.
 - [ember-page](references/ember-page.md): The page of a product with heat in it: an ember breathes behind the headline while the real thing works in front of it. **When:** Launching a product people understand by watching it work.
+- [loom-page](references/loom-page.md): The page of a product for scattered work. A hill of real knitting grows behind what people write, and the same wool runs through the whole page. **When:** Launching something that brings loose work together, for teams.
 - [story-page](references/story-page.md): A customer’s story, with one piece of their work carried along by the agents who did it. **When:** A real customer has results you can measure.
 - [compare-page](references/compare-page.md): The same job done two ways against one clock that people can wind back and forth. **When:** People are choosing between you and what they do today.
 - [waitlist-page](references/waitlist-page.md): Early access to a product. Everyone who waits is a lit window, and joining turns on yours. **When:** The product isn’t open yet and you want to write to people when it is.

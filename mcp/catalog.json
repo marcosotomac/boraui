@@ -1951,6 +1951,22 @@
       ]
     },
     {
+      "name": "loom-page",
+      "title": "Loom Page",
+      "kind": "pages",
+      "description": "The page of a product for scattered work. A hill of real knitting grows behind what people write, and the same wool runs through the whole page.",
+      "useWhen": "Launching something that brings loose work together, for teams.",
+      "avoidWhen": "You need to explain an API or a price. Use Compare Page or Pricing Page.",
+      "files": [
+        "loom-page",
+        "app-logo",
+        "person-mark",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "story-page",
       "title": "Story Page",
       "kind": "pages",
