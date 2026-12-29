@@ -3020,6 +3020,46 @@
       ]
     },
     {
+      "name": "live-island",
+      "type": "registry:component",
+      "title": "Live Island",
+      "description": "What is going on, in one drop of ink. It stretches when you touch it, splits in two when there is more than one thing, and becomes one again when they end.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/live-island.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/live-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safe-dial",
+      "type": "registry:component",
+      "title": "Safe Dial",
+      "description": "For what should never happen by accident. Turn the dial to each number and let it rest: you feel every notch, hear the bolts, and the door opens.",
+      "categories": [
+        "interactive"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel",
+        "marcosotomac/boraui/ui-sound"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/safe-dial.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/safe-dial.tsx"
+        }
+      ]
+    },
+    {
       "name": "ipad-home",
       "type": "registry:component",
       "title": "iPad Home",
@@ -3988,6 +4028,259 @@
           "path": "registry/boraui/returns-calendar.tsx",
           "type": "registry:component",
           "target": "components/boraui/returns-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glance",
+      "type": "registry:component",
+      "title": "Glance",
+      "description": "One number you can read from across the room, and room for the drawing that explains it. All the others are built on it.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/glance.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/glance.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commit-glow",
+      "type": "registry:component",
+      "title": "Commit Glow",
+      "description": "Your last months as a panel of small lights. They wake up under your hand, and a new commit sends a wave through all of them.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/commit-glow.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/commit-glow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "build-strip",
+      "type": "registry:component",
+      "title": "Build Strip",
+      "description": "A build you can follow without reading the log. The strips light up one by one, and close into a single piece when it is ready.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/build-strip.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/build-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ping-line",
+      "type": "registry:component",
+      "title": "Ping Line",
+      "description": "How fast something answers, as it happens. The line flows to the left without a jump, and its head glows where you are now.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ping-line.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ping-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "water-fill",
+      "type": "registry:component",
+      "title": "Water Fill",
+      "description": "How much is in, as water that has weight. Drag it and it swings, throws bubbles and takes a moment to calm down.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/water-fill.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/water-fill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "load-dials",
+      "type": "registry:component",
+      "title": "Load Dials",
+      "description": "How hard a machine is working. Dials that breathe with it, turn red when it is too much, and tell you what is left when you come close.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance",
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/load-dials.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/load-dials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "branch-bridge",
+      "type": "registry:component",
+      "title": "Branch Bridge",
+      "description": "A pull request as a way out and a way back. Commits land on the bridge, and pressing the end of it brings them home.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/branch-bridge.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/branch-bridge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pulse-zones",
+      "type": "registry:component",
+      "title": "Pulse Zones",
+      "description": "A heart that beats at the real pace. Every stretch keeps its lowest and highest, and a pearl shows which zone you are in.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pulse-zones.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pulse-zones.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flight-arc",
+      "type": "registry:component",
+      "title": "Flight Arc",
+      "description": "Where the plane is. Take it by the hand and fly ahead to see what time it will be.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/flight-arc.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/flight-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "climb-bars",
+      "type": "registry:component",
+      "title": "Climb Bars",
+      "description": "The hill behind you, in slices. Run a finger over it and the slices rise to meet you, like grass.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/climb-bars.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/climb-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-map",
+      "type": "registry:component",
+      "title": "Run Map",
+      "description": "The way you ran, drawn as you ran it. Slide over the map and go back to any point: how far, how long, how fast.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance",
+        "marcosotomac/boraui/rolling-number"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/run-map.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/run-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "degree-bars",
+      "type": "registry:component",
+      "title": "Degree Bars",
+      "description": "The temperature between the coldest and the warmest of the day. Give it onChange and it turns into a thermostat you slide.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/degree-bars.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/degree-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sleep-steps",
+      "type": "registry:component",
+      "title": "Sleep Steps",
+      "description": "A night as steps going down into deep sleep and back up. Walk over it and it tells you where you were at that hour.",
+      "categories": [
+        "glances"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/glance"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/sleep-steps.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/sleep-steps.tsx"
         }
       ]
     }

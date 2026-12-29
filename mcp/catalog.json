@@ -2167,6 +2167,32 @@
       ]
     },
     {
+      "name": "live-island",
+      "title": "Live Island",
+      "kind": "interactive",
+      "description": "What is going on, in one drop of ink. It stretches when you touch it, splits in two when there is more than one thing, and becomes one again when they end.",
+      "useWhen": "Things go on while people do something else: a run, a call, a build.",
+      "avoidWhen": "It is news, not something going on. Use Toast.",
+      "files": [
+        "live-island",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "safe-dial",
+      "title": "Safe Dial",
+      "kind": "interactive",
+      "description": "For what should never happen by accident. Turn the dial to each number and let it rest: you feel every notch, hear the bolts, and the door opens.",
+      "useWhen": "Something can’t be undone, and rushing is the danger.",
+      "avoidWhen": "People do it every day. Use Hold Button.",
+      "files": [
+        "safe-dial",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "ipad-home",
       "title": "iPad Home",
       "kind": "interactive",
@@ -2815,6 +2841,201 @@
       "avoidWhen": "You only have one year. Use Bar Chart.",
       "files": [
         "returns-calendar"
+      ]
+    },
+    {
+      "name": "glance",
+      "title": "Glance",
+      "kind": "glances",
+      "description": "One number you can read from across the room, and room for the drawing that explains it. All the others are built on it.",
+      "useWhen": "You need a glance that isn’t here yet.",
+      "avoidWhen": "One of the ready ones says it already.",
+      "files": [
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "commit-glow",
+      "title": "Commit Glow",
+      "kind": "glances",
+      "description": "Your last months as a panel of small lights. They wake up under your hand, and a new commit sends a wave through all of them.",
+      "useWhen": "Showing that a person or a project is alive.",
+      "avoidWhen": "People need the exact dates. Use Commit Calendar.",
+      "files": [
+        "commit-glow",
+        "app-logo",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "build-strip",
+      "title": "Build Strip",
+      "kind": "glances",
+      "description": "A build you can follow without reading the log. The strips light up one by one, and close into a single piece when it is ready.",
+      "useWhen": "A build, a deploy or an upload with a known end.",
+      "avoidWhen": "You don’t know how long it takes. Use Shimmer Text.",
+      "files": [
+        "build-strip",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "ping-line",
+      "title": "Ping Line",
+      "kind": "glances",
+      "description": "How fast something answers, as it happens. The line flows to the left without a jump, and its head glows where you are now.",
+      "useWhen": "A measure arrives every second or two.",
+      "avoidWhen": "The data is still. Use Sparkline.",
+      "files": [
+        "ping-line",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "water-fill",
+      "title": "Water Fill",
+      "kind": "glances",
+      "description": "How much is in, as water that has weight. Drag it and it swings, throws bubbles and takes a moment to calm down.",
+      "useWhen": "A goal people fill little by little: water, savings, storage.",
+      "avoidWhen": "The number goes down as often as up.",
+      "files": [
+        "water-fill",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "load-dials",
+      "title": "Load Dials",
+      "kind": "glances",
+      "description": "How hard a machine is working. Dials that breathe with it, turn red when it is too much, and tell you what is left when you come close.",
+      "useWhen": "One to three things that go from empty to full.",
+      "avoidWhen": "There are more than four. Use Bar Chart.",
+      "files": [
+        "load-dials",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "branch-bridge",
+      "title": "Branch Bridge",
+      "kind": "glances",
+      "description": "A pull request as a way out and a way back. Commits land on the bridge, and pressing the end of it brings them home.",
+      "useWhen": "The state of one pull request, in a card or a side panel.",
+      "avoidWhen": "People need to read the changes. Use File Diff.",
+      "files": [
+        "branch-bridge",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "pulse-zones",
+      "title": "Pulse Zones",
+      "kind": "glances",
+      "description": "A heart that beats at the real pace. Every stretch keeps its lowest and highest, and a pearl shows which zone you are in.",
+      "useWhen": "A heart rate, or any pace with zones.",
+      "avoidWhen": "There are no zones. Use Ping Line.",
+      "files": [
+        "pulse-zones",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "flight-arc",
+      "title": "Flight Arc",
+      "kind": "glances",
+      "description": "Where the plane is. Take it by the hand and fly ahead to see what time it will be.",
+      "useWhen": "One trip from one place to another: a flight, a package, a ride.",
+      "avoidWhen": "There are several stops.",
+      "files": [
+        "flight-arc",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "climb-bars",
+      "title": "Climb Bars",
+      "kind": "glances",
+      "description": "The hill behind you, in slices. Run a finger over it and the slices rise to meet you, like grass.",
+      "useWhen": "A height, a depth or a sum that grows along the way.",
+      "avoidWhen": "It can go below zero. Use Bar Chart.",
+      "files": [
+        "climb-bars",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "run-map",
+      "title": "Run Map",
+      "kind": "glances",
+      "description": "The way you ran, drawn as you ran it. Slide over the map and go back to any point: how far, how long, how fast.",
+      "useWhen": "A run, a ride or a delivery that is over or still going.",
+      "avoidWhen": "People need to find their way. Use a real map.",
+      "files": [
+        "run-map",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "degree-bars",
+      "title": "Degree Bars",
+      "kind": "glances",
+      "description": "The temperature between the coldest and the warmest of the day. Give it onChange and it turns into a thermostat you slide.",
+      "useWhen": "A value between two ends, where warm and cold mean something.",
+      "avoidWhen": "The scale has no feeling. Use Range Slider.",
+      "files": [
+        "degree-bars",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "sleep-steps",
+      "title": "Sleep Steps",
+      "kind": "glances",
+      "description": "A night as steps going down into deep sleep and back up. Walk over it and it tells you where you were at that hour.",
+      "useWhen": "Someone goes through a few states over time.",
+      "avoidWhen": "The states have no order. Use Status Bar.",
+      "files": [
+        "sleep-steps",
+        "glance",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
       ]
     }
   ]

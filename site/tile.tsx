@@ -22,7 +22,7 @@ type Props = {
 
 export function Tile({ item, heading: Heading = "h2", compact, saved, onSave }: Props) {
   const [take, replay] = useState(0);
-  const animated = item.kind === "motion" || item.kind === "interactive" || item.kind === "illustrations";
+  const animated = item.kind === "motion" || item.kind === "interactive" || item.kind === "glances" || item.kind === "illustrations";
   return (
     <article className="tile">
       {compact ? <Miniature item={item} /> : (

@@ -24,7 +24,7 @@ export function Gallery({ section, items }: { section: Section; items: GalleryIt
   const [filter, select] = useState("");
   const [saved, setSaved] = useState(new Set<string>());
   const [onlySaved, showSaved] = useState(false);
-  const [mode, setMode] = useState<"grid" | "live">(section === "motion" || section === "interactive" || section === "illustrations" ? "live" : "grid");
+  const [mode, setMode] = useState<"grid" | "live">(section === "motion" || section === "interactive" || section === "glances" || section === "illustrations" ? "live" : "grid");
   const [temporary, setTemporary] = useState(false);
   useEffect(() => {
     const sync = () => setSaved(readSaved());

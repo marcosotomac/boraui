@@ -11,12 +11,12 @@ import "./library-nav.css";
 
 const groups: { name: string; parts: Section[] }[] = [
   { name: "Interface", parts: ["components", "blocks", "screens", "pages"] },
-  { name: "Visuals", parts: ["charts", "illustrations", "icons"] },
+  { name: "Visuals", parts: ["charts", "glances", "illustrations", "icons"] },
   { name: "Feel", parts: ["motion", "interactive", "sounds"] },
 ];
 const ALL = -2, NONE = -1;
 
-/** Ten sections in three groups. One sheet opens under them and flows from one group to the next. */
+/** Eleven sections in three groups. One sheet opens under them and flows from one group to the next. */
 export function LibraryNav({ counts }: { counts: Partial<Record<Section, number>> }) {
   const path = usePathname(), current = path.split("/")[1];
   const [open, setOpen] = useState(NONE);

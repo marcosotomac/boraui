@@ -6018,6 +6018,64 @@
         "note": ""
       }
     ],
+    "live-island": [
+      {
+        "name": "tasks",
+        "optional": false,
+        "type": "IslandTask[]",
+        "note": "What is going on, the most important first."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "safe-dial": [
+      {
+        "name": "combination",
+        "optional": false,
+        "type": "number[]",
+        "note": "The numbers to stop at, from 0 to 99."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What it protects, in a few words."
+      },
+      {
+        "name": "onOpen",
+        "optional": false,
+        "type": "() => void | Promise<void>",
+        "note": "Runs when it opens. Reject and the door closes again."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What is behind the door."
+      },
+      {
+        "name": "onClose",
+        "optional": true,
+        "type": "() => void",
+        "note": "People close it from inside."
+      },
+      {
+        "name": "sound",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
     "ipad-home": [
       {
         "name": "apps",
@@ -7716,6 +7774,590 @@
         "type": "ReactNode",
         "note": ""
       }
+    ],
+    "glance": [
+      {
+        "name": "label",
+        "optional": false,
+        "type": "string",
+        "note": "What it is, for people who can’t see it."
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Numbers roll. Anything else is shown as it is."
+      },
+      {
+        "name": "format",
+        "optional": true,
+        "type": "Intl.NumberFormatOptions",
+        "note": "Intl.NumberFormat options for the number."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "side",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The small word on the other side."
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": "The color of the icon and the small word."
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": "Leaves out the black plate, to put several on one."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "commit-glow": [
+      {
+        "name": "days",
+        "optional": false,
+        "type": "number[]",
+        "note": "What was done each day, the oldest first. Seven make a column."
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "build-strip": [
+      {
+        "name": "status",
+        "optional": false,
+        "type": "\"building\" | \"ready\" | \"failed\"",
+        "note": ""
+      },
+      {
+        "name": "progress",
+        "optional": false,
+        "type": "number",
+        "note": "From 0 to 1."
+      },
+      {
+        "name": "seconds",
+        "optional": false,
+        "type": "number",
+        "note": "How long it has taken."
+      },
+      {
+        "name": "branch",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "commit",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "logo",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "The mark of who builds it."
+      },
+      {
+        "name": "words",
+        "optional": true,
+        "type": "Partial<Record<\"building\" | \"ready\" | \"failed\", string>>",
+        "note": "The word for each status."
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "ping-line": [
+      {
+        "name": "values",
+        "optional": false,
+        "type": "number[]",
+        "note": "The last measures, the newest at the end. Add one and drop the first to make it run."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": "What is measured."
+      },
+      {
+        "name": "side",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "limit",
+        "optional": true,
+        "type": "number",
+        "note": "From here on the line turns red."
+      },
+      {
+        "name": "times",
+        "optional": true,
+        "type": "string[]",
+        "note": "Words under the line, spread from start to end."
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "water-fill": [
+      {
+        "name": "value",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "goal",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(value: number) => void",
+        "note": "Lets people drag the water."
+      },
+      {
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "note": "The smallest sip."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "load-dials": [
+      {
+        "name": "items",
+        "optional": false,
+        "type": "{ id: string; label: string; value: number; look?: \"ticks\" | \"arc\"; color?: string }[]",
+        "note": "Each one from 0 to 100."
+      },
+      {
+        "name": "limit",
+        "optional": true,
+        "type": "number",
+        "note": "From here on it turns red."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "branch-bridge": [
+      {
+        "name": "number",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "added",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "removed",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "commits",
+        "optional": false,
+        "type": "string[]",
+        "note": "What each commit of the branch says."
+      },
+      {
+        "name": "behind",
+        "optional": true,
+        "type": "number",
+        "note": "Commits that arrived to the main branch in the meantime."
+      },
+      {
+        "name": "merged",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onMerge",
+        "optional": true,
+        "type": "() => void",
+        "note": "Pressing the last point merges it."
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "pulse-zones": [
+      {
+        "name": "bpm",
+        "optional": false,
+        "type": "number",
+        "note": "Beats per minute now. The heart beats at this pace."
+      },
+      {
+        "name": "history",
+        "optional": false,
+        "type": "[low: number, high: number][]",
+        "note": "The lowest and the highest of each stretch, the oldest first."
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": "The most this person should reach."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "flight-arc": [
+      {
+        "name": "from",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "to",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "departs",
+        "optional": false,
+        "type": "string",
+        "note": "Local time, as in \"09:15\"."
+      },
+      {
+        "name": "arrives",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "minutes",
+        "optional": false,
+        "type": "number",
+        "note": "How long it flies."
+      },
+      {
+        "name": "progress",
+        "optional": false,
+        "type": "number",
+        "note": "From 0 to 1."
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "climb-bars": [
+      {
+        "name": "heights",
+        "optional": false,
+        "type": "number[]",
+        "note": "The height at each moment, the oldest first."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "times",
+        "optional": true,
+        "type": "string[]",
+        "note": "Words under the bars, spread from start to end."
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "run-map": [
+      {
+        "name": "distance",
+        "optional": false,
+        "type": "number",
+        "note": "Kilometers, or whatever `unit` says."
+      },
+      {
+        "name": "seconds",
+        "optional": false,
+        "type": "number",
+        "note": "How long it took."
+      },
+      {
+        "name": "route",
+        "optional": false,
+        "type": "[x: number, y: number][]",
+        "note": "The way, as points in a box of 220 by 180."
+      },
+      {
+        "name": "progress",
+        "optional": true,
+        "type": "number",
+        "note": "How much of the way is done, from 0 to 1."
+      },
+      {
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "map",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Your own map, 220 by 180."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "degree-bars": [
+      {
+        "name": "value",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "low",
+        "optional": false,
+        "type": "number",
+        "note": "The coldest and the warmest on the scale."
+      },
+      {
+        "name": "high",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "(value: number) => void",
+        "note": "Lets people set it, as a thermostat."
+      },
+      {
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "side",
+        "optional": true,
+        "type": "string",
+        "note": "One word for how it is."
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "React.ReactNode",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
+    ],
+    "sleep-steps": [
+      {
+        "name": "stages",
+        "optional": false,
+        "type": "{ stage: SleepStage; minutes: number }[]",
+        "note": "The night in order."
+      },
+      {
+        "name": "start",
+        "optional": false,
+        "type": "string",
+        "note": "When it began, as in \"23:16\"."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "words",
+        "optional": true,
+        "type": "Partial<Record<SleepStage, string>>",
+        "note": "The word for each stage."
+      },
+      {
+        "name": "bare",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      }
     ]
   },
   "imports": {
@@ -7881,6 +8523,8 @@
     "token-stream": "import { TokenStream } from \"@/components/boraui/token-stream\";",
     "stagger-list": "import { StaggerList } from \"@/components/boraui/stagger-list\";",
     "mac-desktop": "import { MacDesktop } from \"@/components/boraui/mac-desktop\";",
+    "live-island": "import { LiveIsland } from \"@/components/boraui/live-island\";",
+    "safe-dial": "import { SafeDial } from \"@/components/boraui/safe-dial\";",
     "ipad-home": "import { IpadHome } from \"@/components/boraui/ipad-home\";",
     "apple-watch": "import { AppleWatch } from \"@/components/boraui/apple-watch\";",
     "limit-notch": "import { LimitNotch } from \"@/components/boraui/limit-notch\";",
@@ -7936,6 +8580,19 @@
     "volume-profile": "import { VolumeProfile } from \"@/components/boraui/volume-profile\";",
     "liquidity-heatmap": "import { LiquidityHeatmap } from \"@/components/boraui/liquidity-heatmap\";",
     "price-target-fan": "import { PriceTargetFan } from \"@/components/boraui/price-target-fan\";",
-    "returns-calendar": "import { ReturnsCalendar } from \"@/components/boraui/returns-calendar\";"
+    "returns-calendar": "import { ReturnsCalendar } from \"@/components/boraui/returns-calendar\";",
+    "glance": "import { Glance } from \"@/components/boraui/glance\";",
+    "commit-glow": "import { CommitGlow } from \"@/components/boraui/commit-glow\";",
+    "build-strip": "import { BuildStrip } from \"@/components/boraui/build-strip\";",
+    "ping-line": "import { PingLine } from \"@/components/boraui/ping-line\";",
+    "water-fill": "import { WaterFill } from \"@/components/boraui/water-fill\";",
+    "load-dials": "import { LoadDials } from \"@/components/boraui/load-dials\";",
+    "branch-bridge": "import { BranchBridge } from \"@/components/boraui/branch-bridge\";",
+    "pulse-zones": "import { PulseZones } from \"@/components/boraui/pulse-zones\";",
+    "flight-arc": "import { FlightArc } from \"@/components/boraui/flight-arc\";",
+    "climb-bars": "import { ClimbBars } from \"@/components/boraui/climb-bars\";",
+    "run-map": "import { RunMap } from \"@/components/boraui/run-map\";",
+    "degree-bars": "import { DegreeBars } from \"@/components/boraui/degree-bars\";",
+    "sleep-steps": "import { SleepSteps } from \"@/components/boraui/sleep-steps\";"
   }
 }

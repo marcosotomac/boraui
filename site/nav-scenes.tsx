@@ -52,6 +52,13 @@ const scenes: Record<Section, ReactNode> = {
       <path className="sc-line" d="M36 52C50 50 52 34 66 38s16 6 28-8 18-6 30-16" pathLength="1" />
     </>
   ),
+  glances: (
+    <>
+      <circle className="sc-soft" cx="56" cy="47" r="25" fill="none" stroke="currentColor" strokeWidth="6" opacity="0.18" />
+      <circle className="sc-line" cx="56" cy="47" r="25" pathLength="1" transform="rotate(-90 56 47)" />
+      {[14, 22, 18, 30, 25, 38].map((tall, i) => <rect key={i} className={i === 5 ? "sc-brick sc-bar" : "sc-bar sc-soft"} style={{ transitionDelay: `${i * 30}ms` }} x={95 + i * 8.5} y={70 - tall} width="5" height={tall} rx="2.5" />)}
+    </>
+  ),
   illustrations: (
     <>
       <circle className="sc-amber sc-sun" cx="112" cy="32" r="11" />

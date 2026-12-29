@@ -174,6 +174,22 @@ Read the reference of an item before using it.
 - [price-target-fan](references/price-target-fan.md): What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger. **When:** There is a history and a few opinions about the future.
 - [returns-calendar](references/returns-calendar.md): Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does. **When:** Monthly results over several years, good and bad.
 
+## Glances
+
+- [glance](references/glance.md): One number you can read from across the room, and room for the drawing that explains it. All the others are built on it. **When:** You need a glance that isn’t here yet.
+- [commit-glow](references/commit-glow.md): Your last months as a panel of small lights. They wake up under your hand, and a new commit sends a wave through all of them. **When:** Showing that a person or a project is alive.
+- [build-strip](references/build-strip.md): A build you can follow without reading the log. The strips light up one by one, and close into a single piece when it is ready. **When:** A build, a deploy or an upload with a known end.
+- [ping-line](references/ping-line.md): How fast something answers, as it happens. The line flows to the left without a jump, and its head glows where you are now. **When:** A measure arrives every second or two.
+- [water-fill](references/water-fill.md): How much is in, as water that has weight. Drag it and it swings, throws bubbles and takes a moment to calm down. **When:** A goal people fill little by little: water, savings, storage.
+- [load-dials](references/load-dials.md): How hard a machine is working. Dials that breathe with it, turn red when it is too much, and tell you what is left when you come close. **When:** One to three things that go from empty to full.
+- [branch-bridge](references/branch-bridge.md): A pull request as a way out and a way back. Commits land on the bridge, and pressing the end of it brings them home. **When:** The state of one pull request, in a card or a side panel.
+- [pulse-zones](references/pulse-zones.md): A heart that beats at the real pace. Every stretch keeps its lowest and highest, and a pearl shows which zone you are in. **When:** A heart rate, or any pace with zones.
+- [flight-arc](references/flight-arc.md): Where the plane is. Take it by the hand and fly ahead to see what time it will be. **When:** One trip from one place to another: a flight, a package, a ride.
+- [climb-bars](references/climb-bars.md): The hill behind you, in slices. Run a finger over it and the slices rise to meet you, like grass. **When:** A height, a depth or a sum that grows along the way.
+- [run-map](references/run-map.md): The way you ran, drawn as you ran it. Slide over the map and go back to any point: how far, how long, how fast. **When:** A run, a ride or a delivery that is over or still going.
+- [degree-bars](references/degree-bars.md): The temperature between the coldest and the warmest of the day. Give it onChange and it turns into a thermostat you slide. **When:** A value between two ends, where warm and cold mean something.
+- [sleep-steps](references/sleep-steps.md): A night as steps going down into deep sleep and back up. Walk over it and it tells you where you were at that hour. **When:** Someone goes through a few states over time.
+
 ## Motion
 
 - [portrait-kite](references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust. **When:** You introduce one person: an author, a founder, a speaker.
@@ -208,6 +224,8 @@ Read the reference of an item before using it.
 ## Interactive
 
 - [mac-desktop](references/mac-desktop.md): A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages. **When:** You want to show your app where people use it: a landing page, a demo, a portfolio.
+- [live-island](references/live-island.md): What is going on, in one drop of ink. It stretches when you touch it, splits in two when there is more than one thing, and becomes one again when they end. **When:** Things go on while people do something else: a run, a call, a build.
+- [safe-dial](references/safe-dial.md): For what should never happen by accident. Turn the dial to each number and let it rest: you feel every notch, hear the bolts, and the door opens. **When:** Something can’t be undone, and rushing is the danger.
 - [ipad-home](references/ipad-home.md): A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side. **When:** You want people to touch your app as they would on their sofa: a landing page, a demo, a portfolio.
 - [apple-watch](references/apple-watch.md): A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist. **When:** Showing what your product does when people are away from the desk: a quick yes, a number, a nudge.
 - [limit-notch](references/limit-notch.md): What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones. **When:** People work with several AIs, each one with its own limits.

@@ -178,6 +178,22 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Price Target Fan](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/price-target-fan.md): What a price did, and the three ways it could go. Walk into the future and the fan opens under your finger.
 - [Returns Calendar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/returns-calendar.md): Good and bad months, year after year. The stronger the month, the stronger the color, and the year adds them up as money does.
 
+## Glances
+
+- [Glance](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/glance.md): One number you can read from across the room, and room for the drawing that explains it. All the others are built on it.
+- [Commit Glow](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/commit-glow.md): Your last months as a panel of small lights. They wake up under your hand, and a new commit sends a wave through all of them.
+- [Build Strip](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/build-strip.md): A build you can follow without reading the log. The strips light up one by one, and close into a single piece when it is ready.
+- [Ping Line](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ping-line.md): How fast something answers, as it happens. The line flows to the left without a jump, and its head glows where you are now.
+- [Water Fill](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/water-fill.md): How much is in, as water that has weight. Drag it and it swings, throws bubbles and takes a moment to calm down.
+- [Load Dials](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/load-dials.md): How hard a machine is working. Dials that breathe with it, turn red when it is too much, and tell you what is left when you come close.
+- [Branch Bridge](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/branch-bridge.md): A pull request as a way out and a way back. Commits land on the bridge, and pressing the end of it brings them home.
+- [Pulse Zones](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/pulse-zones.md): A heart that beats at the real pace. Every stretch keeps its lowest and highest, and a pearl shows which zone you are in.
+- [Flight Arc](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/flight-arc.md): Where the plane is. Take it by the hand and fly ahead to see what time it will be.
+- [Climb Bars](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/climb-bars.md): The hill behind you, in slices. Run a finger over it and the slices rise to meet you, like grass.
+- [Run Map](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/run-map.md): The way you ran, drawn as you ran it. Slide over the map and go back to any point: how far, how long, how fast.
+- [Degree Bars](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/degree-bars.md): The temperature between the coldest and the warmest of the day. Give it onChange and it turns into a thermostat you slide.
+- [Sleep Steps](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/sleep-steps.md): A night as steps going down into deep sleep and back up. Walk over it and it tells you where you were at that hour.
+
 ## Motion
 
 - [Portrait Kite](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/portrait-kite.md): A portrait that flies. The string pulls, the tail follows, and you can grab it or send it a gust.
@@ -212,6 +228,8 @@ MCP server: `npx -y github:marcosotomac/boraui`
 ## Interactive
 
 - [Mac Desktop](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mac-desktop.md): A whole Mac on your page. Windows move, fill the screen and pour into the dock, the menu bar works, and Safari opens real pages.
+- [Live Island](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/live-island.md): What is going on, in one drop of ink. It stretches when you touch it, splits in two when there is more than one thing, and becomes one again when they end.
+- [Safe Dial](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/safe-dial.md): For what should never happen by accident. Turn the dial to each number and let it rest: you feel every notch, hear the bolts, and the door opens.
 - [iPad Home](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ipad-home.md): A whole iPad on your page. Apps grow out of their icons and go back with a push, two of them share the screen, and it turns on its side.
 - [Apple Watch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/apple-watch.md): A watch to wear on your page. The crown turns, the apps float in their hive, and what needs you taps you on the wrist.
 - [Limit Notch](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/limit-notch.md): What is left of every AI you pay for, in a tab on the edge. The card glides from one to the next, and its figures turn into the new ones.

@@ -16,6 +16,7 @@ const groups = {
   charts: () => import("./examples/charts").then((m) => m.charts),
   chat: () => import("./examples/chat").then((m) => m.chat),
   crew: () => import("./examples/crew").then((m) => m.crew),
+  glances: () => import("./examples/glances").then((m) => m.glances),
   icons: () => import("./examples/icons").then((m) => m.icons),
   interactive: () => import("./examples/interactive").then((m) => m.interactive),
   kinetic: () => import("./examples/kinetic").then((m) => m.kinetic),

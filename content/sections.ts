@@ -5,6 +5,7 @@ export const sections = {
   blocks: { title: "Blocks", description: "Drop a working conversation, review queue or run inspector into your app.", kinds: ["blocks"] },
   screens: { title: "Screens", description: "Whole pages for working with agents, from the first prompt to the permissions they need.", kinds: ["screens"] },
   charts: { title: "Charts", description: "Numbers that move like water. Change the data and watch it find its new shape.", kinds: ["charts"] },
+  glances: { title: "Glances", description: "One number you can read from across the room, and a small living picture of why. Run a finger over any of them.", kinds: ["glances"] },
   pages: { title: "Pages", description: "Standalone pages to introduce an agent, start a conversation or find your way back.", kinds: ["pages"] },
   illustrations: { title: "Illustrations", description: "Animated scenes that show how agents find evidence, hand off work and wait for a decision.", kinds: ["illustrations"] },
   motion: { title: "Motion", description: "Keep changes easy to follow as tokens arrive, numbers update and details unfold.", kinds: ["motion"] },
