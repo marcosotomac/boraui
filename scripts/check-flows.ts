@@ -232,6 +232,18 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await island.getByRole("button", { name: "Push it" }).click();
     await island.getByRole("button", { name: "South Wind. Open" }).waitFor();
   },
+  async "ember page: answer the month, move the limit, ask the books"(page) {
+    await page.goto(`${base}/pages/ember-page`);
+    await page.getByRole("button", { name: "Leave it out" }).first().click();
+    await page.getByText("Left out").first().waitFor();
+    await page.getByRole("button", { name: "What do cards cost us?" }).first().click();
+    await page.getByText(/about \$45 of every/).first().waitFor();
+    await page.getByRole("slider", { name: /Small differences/ }).first().press("End");
+    await page.getByText("24 of 24").first().waitFor();
+    await page.getByRole("button", { name: "By month" }).first().click();
+    await page.getByRole("button", { name: /^Freight, \$17,450/ }).first().focus();
+    await page.getByText("From Gmail").first().waitFor();
+  },
   async "desks: money, free time and rollouts answer"(page) {
     await page.goto(`${base}/screens/collect-screen`);
     await page.getByRole("button", { name: "Fable Kitchens" }).click();
