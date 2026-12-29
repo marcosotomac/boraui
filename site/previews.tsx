@@ -31,6 +31,7 @@ const groups = {
   office: () => import("./examples/office").then((m) => m.office),
   pages: () => import("./examples/pages").then((m) => m.pages),
   navs: () => import("./examples/navs").then((m) => m.navs),
+  sides: () => import("./examples/sides").then((m) => m.sides),
   papers: () => import("./examples/papers").then((m) => m.papers),
   pixels: () => import("./examples/pixels").then((m) => m.pixels),
   play: () => import("./examples/play").then((m) => m.play),
