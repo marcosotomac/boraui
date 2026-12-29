@@ -74,7 +74,18 @@ Read the reference of an item before using it.
 - [site-header](references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit. **When:** Pages people can visit without an account.
 - [file-tree](references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing. **When:** People move around a project, or watch an agent work in it.
 - [person-mark](references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one. **When:** A list of people has missing photos.
+
+## Navbars
+
 - [mega-nav](references/mega-nav.md): The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another. **When:** A public site with many places to go, in clear groups.
+- [chapter-nav](references/chapter-nav.md): A shelf with every product drawn, and under it the bar of the one you are reading. The shelf stays behind, the bar comes with you and shows the price. **When:** One product has its own long page among several.
+- [quiet-nav](references/quiet-nav.md): A dark bar that says little. Its sheet hangs from the end, keeps its groups in a tray, and what you are not looking at steps back. **When:** A tool for people who work in it all day.
+- [ledger-nav](references/ledger-nav.md): A bar that lies flat on the page and stands up as a card when you open it. Bar and sheet are one paper, ruled in columns. **When:** You have many products and each needs a line that explains it.
+- [glass-nav](references/glass-nav.md): A pane of dark glass that floats over the page. Its edge catches the light of the pointer, and it leaves while you read. **When:** The first screen is a picture and the bar should not cut it.
+- [curtain-nav](references/curtain-nav.md): A curtain of big words over a dimmed page. The word you are on stays and says what it is, and the others wait. **When:** Your products have short names people should remember.
+- [tuck-nav](references/tuck-nav.md): The two lines of an app. When the page moves the first one leaves, and the logo comes down to stand beside the tabs. **When:** An app with teams, projects and a row of places inside each one.
+- [journey-nav](references/journey-nav.md): A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed. **When:** People arrive to look for something with a place, a date and a number.
+- [nav-sheet](references/nav-sheet.md): The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds. **When:** You want your own look over a menu that already works.
 
 ## Blocks
 

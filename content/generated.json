@@ -3120,38 +3120,6 @@
         "note": ""
       }
     ],
-    "mega-nav": [
-      {
-        "name": "brand",
-        "optional": false,
-        "type": "ReactNode",
-        "note": ""
-      },
-      {
-        "name": "home",
-        "optional": true,
-        "type": "string",
-        "note": "Where the logo goes."
-      },
-      {
-        "name": "items",
-        "optional": false,
-        "type": "MegaItem[]",
-        "note": ""
-      },
-      {
-        "name": "actions",
-        "optional": true,
-        "type": "ReactNode",
-        "note": "Search, bag, account: what goes at the end."
-      },
-      {
-        "name": "label",
-        "optional": true,
-        "type": "string",
-        "note": ""
-      }
-    ],
     "decision-deck": [
       {
         "name": "decisions",
@@ -3698,6 +3666,390 @@
         "optional": true,
         "type": "boolean",
         "note": "Shows the name beside each logo."
+      }
+    ],
+    "mega-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "MegaItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Search, bag, account: what goes at the end."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "chapter-nav": [
+      {
+        "name": "chapters",
+        "optional": false,
+        "type": "Chapter[]",
+        "note": "The other products, each with its drawing."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "The one this page is about."
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "{ label: string; href: string }[]",
+        "note": "Its parts. With #id they follow the reading."
+      },
+      {
+        "name": "action",
+        "optional": false,
+        "type": "{ label: string; href: string }",
+        "note": "The button at the end."
+      },
+      {
+        "name": "price",
+        "optional": true,
+        "type": "string",
+        "note": "Said beside the button once the page moves."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "quiet-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "NavItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Sign in, search: what goes at the end. The last one is the filled one."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The name that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "ledger-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "NavItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Sign in, search: what goes at the end. The last one is the filled one."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The name that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "glass-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "NavItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Sign in, search: what goes at the end. The last one is the filled one."
+      },
+      {
+        "name": "hide",
+        "optional": true,
+        "type": "boolean",
+        "note": "Leaves while the page goes down, and comes back when it goes up."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The name that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "curtain-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "NavItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Sign in, search: what goes at the end. The last one is the filled one."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The name that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "tuck-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "trail",
+        "optional": false,
+        "type": "{ label: string; places: TuckPlace[]; value: string }[]",
+        "note": "Each step of the way opens a list you can search."
+      },
+      {
+        "name": "onMove",
+        "optional": true,
+        "type": "(step: number, place: TuckPlace) => void",
+        "note": ""
+      },
+      {
+        "name": "tabs",
+        "optional": false,
+        "type": "TuckTab[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(tab: string) => void",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Search, bell, your face: what goes at the end of the first line."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "journey-nav": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "kinds",
+        "optional": false,
+        "type": "JourneyKind[]",
+        "note": ""
+      },
+      {
+        "name": "fields",
+        "optional": false,
+        "type": "JourneyField[]",
+        "note": "Three read best."
+      },
+      {
+        "name": "short",
+        "optional": false,
+        "type": "string[]",
+        "note": "What the capsule says when nothing is chosen, one for each field."
+      },
+      {
+        "name": "onSearch",
+        "optional": false,
+        "type": "(asked: Record<string, string>, kind: string) => void",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "search",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "nav-sheet": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "home",
+        "optional": true,
+        "type": "string",
+        "note": "Where the logo goes."
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "NavItem[]",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Sign in, search: what goes at the end."
+      },
+      {
+        "name": "align",
+        "optional": true,
+        "type": "\"item\" | \"end\" | \"bar\"",
+        "note": "Where the sheet hangs from: under each name, from the end of the bar, or as wide as the bar."
+      },
+      {
+        "name": "veil",
+        "optional": true,
+        "type": "boolean",
+        "note": "Darkens the page while the sheet is open."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string",
+        "note": "The name that starts open."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
       }
     ],
     "app-shell": [
@@ -9463,7 +9815,6 @@
     "attach-tray": "import { AttachTray } from \"@/components/boraui/attach-tray\";",
     "swap-panel": "import { SwapPanel } from \"@/components/boraui/swap-panel\";",
     "sign-in-sheet": "import { SignInSheet } from \"@/components/boraui/sign-in-sheet\";",
-    "mega-nav": "import { MegaNav } from \"@/components/boraui/mega-nav\";",
     "decision-deck": "import { DecisionDeck } from \"@/components/boraui/decision-deck\";",
     "margin-review": "import { MarginReview } from \"@/components/boraui/margin-review\";",
     "flow-canvas": "import { FlowCanvas } from \"@/components/boraui/flow-canvas\";",
@@ -9477,6 +9828,15 @@
     "date-range": "import { DateRange } from \"@/components/boraui/date-range\";",
     "reading-rail": "import { ReadingRail } from \"@/components/boraui/reading-rail\";",
     "logo-breeze": "import { LogoBreeze } from \"@/components/boraui/logo-breeze\";",
+    "mega-nav": "import { MegaNav } from \"@/components/boraui/mega-nav\";",
+    "chapter-nav": "import { ChapterNav } from \"@/components/boraui/chapter-nav\";",
+    "quiet-nav": "import { QuietNav } from \"@/components/boraui/quiet-nav\";",
+    "ledger-nav": "import { LedgerNav } from \"@/components/boraui/ledger-nav\";",
+    "glass-nav": "import { GlassNav } from \"@/components/boraui/glass-nav\";",
+    "curtain-nav": "import { CurtainNav } from \"@/components/boraui/curtain-nav\";",
+    "tuck-nav": "import { TuckNav } from \"@/components/boraui/tuck-nav\";",
+    "journey-nav": "import { JourneyNav } from \"@/components/boraui/journey-nav\";",
+    "nav-sheet": "import { NavSheet } from \"@/components/boraui/nav-sheet\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "feature-mosaic": "import { FeatureMosaic } from \"@/components/boraui/feature-mosaic\";",
     "desk-frame": "import { DeskFrame } from \"@/components/boraui/desk-frame\";",

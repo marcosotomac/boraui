@@ -78,7 +78,18 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Site Header](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/site-header.md): The top of a public page, with links that fold into a menu when they don’t fit.
 - [File Tree](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/file-tree.md): Files on a thread that runs from the top to the one that is open. It shows what changed and who is writing.
 - [Person Mark](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/person-mark.md): The initials of people without a photo, each on its own paper. The same name always gets the same one.
+
+## Navbars
+
 - [Mega Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mega-nav.md): The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.
+- [Chapter Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/chapter-nav.md): A shelf with every product drawn, and under it the bar of the one you are reading. The shelf stays behind, the bar comes with you and shows the price.
+- [Quiet Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/quiet-nav.md): A dark bar that says little. Its sheet hangs from the end, keeps its groups in a tray, and what you are not looking at steps back.
+- [Ledger Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/ledger-nav.md): A bar that lies flat on the page and stands up as a card when you open it. Bar and sheet are one paper, ruled in columns.
+- [Glass Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/glass-nav.md): A pane of dark glass that floats over the page. Its edge catches the light of the pointer, and it leaves while you read.
+- [Curtain Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/curtain-nav.md): A curtain of big words over a dimmed page. The word you are on stays and says what it is, and the others wait.
+- [Tuck Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tuck-nav.md): The two lines of an app. When the page moves the first one leaves, and the logo comes down to stand beside the tabs.
+- [Journey Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/journey-nav.md): A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed.
+- [Nav Sheet](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/nav-sheet.md): The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds.
 
 ## Blocks
 

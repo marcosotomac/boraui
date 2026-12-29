@@ -1115,17 +1115,6 @@
       ]
     },
     {
-      "name": "mega-nav",
-      "title": "Mega Nav",
-      "kind": "app",
-      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
-      "useWhen": "A public site with many places to go, in clear groups.",
-      "avoidWhen": "There are fewer than eight links. Use Site Header.",
-      "files": [
-        "mega-nav"
-      ]
-    },
-    {
       "name": "decision-deck",
       "title": "Decision Deck",
       "kind": "blocks",
@@ -1280,6 +1269,118 @@
       "avoidWhen": "There are fewer than eight. Put them in a row.",
       "files": [
         "logo-breeze"
+      ]
+    },
+    {
+      "name": "mega-nav",
+      "title": "Mega Nav",
+      "kind": "navbars",
+      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
+      "useWhen": "A public site with many places to go, in clear groups.",
+      "avoidWhen": "There are fewer than eight links. Use Site Header.",
+      "files": [
+        "mega-nav"
+      ]
+    },
+    {
+      "name": "chapter-nav",
+      "title": "Chapter Nav",
+      "kind": "navbars",
+      "description": "A shelf with every product drawn, and under it the bar of the one you are reading. The shelf stays behind, the bar comes with you and shows the price.",
+      "useWhen": "One product has its own long page among several.",
+      "avoidWhen": "You have one product. Use Quiet Nav.",
+      "files": [
+        "chapter-nav",
+        "nav-sheet",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "quiet-nav",
+      "title": "Quiet Nav",
+      "kind": "navbars",
+      "description": "A dark bar that says little. Its sheet hangs from the end, keeps its groups in a tray, and what you are not looking at steps back.",
+      "useWhen": "A tool for people who work in it all day.",
+      "avoidWhen": "Your page is light and playful. Use Nav Sheet.",
+      "files": [
+        "quiet-nav",
+        "nav-sheet"
+      ]
+    },
+    {
+      "name": "ledger-nav",
+      "title": "Ledger Nav",
+      "kind": "navbars",
+      "description": "A bar that lies flat on the page and stands up as a card when you open it. Bar and sheet are one paper, ruled in columns.",
+      "useWhen": "You have many products and each needs a line that explains it.",
+      "avoidWhen": "You have fewer than eight links in total.",
+      "files": [
+        "ledger-nav",
+        "nav-sheet"
+      ]
+    },
+    {
+      "name": "glass-nav",
+      "title": "Glass Nav",
+      "kind": "navbars",
+      "description": "A pane of dark glass that floats over the page. Its edge catches the light of the pointer, and it leaves while you read.",
+      "useWhen": "The first screen is a picture and the bar should not cut it.",
+      "avoidWhen": "People need the bar at all times. Set hide to false.",
+      "files": [
+        "glass-nav",
+        "nav-sheet"
+      ]
+    },
+    {
+      "name": "curtain-nav",
+      "title": "Curtain Nav",
+      "kind": "navbars",
+      "description": "A curtain of big words over a dimmed page. The word you are on stays and says what it is, and the others wait.",
+      "useWhen": "Your products have short names people should remember.",
+      "avoidWhen": "Every link needs its explanation at sight. Use Ledger Nav.",
+      "files": [
+        "curtain-nav",
+        "nav-sheet"
+      ]
+    },
+    {
+      "name": "tuck-nav",
+      "title": "Tuck Nav",
+      "kind": "navbars",
+      "description": "The two lines of an app. When the page moves the first one leaves, and the logo comes down to stand beside the tabs.",
+      "useWhen": "An app with teams, projects and a row of places inside each one.",
+      "avoidWhen": "It is a public page. Use any of the others.",
+      "files": [
+        "tuck-nav",
+        "nav-sheet",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "journey-nav",
+      "title": "Journey Nav",
+      "kind": "navbars",
+      "description": "A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed.",
+      "useWhen": "People arrive to look for something with a place, a date and a number.",
+      "avoidWhen": "The search is one box. Use Command Menu.",
+      "files": [
+        "journey-nav",
+        "nav-sheet",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "nav-sheet",
+      "title": "Nav Sheet",
+      "kind": "navbars",
+      "description": "The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds.",
+      "useWhen": "You want your own look over a menu that already works.",
+      "avoidWhen": "One of the others already looks like you.",
+      "files": [
+        "nav-sheet"
       ]
     },
     {

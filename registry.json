@@ -1575,22 +1575,6 @@
       ]
     },
     {
-      "name": "mega-nav",
-      "type": "registry:component",
-      "title": "Mega Nav",
-      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
-      "categories": [
-        "app"
-      ],
-      "files": [
-        {
-          "path": "registry/boraui/mega-nav.tsx",
-          "type": "registry:component",
-          "target": "components/boraui/mega-nav.tsx"
-        }
-      ]
-    },
-    {
       "name": "decision-deck",
       "type": "registry:block",
       "title": "Decision Deck",
@@ -1823,6 +1807,174 @@
           "path": "registry/boraui/logo-breeze.tsx",
           "type": "registry:component",
           "target": "components/boraui/logo-breeze.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mega-nav",
+      "type": "registry:block",
+      "title": "Mega Nav",
+      "description": "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.",
+      "categories": [
+        "navbars"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/mega-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/mega-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chapter-nav",
+      "type": "registry:block",
+      "title": "Chapter Nav",
+      "description": "A shelf with every product drawn, and under it the bar of the one you are reading. The shelf stays behind, the bar comes with you and shows the price.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/chapter-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/chapter-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiet-nav",
+      "type": "registry:block",
+      "title": "Quiet Nav",
+      "description": "A dark bar that says little. Its sheet hangs from the end, keeps its groups in a tray, and what you are not looking at steps back.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/quiet-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/quiet-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ledger-nav",
+      "type": "registry:block",
+      "title": "Ledger Nav",
+      "description": "A bar that lies flat on the page and stands up as a card when you open it. Bar and sheet are one paper, ruled in columns.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ledger-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ledger-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-nav",
+      "type": "registry:block",
+      "title": "Glass Nav",
+      "description": "A pane of dark glass that floats over the page. Its edge catches the light of the pointer, and it leaves while you read.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/glass-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/glass-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "curtain-nav",
+      "type": "registry:block",
+      "title": "Curtain Nav",
+      "description": "A curtain of big words over a dimmed page. The word you are on stays and says what it is, and the others wait.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/curtain-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/curtain-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tuck-nav",
+      "type": "registry:block",
+      "title": "Tuck Nav",
+      "description": "The two lines of an app. When the page moves the first one leaves, and the logo comes down to stand beside the tabs.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/tuck-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/tuck-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "journey-nav",
+      "type": "registry:block",
+      "title": "Journey Nav",
+      "description": "A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed.",
+      "categories": [
+        "navbars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/nav-sheet",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/journey-nav.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/journey-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nav-sheet",
+      "type": "registry:block",
+      "title": "Nav Sheet",
+      "description": "The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds.",
+      "categories": [
+        "navbars"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/nav-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/nav-sheet.tsx"
         }
       ]
     },
