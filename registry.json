@@ -2659,6 +2659,28 @@
       ]
     },
     {
+      "name": "ember-page",
+      "type": "registry:block",
+      "title": "Ember Page",
+      "description": "The page of a product with heat in it: an ember breathes behind the headline while the real thing works in front of it.",
+      "categories": [
+        "pages"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/ember-page.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/ember-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "story-page",
       "type": "registry:block",
       "title": "Story Page",

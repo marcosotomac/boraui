@@ -1157,6 +1157,17 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   signIn={{ onSubmit: signIn, forgotPasswordUrl: "/reset" }}
 />`,
     ["It contains the h1 of the page. The form is the Sign In block, with the same errors and keyboard behavior.", "The characters never receive what people type. They only know which field has focus and how long the email is."]),
+  doc("pages", "ember-page", "Ember Page", "The page of a product with heat in it: an ember breathes behind the headline while the real thing works in front of it.", "Launching a product people understand by watching it work.", "They already have an account. Use Home Screen.",
+    `<EmberPage
+  brand={{ name: "Tallow", logo: <Logo /> }}
+  lines={["Your month closes", "while you have dinner."]}
+  text="Tallow matches every payment with its paper."
+  action={{ label: "Close December", href: "/start" }}
+  month="December"
+  entries={entries}
+  {...rest}
+/>`,
+    ["It contains the h1 of the page.", "The month in the hero closes line by line, and waits when it reaches one with a question. It only runs while it is on screen.", "With reduced motion nothing moves: the month goes straight to its question.", "The figure in proof is the sum of its parts. Keep it that way."]),
   doc("pages", "story-page", "Story Page", "A customer’s story, with one piece of their work carried along by the agents who did it.", "A real customer has results you can measure.", "You have a quote and nothing else. Put it on the launch page.",
     `<StoryPage
   customer="Miga, a bakery in Lisbon"

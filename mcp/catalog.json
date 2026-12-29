@@ -1935,6 +1935,22 @@
       ]
     },
     {
+      "name": "ember-page",
+      "title": "Ember Page",
+      "kind": "pages",
+      "description": "The page of a product with heat in it: an ember breathes behind the headline while the real thing works in front of it.",
+      "useWhen": "Launching a product people understand by watching it work.",
+      "avoidWhen": "They already have an account. Use Home Screen.",
+      "files": [
+        "ember-page",
+        "ai-logo",
+        "app-logo",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "story-page",
       "title": "Story Page",
       "kind": "pages",

@@ -5568,6 +5568,110 @@
         "note": "Everything the Sign In block takes."
       }
     ],
+    "ember-page": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "{ name: string; logo: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "links",
+        "optional": false,
+        "type": "{ label: string; href: string }[]",
+        "note": ""
+      },
+      {
+        "name": "lines",
+        "optional": false,
+        "type": "string[]",
+        "note": "The headline, line by line. Only the last one shines."
+      },
+      {
+        "name": "text",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "action",
+        "optional": false,
+        "type": "{ label: string; href: string }",
+        "note": ""
+      },
+      {
+        "name": "month",
+        "optional": false,
+        "type": "string",
+        "note": "The month being closed in the hero."
+      },
+      {
+        "name": "entries",
+        "optional": false,
+        "type": "EmberEntry[]",
+        "note": ""
+      },
+      {
+        "name": "apps",
+        "optional": false,
+        "type": "AppName[]",
+        "note": ""
+      },
+      {
+        "name": "headings",
+        "optional": false,
+        "type": "{ apps: string; books: string[]; how: string[]; rules: string[]; pricing: string[] }",
+        "note": "Headings of the sections, line by line."
+      },
+      {
+        "name": "books",
+        "optional": false,
+        "type": "{ accounts: { id: string; name: string; from: AppName; amount: number; note: string }[]; questions: { ask: string; answer: string; from: string[] }[] }",
+        "note": "The books, and what people ask them. Each answer lights the accounts it comes from."
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "{ title: string; text: string }[]",
+        "note": "Three steps. Each one gets its own drawing."
+      },
+      {
+        "name": "differences",
+        "optional": false,
+        "type": "number[]",
+        "note": "Differences of the month, in dollars. The slider decides which ones close alone."
+      },
+      {
+        "name": "proof",
+        "optional": false,
+        "type": "{ label: string; total: number; parts: { label: string; amount: number; from: AppName }[] }",
+        "note": "A figure and everything behind it."
+      },
+      {
+        "name": "plans",
+        "optional": false,
+        "type": "EmberPlan[]",
+        "note": ""
+      },
+      {
+        "name": "notes",
+        "optional": false,
+        "type": "string[]",
+        "note": "What people said, scattered over the last screen."
+      },
+      {
+        "name": "closing",
+        "optional": false,
+        "type": "string[]",
+        "note": ""
+      },
+      {
+        "name": "footer",
+        "optional": false,
+        "type": "{ label: string; href: string }[]",
+        "note": ""
+      }
+    ],
     "story-page": [
       {
         "name": "header",
@@ -8987,6 +9091,7 @@
     "contact-lines-page": "import { ContactLinesPage } from \"@/components/boraui/contact-lines-page\";",
     "contact-hours-page": "import { ContactHoursPage } from \"@/components/boraui/contact-hours-page\";",
     "sign-in-page": "import { SignInPage } from \"@/components/boraui/sign-in-page\";",
+    "ember-page": "import { EmberPage } from \"@/components/boraui/ember-page\";",
     "story-page": "import { StoryPage } from \"@/components/boraui/story-page\";",
     "compare-page": "import { ComparePage } from \"@/components/boraui/compare-page\";",
     "waitlist-page": "import { WaitlistPage } from \"@/components/boraui/waitlist-page\";",
