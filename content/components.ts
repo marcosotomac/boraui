@@ -7,6 +7,7 @@ export const kinds = {
   agents: "Agents",
   app: "App",
   navbars: "Navbars",
+  sidebars: "Sidebars",
   blocks: "Blocks",
   screens: "Screens",
   pages: "Pages",
@@ -837,6 +838,85 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   align="item"
 />`,
     ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open.", "useNavScroll tells you how far the page has gone, and finds what scrolls by itself.", "Change its colors with the --_ variables of .bora-navsheet."]),
+  doc("sidebars", "rail-sidebar", "Rail Sidebar", "A strip of places that never leaves and, beside it, everything in the one you are in. Dark, dense and quick to fold.", "A tool with teams, projects and many views, used all day.", "There are fewer than ten places. Use Chat Sidebar.",
+    `<RailSidebar
+  brand={<Logo />}
+  places={[{ id: "home", label: "Home", icon: <Home /> }, { id: "inbox", label: "Inbox", icon: <Inbox />, news: true }]}
+  place={place}
+  onPlace={setPlace}
+  title="Home"
+  sections={[{ title: "Favorites", items: [{ id: "receipts", label: "Offline receipts", icon: <Cube /> }] }]}
+  value={view}
+  onChange={setView}
+>
+  <Page />
+</RailSidebar>`,
+    ["Any item with items inside folds like a section does.", "With the side folded, resting on the strip brings it over the page for a look."]),
+  doc("sidebars", "page-sidebar", "Page Sidebar", "Pages inside pages. The icon of a page turns into its arrow when you come near, and a new one starts with its name under your hands.", "People write and organize their own pages.", "The places are fixed. Use Drill Sidebar.",
+    `<PageSidebar
+  name="Osprey Studio"
+  mark={<Logo />}
+  shelves={[{ title: "Shared", pages: [{ id: "hand", name: "Handbook", icon: "📗", pages: [{ id: "first", name: "Your first week" }] }] }]}
+  value={page}
+  onChange={(next) => setPage(next.id)}
+  onEdit={save}
+>
+  <Page />
+</PageSidebar>`,
+    ["Arrows go up and down the pages, Right opens one and Left closes it. F2 or two clicks change a name.", "Every page can have pages: the plus adds one inside and opens it."]),
+  doc("sidebars", "chat-sidebar", "Chat Sidebar", "The side of a chat. It folds into a strip where the logo turns into the way back, and every conversation can be renamed, pinned or removed.", "An assistant that keeps its conversations.", "The chats belong to many people. Use Channel Sidebar.",
+    `<ChatSidebar
+  brand={<Logo />}
+  start={{ label: "New chat", icon: <Pen />, onPress: start }}
+  chats={[{ id: "plan", title: "Plan a week in Patagonia", when: "Today" }]}
+  value={chat}
+  onChange={setChat}
+  onEdit={save}
+  account={{ name: "Leo Vidal", picture: <Avatar /> }}
+>
+  <Conversation />
+</ChatSidebar>`,
+    ["A deleted chat can be brought back for six seconds.", "Pinned chats go to the top and return to their day when you let them go."]),
+  doc("sidebars", "channel-sidebar", "Channel Sidebar", "The rooms of a team. What you have not read is bold, what called you wears a number, and when something waits out of sight a button takes you there.", "Many people talk in many rooms.", "It is one person and an assistant. Use Chat Sidebar.",
+    `<ChannelSidebar
+  name="Pampa Coffee"
+  brand={<Logo />}
+  places={[{ id: "home", label: "Home", icon: <Home /> }]}
+  place="home"
+  onPlace={setPlace}
+  shelves={[{ title: "Channels", rooms: [{ id: "roasting", name: "roasting", unread: true }, { id: "launch", name: "launch", mentions: 3 }] }]}
+  value={room}
+  onChange={setRoom}
+>
+  <Messages />
+</ChannelSidebar>`,
+    ["Fold a shelf and what you have not read stays out, so nothing is missed.", "A room with a picture is a person, with a dot that says if they are there."]),
+  doc("sidebars", "drill-sidebar", "Drill Sidebar", "A long list of places, one level at a time. A line with more inside slides you in, and the search looks through every level at once.", "A console or documentation with dozens of pages in clear groups.", "People need to see two levels at the same time. Use Rail Sidebar.",
+    `<DrillSidebar
+  brand={<Logo />}
+  groups={[{ title: "Build", items: [{ id: "database", label: "Database", icon: <Table />, groups: [{ items: [{ id: "tables", label: "Tables" }] }] }] }]}
+  value={page}
+  onChange={setPage}
+>
+  <Page />
+</DrillSidebar>`,
+    ["Going back puts you on the line you came from. Escape does the same.", "It starts open at the level of its value.", "Enter takes the first result of the search."]),
+  doc("sidebars", "space-sidebar", "Space Sidebar", "Tabs that stand on their side, in spaces with a color each. Swipe the list and the next space comes with its color, while your favorites stay where they are.", "People keep many things open and change between parts of their life.", "The places are always the same. Use Rail Sidebar.",
+    `<SpaceSidebar
+  favorites={[{ id: "mail", title: "Mail", icon: <Mail />, address: "mail.example.com" }]}
+  spaces={[{ id: "work", name: "Work", icon: <Folder />, color: "#cfdbd3", dark: "#27352d", pinned: [], today: [] }]}
+  value={tab}
+  onChange={(next) => setTab(next.id)}
+>
+  <View />
+</SpaceSidebar>`,
+    ["The spaces follow a trackpad or a finger, with no code of yours.", "Close the tab you are on and the next one opens."]),
+  doc("sidebars", "side-frame", "Side Frame", "The side all the others are made with. Drag its edge, fold it, and rest the pointer where it was to look inside without opening it.", "You have your own list and want it to behave like a real app.", "One of the others already looks like you.",
+    `<SideFrame side={<Files />} width={244}>
+  <SideToggle />
+  <Page />
+</SideFrame>`,
+    ["Command or Control and the backslash fold it, when the pointer or the focus is inside.", "The edge is a separator you can move with the arrows. Two clicks return it to its first width.", "Under 720 pixels it becomes a drawer over the page, and choosing a place closes it.", "useSideFrame tells you if it is open, from anywhere inside."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
