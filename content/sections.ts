@@ -8,6 +8,7 @@ export const sections = {
   glances: { title: "Glances", description: "One number you can read from across the room, and a small living picture of why. Run a finger over any of them.", kinds: ["glances"] },
   pages: { title: "Pages", description: "Standalone pages to introduce an agent, start a conversation or find your way back.", kinds: ["pages"] },
   illustrations: { title: "Illustrations", description: "Animated scenes that show how agents find evidence, hand off work and wait for a decision.", kinds: ["illustrations"] },
+  backgrounds: { title: "Backgrounds", description: "Living pixel scenes for the first screen of a page. Each one leaves its sky free for your headline.", kinds: ["backgrounds"] },
   motion: { title: "Motion", description: "Keep changes easy to follow as tokens arrive, numbers update and details unfold.", kinds: ["motion"] },
   interactive: { title: "Interactive", description: "Pieces that come alive under your cursor. Pull them, throw them, light them up.", kinds: ["interactive"] },
   sounds: { title: "Sounds", description: "Small sounds for what happens on screen, made in the browser. No files to load.", kinds: [] },
