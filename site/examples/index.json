@@ -90,6 +90,7 @@
   "collect-screen": "desks",
   "free-time-screen": "desks",
   "desk-frame": "desks",
+  "ember-page": "fronts",
   "glance": "glances",
   "commit-glow": "glances",
   "build-strip": "glances",
