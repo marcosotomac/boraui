@@ -221,6 +221,47 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await ruler.press("End");
     await page.locator('.bora-rule[aria-valuetext="Home"]').waitFor();
   },
+  async "island: it splits, asks and becomes one"(page) {
+    await page.goto(`${base}/interactive/live-island`);
+    const island = page.getByRole("region", { name: "Going on now" });
+    await page.getByRole("button", { name: "Music", exact: true }).click();
+    await island.getByRole("button", { name: "South Wind. Open" }).click();
+    await island.getByText("Marea").waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "It needs a yes" }).click();
+    await island.getByRole("button", { name: "Push it" }).click();
+    await island.getByRole("button", { name: "South Wind. Open" }).waitFor();
+  },
+  async "safe: three numbers and the door opens"(page) {
+    await page.goto(`${base}/interactive/safe-dial`);
+    const safe = page.getByRole("group", { name: "Send 12,400 invoices" });
+    const turn = async (to: number, ...keys: [string, number][]) => {
+      const dial = safe.getByRole("slider", { name: `Dial. Turn it to ${to} and let it rest` });
+      for (const [key, times] of keys) for (let i = 0; i < times; i++) await dial.press(key);
+    };
+    await turn(24, ["PageUp", 2], ["ArrowRight", 4]);
+    await turn(71, ["PageDown", 5], ["ArrowLeft", 3]);
+    await turn(8, ["PageUp", 3], ["ArrowRight", 7]);
+    await safe.getByRole("button", { name: "Close the door" }).click();
+    await safe.getByRole("slider", { name: "Dial. Turn it to 24 and let it rest" }).waitFor();
+  },
+  async "glances: drag, merge, fly and read"(page) {
+    await page.goto(`${base}/glances/water-fill`);
+    const water = page.getByRole("slider", { name: "Water today" });
+    await water.press("End");
+    assert.equal(await water.getAttribute("aria-valuetext"), "2.5 of 2.5 L");
+    await page.goto(`${base}/glances/branch-bridge`);
+    await page.getByRole("button", { name: "Merge pull request 248" }).click();
+    await page.getByText("Merged", { exact: true }).waitFor();
+    await page.goto(`${base}/glances/flight-arc`);
+    const plane = page.getByRole("slider", { name: "Along the way" }).first();
+    await plane.press("End");
+    assert.equal(await plane.getAttribute("aria-valuetext"), "07:20");
+    await page.goto(`${base}/glances/sleep-steps`);
+    const night = page.getByRole("slider", { name: "Sleep, hour by hour" });
+    await night.press("Home");
+    assert.equal(await night.getAttribute("aria-valuetext"), "23:16, Light");
+  },
   async "record deck: play it and push it back"(page) {
     await page.goto(`${base}/interactive/record-deck`);
     await page.waitForLoadState("networkidle");
