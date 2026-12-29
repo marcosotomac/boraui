@@ -30,6 +30,7 @@ const groups = {
   motion: () => import("./examples/motion").then((m) => m.motion),
   office: () => import("./examples/office").then((m) => m.office),
   pages: () => import("./examples/pages").then((m) => m.pages),
+  papers: () => import("./examples/papers").then((m) => m.papers),
   pixels: () => import("./examples/pixels").then((m) => m.pixels),
   play: () => import("./examples/play").then((m) => m.play),
   scenes: () => import("./examples/scenes").then((m) => m.scenes),
