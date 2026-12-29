@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { EmberPage, type EmberEntry, type EmberPlan } from "../../registry/boraui/ember-page";
+import { LoomPage, type LoomThread } from "../../registry/boraui/loom-page";
 import { Desktop } from "../desktop";
 import type { Examples } from "./shared";
 
@@ -22,7 +23,45 @@ const plans: EmberPlan[] = [
   { name: "Group", price: "Let’s talk", text: "Many companies, one closing date.", action: "Write to us", points: ["Consolidated closing", "Your auditors can come in", "In your own cloud"] },
 ];
 
+const heddle = <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M4 3v18M20 3v18M4 7c6 0 10 10 16 10M4 17c2.4 0 4.4-1.6 6.2-3.5M13.8 10.5C15.6 8.6 17.6 7 20 7" /></svg>;
+const week: LoomThread[] = [
+  { id: "copy", title: "Write the new prices", who: "Nadia", app: "notion", from: 0, to: 1 },
+  { id: "page", title: "Draw the page", who: "Joon", app: "figma", from: 0, to: 2 },
+  { id: "build", title: "Build it", who: "Ife", app: "github", from: 1, to: 3 },
+  { id: "bill", title: "Move the old plans", who: "Tomás", app: "stripe", from: 2, to: 3 },
+  { id: "mail", title: "Tell the customers", who: "Nadia", app: "gmail", from: 3, to: 4 },
+];
+
 export const fronts: Examples = {
+  "loom-page": [["Page", front("heddle.work", (
+    <LoomPage
+      brand={{ name: "Heddle", logo: heddle }}
+      links={[{ label: "The week", href: "#week" }, { label: "Tools", href: "#tools" }, { label: "How it works", href: "#how" }, { label: "Pricing", href: "#pricing" }]}
+      title={["Loose threads,", "one finished week."]}
+      text="Write what you are working on. Heddle finds the pieces in your apps and lines them up from Monday to Friday."
+      box={{ label: "What is on your plate?", value: "Launch the new prices this Friday, with design and support", action: "Weave the week", done: "5 threads, done by Friday" }}
+      apps={["notion", "figma", "github", "stripe", "gmail", "slack"]}
+      week={{ title: ["The whole week", "on one cloth."], text: "Each thread has one person and one place where the work happens. Press one when it is finished.", name: "New prices", days: ["Mon", "Tue", "Wed", "Thu", "Fri"], threads: week }}
+      tools={{
+        title: ["Ask it, teach it,", "and get your hours back."],
+        ask: { title: "Ask about the work", text: "It answers with the place where it read it.", answers: [
+          { question: "What is holding Friday back?", answer: "The old plans. Tomás needs a yes from Nadia before he moves 212 customers, and she has not seen the message.", from: [{ app: "stripe", title: "Move the old plans", note: "Waiting" }, { app: "slack", title: "Tomás to Nadia", note: "Tue, 16:20" }] },
+          { question: "What did we promise customers?", answer: "That nobody pays more until March, and that they hear it from us a week before.", from: [{ app: "notion", title: "New prices, version 4", note: "Page 2" }, { app: "gmail", title: "Draft to customers", note: "Not sent" }] },
+          { question: "Who is free on Thursday?", answer: "Joon, all day. The drawings end on Wednesday and nothing of theirs waits after that.", from: [{ app: "figma", title: "Draw the page", note: "Ends Wed" }, { app: "notion", title: "Team calendar", note: "Thu" }] },
+        ] },
+        rule: { title: "Teach it once", text: "Handoffs that nobody has to remember.", steps: [{ when: "When", what: "A drawing is approved", app: "figma" }, { when: "Then", what: "Open the task for Ife", app: "github" }, { when: "And", what: "Tell the launch channel", app: "slack" }] },
+        hours: { title: "See what comes back", text: "Hours the team did not spend looking for things.", unit: "hours", weeks: [4, 6, 5, 8, 9, 8, 11, 12, 14, 13, 16, 18].map((value, i) => ({ label: i === 11 ? "This week" : `${11 - i} ${i === 10 ? "week" : "weeks"} ago`, value })) },
+      }}
+      steps={{ title: ["From loose ends", "to one piece."], items: [{ title: "Pull the threads", text: "Connect the apps you use. Files, tasks and messages come with their history." }, { title: "Set the comb", text: "Say who is on the team and which days they work. That is all the setup." }, { title: "Weave together", text: "The plan moves when the work moves, and everyone looks at the same cloth." }] }}
+      story={{ quote: ["We stopped having a meeting to prepare the meeting.", "On Mondays we open the week, somebody says “that one is mine”, and we go to work."], name: "Marta Oliveira", role: "Runs product at Fable Kitchens", label: "Their Monday meeting, minute by minute", total: 60, now: 15, after: "45 minutes back, every week" }}
+      pricing={{ title: ["Every stitch", "is a person."], text: "Free for five. After that you pay for who is on the cloth.", seats: 18, most: 60, plans: [
+        { name: "Table", price: 0, note: "Free for up to 5 people", action: "Start weaving", points: ["All your threads", "Three connected apps", "One month of history"] },
+        { name: "Workshop", price: 9, note: "A month, at $9 a person", action: "Try it for 14 days", points: ["Every app you use", "Rules and handoffs", "All of your history", "Guests for free"] },
+        { name: "Mill", price: "Let’s talk", note: "For more than 60 people", action: "Write to us", points: ["Many teams on one cloth", "Your own sign in", "A person who answers"] },
+      ] }}
+      footer={{ text: "Friday looks good from here.", links: [{ label: "Security", href: "#how" }, { label: "Help", href: "#tools" }, { label: "Pricing", href: "#pricing" }] }}
+    />
+  ))]],
   "ember-page": [["Page", front("tallow.app", (
     <EmberPage
       brand={{ name: "Tallow", logo: tallow }}
