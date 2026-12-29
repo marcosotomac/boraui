@@ -33,7 +33,7 @@ export function IllustrationDrawer({ folders, title, placeholder = "Find a folde
       <style href="bora-illustration-drawer" precedence="default">
         {css}
       </style>
-      <svg viewBox={`${left} -150 ${right - left} ${bottom + 150}`} role="group" aria-label={title}>
+      <svg viewBox={`${left} -158 ${right - left} ${bottom + 158}`} role="group" aria-label={title}>
         <defs>
           <linearGradient id={`${id}f`} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#e2b98a" /><stop offset="1" stopColor="#d3a470" /></linearGradient>
           <linearGradient id={`${id}s`} x1="1" y1="0" x2="0" y2="0"><stop stopColor="#c08d58" /><stop offset="1" stopColor="#ab7846" /></linearGradient>
@@ -44,7 +44,7 @@ export function IllustrationDrawer({ folders, title, placeholder = "Find a folde
         {/* The far walls, from inside */}
         <path d={face([0, 0, 0], [W, 0, 0], [W, D, 0], [0, D, 0])} fill="#7a5230" /><path d={face([0, 0, 0], [W, 0, 0], [W, 0, H], [0, 0, H])} fill="#a87544" /><path d={face([0, 0, 0], [0, D, 0], [0, D, H], [0, 0, H])} fill="#bb8650" />
         <path d={face([-T, -T, H], [W + T, -T, H], [W + T, 0, H], [-T, 0, H])} fill="#efcfa4" /><path d={face([-T, -T, H], [0, -T, H], [0, D + T, H], [-T, D + T, H])} fill="#f4d8b2" />
-        {folders.map((folder, i) => { const tab = 8 + (i % 4) * 33, on = up === folder.id; return (
+        {folders.map((folder, i) => { const tab = 8 + (i % 4) * 30, on = up === folder.id; return (
           <g key={folder.id} transform={front(12 + i * STEP)}><g className="bora-drawer__folder" data-up={on || undefined} style={{ "--i": i } as CSSProperties} role="button" tabIndex={0} aria-pressed={on} aria-label={folder.name} onClick={() => pull(folder)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pull(folder); } }}>
             <path d={`M4 0V-92q0-5 5-5H${tab}c5 0 4-13 10-13h28c6 0 5 13 10 13H${W - 9}q5 0 5 5V0Z`} transform="translate(-3 2.5)" className="bora-drawer__back" /><path d={`M4 0V-92q0-5 5-5H${tab}c5 0 4-13 10-13h28c6 0 5 13 10 13H${W - 9}q5 0 5 5V0Z`} />
             <text x={tab + 24} y="-100" textAnchor="middle">{folder.name}</text>{folder.lines && <><text x="16" y="-76" data-line="">{folder.lines[0]}</text><text x="16" y="-62" data-line="">{folder.lines[1]}</text></>}<path d="M16-49H120M16-41H104" className="bora-drawer__rule" /></g></g>); })}
