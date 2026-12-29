@@ -21,6 +21,7 @@ const nouns: Record<Kind, string> = {
   illustrations: "animated React illustration",
   backgrounds: "pixel art background for React",
   navbars: "React navbar",
+  sidebars: "React sidebar",
 };
 const headings: Record<Section, string> = {
   components: "React components for AI agents",
@@ -31,7 +32,7 @@ const headings: Record<Section, string> = {
   pages: "React page templates for AI products",
   illustrations: "Animated React illustrations for AI agents",
   backgrounds: "Animated pixel art backgrounds for landing pages",
-  navigation: "React navbars with mega menus, scroll and keyboard support",
+  navigation: "React navbars and sidebars with keyboard support",
   motion: "React animations for AI interfaces",
   interactive: "Interactive React components that follow the cursor",
   sounds: "Free UI sounds for React, without audio files",
