@@ -20,6 +20,7 @@ const nouns: Record<Kind, string> = {
   interactive: "interactive React component",
   illustrations: "animated React illustration",
   backgrounds: "pixel art background for React",
+  navbars: "React navbar",
 };
 const headings: Record<Section, string> = {
   components: "React components for AI agents",
@@ -30,6 +31,7 @@ const headings: Record<Section, string> = {
   pages: "React page templates for AI products",
   illustrations: "Animated React illustrations for AI agents",
   backgrounds: "Animated pixel art backgrounds for landing pages",
+  navigation: "React navbars with mega menus, scroll and keyboard support",
   motion: "React animations for AI interfaces",
   interactive: "Interactive React components that follow the cursor",
   sounds: "Free UI sounds for React, without audio files",
@@ -65,7 +67,7 @@ export const cards: Record<string, { title: string; text: string; piece?: string
   ...Object.fromEntries((Object.keys(sections) as Section[]).map((section) => [`section-${section}`, {
     title: sections[section].title,
     text: sections[section].description,
-    piece: { components: "decision-deck", blocks: "agent-crew", screens: "mission-screen", pages: "sign-in-page", charts: "sankey-chart", glances: "water-fill", illustrations: "illustration-garden", backgrounds: "pixel-peaks", motion: "token-flow", interactive: "sail-card", sounds: "ui-sound", icons: "agent-icon" }[section],
+    piece: { components: "decision-deck", blocks: "agent-crew", screens: "mission-screen", pages: "sign-in-page", charts: "sankey-chart", glances: "water-fill", illustrations: "illustration-garden", backgrounds: "pixel-peaks", navigation: "quiet-nav", motion: "token-flow", interactive: "sail-card", sounds: "ui-sound", icons: "agent-icon" }[section],
   }])),
   ...Object.fromEntries(components.map((doc) => [doc.slug, { title: doc.name, text: doc.description, piece: doc.slug }])),
 };
