@@ -4294,6 +4294,136 @@
       ]
     },
     {
+      "name": "pixel-scene",
+      "type": "registry:component",
+      "title": "Pixel Scene",
+      "description": "The easel under the pixel backgrounds: a closed palette, an ordered dither, layers that slide, and the pace of old films.",
+      "categories": [
+        "backgrounds"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-scene.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-peaks",
+      "type": "registry:component",
+      "title": "Pixel Peaks",
+      "description": "A high lake in the Andes. Clouds pass, the water breaks the mountain in strips, and the llamas eat.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-peaks.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-peaks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-harbor",
+      "type": "registry:component",
+      "title": "Pixel Harbor",
+      "description": "A lighthouse at night. The beam goes around, the moon leaves a road on the water, and a boat comes home.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-harbor.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-harbor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-city",
+      "type": "registry:component",
+      "title": "Pixel City",
+      "description": "A city in the rain. Windows go on and off, the train crosses, and the wet street keeps the lights.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-city.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-city.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-pines",
+      "type": "registry:component",
+      "title": "Pixel Pines",
+      "description": "A clearing between pines. Mist crawls through the trunks, the stream runs, and a deer looks up.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-pines.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-pines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-orbit",
+      "type": "registry:component",
+      "title": "Pixel Orbit",
+      "description": "A planet with a ring, turning under its own storms while a small ship goes by.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-orbit.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-viaduct",
+      "type": "registry:component",
+      "title": "Pixel Viaduct",
+      "description": "A train over a stone viaduct. Its smoke hangs in the air, and mist fills the valley.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/pixel-scene"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/pixel-viaduct.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/pixel-viaduct.tsx"
+        }
+      ]
+    },
+    {
       "name": "glance",
       "type": "registry:component",
       "title": "Glance",

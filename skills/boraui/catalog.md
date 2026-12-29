@@ -279,3 +279,13 @@ Read the reference of an item before using it.
 - [illustration-checkpoint](references/illustration-checkpoint.md): A wind creature rewinds to a saved snapshot and branches onto a verified path. **When:** Explaining agent checkpoints, rollbacks or safe experimentation.
 - [illustration-consensus](references/illustration-consensus.md): Three wind creatures propose in parallel and converge into one verified decision. **When:** Explaining multi-agent consensus or review workflows.
 - [illustration](references/illustration.md): The canvas the scenes share, to draw your own in the same style. **When:** You need a scene that isn't here.
+
+## Backgrounds
+
+- [pixel-scene](references/pixel-scene.md): The easel under the pixel backgrounds: a closed palette, an ordered dither, layers that slide, and the pace of old films. **When:** You want a pixel scene that isn’t here yet.
+- [pixel-peaks](references/pixel-peaks.md): A high lake in the Andes. Clouds pass, the water breaks the mountain in strips, and the llamas eat. **When:** A first screen with room for a headline in the sky.
+- [pixel-harbor](references/pixel-harbor.md): A lighthouse at night. The beam goes around, the moon leaves a road on the water, and a boat comes home. **When:** Something that watches, waits or keeps people safe.
+- [pixel-city](references/pixel-city.md): A city in the rain. Windows go on and off, the train crosses, and the wet street keeps the lights. **When:** Products that work at night, for shops, kitchens and teams.
+- [pixel-pines](references/pixel-pines.md): A clearing between pines. Mist crawls through the trunks, the stream runs, and a deer looks up. **When:** Quiet products: writing, reading, focus.
+- [pixel-orbit](references/pixel-orbit.md): A planet with a ring, turning under its own storms while a small ship goes by. **When:** Big ambitions, with the text on the left.
+- [pixel-viaduct](references/pixel-viaduct.md): A train over a stone viaduct. Its smoke hangs in the air, and mist fills the valley. **When:** Anything that arrives on time: releases, orders, trips.

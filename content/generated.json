@@ -8447,6 +8447,134 @@
         "note": ""
       }
     ],
+    "pixel-scene": [
+      {
+        "name": "colors",
+        "optional": false,
+        "type": "readonly string[]",
+        "note": "The whole palette, in the order the scene expects. Six digits each."
+      },
+      {
+        "name": "draw",
+        "optional": false,
+        "type": "(brush: PixelBrush) => void",
+        "note": ""
+      },
+      {
+        "name": "pixel",
+        "optional": true,
+        "type": "number",
+        "note": "Side of an art pixel on screen. Without it, the scene picks the one that fits its size."
+      },
+      {
+        "name": "speed",
+        "optional": true,
+        "type": "number",
+        "note": "0 keeps it still."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "What goes over it."
+      },
+      {
+        "name": "style",
+        "optional": true,
+        "type": "CSSProperties",
+        "note": ""
+      }
+    ],
+    "pixel-peaks": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof peakLooks",
+        "note": "The hour of the day."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty colors."
+      }
+    ],
+    "pixel-harbor": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof harborLooks",
+        "note": "The light it is painted in."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty-one colors."
+      }
+    ],
+    "pixel-city": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof cityLooks",
+        "note": "The weather and the hour."
+      },
+      {
+        "name": "dry",
+        "optional": true,
+        "type": "boolean",
+        "note": "Leaves the rain out."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty-one colors."
+      }
+    ],
+    "pixel-pines": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof pineLooks",
+        "note": "The air between the trees."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty-two colors."
+      }
+    ],
+    "pixel-orbit": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof orbitLooks",
+        "note": "The planet you are passing."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty colors."
+      }
+    ],
+    "pixel-viaduct": [
+      {
+        "name": "look",
+        "optional": true,
+        "type": "keyof typeof viaductLooks",
+        "note": "The season and the hour."
+      },
+      {
+        "name": "colors",
+        "optional": true,
+        "type": "readonly string[]",
+        "note": "Your own twenty-six colors."
+      }
+    ],
     "glance": [
       {
         "name": "label",
@@ -9265,6 +9393,13 @@
     "liquidity-heatmap": "import { LiquidityHeatmap } from \"@/components/boraui/liquidity-heatmap\";",
     "price-target-fan": "import { PriceTargetFan } from \"@/components/boraui/price-target-fan\";",
     "returns-calendar": "import { ReturnsCalendar } from \"@/components/boraui/returns-calendar\";",
+    "pixel-scene": "import { PixelScene } from \"@/components/boraui/pixel-scene\";",
+    "pixel-peaks": "import { PixelPeaks } from \"@/components/boraui/pixel-peaks\";",
+    "pixel-harbor": "import { PixelHarbor } from \"@/components/boraui/pixel-harbor\";",
+    "pixel-city": "import { PixelCity } from \"@/components/boraui/pixel-city\";",
+    "pixel-pines": "import { PixelPines } from \"@/components/boraui/pixel-pines\";",
+    "pixel-orbit": "import { PixelOrbit } from \"@/components/boraui/pixel-orbit\";",
+    "pixel-viaduct": "import { PixelViaduct } from \"@/components/boraui/pixel-viaduct\";",
     "glance": "import { Glance } from \"@/components/boraui/glance\";",
     "commit-glow": "import { CommitGlow } from \"@/components/boraui/commit-glow\";",
     "build-strip": "import { BuildStrip } from \"@/components/boraui/build-strip\";",

@@ -3038,6 +3038,89 @@
       ]
     },
     {
+      "name": "pixel-scene",
+      "title": "Pixel Scene",
+      "kind": "backgrounds",
+      "description": "The easel under the pixel backgrounds: a closed palette, an ordered dither, layers that slide, and the pace of old films.",
+      "useWhen": "You want a pixel scene that isn’t here yet.",
+      "avoidWhen": "One of the ready ones fits. Change its colors.",
+      "files": [
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-peaks",
+      "title": "Pixel Peaks",
+      "kind": "backgrounds",
+      "description": "A high lake in the Andes. Clouds pass, the water breaks the mountain in strips, and the llamas eat.",
+      "useWhen": "A first screen with room for a headline in the sky.",
+      "avoidWhen": "The page is small or full of text. Use a plain color.",
+      "files": [
+        "pixel-peaks",
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-harbor",
+      "title": "Pixel Harbor",
+      "kind": "backgrounds",
+      "description": "A lighthouse at night. The beam goes around, the moon leaves a road on the water, and a boat comes home.",
+      "useWhen": "Something that watches, waits or keeps people safe.",
+      "avoidWhen": "You need it bright. Use Pixel Peaks at noon.",
+      "files": [
+        "pixel-harbor",
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-city",
+      "title": "Pixel City",
+      "kind": "backgrounds",
+      "description": "A city in the rain. Windows go on and off, the train crosses, and the wet street keeps the lights.",
+      "useWhen": "Products that work at night, for shops, kitchens and teams.",
+      "avoidWhen": "People will read a lot over it.",
+      "files": [
+        "pixel-city",
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-pines",
+      "title": "Pixel Pines",
+      "kind": "backgrounds",
+      "description": "A clearing between pines. Mist crawls through the trunks, the stream runs, and a deer looks up.",
+      "useWhen": "Quiet products: writing, reading, focus.",
+      "avoidWhen": "The page wants to be loud.",
+      "files": [
+        "pixel-pines",
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-orbit",
+      "title": "Pixel Orbit",
+      "kind": "backgrounds",
+      "description": "A planet with a ring, turning under its own storms while a small ship goes by.",
+      "useWhen": "Big ambitions, with the text on the left.",
+      "avoidWhen": "The text goes in the middle. The planet lives on the right.",
+      "files": [
+        "pixel-orbit",
+        "pixel-scene"
+      ]
+    },
+    {
+      "name": "pixel-viaduct",
+      "title": "Pixel Viaduct",
+      "kind": "backgrounds",
+      "description": "A train over a stone viaduct. Its smoke hangs in the air, and mist fills the valley.",
+      "useWhen": "Anything that arrives on time: releases, orders, trips.",
+      "avoidWhen": "The box is low. The arches need height.",
+      "files": [
+        "pixel-viaduct",
+        "pixel-scene"
+      ]
+    },
+    {
       "name": "glance",
       "title": "Glance",
       "kind": "glances",

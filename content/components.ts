@@ -14,6 +14,7 @@ export const kinds = {
   motion: "Motion",
   interactive: "Interactive",
   illustrations: "Illustrations",
+  backgrounds: "Backgrounds",
 } as const;
 
 export type Kind = keyof typeof kinds;
@@ -1689,6 +1690,42 @@ playSound("agent-done", { volume: 0.5 });`,
     `<ReturnsCalendar label="Monthly returns" years={[{ year: 2026, months: [4.1, -2.3, 6, 1.2, 0.4, 3.8, null, null, null, null, null, null] }]} />`,
     ["Totals are compounded, not summed.", "Use null for months that haven’t happened."]),
   // Glances
+  doc("backgrounds", "pixel-scene", "Pixel Scene", "The easel under the pixel backgrounds: a closed palette, an ordered dither, layers that slide, and the pace of old films.", "You want a pixel scene that isn’t here yet.", "One of the ready ones fits. Change its colors.",
+    `<PixelScene
+  colors={["#0b2f33", "#1f7a7c", "#f7efd8"]}
+  draw={(b) => { for (let x = 0; x < b.w; x++) for (let y = 0; y < b.h; y++) b.shade(x, y, [0, 1, 2], y / b.h); }}
+/>`,
+    ["draw runs twelve times a second, only while people can see it. Paint what stays still inside layer, and it is kept.", "The brush works in art pixels and in places of the palette, never in colors.", "What you put in children goes over the scene."]),
+  doc("backgrounds", "pixel-peaks", "Pixel Peaks", "A high lake in the Andes. Clouds pass, the water breaks the mountain in strips, and the llamas eat.", "A first screen with room for a headline in the sky.", "The page is small or full of text. Use a plain color.",
+    `<PixelPeaks look="Dawn">
+  <h1>See the whole range</h1>
+</PixelPeaks>`,
+    ["Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
+  doc("backgrounds", "pixel-harbor", "Pixel Harbor", "A lighthouse at night. The beam goes around, the moon leaves a road on the water, and a boat comes home.", "Something that watches, waits or keeps people safe.", "You need it bright. Use Pixel Peaks at noon.",
+    `<PixelHarbor look="Watch">
+  <h1>Somebody stays up</h1>
+</PixelHarbor>`,
+    ["Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
+  doc("backgrounds", "pixel-city", "Pixel City", "A city in the rain. Windows go on and off, the train crosses, and the wet street keeps the lights.", "Products that work at night, for shops, kitchens and teams.", "People will read a lot over it.",
+    `<PixelCity look="Rain">
+  <h1>Open all night</h1>
+</PixelCity>`,
+    ["dry leaves the rain out.", "Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
+  doc("backgrounds", "pixel-pines", "Pixel Pines", "A clearing between pines. Mist crawls through the trunks, the stream runs, and a deer looks up.", "Quiet products: writing, reading, focus.", "The page wants to be loud.",
+    `<PixelPines look="Mist">
+  <h1>A quiet place to think</h1>
+</PixelPines>`,
+    ["Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
+  doc("backgrounds", "pixel-orbit", "Pixel Orbit", "A planet with a ring, turning under its own storms while a small ship goes by.", "Big ambitions, with the text on the left.", "The text goes in the middle. The planet lives on the right.",
+    `<PixelOrbit look="Rust">
+  <h1>Small crew, long trips</h1>
+</PixelOrbit>`,
+    ["Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
+  doc("backgrounds", "pixel-viaduct", "Pixel Viaduct", "A train over a stone viaduct. Its smoke hangs in the air, and mist fills the valley.", "Anything that arrives on time: releases, orders, trips.", "The box is low. The arches need height.",
+    `<PixelViaduct look="Golden">
+  <h1>Every Friday, on time</h1>
+</PixelViaduct>`,
+    ["Place it in a box with a height. It fills it and picks the size of its pixels.", "Pass colors to paint it with the palette of your brand.", "With reduced motion, or with speed 0, it is a still picture."]),
   doc("glances", "glance", "Glance", "One number you can read from across the room, and room for the drawing that explains it. All the others are built on it.", "You need a glance that isn’t here yet.", "One of the ready ones says it already.",
     `<Glance label="Battery" icon={<BatteryIcon />} value={82} unit="%" side="Charging" color="#5fe08a">
   <YourDrawing />
