@@ -85,7 +85,7 @@ const night: [SleepStage, number][] = [["light", 24], ["deep", 22], ["light", 21
 const Sleep = ({ bare }: Bare) => <SleepSteps bare={bare} start="23:16" stages={night.map(([stage, minutes]) => ({ stage, minutes }))} />;
 
 /** All of them on one black wall. */
-export const GlanceWall = () => <div className="g-wall"><Commits bare /><Build bare /><Ping bare /><Water bare /><Load bare /><Bridge bare /><Pulse bare /><Flight bare /><Climb bare /><Run bare /><Degrees bare /><Sleep bare /></div>;
+export const GlanceWall = () => <div className="g-wall"><div><Commits bare /></div><div><Load bare /></div><div><Ping bare /></div><div><Sleep bare /></div><div><Bridge bare /></div><div><Flight bare /></div><div><Pulse bare /></div><div><Climb bare /></div><div><Run bare /></div><div><Water bare /></div><div><Build bare /></div><div><Degrees bare /></div></div>;
 
 function Own() {
   const [at, setAt] = useState<number>(), line = useRef<SVGPathElement>(null), left = Array.from({ length: 30 }, (_, i) => Math.round(100 - i * 1.4 - Math.sin(i / 3) * 4)), here = Math.round((at ?? 1) * 29);
