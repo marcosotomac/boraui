@@ -232,6 +232,57 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await island.getByRole("button", { name: "Push it" }).click();
     await island.getByRole("button", { name: "South Wind. Open" }).waitFor();
   },
+  async "desks: money, free time and rollouts answer"(page) {
+    await page.goto(`${base}/screens/collect-screen`);
+    await page.getByRole("button", { name: "Fable Kitchens" }).click();
+    await page.getByRole("radio", { name: "Firm" }).press("Space");
+    assert.match(await page.getByRole("textbox", { name: "Message" }).inputValue(), /by Wednesday/);
+    await page.getByRole("button", { name: "Send it" }).click();
+    await page.getByRole("button", { name: "Sent", exact: true }).waitFor();
+    await page.goto(`${base}/screens/free-time-screen`);
+    await page.getByRole("button", { name: "Theo Brandt" }).click();
+    await page.getByText(/^4 people/).waitFor();
+    await page.getByRole("button", { name: /^Book / }).click();
+    await page.getByText("4 invitations sent.").waitFor();
+    await page.goto(`${base}/screens/rollout-screen`);
+    const gate = page.getByRole("slider", { name: "Gate" });
+    await gate.press("PageUp");
+    assert.equal(await gate.getAttribute("aria-valuetext"), "99.60%, 3 held");
+    await page.getByRole("button", { name: "Roll it back" }).click();
+    await page.getByRole("button", { name: "Rolled back" }).waitFor();
+  },
+  async "desks: an agent rides the track and opens the next step"(page) {
+    await page.goto(`${base}/screens/launch-plan-screen`);
+    await page.getByRole("button", { name: "Show each stage. Open" }).click();
+    await page.getByRole("button", { name: /^Codex/ }).click();
+    await page.getByRole("button", { name: "Send Codex" }).click();
+    await page.getByRole("button", { name: "Show each stage. Codex is working" }).waitFor();
+    await page.getByRole("button", { name: "Write what changed. Open" }).waitFor();
+    await page.goto(`${base}/screens/usage-profile-screen`);
+    await page.getByRole("radio", { name: "In all" }).press("Space");
+    await page.locator("[data-view=total]").waitFor();
+  },
+  async "desks: roles, tickets, shifts and reach"(page) {
+    await page.goto(`${base}/screens/team-screen`);
+    await page.getByRole("button", { name: "Samir Okoye is Maker. Change" }).click();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.getByText("1 change", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Go back" }).click();
+    await page.getByRole("button", { name: "Samir Okoye is Maker. Change" }).waitFor();
+    await page.goto(`${base}/screens/tickets-screen`);
+    await page.getByRole("button", { name: /Can I change the address/ }).press("Alt+ArrowRight");
+    await page.getByRole("region", { name: "With us" }).getByText("Can I change the address?").waitFor();
+    await page.getByRole("button", { name: "Answer on WhatsApp" }).click();
+    await page.getByRole("region", { name: "With them" }).getByText("The lamp came without its cable").waitFor();
+    await page.goto(`${base}/screens/agent-ops-screen`);
+    await page.getByRole("tab", { name: /^Spent/ }).click();
+    await page.getByRole("button", { name: "Teach it the new name" }).click();
+    await page.getByText("17 runs", { exact: true }).waitFor();
+    await page.goto(`${base}/screens/reach-screen`);
+    await page.getByRole("radio", { name: "Money" }).press("Space");
+    await page.getByText("Each band is money", { exact: true }).waitFor();
+  },
   async "safe: three numbers and the door opens"(page) {
     await page.goto(`${base}/interactive/safe-dial`);
     const safe = page.getByRole("group", { name: "Send 12,400 invoices" });
