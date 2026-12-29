@@ -24,7 +24,9 @@ test("every themed component carries the same tokens, and only uses those that e
   expect(new Set(tokens).size).toBe(1);
   for (const { slug } of components) {
     const text = source(slug);
-    const defined = new Set([...text.matchAll(/(--_[\w-]+)"?:/g)].map((m) => m[1]));
+    // What renders inside a Desk Frame reads the frame's variables
+    const around = text.includes('from "./desk-frame"') ? source("desk-frame") : "";
+    const defined = new Set([...(text + around).matchAll(/(--_[\w-]+)"?:/g)].map((m) => m[1]));
     const used = [...text.matchAll(/var\((--_[\w-]+)\)/g)].map((m) => m[1]);
     if (!slug.startsWith("illustration-")) expect(used.filter((name) => !defined.has(name)), slug).toEqual([]);
   }
