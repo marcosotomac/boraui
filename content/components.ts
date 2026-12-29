@@ -6,6 +6,7 @@ export const kinds = {
   chat: "Chat",
   agents: "Agents",
   app: "App",
+  navbars: "Navbars",
   blocks: "Blocks",
   screens: "Screens",
   pages: "Pages",
@@ -661,13 +662,6 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   onCode={checkCode}
 />`,
     ["The code fills in from the message on phones that can, and from a paste anywhere.", "Reject in onCode with a reason and the figures shake and clear.", "Leave onPasskey out if you don’t have them."]),
-  doc("app", "mega-nav", "Mega Nav", "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.", "A public site with many places to go, in clear groups.", "There are fewer than eight links. Use Site Header.",
-    `<MegaNav
-  brand={<Logo />}
-  items={[{ label: "Boats", href: "/boats", groups: [{ title: "Explore", links: [{ label: "Coast 12", href: "/boats/coast-12" }] }] }]}
-  actions={<SearchButton />}
-/>`,
-    ["The first group is the big one, and it starts with a link to all of it.", "On narrow places it becomes a whole page, one level at a time.", "The arrow down goes into the sheet, and Escape comes back."]),
   doc("blocks", "decision-deck", "Decision Deck", "Pending decisions as cards you can hold: push right to approve, left to refuse.", "Several small decisions wait and each takes a glance.", "A decision needs reading or comparing. Use Approval Inbox.",
     `<DecisionDeck
   decisions={[{ id: "1", agent: "Billing", title: "Refund $48.00 to Ana?", details: [{ label: "Order", value: "10482" }] }]}
@@ -772,6 +766,77 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   doc("blocks", "logo-breeze", "Logo Breeze", "Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.", "You have more logos than fit in a row.", "There are fewer than eight. Put them in a row.",
     `<LogoBreeze label="Apps it works with" items={[{ name: "Slack", logo: <AppLogo app="slack" size={22} label={null} /> }]} />`,
     ["With reduced motion the logos stand still in rows, and all of them can be read.", "It stops while it is out of view."]),
+  // Navbars
+  doc("navbars", "mega-nav", "Mega Nav", "The bar of a big shop. One sheet comes down for all of it, changes size as you go along, and its lines fall in one after another.", "A public site with many places to go, in clear groups.", "There are fewer than eight links. Use Site Header.",
+    `<MegaNav
+  brand={<Logo />}
+  items={[{ label: "Boats", href: "/boats", groups: [{ title: "Explore", links: [{ label: "Coast 12", href: "/boats/coast-12" }] }] }]}
+  actions={<SearchButton />}
+/>`,
+    ["The first group is the big one, and it starts with a link to all of it.", "On narrow places it becomes a whole page, one level at a time.", "The arrow down goes into the sheet, and Escape comes back."]),
+  doc("navbars", "chapter-nav", "Chapter Nav", "A shelf with every product drawn, and under it the bar of the one you are reading. The shelf stays behind, the bar comes with you and shows the price.", "One product has its own long page among several.", "You have one product. Use Quiet Nav.",
+    `<ChapterNav
+  title="Deck 2"
+  chapters={[{ name: "Deck 2", href: "/deck", art: <DeckDrawing />, note: "New" }]}
+  links={[{ label: "Sound", href: "#sound" }]}
+  price="From $640"
+  action={{ label: "Buy", href: "/buy" }}
+/>`,
+    ["Links with #id follow the reading by themselves.", "A hairline under the bar shows how far you are."]),
+  doc("navbars", "quiet-nav", "Quiet Nav", "A dark bar that says little. Its sheet hangs from the end, keeps its groups in a tray, and what you are not looking at steps back.", "A tool for people who work in it all day.", "Your page is light and playful. Use Nav Sheet.",
+    `<QuietNav
+  brand={<Logo />}
+  items={[{ label: "Product", groups: [{ title: "Plan", links: [{ label: "Briefs", text: "What has to be true", href: "/briefs" }] }] }, { label: "Pricing", href: "/pricing" }]}
+  actions={<><a href="/login">Log in</a><a href="/start">Sign up</a></>}
+/>`,
+    ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open.", "foot puts one line of news under the tray."]),
+  doc("navbars", "ledger-nav", "Ledger Nav", "A bar that lies flat on the page and stands up as a card when you open it. Bar and sheet are one paper, ruled in columns.", "You have many products and each needs a line that explains it.", "You have fewer than eight links in total.",
+    `<LedgerNav
+  brand={<Logo />}
+  items={[{ label: "Product", groups: [{ title: "Plan", links: [{ label: "Briefs", text: "What has to be true", href: "/briefs" }] }] }, { label: "Pricing", href: "/pricing" }]}
+  actions={<><a href="/login">Log in</a><a href="/start">Sign up</a></>}
+/>`,
+    ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open.", "aside keeps its own column, for an event or a story."]),
+  doc("navbars", "glass-nav", "Glass Nav", "A pane of dark glass that floats over the page. Its edge catches the light of the pointer, and it leaves while you read.", "The first screen is a picture and the bar should not cut it.", "People need the bar at all times. Set hide to false.",
+    `<GlassNav
+  brand={<Logo />}
+  items={[{ label: "Product", groups: [{ title: "Plan", links: [{ label: "Briefs", text: "What has to be true", href: "/briefs" }] }] }, { label: "Pricing", href: "/pricing" }]}
+  actions={<><a href="/login">Log in</a><a href="/start">Sign up</a></>}
+/>`,
+    ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open.", "It comes back as soon as the page goes up, and never leaves while something in it has the focus."]),
+  doc("navbars", "curtain-nav", "Curtain Nav", "A curtain of big words over a dimmed page. The word you are on stays and says what it is, and the others wait.", "Your products have short names people should remember.", "Every link needs its explanation at sight. Use Ledger Nav.",
+    `<CurtainNav
+  brand={<Logo />}
+  items={[{ label: "Product", groups: [{ title: "Plan", links: [{ label: "Briefs", text: "What has to be true", href: "/briefs" }] }] }, { label: "Pricing", href: "/pricing" }]}
+  actions={<><a href="/login">Log in</a><a href="/start">Sign up</a></>}
+/>`,
+    ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open."]),
+  doc("navbars", "tuck-nav", "Tuck Nav", "The two lines of an app. When the page moves the first one leaves, and the logo comes down to stand beside the tabs.", "An app with teams, projects and a row of places inside each one.", "It is a public page. Use any of the others.",
+    `<TuckNav
+  brand={<Logo />}
+  trail={[{ label: "Project", places: [{ id: "shop", name: "storefront" }], value: "shop" }]}
+  tabs={[{ id: "over", label: "Overview" }, { id: "traces", label: "Traces", count: 3 }]}
+  value={tab}
+  onChange={setTab}
+/>`,
+    ["The logo follows the scroll itself, so it never jumps.", "Each step of the way opens a list you can search with the keyboard."]),
+  doc("navbars", "journey-nav", "Journey Nav", "A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed.", "People arrive to look for something with a place, a date and a number.", "The search is one box. Use Command Menu.",
+    `<JourneyNav
+  brand={<Logo />}
+  kinds={[{ id: "cabins", label: "Cabins", art: <Cabin /> }]}
+  fields={[{ id: "where", label: "Where", hint: "A lake, a bay", options: [{ label: "Puerto Fuy", text: "Under the pines" }] }]}
+  short={["Anywhere"]}
+  onSearch={(asked, kind) => search(asked, kind)}
+/>`,
+    ["Choosing takes you to the next field by itself.", "Counters put their total into words: 2 adults, 1 dog."]),
+  doc("navbars", "nav-sheet", "Nav Sheet", "The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds.", "You want your own look over a menu that already works.", "One of the others already looks like you.",
+    `<NavSheet
+  brand={<Logo />}
+  items={[{ label: "Product", groups: [{ title: "Plan", links: [{ label: "Briefs", text: "What has to be true", href: "/briefs" }] }] }, { label: "Pricing", href: "/pricing" }]}
+  actions={<><a href="/login">Log in</a><a href="/start">Sign up</a></>}
+  align="item"
+/>`,
+    ["Arrows go along the names, Arrow Down goes into the sheet and Escape comes back. On a phone it folds into a page with parts that open.", "useNavScroll tells you how far the page has gone, and finds what scrolls by itself.", "Change its colors with the --_ variables of .bora-navsheet."]),
   doc("blocks", "app-shell", "App Shell", "The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.", "Several pages share navigation and agents.", "The product is one page.",
     `<AppShell
   workspace={{ name: "Acme", logo: <Logo /> }}
