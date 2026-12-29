@@ -190,7 +190,7 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await swap.getByRole("button", { name: "You get: PEN, Peruvian sol. Change it" }).waitFor();
   },
   async "mega nav: down into the sheet and back, and on a phone"(page) {
-    await page.goto(`${base}/components/mega-nav`);
+    await page.goto(`${base}/navigation/mega-nav`);
     const wide = page.locator(".bora-mega").first();
     await wide.getByRole("button", { name: "Boats" }).press("ArrowDown");
     await wide.getByRole("link", { name: "Coast 12" }).waitFor();
@@ -1069,6 +1069,43 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("textbox", { name: "Your email" }).first().fill("ana@example.com");
     await page.keyboard.press("Enter");
     await page.getByText("You’re number 1,248").first().waitFor();
+  },
+  async "navbars: open, change, scroll and come back with the keyboard"(page) {
+    for (const [slug, first, link, next, other] of [["nav-sheet", "Connect", "Slack", "Learn", "Recipes"], ["quiet-nav", "Product", "Bench", "Resources", "Methods"], ["ledger-nav", "Products", "Checkout", "Developers", "Command line"], ["glass-nav", "Commands", "Clipboard", "Extensions", "GitHub"], ["curtain-nav", "Products", "Gateway", "Resources", "Templates"]]) {
+      await page.goto(`${base}/navigation/${slug}`);
+      const nav = page.locator("main .nv__page").first();
+      await nav.getByRole("button", { name: first, exact: true }).hover();
+      await nav.getByRole("link", { name: link }).first().waitFor();
+      await nav.getByRole("button", { name: next, exact: true }).hover();
+      await nav.getByRole("link", { name: other }).first().waitFor();
+      await nav.getByRole("link", { name: link }).first().waitFor({ state: "hidden" });
+      await nav.getByRole("button", { name: first, exact: true }).focus();
+      await page.keyboard.press("ArrowDown");
+      await page.waitForFunction((name) => document.activeElement?.textContent?.includes(name), slug === "quiet-nav" ? "Intake" : slug === "glass-nav" ? "Find anything" : slug === "curtain-nav" ? "Runtime" : link);
+      await page.keyboard.press("Escape");
+      assert.equal(await nav.getByRole("button", { name: first, exact: true }).evaluate((el) => el === document.activeElement), true);
+    }
+    await page.goto(`${base}/navigation/chapter-nav`);
+    const air = page.locator("main .nv__page").first();
+    await air.evaluate((el) => el.scrollTo(0, 620));
+    await air.locator('[aria-current="location"]').filter({ hasText: "Battery" }).waitFor();
+    await page.goto(`${base}/navigation/tuck-nav`);
+    const app = page.locator("main .nv__page").first();
+    await app.getByRole("button", { name: "Project: storefront" }).click();
+    await page.keyboard.type("supp");
+    await page.keyboard.press("Enter");
+    await app.getByRole("button", { name: "Project: support-agent" }).waitFor();
+    await app.getByRole("button", { name: "Traces" }).click();
+    await app.getByRole("heading", { name: "Traces" }).waitFor();
+    await page.goto(`${base}/navigation/journey-nav`);
+    const rada = page.locator("main .nv__page").first();
+    await rada.getByRole("button", { name: "Where: Search destinations" }).click();
+    await rada.getByRole("button", { name: "Puerto Fuy Tents under the pines" }).click();
+    await rada.getByRole("button", { name: "This weekend" }).click();
+    await rada.getByRole("button", { name: "One more: Adults" }).click();
+    await rada.getByRole("button", { name: "One more: Adults" }).click();
+    await rada.getByRole("button", { name: "Search", exact: true }).click();
+    await rada.getByRole("status").filter({ hasText: "Puerto Fuy · This weekend · 2 adults" }).waitFor();
   },
   async "paper scenes: find, gather, read, stamp, compare and watch"(page) {
     await page.goto(`${base}/illustrations/illustration-drawer`);
