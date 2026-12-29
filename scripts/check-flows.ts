@@ -1070,6 +1070,40 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.keyboard.press("Enter");
     await page.getByText("You’re number 1,248").first().waitFor();
   },
+  async "paper scenes: find, gather, read, stamp, compare and watch"(page) {
+    await page.goto(`${base}/illustrations/illustration-drawer`);
+    await page.getByRole("searchbox", { name: "Find a shipment" }).first().fill("figs");
+    await page.getByRole("button", { name: "Izmir", pressed: true }).first().waitFor();
+    await page.getByRole("searchbox", { name: "Find a shipment" }).first().fill("zzz");
+    await page.getByText("Nothing about “zzz”").first().waitFor();
+    await page.goto(`${base}/illustrations/illustration-wires`);
+    await page.getByRole("button", { name: "Packing list.pdf, from Google Drive" }).first().click();
+    await page.getByRole("button", { name: "Photo of the seal.jpg, from WhatsApp" }).first().click();
+    await page.getByText("Everything is here").first().waitFor();
+    await page.goto(`${base}/illustrations/illustration-reader`);
+    const ruler = page.getByRole("slider", { name: "Ruler" }).first();
+    const box = (await ruler.boundingBox())!;
+    await page.mouse.move(box.x + 60, box.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 60, box.y + 130, { steps: 6 });
+    await page.mouse.up();
+    await page.getByText("2 to put right").first().waitFor();
+    await ruler.press("Home");
+    await page.getByText("Nothing marked so far").first().waitFor();
+    await page.goto(`${base}/illustrations/illustration-stamps`);
+    await page.getByRole("button", { name: "Accounts: Paid" }).first().click();
+    await page.getByRole("button", { name: "Customs: Cleared" }).first().click();
+    await page.getByText("Stamped by every desk").first().waitFor();
+    await page.goto(`${base}/illustrations/illustration-versions`);
+    const edge = page.getByRole("slider", { name: "Between Monday and Thursday" }).first();
+    await edge.press("End");
+    assert.equal(await edge.inputValue(), "100");
+    await page.goto(`${base}/illustrations/illustration-watch`);
+    await page.getByRole("button", { name: "Ask for it: Insurance" }).first().click();
+    await page.getByRole("button", { name: "Asked: Insurance" }).first().waitFor();
+    await page.getByRole("switch", { name: "Watch this shipment" }).first().click();
+    assert.equal(await page.getByRole("button", { name: "Ask for it: Certificate of origin" }).first().isDisabled(), true);
+  },
 };
 
 let failed = 0;
