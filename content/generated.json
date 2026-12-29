@@ -4052,6 +4052,422 @@
         "note": ""
       }
     ],
+    "rail-sidebar": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "The mark at the top of the strip."
+      },
+      {
+        "name": "places",
+        "optional": false,
+        "type": "RailPlace[]",
+        "note": ""
+      },
+      {
+        "name": "place",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onPlace",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "foot",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Your face, at the foot of the strip."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons beside the title."
+      },
+      {
+        "name": "sections",
+        "optional": false,
+        "type": "RailSection[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "page-sidebar": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "The workspace."
+      },
+      {
+        "name": "mark",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "Its picture."
+      },
+      {
+        "name": "shortcuts",
+        "optional": true,
+        "type": "{ label: string; icon: ReactNode; count?: number; onPress?: () => void }[]",
+        "note": "Search, home, inbox."
+      },
+      {
+        "name": "shelves",
+        "optional": false,
+        "type": "PageShelf[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(page: SidePage) => void",
+        "note": ""
+      },
+      {
+        "name": "onEdit",
+        "optional": true,
+        "type": "(page: SidePage) => void",
+        "note": "Called with every page added or renamed."
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "string[]",
+        "note": "Pages that start open."
+      },
+      {
+        "name": "foot",
+        "optional": true,
+        "type": "{ label: string; icon: ReactNode; onPress?: () => void }[]",
+        "note": "Trash, settings: what stays at the bottom."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "chat-sidebar": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "start",
+        "optional": false,
+        "type": "{ label: string; icon: ReactNode; onPress?: () => void }",
+        "note": "The filled place at the top."
+      },
+      {
+        "name": "places",
+        "optional": true,
+        "type": "{ label: string; icon: ReactNode; onPress?: () => void }[]",
+        "note": "Search, library, projects."
+      },
+      {
+        "name": "chats",
+        "optional": false,
+        "type": "SideChat[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onEdit",
+        "optional": true,
+        "type": "(chats: SideChat[]) => void",
+        "note": "Called with the list after a rename, a pin or a removal."
+      },
+      {
+        "name": "account",
+        "optional": false,
+        "type": "{ name: string; note?: string; picture: ReactNode; onPress?: () => void }",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "channel-sidebar": [
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "note": "The name of the team."
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "Buttons beside it: filter, write."
+      },
+      {
+        "name": "places",
+        "optional": false,
+        "type": "{ id: string; label: string; icon: ReactNode; count?: number }[]",
+        "note": "The strip on the left: home, messages, activity."
+      },
+      {
+        "name": "place",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onPlace",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "foot",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "shortcuts",
+        "optional": true,
+        "type": "{ id: string; label: string; icon: ReactNode; count?: number }[]",
+        "note": "The lines over the shelves: threads, drafts."
+      },
+      {
+        "name": "shelves",
+        "optional": false,
+        "type": "RoomShelf[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "drill-sidebar": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "groups",
+        "optional": false,
+        "type": "DrillGroup[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "foot",
+        "optional": true,
+        "type": "DrillItem[]",
+        "note": "What stays at the bottom of the first level."
+      },
+      {
+        "name": "find",
+        "optional": true,
+        "type": "string",
+        "note": "The words of the search."
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "space-sidebar": [
+      {
+        "name": "favorites",
+        "optional": false,
+        "type": "SpaceTab[]",
+        "note": "The squares that follow you to every space."
+      },
+      {
+        "name": "spaces",
+        "optional": false,
+        "type": "Space[]",
+        "note": ""
+      },
+      {
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onChange",
+        "optional": false,
+        "type": "(tab: SpaceTab) => void",
+        "note": ""
+      },
+      {
+        "name": "onClose",
+        "optional": true,
+        "type": "(tab: SpaceTab) => void",
+        "note": "Called when a tab of today is closed."
+      },
+      {
+        "name": "onNew",
+        "optional": true,
+        "type": "() => void",
+        "note": ""
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "side-frame": [
+      {
+        "name": "side",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What the side holds."
+      },
+      {
+        "name": "rail",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A narrow strip of icons that never leaves."
+      },
+      {
+        "name": "children",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "number",
+        "note": "The width it starts with, in pixels."
+      },
+      {
+        "name": "min",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "defaultOpen",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "style",
+        "optional": true,
+        "type": "CSSProperties",
+        "note": ""
+      }
+    ],
     "app-shell": [
       {
         "name": "workspace",
@@ -9837,6 +10253,13 @@
     "tuck-nav": "import { TuckNav } from \"@/components/boraui/tuck-nav\";",
     "journey-nav": "import { JourneyNav } from \"@/components/boraui/journey-nav\";",
     "nav-sheet": "import { NavSheet } from \"@/components/boraui/nav-sheet\";",
+    "rail-sidebar": "import { RailSidebar } from \"@/components/boraui/rail-sidebar\";",
+    "page-sidebar": "import { PageSidebar } from \"@/components/boraui/page-sidebar\";",
+    "chat-sidebar": "import { ChatSidebar } from \"@/components/boraui/chat-sidebar\";",
+    "channel-sidebar": "import { ChannelSidebar } from \"@/components/boraui/channel-sidebar\";",
+    "drill-sidebar": "import { DrillSidebar } from \"@/components/boraui/drill-sidebar\";",
+    "space-sidebar": "import { SpaceSidebar } from \"@/components/boraui/space-sidebar\";",
+    "side-frame": "import { SideToggle, SideFrame } from \"@/components/boraui/side-frame\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
     "feature-mosaic": "import { FeatureMosaic } from \"@/components/boraui/feature-mosaic\";",
     "desk-frame": "import { DeskFrame } from \"@/components/boraui/desk-frame\";",

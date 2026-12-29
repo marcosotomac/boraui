@@ -1384,6 +1384,100 @@
       ]
     },
     {
+      "name": "rail-sidebar",
+      "title": "Rail Sidebar",
+      "kind": "sidebars",
+      "description": "A strip of places that never leaves and, beside it, everything in the one you are in. Dark, dense and quick to fold.",
+      "useWhen": "A tool with teams, projects and many views, used all day.",
+      "avoidWhen": "There are fewer than ten places. Use Chat Sidebar.",
+      "files": [
+        "rail-sidebar",
+        "side-frame",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "page-sidebar",
+      "title": "Page Sidebar",
+      "kind": "sidebars",
+      "description": "Pages inside pages. The icon of a page turns into its arrow when you come near, and a new one starts with its name under your hands.",
+      "useWhen": "People write and organize their own pages.",
+      "avoidWhen": "The places are fixed. Use Drill Sidebar.",
+      "files": [
+        "page-sidebar",
+        "side-frame",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "chat-sidebar",
+      "title": "Chat Sidebar",
+      "kind": "sidebars",
+      "description": "The side of a chat. It folds into a strip where the logo turns into the way back, and every conversation can be renamed, pinned or removed.",
+      "useWhen": "An assistant that keeps its conversations.",
+      "avoidWhen": "The chats belong to many people. Use Channel Sidebar.",
+      "files": [
+        "chat-sidebar",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "channel-sidebar",
+      "title": "Channel Sidebar",
+      "kind": "sidebars",
+      "description": "The rooms of a team. What you have not read is bold, what called you wears a number, and when something waits out of sight a button takes you there.",
+      "useWhen": "Many people talk in many rooms.",
+      "avoidWhen": "It is one person and an assistant. Use Chat Sidebar.",
+      "files": [
+        "channel-sidebar",
+        "side-frame",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "drill-sidebar",
+      "title": "Drill Sidebar",
+      "kind": "sidebars",
+      "description": "A long list of places, one level at a time. A line with more inside slides you in, and the search looks through every level at once.",
+      "useWhen": "A console or documentation with dozens of pages in clear groups.",
+      "avoidWhen": "People need to see two levels at the same time. Use Rail Sidebar.",
+      "files": [
+        "drill-sidebar",
+        "side-frame",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "space-sidebar",
+      "title": "Space Sidebar",
+      "kind": "sidebars",
+      "description": "Tabs that stand on their side, in spaces with a color each. Swipe the list and the next space comes with its color, while your favorites stay where they are.",
+      "useWhen": "People keep many things open and change between parts of their life.",
+      "avoidWhen": "The places are always the same. Use Rail Sidebar.",
+      "files": [
+        "space-sidebar",
+        "side-frame",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "side-frame",
+      "title": "Side Frame",
+      "kind": "sidebars",
+      "description": "The side all the others are made with. Drag its edge, fold it, and rest the pointer where it was to look inside without opening it.",
+      "useWhen": "You have your own list and want it to behave like a real app.",
+      "avoidWhen": "One of the others already looks like you.",
+      "files": [
+        "side-frame"
+      ]
+    },
+    {
       "name": "app-shell",
       "title": "App Shell",
       "kind": "blocks",

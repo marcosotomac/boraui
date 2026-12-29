@@ -87,6 +87,16 @@ Read the reference of an item before using it.
 - [journey-nav](references/journey-nav.md): A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed. **When:** People arrive to look for something with a place, a date and a number.
 - [nav-sheet](references/nav-sheet.md): The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds. **When:** You want your own look over a menu that already works.
 
+## Sidebars
+
+- [rail-sidebar](references/rail-sidebar.md): A strip of places that never leaves and, beside it, everything in the one you are in. Dark, dense and quick to fold. **When:** A tool with teams, projects and many views, used all day.
+- [page-sidebar](references/page-sidebar.md): Pages inside pages. The icon of a page turns into its arrow when you come near, and a new one starts with its name under your hands. **When:** People write and organize their own pages.
+- [chat-sidebar](references/chat-sidebar.md): The side of a chat. It folds into a strip where the logo turns into the way back, and every conversation can be renamed, pinned or removed. **When:** An assistant that keeps its conversations.
+- [channel-sidebar](references/channel-sidebar.md): The rooms of a team. What you have not read is bold, what called you wears a number, and when something waits out of sight a button takes you there. **When:** Many people talk in many rooms.
+- [drill-sidebar](references/drill-sidebar.md): A long list of places, one level at a time. A line with more inside slides you in, and the search looks through every level at once. **When:** A console or documentation with dozens of pages in clear groups.
+- [space-sidebar](references/space-sidebar.md): Tabs that stand on their side, in spaces with a color each. Swipe the list and the next space comes with its color, while your favorites stay where they are. **When:** People keep many things open and change between parts of their life.
+- [side-frame](references/side-frame.md): The side all the others are made with. Drag its edge, fold it, and rest the pointer where it was to look inside without opening it. **When:** You have your own list and want it to behave like a real app.
+
 ## Blocks
 
 - [draft-review](references/draft-review.md): Edit a proposed reply, read the evidence and seal the approved draft. **When:** A person checks agent-written messages before delivery.

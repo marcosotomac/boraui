@@ -91,6 +91,16 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Journey Nav](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/journey-nav.md): A search that is the whole bar. Scroll and it folds into a capsule, press it and it opens again where you pressed.
 - [Nav Sheet](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/nav-sheet.md): The sheet all the others are made with. It slides from one name to the next and takes the size of what it holds.
 
+## Sidebars
+
+- [Rail Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rail-sidebar.md): A strip of places that never leaves and, beside it, everything in the one you are in. Dark, dense and quick to fold.
+- [Page Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/page-sidebar.md): Pages inside pages. The icon of a page turns into its arrow when you come near, and a new one starts with its name under your hands.
+- [Chat Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/chat-sidebar.md): The side of a chat. It folds into a strip where the logo turns into the way back, and every conversation can be renamed, pinned or removed.
+- [Channel Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/channel-sidebar.md): The rooms of a team. What you have not read is bold, what called you wears a number, and when something waits out of sight a button takes you there.
+- [Drill Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/drill-sidebar.md): A long list of places, one level at a time. A line with more inside slides you in, and the search looks through every level at once.
+- [Space Sidebar](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/space-sidebar.md): Tabs that stand on their side, in spaces with a color each. Swipe the list and the next space comes with its color, while your favorites stay where they are.
+- [Side Frame](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/side-frame.md): The side all the others are made with. Drag its edge, fold it, and rest the pointer where it was to look inside without opening it.
+
 ## Blocks
 
 - [Draft Review](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/draft-review.md): Edit a proposed reply, read the evidence and seal the approved draft.

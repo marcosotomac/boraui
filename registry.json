@@ -1979,6 +1979,141 @@
       ]
     },
     {
+      "name": "rail-sidebar",
+      "type": "registry:block",
+      "title": "Rail Sidebar",
+      "description": "A strip of places that never leaves and, beside it, everything in the one you are in. Dark, dense and quick to fold.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/side-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/rail-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/rail-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-sidebar",
+      "type": "registry:block",
+      "title": "Page Sidebar",
+      "description": "Pages inside pages. The icon of a page turns into its arrow when you come near, and a new one starts with its name under your hands.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/side-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/page-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/page-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-sidebar",
+      "type": "registry:block",
+      "title": "Chat Sidebar",
+      "description": "The side of a chat. It folds into a strip where the logo turns into the way back, and every conversation can be renamed, pinned or removed.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/chat-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/chat-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "channel-sidebar",
+      "type": "registry:block",
+      "title": "Channel Sidebar",
+      "description": "The rooms of a team. What you have not read is bold, what called you wears a number, and when something waits out of sight a button takes you there.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/side-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/channel-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/channel-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-sidebar",
+      "type": "registry:block",
+      "title": "Drill Sidebar",
+      "description": "A long list of places, one level at a time. A line with more inside slides you in, and the search looks through every level at once.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/side-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/drill-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/drill-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "space-sidebar",
+      "type": "registry:block",
+      "title": "Space Sidebar",
+      "description": "Tabs that stand on their side, in spaces with a color each. Swipe the list and the next space comes with its color, while your favorites stay where they are.",
+      "categories": [
+        "sidebars"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/side-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/space-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/space-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-frame",
+      "type": "registry:block",
+      "title": "Side Frame",
+      "description": "The side all the others are made with. Drag its edge, fold it, and rest the pointer where it was to look inside without opening it.",
+      "categories": [
+        "sidebars"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/side-frame.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/side-frame.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App Shell",
