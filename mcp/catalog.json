@@ -1296,6 +1296,17 @@
       ]
     },
     {
+      "name": "feature-mosaic",
+      "title": "Feature Mosaic",
+      "kind": "blocks",
+      "description": "What a product does in six tiles, and each tile holds a scene you can touch instead of an icon.",
+      "useWhen": "Your landing page explains several features at once.",
+      "avoidWhen": "One feature carries the page. Give it the whole width.",
+      "files": [
+        "feature-mosaic"
+      ]
+    },
+    {
       "name": "desk-frame",
       "title": "Desk Frame",
       "kind": "blocks",
@@ -2835,6 +2846,83 @@
       "avoidWhen": "An icon is enough.",
       "files": [
         "illustration"
+      ]
+    },
+    {
+      "name": "illustration-drawer",
+      "title": "Drawer Scene",
+      "kind": "illustrations",
+      "description": "A wooden drawer of folders. Write a name and the right folder comes up, or pull one out by hand.",
+      "useWhen": "Explaining that everything is kept in one place and can be found.",
+      "avoidWhen": "People have to find real files. Use File Tree.",
+      "files": [
+        "illustration-drawer",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "illustration-wires",
+      "title": "Wires Scene",
+      "kind": "illustrations",
+      "description": "Papers come down the wires from the apps where they live, with their real logos. Press an app and its paper arrives.",
+      "useWhen": "Explaining an import, or what your product connects to.",
+      "avoidWhen": "People are connecting a real account.",
+      "files": [
+        "illustration-wires",
+        "app-logo",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "illustration-reader",
+      "title": "Reader Scene",
+      "kind": "illustrations",
+      "description": "A paper read line by line under an amber ruler. Drag it down and it circles what is wrong, and says why.",
+      "useWhen": "Explaining a review, a check or an audit.",
+      "avoidWhen": "You have real findings to show.",
+      "files": [
+        "illustration-reader",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "illustration-stamps",
+      "title": "Stamps Scene",
+      "kind": "illustrations",
+      "description": "A paper that has to go past every desk. Press a rubber stamp and it comes down and leaves its ink.",
+      "useWhen": "Explaining an approval with several people.",
+      "avoidWhen": "Somebody is approving something for real. Use Approval Card.",
+      "files": [
+        "illustration-stamps",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "illustration-versions",
+      "title": "Versions Scene",
+      "kind": "illustrations",
+      "description": "Two versions of a paper, one over the other. Slide the edge and what changed shows itself.",
+      "useWhen": "Explaining versions, quotes or a comparison.",
+      "avoidWhen": "People review real changes. Use File Diff.",
+      "files": [
+        "illustration-versions"
+      ]
+    },
+    {
+      "name": "illustration-watch",
+      "title": "Watch Scene",
+      "kind": "illustrations",
+      "description": "A list that keeps an eye on what has to be there. Turn it on and it goes down the rows, one by one.",
+      "useWhen": "Explaining alerts, checks or missing requirements.",
+      "avoidWhen": "It is a real checklist somebody works on.",
+      "files": [
+        "illustration-watch",
+        "touch-feel",
+        "ui-sound"
       ]
     },
     {

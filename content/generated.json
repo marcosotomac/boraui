@@ -3780,6 +3780,26 @@
         "note": "Accessible name of the panel."
       }
     ],
+    "feature-mosaic": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "description",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "cells",
+        "optional": false,
+        "type": "MosaicCell[]",
+        "note": "Six fill it. The wide ones change sides on every row."
+      }
+    ],
     "desk-frame": [
       {
         "name": "brand",
@@ -7781,6 +7801,204 @@
         "note": "Describe it only when it says something the text around it doesn't."
       }
     ],
+    "illustration-drawer": [
+      {
+        "name": "folders",
+        "optional": false,
+        "type": "DrawerFolder[]",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": "What is kept in it. It is engraved on the brass plate."
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultQuery",
+        "optional": true,
+        "type": "string",
+        "note": "What is already written in the search."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(folder: DrawerFolder) => void",
+        "note": ""
+      }
+    ],
+    "illustration-wires": [
+      {
+        "name": "sources",
+        "optional": false,
+        "type": "WiresSource[]",
+        "note": "Between two and four."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "waiting",
+        "optional": true,
+        "type": "string",
+        "note": "Said at the end of the wire while something is missing, and when nothing is."
+      },
+      {
+        "name": "done",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultArrived",
+        "optional": true,
+        "type": "number",
+        "note": "How many have arrived already."
+      },
+      {
+        "name": "onArrive",
+        "optional": true,
+        "type": "(source: WiresSource) => void",
+        "note": ""
+      }
+    ],
+    "illustration-reader": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "note",
+        "optional": true,
+        "type": "string",
+        "note": "A number or a date, at the other end of the heading."
+      },
+      {
+        "name": "lines",
+        "optional": false,
+        "type": "ReaderLine[]",
+        "note": ""
+      },
+      {
+        "name": "defaultRead",
+        "optional": true,
+        "type": "number",
+        "note": "How many lines have been read already."
+      },
+      {
+        "name": "onRead",
+        "optional": true,
+        "type": "(read: number) => void",
+        "note": ""
+      }
+    ],
+    "illustration-stamps": [
+      {
+        "name": "desks",
+        "optional": false,
+        "type": "StampDesk[]",
+        "note": "Three fit a paper."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "note",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultStamped",
+        "optional": true,
+        "type": "number",
+        "note": "How many have stamped it already."
+      },
+      {
+        "name": "onStamp",
+        "optional": true,
+        "type": "(desk: StampDesk) => void",
+        "note": ""
+      }
+    ],
+    "illustration-versions": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "before",
+        "optional": false,
+        "type": "PaperVersion",
+        "note": ""
+      },
+      {
+        "name": "after",
+        "optional": false,
+        "type": "PaperVersion",
+        "note": ""
+      },
+      {
+        "name": "defaultEdge",
+        "optional": true,
+        "type": "number",
+        "note": "Where the edge starts, from 0 to 100."
+      }
+    ],
+    "illustration-watch": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "items",
+        "optional": false,
+        "type": "WatchItem[]",
+        "note": ""
+      },
+      {
+        "name": "ask",
+        "optional": true,
+        "type": "string",
+        "note": "What the button beside a missing one says, before and after."
+      },
+      {
+        "name": "asked",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "defaultOn",
+        "optional": true,
+        "type": "boolean",
+        "note": ""
+      },
+      {
+        "name": "onAsk",
+        "optional": true,
+        "type": "(item: WatchItem) => void",
+        "note": ""
+      }
+    ],
     "line-chart": [
       {
         "name": "label",
@@ -9260,6 +9478,7 @@
     "reading-rail": "import { ReadingRail } from \"@/components/boraui/reading-rail\";",
     "logo-breeze": "import { LogoBreeze } from \"@/components/boraui/logo-breeze\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
+    "feature-mosaic": "import { FeatureMosaic } from \"@/components/boraui/feature-mosaic\";",
     "desk-frame": "import { DeskFrame } from \"@/components/boraui/desk-frame\";",
     "collect-screen": "import { CollectScreen } from \"@/components/boraui/collect-screen\";",
     "free-time-screen": "import { FreeTimeScreen } from \"@/components/boraui/free-time-screen\";",
@@ -9375,6 +9594,12 @@
     "illustration-checkpoint": "import { IllustrationCheckpoint } from \"@/components/boraui/illustration-checkpoint\";",
     "illustration-consensus": "import { IllustrationConsensus } from \"@/components/boraui/illustration-consensus\";",
     "illustration": "import { Illustration } from \"@/components/boraui/illustration\";",
+    "illustration-drawer": "import { IllustrationDrawer } from \"@/components/boraui/illustration-drawer\";",
+    "illustration-wires": "import { IllustrationWires } from \"@/components/boraui/illustration-wires\";",
+    "illustration-reader": "import { IllustrationReader } from \"@/components/boraui/illustration-reader\";",
+    "illustration-stamps": "import { IllustrationStamps } from \"@/components/boraui/illustration-stamps\";",
+    "illustration-versions": "import { IllustrationVersions } from \"@/components/boraui/illustration-versions\";",
+    "illustration-watch": "import { IllustrationWatch } from \"@/components/boraui/illustration-watch\";",
     "line-chart": "import { LineChart } from \"@/components/boraui/line-chart\";",
     "bar-chart": "import { BarChart } from \"@/components/boraui/bar-chart\";",
     "sparkline": "import { Sparkline } from \"@/components/boraui/sparkline\";",

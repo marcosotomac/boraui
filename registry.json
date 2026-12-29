@@ -1847,6 +1847,22 @@
       ]
     },
     {
+      "name": "feature-mosaic",
+      "type": "registry:block",
+      "title": "Feature Mosaic",
+      "description": "What a product does in six tiles, and each tile holds a scene you can touch instead of an icon.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/feature-mosaic.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/feature-mosaic.tsx"
+        }
+      ]
+    },
+    {
       "name": "desk-frame",
       "type": "registry:block",
       "title": "Desk Frame",
@@ -3996,6 +4012,118 @@
           "path": "registry/boraui/illustration.tsx",
           "type": "registry:component",
           "target": "components/boraui/illustration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-drawer",
+      "type": "registry:component",
+      "title": "Drawer Scene",
+      "description": "A wooden drawer of folders. Write a name and the right folder comes up, or pull one out by hand.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-wires",
+      "type": "registry:component",
+      "title": "Wires Scene",
+      "description": "Papers come down the wires from the apps where they live, with their real logos. Press an app and its paper arrives.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-wires.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-wires.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-reader",
+      "type": "registry:component",
+      "title": "Reader Scene",
+      "description": "A paper read line by line under an amber ruler. Drag it down and it circles what is wrong, and says why.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-reader.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-reader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-stamps",
+      "type": "registry:component",
+      "title": "Stamps Scene",
+      "description": "A paper that has to go past every desk. Press a rubber stamp and it comes down and leaves its ink.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-stamps.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-stamps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-versions",
+      "type": "registry:component",
+      "title": "Versions Scene",
+      "description": "Two versions of a paper, one over the other. Slide the edge and what changed shows itself.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-versions.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-versions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration-watch",
+      "type": "registry:component",
+      "title": "Watch Scene",
+      "description": "A list that keeps an eye on what has to be there. Turn it on and it goes down the rows, one by one.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/illustration-watch.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/illustration-watch.tsx"
         }
       ]
     },

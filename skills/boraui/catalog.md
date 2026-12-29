@@ -109,6 +109,7 @@ Read the reference of an item before using it.
 - [reading-rail](references/reading-rail.md): The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read. **When:** A page has four parts or more.
 - [logo-breeze](references/logo-breeze.md): Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer. **When:** You have more logos than fit in a row.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
+- [feature-mosaic](references/feature-mosaic.md): What a product does in six tiles, and each tile holds a scene you can touch instead of an icon. **When:** Your landing page explains several features at once.
 - [desk-frame](references/desk-frame.md): The frame of a dense app: places on the left, one clear sheet for the work, and a single color. **When:** Your app has many places and each one is full of data.
 
 ## Screens
@@ -279,6 +280,12 @@ Read the reference of an item before using it.
 - [illustration-checkpoint](references/illustration-checkpoint.md): A wind creature rewinds to a saved snapshot and branches onto a verified path. **When:** Explaining agent checkpoints, rollbacks or safe experimentation.
 - [illustration-consensus](references/illustration-consensus.md): Three wind creatures propose in parallel and converge into one verified decision. **When:** Explaining multi-agent consensus or review workflows.
 - [illustration](references/illustration.md): The canvas the scenes share, to draw your own in the same style. **When:** You need a scene that isn't here.
+- [illustration-drawer](references/illustration-drawer.md): A wooden drawer of folders. Write a name and the right folder comes up, or pull one out by hand. **When:** Explaining that everything is kept in one place and can be found.
+- [illustration-wires](references/illustration-wires.md): Papers come down the wires from the apps where they live, with their real logos. Press an app and its paper arrives. **When:** Explaining an import, or what your product connects to.
+- [illustration-reader](references/illustration-reader.md): A paper read line by line under an amber ruler. Drag it down and it circles what is wrong, and says why. **When:** Explaining a review, a check or an audit.
+- [illustration-stamps](references/illustration-stamps.md): A paper that has to go past every desk. Press a rubber stamp and it comes down and leaves its ink. **When:** Explaining an approval with several people.
+- [illustration-versions](references/illustration-versions.md): Two versions of a paper, one over the other. Slide the edge and what changed shows itself. **When:** Explaining versions, quotes or a comparison.
+- [illustration-watch](references/illustration-watch.md): A list that keeps an eye on what has to be there. Turn it on and it goes down the rows, one by one. **When:** Explaining alerts, checks or missing requirements.
 
 ## Backgrounds
 
