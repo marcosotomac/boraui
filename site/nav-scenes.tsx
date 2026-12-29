@@ -66,6 +66,15 @@ const scenes: Record<Section, ReactNode> = {
       <path className="sc-wave" d="M22 80c10-6 19-6 29 0s19 6 29 0 19-6 29 0 19 6 29 0" />
     </>
   ),
+  navigation: (
+    <>
+      <rect className="sc-ink" x="20" y="16" width="120" height="17" rx="6" />
+      <circle className="sc-amber" cx="30" cy="24.5" r="3.5" />
+      <path fill="var(--stage)" d="M62 23h14v3H62ZM84 23h14v3H84ZM106 23h14v3h-14Z" />
+      <path className="sc-brick" d="M91 38l5 5h27a6 6 0 0 1 6 6v25a6 6 0 0 1-6 6H59a6 6 0 0 1-6-6V49a6 6 0 0 1 6-6h27Z" />
+      <path fill="var(--stage)" d="M63 53h22v3H63ZM63 61h16v3H63ZM63 69h19v3H63ZM96 53h22v3H96ZM96 61h18v3H96Z" />
+    </>
+  ),
   backgrounds: (
     <g shapeRendering="crispEdges">
       <path className="sc-amber sc-sun" d="M44 26h12v4h4v12h-4v4H44v-4h-4V30h4Z" />
