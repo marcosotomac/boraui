@@ -244,6 +244,19 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("button", { name: /^Freight, \$17,450/ }).first().focus();
     await page.getByText("From Gmail").first().waitFor();
   },
+  async "loom page: weave, finish a thread, teach a rule, add people"(page) {
+    await page.goto(`${base}/pages/loom-page`);
+    await page.getByRole("button", { name: "Weave the week" }).first().click();
+    await page.getByRole("link", { name: "5 threads, done by Friday" }).first().waitFor();
+    await page.getByRole("button", { name: /^Draw the page, Joon/ }).first().click();
+    await page.getByText("2 of 5 finished").first().waitFor();
+    await page.getByRole("button", { name: "Who is free on Thursday?" }).first().click();
+    await page.getByText(/^Joon, all day/).first().waitFor();
+    await page.getByRole("button", { name: "Try the rule" }).first().click();
+    await page.getByRole("button", { name: "It worked. Again?" }).first().waitFor();
+    await page.getByRole("slider", { name: /People/ }).first().press("End");
+    await page.locator(".bora-loom__plans [data-dark]", { hasText: "60" }).first().waitFor();
+  },
   async "desks: money, free time and rollouts answer"(page) {
     await page.goto(`${base}/screens/collect-screen`);
     await page.getByRole("button", { name: "Fable Kitchens" }).click();
