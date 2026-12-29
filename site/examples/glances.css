@@ -2,7 +2,11 @@
 .g-one > div { width: 100%; max-width: 440px; }
 .stage:has(> .g-wall) { padding: clamp(6px, 1vw, 12px); }
 .stage:has(> .g-wall) > * { max-width: none; }
-.g-wall { container-type: inline-size; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: center; gap: clamp(46px, 6vw, 78px) clamp(36px, 5.5vw, 76px); width: 100%; padding: clamp(28px, 5vw, 68px) clamp(22px, 5vw, 70px); border-radius: 30px; background: #000; }
+/* One wall, twelve panes. In the gallery it takes the whole row. */
+.tile:has(.g-wall) { grid-column: 1 / -1; }
+.g-wall { container-type: inline-size; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 262px), 1fr)); width: 100%; overflow: hidden; border-radius: 22px; background: #000; }
+.g-wall > * { box-sizing: border-box; display: grid; align-items: center; padding: clamp(20px, 1.9vw, 30px) clamp(20px, 2vw, 30px); box-shadow: 1px 1px 0 rgb(255 255 255 / 0.1); }
+@media (max-width: 720px) { .tile .g-wall > :nth-child(n + 5) { display: none; } }
 .g-wall > *, .g-wall > * > * { min-width: 0; width: 100%; max-width: none; }
 .g-island { display: grid; align-content: space-between; justify-items: center; gap: 200px; width: 100%; padding: 26px 0 12px; }
 .g-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
