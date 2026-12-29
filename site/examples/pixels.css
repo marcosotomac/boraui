@@ -1,0 +1,24 @@
+.stage:has(> :is(.px, .px-strip)) { padding: clamp(6px, 1vw, 12px); }
+.stage:has(> :is(.px, .px-strip)) > * { max-width: none; }
+.px { position: relative; width: 100%; height: clamp(400px, 46vw, 560px); overflow: hidden; border-radius: 19px; color: #fffaf0; }
+.tile .px { height: 400px; }
+.px[data-ink="dark"] { color: #1f1b17; }
+.px__say { display: grid; justify-items: center; padding: clamp(24px, 2.6vw, 38px) 20px 0; text-align: center; }
+.px[data-side] .px__say { justify-items: start; padding-left: clamp(22px, 3vw, 42px); text-align: left; }
+.px h3 { margin: 0; font-size: clamp(27px, 2.7vw, 38px); font-weight: 480; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; }
+.px p { margin: 6px 0 14px; font-size: 15px; line-height: 1.45; text-wrap: balance; }
+/* In the gallery the picture speaks, with only its title over it. */
+.tile .px__say :is(p, button) { display: none; }
+.tile .px__say { padding-top: 24px; }
+.tile .px h3 { font-size: 25px; }
+.px button { border: 0; font: inherit; cursor: pointer; }
+.px__say button { min-height: 42px; padding: 0 18px; border-radius: 9px; background: #fffaf0; color: #1f1b17; font-size: 15px; font-weight: 520; transition: scale 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.px__say button:active { scale: 0.96; }
+.px[data-ink="dark"] .px__say button { background: #1f1b17; color: #fffaf0; }
+.px__looks { position: absolute; bottom: 14px; left: 50%; display: flex; gap: 2px; padding: 3px; translate: -50%; border-radius: 11px; background: rgb(15 13 11 / 0.72); }
+.px__looks button { min-height: 34px; padding: 0 13px; border-radius: 8px; background: none; color: #e9e2d5; font-size: 14px; transition: background-color 240ms, color 240ms; }
+.px__looks button[aria-pressed="true"] { background: #fffaf0; color: #1f1b17; }
+.px button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.px-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.px-strip > div { height: clamp(190px, 21vw, 260px); overflow: hidden; border-radius: 14px; }
+@media (max-width: 720px) { .px p { max-width: 260px; } .px-strip { grid-template-columns: minmax(0, 1fr); } .px-strip > div { height: 190px; } }
