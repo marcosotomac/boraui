@@ -257,6 +257,17 @@ const flows: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole("slider", { name: /People/ }).first().press("End");
     await page.locator(".bora-loom__plans [data-dark]", { hasText: "60" }).first().waitFor();
   },
+  async "backgrounds: paint, change the look and stay sharp"(page) {
+    for (const [slug, look] of [["peaks", "Night"], ["harbor", "Dusk"], ["city", "Paper"], ["pines", "Embers"], ["orbit", "Sea"], ["viaduct", "Winter"]]) {
+      await page.goto(`${base}/backgrounds/pixel-${slug}`);
+      const canvas = page.locator(".px canvas").first();
+      await page.waitForTimeout(400);
+      const count = await canvas.evaluate((el) => { const view = el as HTMLCanvasElement; return new Set(new Uint32Array(view.getContext("2d")!.getImageData(0, 0, view.width, view.height).data.buffer)).size; });
+      assert.ok(count > 9 && count < 27, `${slug} paints with ${count} colors`);
+      await page.getByRole("button", { name: look, exact: true }).click();
+      await page.locator(`.px button[aria-pressed=true]:text-is("${look}")`).waitFor();
+    }
+  },
   async "desks: money, free time and rollouts answer"(page) {
     await page.goto(`${base}/screens/collect-screen`);
     await page.getByRole("button", { name: "Fable Kitchens" }).click();
