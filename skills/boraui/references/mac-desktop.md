@@ -52,6 +52,8 @@ export type MacWindow = {
   children?: ReactNode;
   /** Leaves the top to your app: its lights float over what you put inside, and any part with data-drag moves the window. */
   bare?: boolean;
+  /** Darkens the title bar, for an app that is always dark. */
+  tone?: "dark";
   width?: number;
   height?: number;
   /** Where it opens. Centered if you leave them out. */

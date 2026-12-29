@@ -20,6 +20,8 @@ export type MacWindow = {
   children?: ReactNode;
   /** Leaves the top to your app: its lights float over what you put inside, and any part with data-drag moves the window. */
   bare?: boolean;
+  /** Darkens the title bar, for an app that is always dark. */
+  tone?: "dark";
   width?: number;
   height?: number;
   /** Where it opens. Centered if you leave them out. */
@@ -232,7 +234,7 @@ export function MacDesktop({ windows, dock = [], onOpen, width = 1440, height = 
               if (!place?.open) return null;
               const name = win.title ?? win.app;
               return (
-                <section key={win.id} className="bora-macos__window" data-window={win.id} data-front={isFront || undefined} data-moving={moving === win.id || undefined} data-full={place.full || narrow || undefined} aria-label={name}
+                <section key={win.id} className="bora-macos__window" data-window={win.id} data-tone={win.tone} data-front={isFront || undefined} data-moving={moving === win.id || undefined} data-full={place.full || narrow || undefined} aria-label={name}
                   inert={place.small} style={{ ...at, zIndex: order.indexOf(win.id) + 1, visibility: place.small ? "hidden" : undefined }} onPointerDownCapture={() => raise(win.id)} onFocusCapture={() => raise(win.id)}>
                   <header data-web={!win.bare && (win.url || win.src) ? "" : undefined} data-bare={win.bare || undefined} onPointerDown={(event) => drag(event, win, at)} onDoubleClick={(event) => { if (!(event.target as Element).closest("button")) change(win.id, { full: !place.full }); }}>
                     <span className="bora-macos__lights">
@@ -344,6 +346,7 @@ const css = `
 .bora-macos__glass > .bora-macos__paper { position: absolute; inset: 0; z-index: -1; }
 .bora-macos__window { position: absolute; box-sizing: border-box; overflow: clip; border-radius: 16px; background: var(--_surface); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.28), 0 16px 34px -10px rgb(0 0 0 / 0.32); transform-origin: 50% 50%; transition: left 460ms var(--_ease), top 460ms var(--_ease), width 460ms var(--_ease), height 460ms var(--_ease), border-radius 300ms, box-shadow 300ms; }
 .bora-macos__window[data-front] { box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.36), 0 38px 80px -18px rgb(0 0 0 / 0.56), 0 10px 26px -8px rgb(0 0 0 / 0.26); }
+.bora-macos__window[data-tone="dark"] { --_bar: #171718; --_ink: #f1f1f3; --_muted: #9b9ba3; --_surface: #131314; --_edge: rgb(255 255 255 / 0.09); }
 .bora-macos__window[data-moving] { transition: box-shadow 300ms; }
 .bora-macos__window[data-full] { border-radius: 0; }
 .bora-macos__window > header { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; height: 40px; padding: 0 16px; background: var(--_bar); box-shadow: inset 0 -1px 0 var(--_edge); color: var(--_muted); touch-action: none; }
