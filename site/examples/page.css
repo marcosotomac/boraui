@@ -1,0 +1,2 @@
+.nv { position: relative; overflow: clip; width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--border, rgb(0 0 0 / 0.1)); visibility: hidden; } .nv[data-ready] { visibility: visible; }
+.nv__page { position: relative; width: 100%; height: 100%; overflow: hidden auto; transform-origin: 0 0; scrollbar-width: none; background: var(--nv-bg, #fff); color: var(--nv-ink, #1d1c1a); isolation: isolate; } .nv__page::-webkit-scrollbar { display: none; }
