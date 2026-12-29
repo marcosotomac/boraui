@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { components, REPO } from "../content/components.ts";
@@ -16,6 +16,8 @@ import "./globals.css";
 import "./catalog.css";
 
 const geist = Geist({ subsets: ["latin"] });
+// Only the pages set in a serif download it
+const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--bora-serif", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -37,7 +39,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":mat
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={geist.className} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.className} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
