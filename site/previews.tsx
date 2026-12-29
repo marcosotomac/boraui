@@ -5,6 +5,7 @@ import home from "./examples/index.json";
 import type { Examples } from "./examples/shared";
 import { ShareShot } from "./share-shot";
 import "./examples/peeks.css";
+import "./examples/desks.css";
 import "./examples/screens.css";
 
 /** Each group of examples arrives on its own, when a page shows one of its pieces. */
@@ -30,6 +31,7 @@ const groups = {
   pages: () => import("./examples/pages").then((m) => m.pages),
   play: () => import("./examples/play").then((m) => m.play),
   scenes: () => import("./examples/scenes").then((m) => m.scenes),
+  desks: () => import("./examples/desks").then((m) => m.desks),
   screens: () => import("./examples/screens").then((m) => m.screens),
   stories: () => import("./examples/stories").then((m) => m.stories),
   suite: () => import("./examples/suite").then((m) => m.suite),

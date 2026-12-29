@@ -1847,6 +1847,224 @@
       ]
     },
     {
+      "name": "desk-frame",
+      "type": "registry:block",
+      "title": "Desk Frame",
+      "description": "The frame of a dense app: places on the left, one clear sheet for the work, and a single color.",
+      "categories": [
+        "blocks"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/person-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/desk-frame.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/desk-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collect-screen",
+      "type": "registry:block",
+      "title": "Collect Screen",
+      "description": "Who owes you, how the weeks look, and the reminder already written.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/person-mark",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/collect-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/collect-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "free-time-screen",
+      "type": "registry:block",
+      "title": "Free Time Screen",
+      "description": "When everybody can. Take people in and out, and the week lights up where there is room.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/person-mark",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/free-time-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/free-time-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rollout-screen",
+      "type": "registry:block",
+      "title": "Rollout Screen",
+      "description": "One line decides which releases go on. Drag it across every build you shipped.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/rollout-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/rollout-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-profile-screen",
+      "type": "registry:block",
+      "title": "Usage Profile Screen",
+      "description": "A year with your agents, by day, by week or all together, and who did the work.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/usage-profile-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/usage-profile-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "launch-plan-screen",
+      "type": "registry:block",
+      "title": "Launch Plan Screen",
+      "description": "A launch as a railway. Steps are stations, agents ride the track and every arrival opens the next stretch.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/launch-plan-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/launch-plan-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-screen",
+      "type": "registry:block",
+      "title": "Team Screen",
+      "description": "The house of a team: its name, who has a key and how good the lock is.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/person-mark",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/team-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/team-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tickets-screen",
+      "type": "registry:block",
+      "title": "Tickets Screen",
+      "description": "Everything people wrote, from everywhere, on one board where each ticket burns a fuse.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/person-mark",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/tickets-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/tickets-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-ops-screen",
+      "type": "registry:block",
+      "title": "Agent Ops Screen",
+      "description": "A shift of agents counted in beads: what went well stacks up, what failed hangs below.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/ai-logo",
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/agent-ops-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/agent-ops-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reach-screen",
+      "type": "registry:block",
+      "title": "Reach Screen",
+      "description": "Where the time people give you goes, and what comes back. Turn the bands from minutes into money.",
+      "categories": [
+        "screens"
+      ],
+      "registryDependencies": [
+        "marcosotomac/boraui/app-logo",
+        "marcosotomac/boraui/desk-frame",
+        "marcosotomac/boraui/rolling-number",
+        "marcosotomac/boraui/segmented-control",
+        "marcosotomac/boraui/touch-feel"
+      ],
+      "files": [
+        {
+          "path": "registry/boraui/reach-screen.tsx",
+          "type": "registry:component",
+          "target": "components/boraui/reach-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "mission-screen",
       "type": "registry:block",
       "title": "Mission Screen",

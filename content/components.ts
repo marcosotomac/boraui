@@ -784,6 +784,111 @@ toast({ title: "Project archived", action: { label: "Undo", onClick: restore } }
   <Inbox />
 </AppShell>`,
     ["The sidebar becomes a drawer on narrow screens, and the panel moves under the page.", "Its layout depends on the space it gets, not on the window."]),
+  doc("blocks", "desk-frame", "Desk Frame", "The frame of a dense app: places on the left, one clear sheet for the work, and a single color.", "Your app has many places and each one is full of data.", "It is a conversation. Use App Shell.",
+    `<DeskFrame
+  brand={{ name: "Heron", logo: <Logo /> }}
+  accent="#2f6f78"
+  nav={[{ id: "rooms", label: "Rooms", icon: "building", count: 5 }]}
+  current={place}
+  onNavigate={setPlace}
+  person={{ name: "Ada Lindqvist", role: "Office" }}
+  title="Rooms"
+>
+  {children}
+</DeskFrame>`,
+    ["The accent only marks what matters: the open place, the meter and the data of the page.", "In a narrow place the sidebar becomes a row of tabs.", "Set tone to keep it light or dark whatever the page does."]),
+  doc("screens", "collect-screen", "Collect Screen", "Who owes you, how the weeks look, and the reminder already written.", "People chase invoices and want to know who to write to first.", "You only need the total. Use Rolling Number.",
+    `<CollectScreen
+  frame={frame}
+  weeks={weeks}
+  now={10}
+  goal={82000}
+  figures={figures}
+  invoices={invoices}
+  onSend={(invoice, text) => remind(invoice, text)}
+/>`,
+    ["Point at a week, or reach it with Tab, to read its total.", "Each tone keeps its own edits, and a sent reminder can’t go out twice."]),
+  doc("screens", "free-time-screen", "Free Time Screen", "When everybody can. Take people in and out, and the week lights up where there is room.", "A few busy people have to find one time to meet.", "Only one calendar matters. Show that day.",
+    `<FreeTimeScreen
+  frame={frame}
+  topic="Kitchen launch review"
+  people={[{ id: "ada", name: "Ada Lindqvist", busy: [[0, 9, 10.5]] }]}
+  days={["Mon 14", "Tue 15"]}
+  onBook={(day, hour, minutes, people) => invite(day, hour, minutes, people)}
+/>`,
+    ["It is worked out from each calendar, for the whole length of the meeting.", "Arrow keys walk the week; Enter picks a time.", "When nobody fits, it says who would be left out."]),
+  doc("screens", "rollout-screen", "Rollout Screen", "One line decides which releases go on. Drag it across every build you shipped.", "You release to a few people first and stop when something breaks.", "You only want to say that things work. Use Status Page.",
+    `<RolloutScreen
+  frame={frame}
+  builds={[{ platform: "iOS", rates: [99.71, 99.84] }]}
+  releases={releases}
+  stages={["Team", "5%", "25%", "50%", "Everybody"]}
+  gate={gate}
+  onGate={setGate}
+  figures={figures}
+  onRollBack={(release) => rollBack(release)}
+/>`,
+    ["The gate is a slider: arrow keys move it by 0.05 points and Page Up by 0.25.", "What is held is worked out from the gate, so the table, the count and the panel always agree."]),
+  doc("screens", "usage-profile-screen", "Usage Profile Screen", "A year with your agents, by day, by week or all together, and who did the work.", "People want to see their own use of agents and models.", "You need the limits of a team. Use Usage Overview.",
+    `<UsageProfileScreen
+  frame={frame}
+  person={{ name: "Rafael Prado", handle: "@rafa" }}
+  days={tokensByDay}
+  until="2026-12-14"
+  periods={periods}
+/>`,
+    ["The ring around the portrait is made from the last 120 days.", "Shades go by rank, so one huge day doesn’t turn the rest of the year gray."]),
+  doc("screens", "launch-plan-screen", "Launch Plan Screen", "A launch as a railway. Steps are stations, agents ride the track and every arrival opens the next stretch.", "Steps depend on each other and coding agents do the work.", "Tasks don’t wait for each other. Use Task Plan.",
+    `<LaunchPlanScreen
+  frame={frame}
+  steps={[{ id: "S-44", title: "Undo a bad update", about: "One button back.", repo: "harbor-api", branch: "feat/undo", needs: ["S-42"] }]}
+  agents={[{ brand: "codex", name: "Codex" }]}
+  log={log}
+  onLaunch={(step, agent) => run(step, agent)}
+/>`,
+    ["The track draws itself from needs, so nobody places anything by hand.", "Drag an agent onto an open station, or pick both and press Send.", "If onLaunch fails, the station opens again."]),
+  doc("screens", "team-screen", "Team Screen", "The house of a team: its name, who has a key and how good the lock is.", "Admins manage people, roles and sign-in rules in one place.", "You configure one agent. Use Settings Screen.",
+    `<TeamScreen
+  frame={frame}
+  settings={{ name: "Lodge Studio", address: "lodge-studio", region: "eu", rules: ["passkeys"] }}
+  domain=".lodge.app"
+  regions={regions}
+  rules={rules}
+  roles={roles}
+  members={members}
+  onSave={(settings) => save(settings)}
+  onInvite={(mail) => invite(mail)}
+/>`,
+    ["Every change is a draft. The bar at the bottom says which ones, and Go back undoes them all.", "The choice of role says what each one can do, and works with the arrow keys."]),
+  doc("screens", "tickets-screen", "Tickets Screen", "Everything people wrote, from everywhere, on one board where each ticket burns a fuse.", "A small team answers mail, WhatsApp, Slack and Instagram together.", "An agent answers alone and you only review. Use Mail Screen.",
+    `<TicketsScreen
+  frame={frame}
+  columns={[{ id: "new", label: "New", empty: "Nobody is waiting" }]}
+  tickets={tickets}
+  answered="theirs"
+  onMove={(ticket, column) => move(ticket, column)}
+  onAnswer={(ticket, text) => reply(ticket, text)}
+/>`,
+    ["Drag with a mouse, press Alt with an arrow, or use the menu of the open ticket, which also works by touch.", "The fuse turns to fire when less than a quarter of the time is left."]),
+  doc("screens", "agent-ops-screen", "Agent Ops Screen", "A shift of agents counted in beads: what went well stacks up, what failed hangs below.", "Someone watches several agents in production and has to fix what fails.", "You want to follow one run. Use Agent Run.",
+    `<AgentOpsScreen
+  frame={frame}
+  hours={hours}
+  measures={[{ id: "runs", label: "Runs", values: runs, bad: failed, note: "18% more than yesterday" }]}
+  agents={agents}
+  reasons={reasons}
+  feed={feed}
+  onFix={(reason) => fix(reason)}
+/>`,
+    ["Each number is a tab that opens its own hours.", "Point at an hour and the number above turns into that hour."]),
+  doc("screens", "reach-screen", "Reach Screen", "Where the time people give you goes, and what comes back. Turn the bands from minutes into money.", "A creator or a brand publishes on several apps and earns differently on each.", "There is a single channel. Use Line Chart.",
+    `<ReachScreen
+  frame={frame}
+  flows={[{ format: "Field notes", app: "instagram", minutes: 331700, earned: 1824 }]}
+  pieces={pieces}
+  onTell={(app) => addMoney(app)}
+/>`,
+    ["Leave earned out when an app doesn’t say it: the band is hatched and never counts as zero.", "The advice is worked out from your numbers."]),
   doc("screens", "mission-screen", "Mission Screen", "Every agent on the same clock. Pull it back and the day undoes itself.", "Several agents work in parallel and hand results to each other.", "There is one agent. Use Run Replay.",
     `<MissionScreen
   shell={shell}

@@ -109,12 +109,22 @@ Read the reference of an item before using it.
 - [reading-rail](references/reading-rail.md): The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read. **When:** A page has four parts or more.
 - [logo-breeze](references/logo-breeze.md): Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer. **When:** You have more logos than fit in a row.
 - [app-shell](references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details. **When:** Several pages share navigation and agents.
+- [desk-frame](references/desk-frame.md): The frame of a dense app: places on the left, one clear sheet for the work, and a single color. **When:** Your app has many places and each one is full of data.
 
 ## Screens
 
 - [assistant-home](references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects. **When:** You need a home for several agents.
 - [agent-chat-screen](references/agent-chat-screen.md): Follow a team conversation while checking the sources and editing a draft beside it. **When:** A person works alongside an agent on a specific deliverable.
 - [voice-screen](references/voice-screen.md): A voice workspace with a live turn, interruptions and a written record. **When:** A person needs to see past turns while talking.
+- [collect-screen](references/collect-screen.md): Who owes you, how the weeks look, and the reminder already written. **When:** People chase invoices and want to know who to write to first.
+- [free-time-screen](references/free-time-screen.md): When everybody can. Take people in and out, and the week lights up where there is room. **When:** A few busy people have to find one time to meet.
+- [rollout-screen](references/rollout-screen.md): One line decides which releases go on. Drag it across every build you shipped. **When:** You release to a few people first and stop when something breaks.
+- [usage-profile-screen](references/usage-profile-screen.md): A year with your agents, by day, by week or all together, and who did the work. **When:** People want to see their own use of agents and models.
+- [launch-plan-screen](references/launch-plan-screen.md): A launch as a railway. Steps are stations, agents ride the track and every arrival opens the next stretch. **When:** Steps depend on each other and coding agents do the work.
+- [team-screen](references/team-screen.md): The house of a team: its name, who has a key and how good the lock is. **When:** Admins manage people, roles and sign-in rules in one place.
+- [tickets-screen](references/tickets-screen.md): Everything people wrote, from everywhere, on one board where each ticket burns a fuse. **When:** A small team answers mail, WhatsApp, Slack and Instagram together.
+- [agent-ops-screen](references/agent-ops-screen.md): A shift of agents counted in beads: what went well stacks up, what failed hangs below. **When:** Someone watches several agents in production and has to fix what fails.
+- [reach-screen](references/reach-screen.md): Where the time people give you goes, and what comes back. Turn the bands from minutes into money. **When:** A creator or a brand publishes on several apps and earns differently on each.
 - [mission-screen](references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself. **When:** Several agents work in parallel and hand results to each other.
 - [apps-screen](references/apps-screen.md): The directory of apps, and threads that show which agent touches which one. **When:** People connect the tools their agents use.
 - [mail-screen](references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done. **When:** An agent reads mail before a person does.

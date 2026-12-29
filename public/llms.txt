@@ -113,12 +113,22 @@ MCP server: `npx -y github:marcosotomac/boraui`
 - [Reading Rail](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reading-rail.md): The contents of a long text as lines in the margin. Each one is as long as its part and fills as you read.
 - [Logo Breeze](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/logo-breeze.md): Logos pegged on a string that the wind carries. Drag it, throw it, or stop it with the pointer.
 - [App Shell](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/app-shell.md): The frame of an app: a sidebar where agents live beside the places, a sheet for the page and another for its details.
+- [Desk Frame](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/desk-frame.md): The frame of a dense app: places on the left, one clear sheet for the work, and a single color.
 
 ## Screens
 
 - [Assistant Home](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/assistant-home.md): A quiet start for a new conversation, with specialists, model selection and recent projects.
 - [Agent Chat](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-chat-screen.md): Follow a team conversation while checking the sources and editing a draft beside it.
 - [Voice Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/voice-screen.md): A voice workspace with a live turn, interruptions and a written record.
+- [Collect Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/collect-screen.md): Who owes you, how the weeks look, and the reminder already written.
+- [Free Time Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/free-time-screen.md): When everybody can. Take people in and out, and the week lights up where there is room.
+- [Rollout Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/rollout-screen.md): One line decides which releases go on. Drag it across every build you shipped.
+- [Usage Profile Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/usage-profile-screen.md): A year with your agents, by day, by week or all together, and who did the work.
+- [Launch Plan Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/launch-plan-screen.md): A launch as a railway. Steps are stations, agents ride the track and every arrival opens the next stretch.
+- [Team Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/team-screen.md): The house of a team: its name, who has a key and how good the lock is.
+- [Tickets Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/tickets-screen.md): Everything people wrote, from everywhere, on one board where each ticket burns a fuse.
+- [Agent Ops Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/agent-ops-screen.md): A shift of agents counted in beads: what went well stacks up, what failed hangs below.
+- [Reach Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/reach-screen.md): Where the time people give you goes, and what comes back. Turn the bands from minutes into money.
 - [Mission Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mission-screen.md): Every agent on the same clock. Pull it back and the day undoes itself.
 - [Apps Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/apps-screen.md): The directory of apps, and threads that show which agent touches which one.
 - [Mail Screen](https://github.com/marcosotomac/boraui/blob/main/skills/boraui/references/mail-screen.md): A mailbox somebody already went through: what needs you, what is written, what is done.

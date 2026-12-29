@@ -3780,6 +3780,494 @@
         "note": "Accessible name of the panel."
       }
     ],
+    "desk-frame": [
+      {
+        "name": "brand",
+        "optional": false,
+        "type": "{ name: string; logo: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "team",
+        "optional": true,
+        "type": "{ name: string; note?: string }",
+        "note": "The company or team that is open."
+      },
+      {
+        "name": "nav",
+        "optional": false,
+        "type": "DeskPlace[]",
+        "note": ""
+      },
+      {
+        "name": "groups",
+        "optional": true,
+        "type": "{ label: string; items: DeskPlace[] }[]",
+        "note": ""
+      },
+      {
+        "name": "current",
+        "optional": false,
+        "type": "string",
+        "note": ""
+      },
+      {
+        "name": "onNavigate",
+        "optional": true,
+        "type": "(id: string) => void",
+        "note": ""
+      },
+      {
+        "name": "meter",
+        "optional": true,
+        "type": "{ label: string; value: string; of?: string; part: number }",
+        "note": "Something that fills up, at the bottom."
+      },
+      {
+        "name": "person",
+        "optional": false,
+        "type": "{ name: string; role: string }",
+        "note": ""
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "ReactNode",
+        "note": "What the page is called, or the way to it."
+      },
+      {
+        "name": "note",
+        "optional": true,
+        "type": "ReactNode",
+        "note": "A few quiet words beside the title."
+      },
+      {
+        "name": "tools",
+        "optional": true,
+        "type": "ReactNode",
+        "note": ""
+      },
+      {
+        "name": "accent",
+        "optional": true,
+        "type": "string",
+        "note": "The one color of the app."
+      },
+      {
+        "name": "tone",
+        "optional": true,
+        "type": "\"light\" | \"dark\"",
+        "note": "Follows the page if you leave it out."
+      },
+      {
+        "name": "children",
+        "optional": false,
+        "type": "ReactNode",
+        "note": ""
+      }
+    ],
+    "collect-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "weeks",
+        "optional": false,
+        "type": "{ label: string; paid: number; promised?: number; planned?: number }[]",
+        "note": "Money by week: what came in, what they promised and what is only planned."
+      },
+      {
+        "name": "now",
+        "optional": false,
+        "type": "number",
+        "note": "Which of the weeks is this one."
+      },
+      {
+        "name": "goal",
+        "optional": false,
+        "type": "number",
+        "note": ""
+      },
+      {
+        "name": "figures",
+        "optional": false,
+        "type": "{ label: string; value: string; note: string; tone?: \"good\" | \"bad\" }[]",
+        "note": ""
+      },
+      {
+        "name": "invoices",
+        "optional": false,
+        "type": "CollectInvoice[]",
+        "note": ""
+      },
+      {
+        "name": "onSend",
+        "optional": false,
+        "type": "(invoice: string, text: string) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "sendLabel",
+        "optional": true,
+        "type": "string",
+        "note": ""
+      }
+    ],
+    "free-time-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "topic",
+        "optional": false,
+        "type": "string",
+        "note": "What you want to meet for."
+      },
+      {
+        "name": "people",
+        "optional": false,
+        "type": "FreePerson[]",
+        "note": ""
+      },
+      {
+        "name": "days",
+        "optional": false,
+        "type": "string[]",
+        "note": ""
+      },
+      {
+        "name": "hours",
+        "optional": true,
+        "type": "[from: number, to: number]",
+        "note": "First and last hour of the day."
+      },
+      {
+        "name": "asks",
+        "optional": true,
+        "type": "{ id: string; from: string; what: string; when: string }[]",
+        "note": "Meetings other people want with you."
+      },
+      {
+        "name": "onAnswer",
+        "optional": true,
+        "type": "(ask: string, yes: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "onBook",
+        "optional": false,
+        "type": "(day: number, hour: number, minutes: number, people: string[]) => void | Promise<void>",
+        "note": ""
+      }
+    ],
+    "rollout-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "figures",
+        "optional": false,
+        "type": "{ label: string; value: string; note: string; bars: number[] }[]",
+        "note": ""
+      },
+      {
+        "name": "builds",
+        "optional": false,
+        "type": "{ platform: string; rates: number[] }[]",
+        "note": "Every build of the last weeks, by platform. They are the dots."
+      },
+      {
+        "name": "from",
+        "optional": true,
+        "type": "number",
+        "note": "Where the scale of the dots begins, in percent."
+      },
+      {
+        "name": "releases",
+        "optional": false,
+        "type": "Rollout[]",
+        "note": ""
+      },
+      {
+        "name": "stages",
+        "optional": false,
+        "type": "string[]",
+        "note": "Names of the stages, from the first people to everybody."
+      },
+      {
+        "name": "gate",
+        "optional": false,
+        "type": "number",
+        "note": "The rate a build has to reach to go on."
+      },
+      {
+        "name": "onGate",
+        "optional": false,
+        "type": "(rate: number) => void",
+        "note": ""
+      },
+      {
+        "name": "onRollBack",
+        "optional": false,
+        "type": "(release: string) => void | Promise<void>",
+        "note": ""
+      }
+    ],
+    "usage-profile-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "person",
+        "optional": false,
+        "type": "{ name: string; handle: string; photo?: ReactNode; note?: ReactNode }",
+        "note": ""
+      },
+      {
+        "name": "days",
+        "optional": false,
+        "type": "number[]",
+        "note": "Tokens of each day, the oldest first. A year fits best."
+      },
+      {
+        "name": "until",
+        "optional": false,
+        "type": "string",
+        "note": "The last of those days, as 2026-12-14."
+      },
+      {
+        "name": "periods",
+        "optional": false,
+        "type": "UsagePeriod[]",
+        "note": ""
+      },
+      {
+        "name": "facts",
+        "optional": true,
+        "type": "{ label: string; value: string }[]",
+        "note": "Two or three facts that only you know."
+      }
+    ],
+    "launch-plan-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "steps",
+        "optional": false,
+        "type": "PlanStep[]",
+        "note": "The steps, in any order. The track draws itself from what each one needs."
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "{ brand: AiBrand; name: string; /** Why it can’t work right now. */ problem?: string }[]",
+        "note": ""
+      },
+      {
+        "name": "log",
+        "optional": false,
+        "type": "{ id: string; title: string; note: string; time: string }[]",
+        "note": ""
+      },
+      {
+        "name": "onLaunch",
+        "optional": false,
+        "type": "(step: string, agent: AiBrand) => Promise<void>",
+        "note": "Resolves when the agent finishes. What waited for it opens up."
+      }
+    ],
+    "team-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "settings",
+        "optional": false,
+        "type": "Omit<TeamSettings, \"roles\">",
+        "note": "What is saved now."
+      },
+      {
+        "name": "regions",
+        "optional": false,
+        "type": "{ value: string; label: string; note: string }[]",
+        "note": ""
+      },
+      {
+        "name": "rules",
+        "optional": false,
+        "type": "TeamRule[]",
+        "note": ""
+      },
+      {
+        "name": "roles",
+        "optional": false,
+        "type": "{ id: string; name: string; can: string }[]",
+        "note": ""
+      },
+      {
+        "name": "members",
+        "optional": false,
+        "type": "TeamMember[]",
+        "note": ""
+      },
+      {
+        "name": "domain",
+        "optional": false,
+        "type": "string",
+        "note": "What goes after the address: .harbor.app"
+      },
+      {
+        "name": "onSave",
+        "optional": false,
+        "type": "(settings: TeamSettings) => void | Promise<void>",
+        "note": ""
+      },
+      {
+        "name": "onInvite",
+        "optional": false,
+        "type": "(mail: string) => void | Promise<void>",
+        "note": ""
+      }
+    ],
+    "tickets-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "columns",
+        "optional": false,
+        "type": "{ id: string; label: string; /** Said when it is empty. */ empty: string }[]",
+        "note": ""
+      },
+      {
+        "name": "tickets",
+        "optional": false,
+        "type": "SupportTicket[]",
+        "note": ""
+      },
+      {
+        "name": "answered",
+        "optional": false,
+        "type": "string",
+        "note": "Where a ticket goes once it is answered."
+      },
+      {
+        "name": "onMove",
+        "optional": true,
+        "type": "(ticket: string, column: string) => void",
+        "note": ""
+      },
+      {
+        "name": "onAnswer",
+        "optional": false,
+        "type": "(ticket: string, text: string) => void | Promise<void>",
+        "note": ""
+      }
+    ],
+    "agent-ops-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "hours",
+        "optional": false,
+        "type": "string[]",
+        "note": ""
+      },
+      {
+        "name": "measures",
+        "optional": false,
+        "type": "OpsMeasure[]",
+        "note": ""
+      },
+      {
+        "name": "marks",
+        "optional": true,
+        "type": "{ hour: number; label: string }[]",
+        "note": "Things that happened at an hour and explain a change."
+      },
+      {
+        "name": "agents",
+        "optional": false,
+        "type": "OpsAgent[]",
+        "note": ""
+      },
+      {
+        "name": "reasons",
+        "optional": false,
+        "type": "{ label: string; count: number; /** What fixes it. */ fix?: string }[]",
+        "note": "Why runs failed."
+      },
+      {
+        "name": "feed",
+        "optional": false,
+        "type": "{ id: string; agent: string; text: string; time: string; tone?: \"good\" | \"bad\" | \"wait\" }[]",
+        "note": ""
+      },
+      {
+        "name": "onToggle",
+        "optional": true,
+        "type": "(agent: string, working: boolean) => void",
+        "note": ""
+      },
+      {
+        "name": "onFix",
+        "optional": true,
+        "type": "(reason: string) => void | Promise<void>",
+        "note": ""
+      }
+    ],
+    "reach-screen": [
+      {
+        "name": "frame",
+        "optional": false,
+        "type": "Omit<DeskFrameProps, \"children\">",
+        "note": ""
+      },
+      {
+        "name": "flows",
+        "optional": false,
+        "type": "ReachFlow[]",
+        "note": ""
+      },
+      {
+        "name": "pieces",
+        "optional": false,
+        "type": "{ id: string; title: string; format: string; app: AppName; minutes: number; earned: number; when: string }[]",
+        "note": "Pieces of the period, the best first."
+      },
+      {
+        "name": "onTell",
+        "optional": true,
+        "type": "(app: AppName) => void",
+        "note": ""
+      }
+    ],
     "mission-screen": [
       {
         "name": "shell",
@@ -8460,6 +8948,16 @@
     "reading-rail": "import { ReadingRail } from \"@/components/boraui/reading-rail\";",
     "logo-breeze": "import { LogoBreeze } from \"@/components/boraui/logo-breeze\";",
     "app-shell": "import { AppShell } from \"@/components/boraui/app-shell\";",
+    "desk-frame": "import { DeskFrame } from \"@/components/boraui/desk-frame\";",
+    "collect-screen": "import { CollectScreen } from \"@/components/boraui/collect-screen\";",
+    "free-time-screen": "import { FreeTimeScreen } from \"@/components/boraui/free-time-screen\";",
+    "rollout-screen": "import { RolloutScreen } from \"@/components/boraui/rollout-screen\";",
+    "usage-profile-screen": "import { UsageProfileScreen } from \"@/components/boraui/usage-profile-screen\";",
+    "launch-plan-screen": "import { LaunchPlanScreen } from \"@/components/boraui/launch-plan-screen\";",
+    "team-screen": "import { TeamScreen } from \"@/components/boraui/team-screen\";",
+    "tickets-screen": "import { TicketsScreen } from \"@/components/boraui/tickets-screen\";",
+    "agent-ops-screen": "import { AgentOpsScreen } from \"@/components/boraui/agent-ops-screen\";",
+    "reach-screen": "import { ReachScreen } from \"@/components/boraui/reach-screen\";",
     "mission-screen": "import { MissionScreen } from \"@/components/boraui/mission-screen\";",
     "apps-screen": "import { AppsScreen } from \"@/components/boraui/apps-screen\";",
     "mail-screen": "import { MailScreen } from \"@/components/boraui/mail-screen\";",

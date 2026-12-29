@@ -1296,6 +1296,168 @@
       ]
     },
     {
+      "name": "desk-frame",
+      "title": "Desk Frame",
+      "kind": "blocks",
+      "description": "The frame of a dense app: places on the left, one clear sheet for the work, and a single color.",
+      "useWhen": "Your app has many places and each one is full of data.",
+      "avoidWhen": "It is a conversation. Use App Shell.",
+      "files": [
+        "desk-frame",
+        "person-mark"
+      ]
+    },
+    {
+      "name": "collect-screen",
+      "title": "Collect Screen",
+      "kind": "screens",
+      "description": "Who owes you, how the weeks look, and the reminder already written.",
+      "useWhen": "People chase invoices and want to know who to write to first.",
+      "avoidWhen": "You only need the total. Use Rolling Number.",
+      "files": [
+        "collect-screen",
+        "desk-frame",
+        "person-mark",
+        "rolling-number",
+        "segmented-control",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "free-time-screen",
+      "title": "Free Time Screen",
+      "kind": "screens",
+      "description": "When everybody can. Take people in and out, and the week lights up where there is room.",
+      "useWhen": "A few busy people have to find one time to meet.",
+      "avoidWhen": "Only one calendar matters. Show that day.",
+      "files": [
+        "free-time-screen",
+        "desk-frame",
+        "person-mark",
+        "rolling-number",
+        "segmented-control",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "rollout-screen",
+      "title": "Rollout Screen",
+      "kind": "screens",
+      "description": "One line decides which releases go on. Drag it across every build you shipped.",
+      "useWhen": "You release to a few people first and stop when something breaks.",
+      "avoidWhen": "You only want to say that things work. Use Status Page.",
+      "files": [
+        "rollout-screen",
+        "desk-frame",
+        "person-mark",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "usage-profile-screen",
+      "title": "Usage Profile Screen",
+      "kind": "screens",
+      "description": "A year with your agents, by day, by week or all together, and who did the work.",
+      "useWhen": "People want to see their own use of agents and models.",
+      "avoidWhen": "You need the limits of a team. Use Usage Overview.",
+      "files": [
+        "usage-profile-screen",
+        "ai-logo",
+        "desk-frame",
+        "person-mark",
+        "rolling-number",
+        "segmented-control",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "launch-plan-screen",
+      "title": "Launch Plan Screen",
+      "kind": "screens",
+      "description": "A launch as a railway. Steps are stations, agents ride the track and every arrival opens the next stretch.",
+      "useWhen": "Steps depend on each other and coding agents do the work.",
+      "avoidWhen": "Tasks don’t wait for each other. Use Task Plan.",
+      "files": [
+        "launch-plan-screen",
+        "ai-logo",
+        "desk-frame",
+        "person-mark",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "team-screen",
+      "title": "Team Screen",
+      "kind": "screens",
+      "description": "The house of a team: its name, who has a key and how good the lock is.",
+      "useWhen": "Admins manage people, roles and sign-in rules in one place.",
+      "avoidWhen": "You configure one agent. Use Settings Screen.",
+      "files": [
+        "team-screen",
+        "desk-frame",
+        "person-mark",
+        "segmented-control",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "tickets-screen",
+      "title": "Tickets Screen",
+      "kind": "screens",
+      "description": "Everything people wrote, from everywhere, on one board where each ticket burns a fuse.",
+      "useWhen": "A small team answers mail, WhatsApp, Slack and Instagram together.",
+      "avoidWhen": "An agent answers alone and you only review. Use Mail Screen.",
+      "files": [
+        "tickets-screen",
+        "app-logo",
+        "desk-frame",
+        "person-mark",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "agent-ops-screen",
+      "title": "Agent Ops Screen",
+      "kind": "screens",
+      "description": "A shift of agents counted in beads: what went well stacks up, what failed hangs below.",
+      "useWhen": "Someone watches several agents in production and has to fix what fails.",
+      "avoidWhen": "You want to follow one run. Use Agent Run.",
+      "files": [
+        "agent-ops-screen",
+        "ai-logo",
+        "desk-frame",
+        "person-mark",
+        "rolling-number",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
+      "name": "reach-screen",
+      "title": "Reach Screen",
+      "kind": "screens",
+      "description": "Where the time people give you goes, and what comes back. Turn the bands from minutes into money.",
+      "useWhen": "A creator or a brand publishes on several apps and earns differently on each.",
+      "avoidWhen": "There is a single channel. Use Line Chart.",
+      "files": [
+        "reach-screen",
+        "app-logo",
+        "desk-frame",
+        "person-mark",
+        "rolling-number",
+        "segmented-control",
+        "touch-feel",
+        "ui-sound"
+      ]
+    },
+    {
       "name": "mission-screen",
       "title": "Mission Screen",
       "kind": "screens",

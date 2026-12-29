@@ -11,7 +11,7 @@ const WIDTH = 1360;
 const github = { id: "github", label: "GitHub", icon: <span style={{ color: "#fff", display: "grid" }}><AppLogo app="github" size={32} label={null} /></span>, tile: "linear-gradient(#3b3b39, #161615)", href: `https://github.com/${REPO}`, apart: true };
 
 /** Shows a whole app in a window of a Mac, scaled to fit. On phones it keeps its natural size, and in the gallery it goes without the Mac. */
-export function Desktop({ children, height = 850, title = "Acme", url }: { children: ReactNode; height?: number; title?: string; url?: string }) {
+export function Desktop({ children, height = 850, title = "Acme", url, tone }: { children: ReactNode; height?: number; title?: string; url?: string; tone?: "dark" }) {
   const frame = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<"mac" | "phone" | "gallery">();
   const [scale, setScale] = useState(1);
@@ -31,7 +31,7 @@ export function Desktop({ children, height = 850, title = "Acme", url }: { child
         {place === "mac" ? (
           <MacDesktop label={`${title} on a Mac`} width={1560} height={1000} dock={[github]} windows={[
             ...deskApps(),
-            { id: "app", app: url ? "Safari" : title, title, icon: url ? <SafariIcon /> : <BoraIcon />, tile: "none", url, width: WIDTH, height: Math.min(height + 45, 868), children },
+            { id: "app", app: url ? "Safari" : title, title, icon: url ? <SafariIcon /> : <BoraIcon />, tile: "none", url, tone, width: WIDTH, height: Math.min(height + 45, 868), children },
           ]} />
         ) : place && <div style={place === "gallery" ? { width: WIDTH, height, transform: `scale(${scale})` } : undefined}>{children}</div>}
       </div>
